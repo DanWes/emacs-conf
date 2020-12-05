@@ -17,7 +17,7 @@
 (require 'toolbar-settings)
 (require 'deft-settings)                           ;; https://melpa.org/#/deft
 (require 'completion-settings)                     ;; requires ivy counsel company yasnippet popup amx, see also semantic
-(require 'semantic-settings)                       ;; requires srefactor stickyfunc-enhance
+(require 'cedet-settings)                          ;; requires srefactor stickyfunc-enhance
 (require 'spell-settings)                          ;; requires langtool (languagetool)
 (require 'syntax-checking-settings)                ;; requires flycheck
 (require 'bibliography-settings)                   ;; requires org-ref ivy-bibtex ox-bibtex (org contrib)

@@ -1,0 +1,1 @@
+/home/daniel/Sync/dotfiles/.config/emacs/settings/cedet-settings.el
