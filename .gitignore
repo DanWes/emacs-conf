@@ -1,3 +1,9 @@
+*.bak
+
+# Emacs
+*.elc
+custom.el
+
 # cache files
 .cache/
 
