@@ -10,9 +10,9 @@
 (require 'pre-settings "~/.config/emacs/settings/pre-settings.el")  ;; use-package delight functions variables
 (require 'which-key-settings)                      ;; https://melpa.org/#/which-key
 (require 'general-settings)                        ;; requires which-key
-(require 'gui-settings)                            ;; emacs modeline indent rainbow focus
+(require 'gui-settings)                            ;; emacs modeline indent rainbow focus dashboard
 (require 'my-settings)
-(require 'theme-settings)                          ;; fonts emojify
+(require 'theme-settings)                          ;; spacemacs-theme fonts emojify
 (require 'popwin-settings)                         ;; https://melpa.org/#/popwin
 (require 'toolbar-settings)
 (require 'deft-settings)                           ;; https://melpa.org/#/deft
