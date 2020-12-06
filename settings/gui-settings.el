@@ -129,6 +129,7 @@
   ;;              ;; "☆" "Star" "Show stars" (lambda (&rest _) (show-stars)) warning "[" "]")
   ;;              (list "?" "" "?/h" (lambda (&rest _) (describe-mode)) nil "<" ">")  ;;#'show-help
   ;;              )))
+  (require 'all-the-icons)
   (setq dashboard-navigator-buttons  ;; Format: "(icon title help action face prefix suffix)"
         `(( ;; views
            ("" "Custom Views:" "custom views" nil default "" "")
