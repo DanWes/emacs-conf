@@ -146,6 +146,7 @@ Example defines
      (calc . t)
      (csharp . t)
      (ditaa . t)
+     (dot . t)
      (emacs-lisp . t)
      (gnuplot . t)
      (haskell . t)
