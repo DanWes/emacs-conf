@@ -14,7 +14,7 @@
         (add-to-list 'default-frame-alist item)
         )
       '(
-        (fullscreen . maximized)
+        ;;(fullscreen . maximized)  ;; restore saved geometry, see gui-settings.el my-frame-geometry-
         (tool-bar-position . left)
         ;;(horizontal-scroll-bars . t)  ;; see gui-settings
         )
