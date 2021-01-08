@@ -6,6 +6,7 @@
 
 ;;; Code:
 (use-package deft
+  :commands deft
   :bind ("C-x C-S-d" . deft-find-file)
   :config
   (setq deft-directory "~/Sync")

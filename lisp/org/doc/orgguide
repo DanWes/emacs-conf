@@ -213,7 +213,8 @@ File: orgguide,  Node: Headlines,  Next: Visibility Cycling,  Up: Document Struc
 =============
 
 Headlines define the structure of an outline tree.  The headlines in Org
-start with one or more stars, on the left margin(1).  For example:
+start on the left margin(1) with one or more stars followed by a space.
+For example:
 
      * Top level headline
      ** Second level
@@ -2540,98 +2541,98 @@ Ref: Activation7115
 Ref: Feedback7555
 Node: Document Structure7789
 Node: Headlines8855
-Ref: Headlines-Footnote-19714
-Node: Visibility Cycling9837
-Node: Motion11055
-Node: Structure Editing11472
-Ref: Structure Editing-Footnote-112661
-Node: Sparse Trees12765
-Ref: Sparse Trees-Footnote-113828
-Node: Plain Lists13943
-Node: Tables16444
-Ref: Creation and conversion18130
-Ref: Re-aligning and field motion18682
-Ref: Column and row editing19198
-Node: Hyperlinks20203
-Ref: Internal links20956
-Ref: External Links21409
-Ref: Handling Links23239
-Node: TODO Items24628
-Node: TODO Basics25600
-Node: Multi-state Workflow26990
-Node: Progress Logging28781
-Ref: Closing items29523
-Ref: Tracking TODO state changes30078
-Ref: Progress Logging-Footnote-131077
-Ref: Progress Logging-Footnote-231150
-Node: Priorities31228
-Node: Breaking Down Tasks32119
-Node: Checkboxes32917
-Node: Tags33972
-Ref: Tag inheritance34592
-Ref: Setting tags35330
-Ref: Tag groups37050
-Ref: Tag searches37846
-Ref: Tags-Footnote-138938
-Node: Properties39042
-Node: Dates and Times40796
-Node: Timestamps41393
-Node: Creating Timestamps43445
-Node: Deadlines and Scheduling45101
-Ref: Deadlines and Scheduling-Footnote-147120
-Ref: Deadlines and Scheduling-Footnote-247281
-Node: Clocking Work Time47444
-Node: Capture Refile Archive48752
-Node: Capture49555
-Ref: Setting up capture49852
-Ref: Using capture50123
-Ref: Capture templates50718
-Ref: Capture-Footnote-152134
-Ref: Capture-Footnote-252245
-Node: Refile and Copy52336
-Node: Archiving53529
-Node: Agenda Views54836
-Node: Agenda Files56286
-Node: Agenda Dispatcher56941
-Node: Built-in Agenda Views57866
-Node: Global TODO List58950
-Node: Matching Tags and Properties59662
-Node: Search View61626
-Node: Agenda Commands62731
-Ref: Motion (1)63312
-Ref: View/Go to Org file63453
-Ref: Change display63800
-Ref: Remote editing64888
-Ref: Quit and exit66079
-Node: Custom Agenda Views66285
-Node: Markup67756
-Node: Paragraphs68577
-Node: Emphasis and Monospace69694
-Node: Embedded LaTeX70107
-Node: Literal examples70971
-Node: Images72056
-Node: Creating Footnotes72652
-Node: Exporting73568
-Node: The Export Dispatcher74439
-Node: Export Settings74964
-Node: Table of Contents75784
-Node: Include Files76512
-Node: Comment Lines77193
-Node: ASCII/UTF-8 Export77886
-Node: HTML Export78580
-Node: LaTeX Export79592
-Node: iCalendar Export81226
-Node: Publishing81922
-Node: Working with Source Code83456
-Ref: Using header arguments84718
-Ref: Evaluating code blocks85896
-Ref: Results of evaluation86771
-Ref: Exporting code blocks87993
-Ref: Extracting source code88457
-Node: Miscellaneous88984
-Ref: Completion89102
-Ref: Structure Templates89439
-Ref: Clean view89765
+Ref: Headlines-Footnote-19732
+Node: Visibility Cycling9855
+Node: Motion11073
+Node: Structure Editing11490
+Ref: Structure Editing-Footnote-112679
+Node: Sparse Trees12783
+Ref: Sparse Trees-Footnote-113846
+Node: Plain Lists13961
+Node: Tables16462
+Ref: Creation and conversion18148
+Ref: Re-aligning and field motion18700
+Ref: Column and row editing19216
+Node: Hyperlinks20221
+Ref: Internal links20974
+Ref: External Links21427
+Ref: Handling Links23257
+Node: TODO Items24646
+Node: TODO Basics25618
+Node: Multi-state Workflow27008
+Node: Progress Logging28799
+Ref: Closing items29541
+Ref: Tracking TODO state changes30096
+Ref: Progress Logging-Footnote-131095
+Ref: Progress Logging-Footnote-231168
+Node: Priorities31246
+Node: Breaking Down Tasks32137
+Node: Checkboxes32935
+Node: Tags33990
+Ref: Tag inheritance34610
+Ref: Setting tags35348
+Ref: Tag groups37068
+Ref: Tag searches37864
+Ref: Tags-Footnote-138956
+Node: Properties39060
+Node: Dates and Times40814
+Node: Timestamps41411
+Node: Creating Timestamps43463
+Node: Deadlines and Scheduling45119
+Ref: Deadlines and Scheduling-Footnote-147138
+Ref: Deadlines and Scheduling-Footnote-247299
+Node: Clocking Work Time47462
+Node: Capture Refile Archive48770
+Node: Capture49573
+Ref: Setting up capture49870
+Ref: Using capture50141
+Ref: Capture templates50736
+Ref: Capture-Footnote-152152
+Ref: Capture-Footnote-252263
+Node: Refile and Copy52354
+Node: Archiving53547
+Node: Agenda Views54854
+Node: Agenda Files56304
+Node: Agenda Dispatcher56959
+Node: Built-in Agenda Views57884
+Node: Global TODO List58968
+Node: Matching Tags and Properties59680
+Node: Search View61644
+Node: Agenda Commands62749
+Ref: Motion (1)63330
+Ref: View/Go to Org file63471
+Ref: Change display63818
+Ref: Remote editing64906
+Ref: Quit and exit66097
+Node: Custom Agenda Views66303
+Node: Markup67774
+Node: Paragraphs68595
+Node: Emphasis and Monospace69712
+Node: Embedded LaTeX70125
+Node: Literal examples70989
+Node: Images72074
+Node: Creating Footnotes72670
+Node: Exporting73586
+Node: The Export Dispatcher74457
+Node: Export Settings74982
+Node: Table of Contents75802
+Node: Include Files76530
+Node: Comment Lines77211
+Node: ASCII/UTF-8 Export77904
+Node: HTML Export78598
+Node: LaTeX Export79610
+Node: iCalendar Export81244
+Node: Publishing81940
+Node: Working with Source Code83474
+Ref: Using header arguments84736
+Ref: Evaluating code blocks85914
+Ref: Results of evaluation86789
+Ref: Exporting code blocks88011
+Ref: Extracting source code88475
+Node: Miscellaneous89002
+Ref: Completion89120
+Ref: Structure Templates89457
+Ref: Clean view89783
 
 End Tag Table
 

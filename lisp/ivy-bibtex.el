@@ -3,8 +3,8 @@
 ;; Author: Justin Burkett <justin@burkett.cc>
 ;; Maintainer: Titus von der Malsburg <malsburg@posteo.de>
 ;; URL: https://github.com/tmalsburg/helm-bibtex
-;; Package-Version: 20200429.1606
-;; Package-Commit: 8a0dd9841316793aacddea744d6b8ca4a7857a35
+;; Package-Version: 20201014.803
+;; Package-Commit: 1bb81d77e08296a50de7ebfe5cf5b0c715b7f3d6
 ;; Version: 1.0.1
 ;; Package-Requires: ((bibtex-completion "1.0.0") (swiper "0.7.0") (cl-lib "0.5"))
 
@@ -123,6 +123,9 @@ This is meant to be used as an action in `ivy-read`, with
             :caller 'ivy-bibtex-fallback
             :action (lambda (candidate) (bibtex-completion-fallback-action (cdr candidate) search-expression))))
 
+(defvar ivy-bibtex-history nil
+  "Search history for `ivy-bibtex'")
+
 ;;;###autoload
 (defun ivy-bibtex (&optional arg local-bib)
   "Search BibTeX entries using ivy.
@@ -148,6 +151,7 @@ from the local bibliography.  This is set internally by
               candidates
               :preselect preselect
               :caller 'ivy-bibtex
+              :history 'ivy-bibtex-history
               :action ivy-bibtex-default-action)))
 
 ;;;###autoload

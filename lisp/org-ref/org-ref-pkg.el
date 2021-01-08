@@ -1,4 +1,4 @@
-(define-package "org-ref" "20200624.1342" "citations, cross-references and bibliographies in org-mode"
+(define-package "org-ref" "20210108.1415" "citations, cross-references and bibliographies in org-mode"
   '((dash "2.11.0")
     (htmlize "1.51")
     (helm "1.5.5")
@@ -9,12 +9,12 @@
     (s "1.10.0")
     (f "0.18.0")
     (pdf-tools "0.7"))
-  :commit "b05d6b443494cc251d2f11a882a8b27fb8f7baf6" :keywords
-  '("org-mode" "cite" "ref" "label")
-  :authors
+  :commit "cae67aa7fcaced2112152a343d35ff308a54c4c1" :authors
   '(("John Kitchin" . "jkitchin@andrew.cmu.edu"))
   :maintainer
   '("John Kitchin" . "jkitchin@andrew.cmu.edu")
+  :keywords
+  '("org-mode" "cite" "ref" "label")
   :url "https://github.com/jkitchin/org-ref")
 ;; Local Variables:
 ;; no-byte-compile: t

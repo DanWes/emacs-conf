@@ -1,6 +1,4 @@
-(define-package "spacemacs-theme" "20200615.1304" "Color theme with a dark and light versions" 'nil :commit "e39254159a4fa99a1a92037e4ae23216d362aab1" :keywords
-  '("color" "theme")
-  :url "https://github.com/nashamri/spacemacs-theme")
+(define-package "spacemacs-theme" "20200825.1818" "Color theme with a dark and light versions" 'nil :commit "1f5b03254de6bfa9645711f2b79781f5cca8d203")
 ;; Local Variables:
 ;; no-byte-compile: t
 ;; End:

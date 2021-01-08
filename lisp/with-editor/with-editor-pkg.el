@@ -1,12 +1,12 @@
-(define-package "with-editor" "20200617.1234" "Use the Emacsclient as $EDITOR"
+(define-package "with-editor" "20201030.1232" "Use the Emacsclient as $EDITOR"
   '((emacs "24.4")
     (async "1.9"))
-  :commit "7c512887c6d69864fb600d32fb92857c51babcff" :keywords
-  '("tools")
-  :authors
+  :commit "6735180e73e787b79535c245b162249b70dbf841" :authors
   '(("Jonas Bernoulli" . "jonas@bernoul.li"))
   :maintainer
   '("Jonas Bernoulli" . "jonas@bernoul.li")
+  :keywords
+  '("tools")
   :url "https://github.com/magit/with-editor")
 ;; Local Variables:
 ;; no-byte-compile: t

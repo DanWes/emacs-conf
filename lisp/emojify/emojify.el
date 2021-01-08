@@ -429,6 +429,13 @@ can customize `emojify-inhibit-major-modes' and
 
 
 
+;; Obsolete vars
+
+(define-obsolete-variable-alias 'emojify-emoji-style 'emojify-emoji-styles "0.2")
+(define-obsolete-function-alias 'emojify-set-emoji-style 'emojify-set-emoji-styles "0.2")
+
+
+
 ;; Customizations to control display of emojis
 
 (defvar emojify-emoji-style-change-hook nil
@@ -635,13 +642,6 @@ the visible area."
                    41
                    ;; comment end
                    ?>)))))
-
-
-
-;; Obsolete vars
-
-(define-obsolete-variable-alias 'emojify-emoji-style 'emojify-emoji-styles "0.2")
-(define-obsolete-function-alias 'emojify-set-emoji-style 'emojify-set-emoji-styles "0.2")
 
 
 
@@ -1824,16 +1824,16 @@ HIST, DEF, INHERIT-INPUT-METHOD correspond to the arguments for
 `emojify-completing-read-function' and are passed to
 ‘emojify-completing-read-function’ without any interpretation.
 
-For each possible emoji PREDICATE is called with emoji text and data about the
-emoji as a hash-table, the predate should return nil if it the emoji should
-not be displayed for selection.
+For each possible emoji PREDICATE is called with a string of the form
+'<emoji> - <name> (<style>)', the predicate should return nil if it the emoji should not be
+displayed for selection.
 
 For example the following can be used to display only github style emojis for
 selection
 
 \(emojify-completing-read \"Select a Github style emoji: \"
-                         (lambda (emoji data)
-                           (equal (gethash \"style\" data) \"github\")))
+                         (lambda (display-string)
+                           (s-suffix? display-string \"(github)\")))
 
 This function sets up `ido', `icicles', `helm', `ivy' and vanilla Emacs
 completion UI to display properly emojis."
@@ -2146,7 +2146,8 @@ displayed."
                      (overlay-get ov 'after-string)))
            (emojified-display (when disp
                                 (emojify-string disp '(unicode))))
-           (emojified-p (when emojified-display
+           (emojified-p (when (and (stringp emojified-display)
+                                   (not (zerop (length emojified-display))))
                           (text-property-any 0 (1- (length emojified-display))
                                              'emojified t
                                              emojified-display))))

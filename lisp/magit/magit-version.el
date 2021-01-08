@@ -1,6 +1,6 @@
 ;;; magit-version.el --- the Magit version you are using
 
-(setq magit-version "20200627.806")
+(setq magit-version "20210105.1030")
 
 (provide 'migit-version)
 

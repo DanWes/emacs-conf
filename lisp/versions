@@ -3,105 +3,106 @@
 |----------------------------+---------+-----------------+-----------------+------------------+-----------------+-----------------------------------------------------------------------------------------------------|
 | ace-window.el              | melpa   |          0.10.0 |   20200606.1259 |            0.9.0 |               - |                                                                                                     |
 | adaptive-wrap              | elpa    |             0.7 |               - |                  |                 | required by virtual-auto-fill                                                                       |
-| all-the-icons              | melpa   |           4.0.0 |   20200730.1545 |                  |                 | required by dashboard, requires memoize, run M-x all-the-icons-install-fonts                        |
-| amx.el                     | melpa   |             3.3 |   20200701.2108 |                  |                 | requires ivy or ido, imporves M-x saving history, etc.                                              |
-| anaconda-mode.el           | melpa   |          0.1.13 |   20200129.1718 |           0.1.13 |   20191001.2056 |                                                                                                     |
-| async                      | melpa   |           1.9.4 |   20200113.1745 |                  |                 | required by ob-async                                                                                |
-| avy.el                     | melpa   |           0.5.0 |   20200624.1148 |            0.5.0 |               - |                                                                                                     |
+| all-the-icons              | melpa   |           4.0.0 |   20210106.1227 |            4.0.0 |   20200730.1545 | required by dashboard, requires memoize, run M-x all-the-icons-install-fonts                        |
+| amx.el                     | melpa   |             3.3 |   20210101.1921 |              3.3 |   20200701.2108 | requires ivy or ido, imporves M-x saving history, etc.                                              |
+| anaconda-mode.el           | melpa   |          0.1.13 |    20200912.239 |           0.1.13 |   20200129.1718 |                                                                                                     |
+| async                      | melpa   |           1.9.4 |    20200809.501 |            1.9.4 |   20200113.1745 | required by ob-async                                                                                |
+| avy.el                     | melpa   |           0.5.0 |   20201226.1734 |            0.5.0 |   20200624.1148 |                                                                                                     |
 | biblio                     | melpa   |             0.2 |   20200416.1407 |              0.2 |   20190624.1408 |                                                                                                     |
 | biblio-core.el             | melpa   |           0.2.1 |    20200416.307 |              0.2 |   20190624.1408 |                                                                                                     |
-| bibtex-completion.el       | melpa   |           1.0.0 |    20200513.852 |                  |                 | required by ivy-bibtex                                                                              |
-| bind-key.el                | melpa   |             2.4 |    20191110.416 |                  |                 | required by use-package                                                                             |
+| bibtex-completion.el       | melpa   |           1.0.0 |   20200908.1017 |            1.0.0 |    20200513.852 | required by ivy-bibtex                                                                              |
+| bind-key.el                | melpa   |             2.4 |   20200805.1727 |              2.4 |    20191110.416 | required by use-package                                                                             |
 | cl-libify.el               | melpa   |               0 |    20181130.230 |                  |                 | prevent: Package cl is deprecated                                                                   |
-| company                    | melpa   |          0.9.12 |   20200616.2354 |           0.9.10 |               - |                                                                                                     |
+| company                    | melpa   |          0.9.13 |   20210103.1124 |           0.9.12 |   20200616.2354 |                                                                                                     |
 | company-anaconda.el        | melpa   |           0.2.0 |   20200404.1859 |            0.2.0 |   20181025.1305 |                                                                                                     |
 | company-ledger.el          | melpa   |           0.1.0 |   20200726.1825 |                  |                 |                                                                                                     |
-| company-quickhelp.el       | melpa   |           2.2.0 |   20200626.1245 |            2.2.0 |   20180525.1003 |                                                                                                     |
+| company-quickhelp.el       | melpa   |           2.2.0 |   20201208.2308 |            2.2.0 |   20200626.1245 |                                                                                                     |
 | company-web                | melpa   |             2.1 |   20180402.1155 |                  |                 | requires cl-lib company dash web-completion-data                                                    |
-| counsel.el                 | melpa   |          0.13.0 |   20200619.1030 |           0.12.0 |   20191007.1406 |                                                                                                     |
-| crdt.el                    | [[https://code.librehq.com/qhong/crdt.el/][librehq]] |           0.0.0 |               - |                  |                 | Collaborative editing using Conflict-free Replicated Data Types                                     |
+| counsel.el                 | melpa   |          0.13.0 |   20201227.1327 |           0.13.0 |   20200619.1030 |                                                                                                     |
+| crdt.el                    | [[https://code.librehq.com/qhong/crdt.el/][librehq]] |           0.0.0 |      2020.12.28 |            0.0.0 |            2020 | Collaborative editing using Conflict-free Replicated Data Types                                     |
 | ctable.el                  | melpa   |           0.1.2 |     20171006.11 |                  |                 |                                                                                                     |
-| dash.el                    | melpa   |          2.17.0 |   20200524.1947 |           2.16.0 |   20191109.1327 |                                                                                                     |
-| dashboard                  | melpa   |  1.8.0-SNAPSHOT |   20200306.1344 |                  |                 | requires page-break-lines, (all-the-icons)                                                          |
-| deft.el                    | melpa   |             0.8 |   20200515.1513 |              0.8 |   20181226.1534 |                                                                                                     |
+| dash.el                    | melpa   |          2.17.0 |   20210106.2158 |           2.17.0 |   20200524.1947 |                                                                                                     |
+| dashboard                  | melpa   |  1.8.0-SNAPSHOT |   20210104.1605 |   1.8.0-SNAPSHOT |   20200306.1344 | requires page-break-lines, (all-the-icons)                                                          |
+| deft.el                    | melpa   |             0.8 |   20210101.1519 |              0.8 |   20200515.1513 |                                                                                                     |
 | delight.el                 | elpa    |             1.7 |               - |                  |                 | mode-line                                                                                           |
 | dialog.el                  |         |                 |                 |                  |                 |                                                                                                     |
-| diff-hl                    | melpa   |           1.8.7 |   20200604.1223 |            1.8.7 |               - |                                                                                                     |
+| diff-hl                    | melpa   |           1.8.8 |    20210107.220 |            1.8.7 |   20200604.1223 |                                                                                                     |
 | dim.el                     | melpa   |             0.1 |    20160818.949 |                  |                 | mode-line                                                                                           |
-| emojify                    | melpa   |           1.2.1 |   20200513.1627 |              1.2 |    20190809.959 |                                                                                                     |
-| ess                        | melpa   | 18.10.3snapshot |   20200623.1908 |  18.10.3snapshot |   20190921.1258 |                                                                                                     |
+| emojify                    | melpa   |           1.2.1 |   20201130.1116 |            1.2.1 |   20200513.1627 |                                                                                                     |
+| ess                        | melpa   | 18.10.3snapshot |   20210106.1141 |  18.10.3snapshot |   20200623.1908 |                                                                                                     |
 | ess-R-data-view.el         | melpa   |             0.1 |   20130509.1158 |                  |                 |                                                                                                     |
 | f.el                       | melpa   |          0.20.0 |   20191110.1357 |                  |                 |                                                                                                     |
-| flycheck                   | melpa   |          32-cvs |   20200610.1809 |           32-cvs |   20190913.1456 |                                                                                                     |
+| flycheck                   | melpa   |          32-cvs |   20201228.2104 |           32-cvs |   20200610.1809 |                                                                                                     |
 | flycheck-ledger.el         | melpa   |             DEV |   20200304.2204 |              DEV |    20180819.321 |                                                                                                     |
 | flycheck-pos-tip.el        | melpa   |         0.4-cvs |   20200516.1600 |          0.4-cvs |   20180610.1615 |                                                                                                     |
 | focus                      | melpa   |           1.0.0 |   20191209.2210 |                  |                 |                                                                                                     |
-| git-commit.el              | melpa   |               - |    20200608.928 |                - |     20190717.29 |                                                                                                     |
-| git-messenger.el           | melpa   |            0.18 |   20200321.2337 |             0.18 |    20170102.440 |                                                                                                     |
-| gnuplot                    | melpa   |           0.7.0 |     20200322.53 |            0.7.0 |   20141231.2137 |                                                                                                     |
+| git-commit.el              | melpa   |               - |   20201222.1527 |                - |    20200608.928 |                                                                                                     |
+| git-messenger.el           | melpa   |            0.18 |   20201202.1637 |             0.18 |   20200321.2337 |                                                                                                     |
+| gnuplot                    | melpa   |           0.8.0 |   20210104.1052 |            0.7.0 |     20200322.53 |                                                                                                     |
 | gnuplot-mode.el            | melpa   |           1.2.0 |   20171013.1616 |                  |                 |                                                                                                     |
-| ht.el                      | melpa   |             2.3 |   20200217.2331 |              2.3 |    20190830.910 | hash table library                                                                                  |
-| htmlize.el                 | melpa   |            1.56 |   20191111.2130 |             1.55 |   20180923.1829 |                                                                                                     |
-| hydra                      | melpa   |          0.15.0 |   20200608.1528 |           0.14.0 |               - | required by org-ref                                                                                 |
+| ht.el                      | melpa   |             2.3 |    20201119.518 |              2.3 |   20200217.2331 | hash table library                                                                                  |
+| htmlize.el                 | melpa   |            1.56 |    20200816.746 |             1.56 |   20191111.2130 |                                                                                                     |
+| hydra                      | melpa   |          0.15.0 |   20201115.1055 |           0.15.0 |   20200608.1528 | required by org-ref                                                                                 |
 | indent-guide.el            | melpa   |           2.3.1 |    20191106.240 |                  |                 |                                                                                                     |
-| ivy                        | melpa   |          0.13.0 |   20200624.1140 |           0.12.0 |               - |                                                                                                     |
-| ivy-bibtex                 | melpa   |           1.0.1 |   20200429.1606 |            1.0.0 |   20190918.1116 |                                                                                                     |
-| js2-mode                   | melpa   |        20190219 |   20200610.1339 |         20190219 |   20190815.1327 |                                                                                                     |
+| ivy                        | melpa   |          0.13.0 |   20210105.2002 |           0.13.0 |   20200624.1140 |                                                                                                     |
+| ivy-bibtex                 | melpa   |           1.0.1 |    20201014.803 |            1.0.1 |   20200429.1606 |                                                                                                     |
+| js2-mode                   | melpa   |        20201220 |   20201220.1718 |         20200610 |   20200610.1339 |                                                                                                     |
+| key-chord.el               | melpa   |             0.6 |   20201222.2030 |                  |                 | required by org-ref                                                                                 |
 | langtool                   | melpa   |           2.2.1 |    20200529.230 |                  |                 |                                                                                                     |
-| ledger-mode                | melpa   |           4.0.0 |   20200530.1710 |            3.0.0 |   20190901.1439 |                                                                                                     |
+| ledger-mode                | melpa   |           4.0.0 |    20210106.227 |            4.0.0 |   20200530.1710 |                                                                                                     |
 | lv                         | melpa   |               - |   20200507.1518 |                  |                 | required by hydra                                                                                   |
-| magit                      | melpa   |          2.90.1 |    20200627.806 |           2.90.1 |               - | IMPORTANT do not delete and change in magit-version.el the version, see also git repo lisp/Makefile |
-| markdown-mode.el           | melpa   |         2.5-dev |     20200622.20 |          2.4-dev |   20190802.2215 |                                                                                                     |
+| magit                      | melpa   |           3.0.0 |   20210105.1030 |           2.90.1 |    20200627.806 | IMPORTANT do not delete and change in magit-version.el the version, see also git repo lisp/Makefile |
+| markdown-mode.el           | melpa   |         2.5-dev |    20210107.101 |          2.5-dev |     20200622.20 |                                                                                                     |
 | memoize.el                 | melpa   |             1.1 |   20200103.2036 |                  |                 | required by all-the-icons                                                                           |
-| mu4e-maildirs-extension.el | melpa   |             0.1 |    20200508.712 |                  |                 |                                                                                                     |
-| multiple-cursors           | melpa   |           1.4.0 |   20191210.1759 |                  |                 |                                                                                                     |
+| mu4e-maildirs-extension.el | melpa   |             0.1 |    20201028.921 |              0.1 |    20200508.712 |                                                                                                     |
+| multiple-cursors           | melpa   |           1.4.0 |   20201215.1559 |            1.4.0 |   20191210.1759 |                                                                                                     |
 | ob-async.el                | melpa   |             0.1 |   20190916.1537 |                  |                 |                                                                                                     |
-| org                        |         |           9.3.6 |               - |            9.2.6 |               - |                                                                                                     |
-| org-brain.el               | melpa   |            0.94 |   20201106.2123 |                  |                 |                                                                                                     |
-| org-cliplink               | melpa   |                 |   20190608.2134 |                  |                 |                                                                                                     |
+| org                        | elpa    |           9.4.4 |               - |            9.3.6 |               - |                                                                                                     |
+| org-brain.el               | melpa   |            0.94 |    20201214.822 |             0.94 |   20201106.2123 |                                                                                                     |
+| org-cliplink               | melpa   |             0.2 |   20201126.1020 |                  |   20190608.2134 |                                                                                                     |
 | org-drill                  | melpa   |           2.7.0 |   20200412.1812 |                  |                 | (alternatives anki-mode, anki-editor)                                                               |
-| org-priorities             | melpa   |             1.1 |   20180328.2331 |                  |                 |                                                                                                     |
-| org-ref                    | mepla   |           1.1.1 |   20200624.1342 |            1.1.1 |   20190921.2346 | uses ivy                                                                                            |
-| org-sticky-header.el       | melpa   |         1.1-pre |    20191117.549 |                  |                 | instead of org-bullets.el (last version used 20200317.1740)                                         |
-| org-superstar.el           | melpa   |           1.2.1 |   20200616.1633 |                  |                 |                                                                                                     |
+| org-fancy-priorities.el    | melpa   |             1.1 |   20180328.2331 |                  |                 |                                                                                                     |
+| org-ref                    | mepla   |           1.1.1 |   20210108.1415 |            1.1.1 |   20200624.1342 | uses ivy key-chord                                                                                  |
+| org-sticky-header.el       | melpa   |             1.1 |    20201223.143 |          1.1-pre |    20191117.549 | instead of org-bullets.el (last version used 20200317.1740)                                         |
+| org-superstar.el           | melpa   |           1.4.0 |   20200818.2257 |            1.2.1 |   20200616.1633 |                                                                                                     |
 | org-table-sticky-header.el | melpa   |           0.1.0 |    20190924.506 |                  |                 | (alternative orgtbl-show-header)                                                                    |
-| orgit.el                   | mepla   |           1.6.0 |                 |            1.6.0 |   20190717.1526 |                                                                                                     |
+| orgit.el                   | mepla   |           1.6.0 |   20200714.1943 |            1.6.0 |   20200621.2143 |                                                                                                     |
 | ov.el                      | melpa   |           1.0.6 |   20200326.1042 |                  |                 |                                                                                                     |
 | ox-tufte.el                | melpa   |           1.0.0 |   20160926.1607 |                  |                 |                                                                                                     |
-| page-break-lines.el        | melpa   |               0 |    20200305.244 |                  |                 | required by dashboard                                                                               |
+| page-break-lines.el        | melpa   |               0 |   20210104.2224 |                0 |    20200305.244 | required by dashboard                                                                               |
 | parsebib.el                | melpa   |             2.3 |   20200513.2352 |              2.3 |    20181219.928 |                                                                                                     |
 | pdf-tools                  | melpa   |             1.0 |   20200512.1524 |              1.0 |   20190918.1715 |                                                                                                     |
 | persist                    | elpa    |             0.4 |               - |                  |                 | required by org-drill                                                                               |
 | pfuture.el                 | melpa   |             1.9 |   20200425.1357 |              1.6 |   20190505.1006 |                                                                                                     |
-| php-mode                   | mepla   |          1.23.0 |   20200507.1755 |           1.22.1 |   20191111.1650 |                                                                                                     |
+| php-mode                   | mepla   |          1.23.0 |   20210103.1738 |           1.23.0 |   20200507.1755 |                                                                                                     |
 | plantuml-mode.el           | melpa   |           1.2.9 |   20191102.2056 |            1.2.9 |    20190905.838 |                                                                                                     |
 | polymode                   | melpa   |           0.2.2 |   20200606.1106 |                  |                 |                                                                                                     |
 | popup.el                   | melpa   |           0.5.8 |    20200610.317 |            0.5.3 |   20160709.1429 |                                                                                                     |
-| popwin.el                  | melpa   |           1.0.0 |   20200122.1440 |            1.0.0 |   20150315.1300 |                                                                                                     |
+| popwin.el                  | melpa   |           1.0.2 |    20200908.816 |            1.0.0 |   20200122.1440 |                                                                                                     |
 | pos-tip.el                 | melpa   |           0.4.6 |   20191227.1356 |            0.4.6 |   20150318.1513 |                                                                                                     |
-| powershell.el              | melpa   |             0.3 |   20190421.2038 |                  |                 |                                                                                                     |
-| pythonic.el                | melpa   |           0.1.1 |   20200304.1901 |            0.1.1 |    20191021.811 |                                                                                                     |
-| rainbow-mode.el            | elpa    |           1.0.4 |               - |            1.0.1 |               - |                                                                                                     |
-| restart-emacs.el           | melpa   |           0.1.1 |   20180601.1031 |                  |                 |                                                                                                     |
+| powershell.el              | melpa   |             0.3 |   20201005.1642 |              0.3 |   20190421.2038 |                                                                                                     |
+| pythonic.el                | melpa   |           0.1.1 |    20200806.434 |            0.1.1 |   20200304.1901 |                                                                                                     |
+| rainbow-mode.el            | elpa    |           1.0.5 |               - |            1.0.4 |               - |                                                                                                     |
+| restart-emacs.el           | melpa   |           0.1.1 |   20201127.1425 |            0.1.1 |   20180601.1031 |                                                                                                     |
 | s.el                       | melpa   |          1.12.0 |    20180406.808 |                  |                 |                                                                                                     |
-| spacemancs-theme           | melpa   |             0.1 |   20200615.1304 |              0.1 |               - |                                                                                                     |
+| spacemancs-theme           | melpa   |             0.1 |   20200825.1818 |              0.1 |   20200615.1304 |                                                                                                     |
 | sphinx-doc.el              | melpa   |           0.3.0 |   20160116.1117 |                  |                 |                                                                                                     |
 | sql-indent                 | elpa    |             1.5 |               - |              1.4 |               - |                                                                                                     |
 | srefactor                  | melpa   |             0.3 |   20180703.1810 |                  |                 |                                                                                                     |
 | stickyfunc-enhance.el      | melpa   |             0.1 |   20150429.1814 |                  |                 |                                                                                                     |
-| swiper.el                  | melpa   |          0.13.0 |   20200503.1102 |           0.12.0 |   20191007.1521 |                                                                                                     |
+| swiper.el                  | melpa   |          0.13.0 |   20201208.1419 |           0.13.0 |   20200503.1102 |                                                                                                     |
 | systemd                    | melpa   |                 |   20191219.2304 |                  |                 |                                                                                                     |
-| transient                  | melpa   |           0.2.0 |   20200622.2050 |            0.1.0 |   20190905.1138 |                                                                                                     |
-| treemacs                   | melpa   |             2.8 |   20200625.2056 |              2.6 |    20190916.913 |                                                                                                     |
-| treemacs-magit.el          | melpa   |               0 |   20200421.1426 |                0 |    20190731.540 |                                                                                                     |
-| use-package                | melpa   |             2.4 |   20200721.2156 |                  |                 |                                                                                                     |
-| virtual-auto-fill          | melpa   |             0.1 |   20200217.2333 |                  |                 | requires visual-line-mode (builtin) adaptive-wrap visual-fill-column                                |
-| visual-fill-column         | melpa   |            1.11 |    20200428.816 |                  |                 | best with visual-line-mode, required by virtual-auto-fill                                           |
+| transient                  | melpa   |           0.2.0 |   20210103.1546 |            0.2.0 |   20200622.2050 |                                                                                                     |
+| treemacs                   | melpa   |             2.8 |   20210107.1251 |              2.8 |   20200625.2056 |                                                                                                     |
+| treemacs-magit.el          | melpa   |               0 |    20201025.957 |                0 |   20200421.1426 |                                                                                                     |
+| use-package                | melpa   |           2.4.1 |   20210106.2145 |              2.4 |   20200721.2156 |                                                                                                     |
+| virtual-auto-fill          | melpa   |             0.1 |   20200906.2038 |              0.1 |   20200217.2333 | requires visual-line-mode (builtin) adaptive-wrap visual-fill-column                                |
+| visual-fill-column         | melpa   |             2.2 |   20201229.2303 |             1.11 |    20200428.816 | best with visual-line-mode, required by virtual-auto-fill                                           |
 | web-completion-data        | melpa   |             0.2 |    20160318.848 |                  |                 | required by company-web                                                                             |
-| web-mode.el                | melpa   |          17.0.0 |   20200612.1038 |                  |                 |                                                                                                     |
-| which-key.el               | melpa   |           3.3.2 |    20200702.219 |            3.3.2 |   20200216.1350 |                                                                                                     |
-| with-editor                | melpa   |           2.9.3 |   20200617.1234 |            2.8.3 |   20190715.2007 |                                                                                                     |
-| yasnippet.el               | melpa   |          0.14.0 |   20200524.2215 |           0.13.0 |               - |                                                                                                     |
+| web-mode.el                | melpa   |          17.0.4 |   20201227.1048 |           17.0.0 |   20200612.1038 |                                                                                                     |
+| which-key.el               | melpa   |           3.5.0 |   20201216.1720 |            3.3.2 |    20200702.219 |                                                                                                     |
+| with-editor                | melpa   |           2.9.4 |   20201030.1232 |            2.9.3 |   20200617.1234 |                                                                                                     |
+| yasnippet.el               | melpa   |          0.14.0 |    20200604.246 |           0.14.0 |   20200524.2215 |                                                                                                     |
 | yasnippet-snippets         | melpa   |             0.2 |   20200606.1149 |              0.2 |   20190926.1252 |                                                                                                     |
 
 
@@ -113,6 +114,7 @@ biblio.el
 button-lock
 company-box
 company-jedi
+company-quickhelp-terminal
 counsel-notmuch
 emojify-logos
 expand-region
@@ -159,7 +161,20 @@ kotlin lua m4 makefile-automake makefile-bsdmake makefile-gmake makefile malabar
 nasm ned nesc nix nsis protobuf racket reason rjsx ruby rust rustic scala swift
 terraform tuareg typerex typescript udev vhdl
 
+* patches
+- conflict of ox-bibtex.el with org-ref, booth define link parameter cite, see `org-links-parameters'
+  org/contrib/lisp/ox-bibtex.el
+  [-]   (org-add-link-type "cite" jump-fn))
+  [+]   (org-add-link-type "cite-bt" jump-fn))
 
+- conflict with obsolete function
+  org/lisp/org-refile.el
+  [-] (define-obsolete-function-alias 'org-copy 'org-refile-copy)
+  [-]
+  org/lisp/org-compat.el
+  [+] (define-obsolete-function-alias 'org-copy 'org-refile-copy "Org 9.4")
+  [+]
+  
 * removed
 | package                    |       | current Version | Package-Version | previous Version | Package-Version |                                    |
 |----------------------------+-------+-----------------+-----------------+------------------+-----------------+------------------------------------|

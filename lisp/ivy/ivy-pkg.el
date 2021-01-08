@@ -1,11 +1,11 @@
-(define-package "ivy" "20200624.1140" "Incremental Vertical completYon"
+(define-package "ivy" "20210105.2002" "Incremental Vertical completYon"
   '((emacs "24.5"))
-  :commit "d951004c7f3ebf98d55fc5a80a3471ec95b6db05" :keywords
-  '("matching")
-  :authors
+  :commit "71c59aecf669142ebe264fac8ff7b440c0c71712" :authors
   '(("Oleh Krehel" . "ohwoeowho@gmail.com"))
   :maintainer
   '("Oleh Krehel" . "ohwoeowho@gmail.com")
+  :keywords
+  '("matching")
   :url "https://github.com/abo-abo/swiper")
 ;; Local Variables:
 ;; no-byte-compile: t
