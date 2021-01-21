@@ -969,7 +969,8 @@ used as a communication channel."
 (use-package ox-reveal
   :defer t  ;; will be loaded via `org-export-backends' see above inside `org'
   :config
-  (setq org-reveal-root (concat "file://" (expand-file-name user-emacs-directory) "scripts/reveal.js")))
+  (setq org-reveal-root (concat "file://" (expand-file-name user-emacs-directory) "scripts/reveal.js"))
+  (setq org-reveal-single-file t))
 
 (use-package org-drill  ;; requires persist https://elpa.gnu.org/packages/persist.html
   :commands org-drill)
