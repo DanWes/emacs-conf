@@ -68,6 +68,7 @@
 | org-table-sticky-header.el | melpa   |           0.1.0 |    20190924.506 |                  |                 | (alternative orgtbl-show-header)                                                                    |
 | orgit.el                   | mepla   |           1.6.0 |   20200714.1943 |            1.6.0 |   20200621.2143 |                                                                                                     |
 | ov.el                      | melpa   |           1.0.6 |   20200326.1042 |                  |                 |                                                                                                     |
+| ox-reveal.el               | melpa   |             1.0 |   20201211.1518 |                  |                 | requires https://github.com/hakimel/reveal.js                                                       |
 | ox-tufte.el                | melpa   |           1.0.0 |   20160926.1607 |                  |                 |                                                                                                     |
 | page-break-lines.el        | melpa   |               0 |   20210104.2224 |                0 |    20200305.244 | required by dashboard                                                                               |
 | parsebib.el                | melpa   |             2.3 |   20200513.2352 |              2.3 |    20181219.928 |                                                                                                     |
