@@ -43,7 +43,7 @@ git clone http://gogs.weseng.de/daniel/emacs.git ~/.config/emacs
 | C-u C-u C-c \vert   | org-table-create-or-convert-from-region | convert using TAB                                                            |
 | C-u N C-c \vert     | org-table-create-or-convert-from-region | convert using N spaces                                                       |
 | C-u REGEX C-c \vert | org-table-create-or-convert-from-region | convert using regex to match seperator                                       |
-| C-c C-x \           | org-toggle-pretty-entries               | e. g. displays \pm as ±                                                      |
+| C-c C-x \           | org-toggle-pretty-entries               | e. g. displays =\pm= as ±                                                    |
 |                     |                                         |                                                                              |
 | Org table           |                                         |                                                                              |
 | S-right             | org-shiftright                          | move a single cell right                                                     |
