@@ -192,6 +192,7 @@ with a drive letter and a colon.")
   :config
   ;;(add-to-list 'so-long-target-modes 'mhtml-mode t)
   (setq so-long-max-lines nil)  ;; by default only 5 non-blank lines are tested
+  (setq so-long-threshold 500)
   (setq so-long-action 'so-long-minor-mode)  ;; so-long-mode
   (global-so-long-mode 1))
 

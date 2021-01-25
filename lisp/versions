@@ -8,6 +8,7 @@
 | anaconda-mode.el           | melpa   |          0.1.13 |    20200912.239 |           0.1.13 |   20200129.1718 |                                                                                                     |
 | async                      | melpa   |           1.9.4 |    20200809.501 |            1.9.4 |   20200113.1745 | required by ob-async                                                                                |
 | avy.el                     | melpa   |           0.5.0 |   20201226.1734 |            0.5.0 |   20200624.1148 |                                                                                                     |
+| awesome-tray.el            | [[https://github.com/manateelazycat/awesome-tray][github]]  |             4.2 |   20200618.2102 |                  |                 | modeline in echo area                                                                               |
 | biblio                     | melpa   |             0.2 |   20200416.1407 |              0.2 |   20190624.1408 |                                                                                                     |
 | biblio-core.el             | melpa   |           0.2.1 |    20200416.307 |              0.2 |   20190624.1408 |                                                                                                     |
 | bibtex-completion.el       | melpa   |           1.0.0 |   20200908.1017 |            1.0.0 |    20200513.852 | required by ivy-bibtex                                                                              |
