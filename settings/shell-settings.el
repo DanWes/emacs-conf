@@ -4,8 +4,7 @@
 (use-package sh-script
   :defer t
   :config
-  (setq sh-basic-offset 2)
-  )
+  (setq sh-basic-offset 2))
 
 (use-package powershell                            ;; https://melpa.org/#/powershell
   :commands powershell-mode)

@@ -18,23 +18,23 @@
   (setq css-indent-offset 2))
 
 (use-package js2-mode
-  :load-path (lambda() (concat user-emacs-directory "lisp/js2-mode"))
+  :load-path "lisp/js2-mode"
   :commands js2-mode)
 
 (use-package php-mode
-  :load-path (lambda() (concat user-emacs-directory "lisp/php-mode"))
+  :load-path "lisp/php-mode"
   :commands php-mode)
 
 (use-package web-mode
   :commands (web-mode))
 
 (use-package web-completion-data
-  :load-path (lambda() (concat user-emacs-directory "lisp/web-completion-data"))
+  :load-path "lisp/web-completion-data"
   :defer t)
 
 (use-package company-web-html
   :after (web-mode company)
-  :load-path (lambda() (concat user-emacs-directory "lisp/company-web"))
+  :load-path "lisp/company-web"
   :bind (([remap complete-symbol] . company-complete))  ;; M-C-i and <M-tab>
   :config
   ;;(add-to-list 'company-backends 'company-web-html)
@@ -42,8 +42,7 @@
   (add-hook 'web-mode-hook
             (lambda ()
               (set (make-local-variable 'company-backends)
-                   '(company-web-html company-capf company-files))))
-  )
+                   '(company-web-html company-capf company-files)))))
 
 (provide 'web-settings)
 ;;; web-settings.el ends here

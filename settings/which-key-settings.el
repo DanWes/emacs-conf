@@ -14,11 +14,9 @@
   (setq which-key-idle-delay 1.0)
   (setq which-key-idle-secondary-delay 0.05)
   ;;(setq which-key-unicode-correction 3)
-  
   (when (daemonp)
     ;; problem if using unicodes and emacsclient, the last line of which-key side-frame is cropped.
-    (setq which-key-dont-use-unicode t)
-    )
+    (setq which-key-dont-use-unicode t))
   :config
   (which-key-mode)
   (unless (daemonp)

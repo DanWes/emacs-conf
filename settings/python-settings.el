@@ -129,16 +129,14 @@ process."
   :after (python anaconda-mode company)
   :bind (([remap anaconda-mode-complete] . company-anaconda))
   :config
-  (add-to-list 'company-backends '(company-anaconda :with company-capf))  ;; to see anaconda-mode completions together with ones comes from inferior python process
-  )
+  (add-to-list 'company-backends '(company-anaconda :with company-capf)))  ;; to see anaconda-mode completions together with ones comes from inferior python process
 
 ;; https://melpa.org/#/sphinx-doc
 ;; https://github.com/naiquevin/sphinx-doc.el
 ;; enable the sphinx-doc-mode and bind the interactive function sphinx-doc to C-c M-d.
 (use-package sphinx-doc
   :delight (sphinx-doc-mode "Ⓢ")  ;; Ⓢ s
-  :hook (python-mode . sphinx-doc-mode)
-  )
+  :hook (python-mode . sphinx-doc-mode))
 
 (provide 'python-settings)
 ;;; python-settings.el ends here

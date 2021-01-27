@@ -33,17 +33,15 @@
 ;; in an ivy action minibuffer use M-o `ivy-dispatching-done' to see
 ;; valid actions.
 (use-package ivy
-  :load-path (lambda() (concat user-emacs-directory "lisp/ivy"))
+  :load-path "lisp/ivy"
   :delight (ivy-mode "Ⓘ")  ;; Ⓘ i
   :defer 0.1
   ;; Ivy-based interface to standard commands
-  :bind (
-         ("C-s" . swiper)
+  :bind (("C-s" . swiper)
          ("C-c C-r" . ivy-resume)     ;;  resumes the last Ivy-based completion.
          ("<f6>" . ivy-resume)
          ("C-c v" . ivy-push-view)
-         ("C-c V" . ivy-pop-view)
-         )
+         ("C-c V" . ivy-pop-view))
   :config
   (ivy-mode 1)
   (setq ivy-use-virtual-buffers t)    ;; Add recent files and bookmarks to the ivy-switch-buffer
@@ -60,8 +58,7 @@
 
 (use-package counsel
   :after ivy
-  :bind (
-         ("M-x" . counsel-M-x)
+  :bind (("M-x" . counsel-M-x)
          ("M-y" . counsel-yank-pop)
          ("C-x b" . counsel-switch-buffer)
          ("C-x C-f" . counsel-find-file)
@@ -91,8 +88,7 @@
          ("C-c t" . counsel-load-theme)
          ("C-c F" . counsel-org-file)
          :map minibuffer-local-map
-         ("C-r" . counsel-minibuffer-history)
-         )
+         ("C-r" . counsel-minibuffer-history))
   :config
   ;; Do not open dired for directories when using counsel-find-file
   ;; https://emacs.stackexchange.com/questions/33701/do-not-open-dired-for-directories-when-using-counsel-find-file
@@ -112,7 +108,7 @@
 ;;(setq tab-always-indent 'complete)  ;; use 'complete when auto-complete is disabled
 
 (use-package company
-  :load-path (lambda() (concat user-emacs-directory "lisp/company"))
+  :load-path "lisp/company"
   :delight (company-mode "Ⓒ")  ;; Ⓒ c
   ;;:bind (("C-M-i" . company-complete))
   :bind (([remap completion-at-point] . company-complete)
@@ -216,7 +212,7 @@ Possible PACKAGE values are `company'."
         '(yas-popup-isearch-prompt yas-maybe-ido-prompt yas-completing-prompt yas-no-prompt)))
 
 (use-package yasnippet-snippets
-  :load-path (lambda() (concat user-emacs-directory "lisp/yasnippet-snippets"))
+  :load-path "lisp/yasnippet-snippets"
   :after (yasnippet)
   :defer 1)
 

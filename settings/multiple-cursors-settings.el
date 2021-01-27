@@ -7,9 +7,8 @@
 
 ;;; Code:
 (use-package multiple-cursors
-  :load-path (lambda() (concat user-emacs-directory "lisp/multiple-cursors"))
-  :bind (
-         ;; see kbd prefix description in which-key-settings
+  :load-path "lisp/multiple-cursors"
+  :bind (;; see kbd prefix description in which-key-settings
          ("M-m s m a" . mc/mark-all-dwim)
          ("M-m s m b" . mc/mark-all-like-this)
          ("M-m s m m" . mc/mark-more-like-this-extended)
@@ -20,9 +19,7 @@
          ("M-m s m s n" . mc/insert-numbers)
          ("M-m s m s r" . set-rectangular-region-anchor)
          ("M-m s m s s" . mc/sort-regions)
-         ("M-m s m s t" . mc/reverse-regions)
-         )
-  )
+         ("M-m s m s t" . mc/reverse-regions)))
 
 (provide 'multiple-cursors-settings)
 ;;; multiple-cursors-settings.el ends here

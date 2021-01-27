@@ -51,7 +51,7 @@
   (setq srecode-map-save-file (concat user-cache-directory "cedet/srecode-map.el")))
 
 (use-package srefactor         ;; https://melpa.org/#/srefactor
-  :load-path (lambda() (concat user-emacs-directory "lisp/srefactor"))
+  :load-path "lisp/srefactor"
   :defer 2)  ;; Loads after 2 seconds of idle time.
 
 (use-package srefactor-lisp

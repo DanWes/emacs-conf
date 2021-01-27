@@ -18,9 +18,9 @@
 
 ;;; Code:
 (use-package ess-site  ;; all ESS features
-  :load-path (lambda() (concat user-emacs-directory "lisp/ess"))
-  :commands ess-r-mode  ;; only R related features
-  )
+  :load-path "lisp/ess"
+  :commands ess-r-mode)  ;; only R related features
+
 (use-package ess-R-data-view
   :after (ess-r-mode))
 

@@ -11,7 +11,7 @@
 ;;   hydra.el  https://elpa.gnu.org/packages/hydra.html
 ;; treemacs-magit ;; http://melpa.org/#/treemacs-magit
 (use-package treemacs
-  :load-path (lambda() (concat user-emacs-directory "lisp/treemacs"))
+  :load-path "lisp/treemacs"
   :commands treemacs
   :init
   ;; get rid of the message:
@@ -19,21 +19,20 @@
   ;; see https://github.com/Alexander-Miller/treemacs/issues/100
   ;; and https://github.com/Alexander-Miller/treemacs/commit/f62a946f0fc5db79d37fb748ab49334c4e3cbbfd
   (defvar treemacs-no-load-time-warnings t)
-  (setq
-   treemacs-follow-after-init t
-   treemacs-sorting 'alphabetic-case-insensitive-desc
-   ;;treemacs-width 35
-   ;;treemacs-position 'left
-   ;;treemacs-is-never-other-window nil
-   ;;treemacs-silent-refresh nil
-   ;;treemacs-indentation 2
-   ;;treemacs-sorting 'alphabetic-desc
-   ;;treemacs-show-hidden-files t
-   ;;treemacs-goto-tag-strategy 'refetch-index
-   ;;treemacs-collapse-dirs (if treemacs-python-executable 3 0)
-   )
+  (setq treemacs-follow-after-init t)
+  (setq treemacs-sorting 'alphabetic-case-insensitive-desc)
+  ;;(setq treemacs-width 35)
+  ;;(setq treemacs-position 'left)
+  ;;(setq treemacs-is-never-other-window nil)
+  ;;(setq treemacs-silent-refresh nil)
+  ;;(setq treemacs-indentation 2)
+  ;;(setq treemacs-sorting 'alphabetic-desc)
+  ;;(setq treemacs-show-hidden-files t)
+  ;;(setq treemacs-goto-tag-strategy 'refetch-index)
+  ;;(setq treemacs-collapse-dirs (if treemacs-python-executable 3 0))
   ;;(:map global-map ([f8] . treemacs-toggle))
-)
+  )
+
 (use-package treemacs-magit
   :after (treemacs))
 

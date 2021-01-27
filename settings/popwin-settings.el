@@ -29,8 +29,7 @@
   (push '("^\*WoMan.+\*$"      :regexp t              :position bottom                                   ) popwin:special-display-config)
   (push '("^\\*Flycheck.+\\*$" :regexp t :dedicated t :position bottom :stick t :noselect t              ) popwin:special-display-config)
 
-  (popwin-mode 1)
-  )
+  (popwin-mode 1))
 
 (provide 'popwin-settings)
 ;;; popwin-settings.el ends here

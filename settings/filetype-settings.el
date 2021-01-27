@@ -15,11 +15,11 @@
   :mode "\\.md\\'")
 
 (use-package sql-indent
-  :load-path (lambda() (concat user-emacs-directory "lisp/sql-indent"))
+  :load-path "lisp/sql-indent"
   :commands sqlind-minor-mode)
 
 (use-package systemd
-  :load-path (lambda() (concat user-emacs-directory "lisp/systemd"))
+  :load-path "lisp/systemd"
   :commands systemd-mode
   :mode (("\\.service\\'" . systemd-mode) ("\\.mount\\'" . systemd-mode)))
 

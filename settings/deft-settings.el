@@ -12,8 +12,7 @@
   (setq deft-directory "~/Sync")
   ;; (setq deft-extensions '("org" "md" "txt"))
   (setq deft-use-filename-as-title t)
-  (setq deft-use-filter-string-for-filename t)
-  )
+  (setq deft-use-filter-string-for-filename t))
 
 (provide 'deft-settings)
 ;;; deft-settings.el ends here

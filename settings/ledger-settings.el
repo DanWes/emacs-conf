@@ -14,7 +14,7 @@
 
 ;;; Code:
 (use-package ledger-mode
-  :load-path (lambda() (concat user-emacs-directory "lisp/ledger-mode"))
+  :load-path "lisp/ledger-mode"
   :delight
   (ledger-mode "🅛ｄ") ; "Le "
   (ledger-report-mode "🅛dr") ; "LeR 🅖⒭"
@@ -22,12 +22,10 @@
   :mode "\\.ledger\\'"
   :config
   (setq ledger-post-account-alignment-column 2)
-  (setq ledger-post-amount-alignment-column 62)
-  )
+  (setq ledger-post-amount-alignment-column 62))
 
 (use-package flycheck-ledger
-  :after (ledger-mode flycheck)
-  )
+  :after (ledger-mode flycheck))
 
 (use-package company-ledger
   :after (ledger-mode company)
@@ -37,8 +35,7 @@
   (add-hook 'ledger-mode-hook
             (lambda ()
               (set (make-local-variable 'company-backends)
-                   '(company-ledger company-capf company-files))))
-  )
+                   '(company-ledger company-capf company-files)))))
 
 (provide 'ledger-settings)
 ;;; ledger-settings.el ends here
