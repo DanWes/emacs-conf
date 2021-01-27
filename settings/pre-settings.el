@@ -24,6 +24,7 @@
 
 (require 'use-package)                             ;; requires bind-key
 (setq use-package-verbose t)
+(setq use-package-compute-statistics t)
 (use-package delight)                              ;; used for use-package :delight, see delight-delighted-modes
 
 ;;
