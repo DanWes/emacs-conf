@@ -648,8 +648,10 @@ with a drive letter and a colon.")
   (easy-menu-define my-view-menu nil "My Views Menu"
     '("Views"
       ["ELisp"  my-view-elisp  :help "my-view-elisp"]
-      ["Python" my-view-python :help "my-view-python"]
+      ["Gnuplot" my-view-gnuplot :help "my-view-gnuplot"]
       ["Org PDF" my-view-org-pdf :help "my-view-org-pdf"]
+      ["Python" my-view-python :help "my-view-python"]
+      ["Shell" my-view-shell :help "my-view-shell"]
       ))
   (easy-menu-add my-view-menu nil)
   (easy-menu-add-item nil '("My") my-view-menu)
