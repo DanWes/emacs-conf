@@ -186,6 +186,7 @@
 (use-package page-break-lines
   :delight (page-break-lines-mode "Ⓟｂ")
   :config
+  (add-to-list 'page-break-lines-modes 'ledger-mode)
   (global-page-break-lines-mode))
 
 (use-package memoize
