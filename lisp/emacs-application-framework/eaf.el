@@ -1,4 +1,4 @@
-;; eaf.el --- Emacs application framework  -*- lexical-binding: t; -*-
+;;; eaf.el --- Emacs application framework  -*- lexical-binding: t; -*-
 
 ;; Filename: eaf.el
 ;; Description: Emacs application framework
@@ -7,11 +7,11 @@
 ;; Copyright (C) 2018, Andy Stewart, all rights reserved.
 ;; Created: 2018-06-15 14:10:12
 ;; Version: 0.5
-;; Last-Updated: Fri Jul  3 02:11:53 2020 (-0400)
+;; Last-Updated: Wed Jan 27 09:25:35 2021 (-0500)
 ;;           By: Mingde (Matthew) Zeng
-;; URL: http://www.emacswiki.org/emacs/download/eaf.el
+;; URL: https://github.com/manateelazycat/emacs-application-framework
 ;; Keywords:
-;; Compatibility: GNU Emacs 27.0.50
+;; Compatibility: emacs-version >= 27
 ;;
 ;; Features that might be required by this library:
 ;;
@@ -71,7 +71,8 @@
 ;;
 ;;
 
-;;; Require
+;;; Code:
+
 (defun add-subdirs-to-load-path (dir)
   "Recursive add directory DIR to `load-path'."
   (mapcar
@@ -80,7 +81,19 @@
 
 (add-subdirs-to-load-path (expand-file-name "app" (file-name-directory (locate-library "eaf"))))
 
-(require 'dbus)
+;;;###autoload
+(defun eaf-install-dependencies ()
+  "An interactive function that run install-eaf.sh or install-eaf-win32.js for Linux or Windows respectively."
+  (interactive)
+  (let ((eaf-dir (file-name-directory (locate-library "eaf"))))
+    (cond ((eq system-type 'gnu/linux)
+           (let ((default-directory "/sudo::"))
+             (shell-command (concat eaf-dir "install-eaf.sh" "&"))))
+          ((memq system-type '(cygwin windows-nt ms-dos))
+           (shell-command (format "node %s" (concat eaf-dir "install-eaf-win32.js" "&"))))
+          ((eq system-type 'darwin)
+           (user-error "Unfortunately MacOS is not supported, see README for details")))))
+
 (require 'subr-x)
 (require 'map)
 (require 'bookmark)
@@ -88,9 +101,9 @@
 (require 'eaf-mindmap)
 (require 'eaf-interleave)
 (require 'json)
-
-;;; Code:
-
+(require 's)
+(require 'eaf-server)
+(require 'epc)
 
 ;; Remove the relevant environment variables from the process-environment to disable QT scaling,
 ;; let EAF qt program follow the system scale.
@@ -112,6 +125,7 @@
     (define-key map (kbd "C-h m") #'eaf-describe-bindings)
     (define-key map [remap describe-bindings] #'eaf-describe-bindings)
     (define-key map (kbd "C-c b") #'eaf-open-bookmark)
+    (define-key map (kbd "C-c i") #'eaf-import-chrome-bookmarks)
     (define-key map (kbd "C-c e") #'eaf-open-external)
     (define-key map (kbd "M-'") #'eaf-toggle-fullscreen)
     (define-key map (kbd "M-/") #'eaf-get-path-or-url)
@@ -159,6 +173,12 @@ Don't modify this map directly.  To bind keys for all apps use
 (defvar-local eaf--buffer-args nil
   "EAF buffer-local args.")
 
+(defvar-local eaf--buffer-map-alist nil
+  "EAF buffer-local map alist.")
+
+(defvar-local eaf--buffer-map-alist-order 1
+  "Order of EAF buffer-local map alist in `emulation-mode-map-alists'.")
+
 (define-derived-mode eaf-mode fundamental-mode "EAF"
   "Major mode for Emacs Application Framework buffers.
 
@@ -172,20 +192,35 @@ name of the current app. Each app can setup app hooks by using
 been initialized."
   ;; Split window combinations proportionally.
   (setq-local window-combination-resize t)
-  (set (make-local-variable 'eaf--buffer-id) (eaf--generate-id))
-  (setq-local bookmark-make-record-function #'eaf--bookmark-make-record)
-  ;; Copy default value in case user already has bindings there
-  (setq-local emulation-mode-map-alists (default-value 'emulation-mode-map-alists))
   ;; Disable cursor in eaf buffer.
   (setq-local cursor-type nil)
-  (push (list (cons t eaf-mode-map))
-        emulation-mode-map-alists)
+
+  (set (make-local-variable 'eaf--buffer-id) (eaf--generate-id))
+  (setq-local bookmark-make-record-function #'eaf--bookmark-make-record)
+
+  ;; Copy default value in case user already has bindings there
+  (setq-local emulation-mode-map-alists
+              (copy-alist (default-value 'emulation-mode-map-alists)))
+  ;; Construct map alist
+  (setq-local eaf--buffer-map-alist (list (cons t eaf-mode-map)))
+  ;; Eanble mode map and make it the first priority
+  (add-to-ordered-list
+   'emulation-mode-map-alists
+   'eaf--buffer-map-alist
+   'eaf--buffer-map-alist-order)
+
   (add-hook 'kill-buffer-hook #'eaf--monitor-buffer-kill nil t)
   (add-hook 'kill-emacs-hook #'eaf--monitor-emacs-kill))
 
 (defvar eaf-python-file (expand-file-name "eaf.py" (file-name-directory load-file-name)))
 
-(defvar eaf-process nil)
+(defvar eaf-server-port 9999)
+
+(defvar eaf-epc-process nil)
+
+(defvar eaf-internal-process nil)
+(defvar eaf-internal-process-prog nil)
+(defvar eaf-internal-process-args nil)
 
 (defvar eaf--active-buffers nil
   "Contains a list of '(buffer-url buffer-app-name buffer-args).")
@@ -200,13 +235,9 @@ been initialized."
 
 (defvar eaf-last-frame-height 0)
 
-(defvar eaf-grip-token nil)
-
-(defvar eaf-find-alternate-file-in-dired nil
-  "If non-nil, calling `eaf-open-this-from-dired' determines file types to open.
-
-EAF unrecognizable files will be opened by `dired-find-alternate-file' normally.
-Otherwise they will be opened normally with `dired-find-file'.")
+(defcustom eaf-name "*eaf*"
+  "Name of EAF buffer."
+  :type 'string)
 
 (defcustom eaf-browser-search-engines `(("google" . "http://www.google.com/search?ie=utf-8&oe=utf-8&q=%s")
                                         ("duckduckgo" . "https://duckduckgo.com/?q=%s"))
@@ -225,11 +256,7 @@ Each element has the form (NAME . URL).
 It must defined at `eaf-browser-search-engines'."
   :type 'string)
 
-(defcustom eaf-name "*eaf*"
-  "Name of EAF buffer."
-  :type 'string)
-
-(defcustom eaf-python-command "python3"
+(defcustom eaf-python-command (if (memq system-type '(cygwin windows-nt ms-dos)) "python3.exe" "python3")
   "The Python interpreter used to run eaf.py."
   :type 'string)
 
@@ -237,28 +264,90 @@ It must defined at `eaf-browser-search-engines'."
   "Directory where eaf will store configuration files."
   :type 'directory)
 
+(defcustom eaf-chrome-bookmark-file "~/.config/google-chrome/Default/Bookmarks"
+  "The default chrome bookmark file to import."
+  :type 'string)
+
 (defcustom eaf-var-list
   '((eaf-camera-save-path . "~/Downloads")
     (eaf-browser-enable-plugin . "true")
+    (eaf-browser-enable-adblocker . "false")
+    (eaf-browser-enable-autofill . "false")
     (eaf-browser-enable-javascript . "true")
     (eaf-browser-remember-history . "true")
     (eaf-browser-default-zoom . "1.0")
+    (eaf-browser-font-family . "")
     (eaf-browser-blank-page-url . "https://www.google.com")
     (eaf-browser-scroll-behavior . "auto")
     (eaf-browser-download-path . "~/Downloads")
     (eaf-browser-aria2-proxy-host . "")
     (eaf-browser-aria2-proxy-port . "")
-    (eaf-browser-dark-mode . "")
-    (eaf-pdf-dark-mode . "")
-    (eaf-terminal-dark-mode . "")
+    (eaf-browser-dark-mode . "follow")
+    (eaf-browser-chrome-history-file . "~/.config/google-chrome/Default/History")
+    ;; DisallowUnknownUrlSchemes, AllowUnknownUrlSchemesFromUserInteraction, or AllowAllUnknownUrlSchemes
+    (eaf-browser-unknown-url-scheme-policy . "AllowUnknownUrlSchemesFromUserInteraction")
+    (eaf-pdf-dark-mode . "follow")
+    (eaf-pdf-default-zoom . "1.0")
+    (eaf-pdf-dark-exclude-image . "true")
+    (eaf-pdf-scroll-ratio . "0.05")
+    (eaf-terminal-dark-mode . "follow")
     (eaf-terminal-font-size . "13")
-    (eaf-mindmap-dark-mode . "")
+    (eaf-terminal-font-family . "")
+    (eaf-markdown-dark-mode . "follow")
+    (eaf-mindmap-dark-mode . "follow")
     (eaf-mindmap-save-path . "~/Documents")
+    (eaf-mindmap-edit-mode . "false")
+    (eaf-jupyter-font-size . "13")
+    (eaf-jupyter-font-family . "")
+    (eaf-jupyter-dark-mode . "follow")
     (eaf-marker-letters . "ASDFHJKLWEOPCNM")
-    (eaf-emacs-theme-mode . ""))
+    (eaf-emacs-theme-mode . "")
+    (eaf-emacs-theme-background-color . "")
+    (eaf-emacs-theme-foreground-color . ""))
   "The alist storing user-defined variables that's shared with EAF Python side.
 
 Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
+  :type 'cons)
+
+(defcustom eaf-browser-caret-mode-keybinding
+  '(("j"   . "caret_next_line")
+    ("k"   . "caret_previous_line")
+    ("l"   . "caret_next_character")
+    ("h"   . "caret_previous_character")
+    ("w"   . "caret_next_word")
+    ("b"   . "caret_previous_word")
+    (")"   . "caret_next_sentence")
+    ("("   . "caret_previous_sentence")
+    ("g"   . "caret_to_bottom")
+    ("G"   . "caret_to_top")
+    ("/"   . "caret_search_forward")
+    ("?"   . "caret_search_backward")
+    ("."   . "caret_clear_search")
+    ("v"   . "caret_toggle_mark")
+    ("o"   . "caret_rotate_selection")
+    ("y"   . "caret_translate_text")
+    ("q"   . "caret_exit")
+    ("C-n" . "caret_next_line")
+    ("C-p" . "caret_previous_line")
+    ("C-f" . "caret_next_character")
+    ("C-b" . "caret_previous_character")
+    ("M-f" . "caret_next_word")
+    ("M-b" . "caret_previous_word")
+    ("M-e" . "caret_next_sentence")
+    ("M-a" . "caret_previous_sentence")
+    ("C-<" . "caret_to_bottom")
+    ("C->" . "caret_to_top")
+    ("C-s" . "caret_search_forward")
+    ("C-r" . "caret_search_backward")
+    ("C-." . "caret_clear_search")
+    ("C-SPC" . "caret_toggle_mark")
+    ("C-o" . "caret_rotate_selection")
+    ("C-y" . "caret_translate_text")
+    ("C-q" . "caret_exit")
+    ("c"   . "insert_or_caret_at_line")
+    ("M-c" . "caret_toggle_browsing")
+    ("<escape>" . "caret_exit"))
+  "The keybinding of EAF Browser Caret Mode."
   :type 'cons)
 
 (defcustom eaf-browser-keybinding
@@ -274,21 +363,29 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
     ("C-v" . "scroll_up_page")
     ("C-y" . "yank_text")
     ("C-w" . "kill_text")
-    ("M-e" . "edit_focus_text")
+    ("M-e" . "atomic_edit")
+    ("M-c" . "caret_toggle_browsing")
+    ("M-D" . "select_text")
     ("M-s" . "open_link")
     ("M-S" . "open_link_new_buffer")
-    ("M-d" . "open_link_background_buffer")
+    ("M-B" . "open_link_background_buffer")
     ("C-/" . "undo_action")
     ("M-_" . "redo_action")
     ("M-w" . "copy_text")
     ("M-f" . "history_forward")
     ("M-b" . "history_backward")
     ("M-q" . "clear_cookies")
+    ("C-t" . "toggle_password_autofill")
+    ("C-d" . "save_page_password")
+    ("M-a" . "toggle_adblocker")
     ("C-M-q" . "clear_history")
+    ("C-M-i" . "import_chrome_history")
     ("M-v" . "scroll_down_page")
     ("M-<" . "scroll_to_begin")
     ("M->" . "scroll_to_bottom")
+    ("M-p" . "duplicate_page")
     ("M-t" . "new_blank_page")
+    ("M-d" . "toggle_dark_mode")
     ("SPC" . "insert_or_scroll_up_page")
     ("J" . "insert_or_select_left_tab")
     ("K" . "insert_or_select_right_tab")
@@ -298,17 +395,16 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
     ("l" . "insert_or_scroll_right")
     ("f" . "insert_or_open_link")
     ("F" . "insert_or_open_link_new_buffer")
-    ("D" . "insert_or_open_link_background_buffer")
-    ("c" . "insert_or_copy_link")
-    ("C" . "insert_or_copy_code")
-    ("d" . "insert_or_scroll_up_page")
+    ("B" . "insert_or_open_link_background_buffer")
+    ("c" . "insert_or_caret_at_line")
     ("u" . "insert_or_scroll_down_page")
+    ("d" . "insert_or_scroll_up_page")
     ("H" . "insert_or_history_backward")
     ("L" . "insert_or_history_forward")
     ("t" . "insert_or_new_blank_page")
     ("T" . "insert_or_recover_prev_close_page")
     ("i" . "insert_or_focus_input")
-    ("I" . "insert_or_open_download_manage_page")
+    ("I" . "insert_or_open_downloads_setting")
     ("r" . "insert_or_refresh_page")
     ("g" . "insert_or_scroll_to_begin")
     ("x" . "insert_or_close_buffer")
@@ -321,21 +417,24 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
     ("y" . "insert_or_download_youtube_video")
     ("Y" . "insert_or_download_youtube_audio")
     ("p" . "insert_or_toggle_device")
-    ("s" . "insert_or_save_as_pdf")
-    ("S" . "insert_or_save_as_single_file")
+    ("P" . "insert_or_duplicate_page")
+    ("1" . "insert_or_save_as_pdf")
+    ("2" . "insert_or_save_as_single_file")
     ("v" . "insert_or_view_source")
     ("e" . "insert_or_edit_url")
+    ("M-C" . "copy_code")
+    ("C-M-f" . "copy_link")
     ("C-a" . "select_all_or_input_text")
     ("M-u" . "clear_focus")
-    ("M-i" . "open_download_manage_page")
+    ("C-j" . "open_downloads_setting")
     ("M-o" . "eval_js")
     ("M-O" . "eval_js_file")
-    ("M-g" . "exit_fullscreen")
+    ("<escape>" . "eaf-browser-send-esc-or-exit-fullscreen")
     ("M-," . "eaf-send-down-key")
     ("M-." . "eaf-send-up-key")
     ("M-m" . "eaf-send-return-key")
     ("<f5>" . "refresh_page")
-    ("<f12>" . "open_dev_tool_page")
+    ("<f12>" . "open_devtools")
     ("<C-return>" . "eaf-send-ctrl-return-sequence")
     )
   "The keybinding of EAF Browser."
@@ -381,11 +480,14 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
     ("C-s" . "search_text_forward")
     ("C-r" . "search_text_backward")
     ("x" . "close_buffer")
+    ("C-<right>" . "rotate_clockwise")
+    ("C-<left>" . "rotate_counterclockwise")
     ("M-h" . "add_annot_highlight")
     ("M-u" . "add_annot_underline")
     ("M-s" . "add_annot_squiggly")
     ("M-d" . "add_annot_strikeout_or_delete_annot")
     ("M-e" . "add_annot_text_or_edit_annot")
+    ("M-p" . "toggle_presentation_mode")
     ("J" . "select_left_tab")
     ("K" . "select_right_tab")
     ("o" . "eaf-pdf-outline"))
@@ -403,7 +505,7 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
 (defcustom eaf-js-video-player-keybinding
   '(("SPC" . "toggle_play")
     ("M-g" . "exit_fullscreen")
-    ("<f12>" . "open_dev_tool_page")
+    ("<f12>" . "open_devtools")
     ("h" . "backward")
     ("l" . "forward")
     ("r" . "restart")
@@ -424,15 +526,14 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
     ("-" . "zoom_out")
     ("=" . "zoom_in")
     ("0" . "zoom_reset")
+    ("9" . "zoom_toggle")
     ("x" . "close_buffer")
-    ("j" . "scroll_up")
-    ("k" . "scroll_down")
-    ("h" . "scroll_left")
-    ("l" . "scroll_right")
-    ("," . "scroll_up_page")
-    ("." . "scroll_down_page")
-    ("<" . "scroll_to_begin")
-    (">" . "scroll_to_bottom"))
+    ("u" . "rotate_left")
+    ("i" . "rotate_right")
+    ("y" . "flip_horizontal")
+    ("o" . "flip_vertical")
+    ("<f12>" . "open_devtools")
+    )
   "The keybinding of EAF Image Viewer."
   :type 'cons)
 
@@ -448,6 +549,8 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
     ("C-0" . "zoom_reset")
     ("C-S-c" . "copy_text")
     ("C-S-v" . "yank_text")
+    ("C-s" . "search_text_forward")
+    ("M-s" . "search_text_backward")
     ("C-a" . "eaf-send-key-sequence")
     ("C-e" . "eaf-send-key-sequence")
     ("C-f" . "eaf-send-key-sequence")
@@ -467,50 +570,20 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
     ("M-d" . "eaf-send-key-sequence")
     ("C-c C-c" . "eaf-send-second-key-sequence")
     ("C-c C-x" . "eaf-send-second-key-sequence")
-    ("<f12>" . "open_dev_tool_page")
+    ("<f12>" . "open_devtools")
     ("M-w" . "copy_text")
     ("C-y" . "yank_text")
     ("C-S-a" . "select_all")
     ("C-S-l" . "clear_selection")
+    ("C-M-l" . "clear")
     ("M-DEL" . "eaf-send-alt-backspace-sequence")
     ("M-<backspace>" . "eaf-send-alt-backspace-sequence"))
   "The keybinding of EAF Terminal."
   :type 'cons)
 
 (defcustom eaf-camera-keybinding
-  '(("j" . "take_photo"))
+  '(("p" . "take_photo"))
   "The keybinding of EAF Camera."
-  :type 'cons)
-
-(defcustom eaf-rss-reader-keybinding
-  '(("a" . "add_subscription")
-    ("d" . "delete_subscription")
-    ("n" . "next_subscription")
-    ("p" . "prev_subscription")
-    ("N" . "last_subscription")
-    ("P" . "first_subscription")
-    ("j" . "next_article")
-    ("k" . "prev_article")
-    ("J" . "last_article")
-    ("K" . "first_article")
-    ("x" . "close_buffer")
-    ("," . "scroll_up")
-    ("." . "scroll_down")
-    ("SPC" . "scroll_up_page")
-    ("b" . "scroll_down_page")
-    ("<" . "scroll_to_begin")
-    (">" . "scroll_to_bottom")
-    ("M-s" . "open_link")
-    ("M-S" . "open_link_new_buffer")
-    ("C-s" . "search_text_forward")
-    ("C-r" . "search_text_backward")
-    ("C-n" . "scroll_up")
-    ("C-p" . "scroll_down")
-    ("C-v" . "scroll_up_page")
-    ("M-v" . "scroll_down_page")
-    ("M-<" . "scroll_to_begin")
-    ("M->" . "scroll_to_bottom"))
-  "The keybinding of EAF RSS Reader."
   :type 'cons)
 
 (defcustom eaf-mindmap-keybinding
@@ -523,10 +596,18 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
     ("C--" . "zoom_out")
     ("C-=" . "zoom_in")
     ("C-0" . "zoom_reset")
+    ("M-q" . "add_multiple_sub_nodes")
+    ("M-RET" . "add_multiple_brother_nodes")
+    ("M-i" . "add_multiple_middle_nodes")
     ("M-j" . "select_down_node")
     ("M-k" . "select_up_node")
     ("M-h" . "select_left_node")
     ("M-l" . "select_right_node")
+    ("SPC" . "toggle_node_selection")
+    ("C-n" . "eaf-send-down-key")
+    ("C-p" . "eaf-send-up-key")
+    ("C-f" . "eaf-send-right-key")
+    ("C-b" . "eaf-send-left-key")
     ("x" . "insert_or_close_buffer")
     ("j" . "insert_or_select_down_node")
     ("k" . "insert_or_select_up_node")
@@ -554,55 +635,35 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
     ("3" . "insert_or_save_org_file")
     ("M-o" . "eval_js")
     ("M-p" . "eval_js_file")
-    ("<f12>" . "open_dev_tool_page")
+    ("<f12>" . "open_devtools")
     )
   "The keybinding of EAF Mindmap."
   :type 'cons)
 
-(defcustom eaf-mermaid-keybinding
-  '(("C--" . "zoom_out")
-    ("C-=" . "zoom_in")
+(defcustom eaf-jupyter-keybinding
+  '(("C-+" . "zoom_in")
+    ("C--" . "zoom_out")
     ("C-0" . "zoom_reset")
-    ("C-s" . "search_text_forward")
-    ("C-r" . "search_text_backward")
-    ("C-n" . "scroll_up")
-    ("C-p" . "scroll_down")
-    ("C-f" . "scroll_right")
-    ("C-b" . "scroll_left")
-    ("C-v" . "scroll_up_page")
-    ("C-w" . "kill_text")
-    ("M-w" . "copy_text")
-    ("M-v" . "scroll_down_page")
-    ("M-<" . "scroll_to_begin")
-    ("M->" . "scroll_to_bottom")
-    ("M-t" . "new_blank_page")
-    ("SPC" . "insert_or_scroll_up_page")
-    ("x" . "insert_or_close_buffer")
-    ("J" . "insert_or_select_left_tab")
-    ("K" . "insert_or_select_right_tab")
-    ("j" . "insert_or_scroll_up")
-    ("k" . "insert_or_scroll_down")
-    ("h" . "insert_or_scroll_left")
-    ("l" . "insert_or_scroll_right")
-    ("d" . "insert_or_scroll_up_page")
-    ("u" . "insert_or_scroll_down_page")
-    ("t" . "insert_or_new_blank_page")
-    ("T" . "insert_or_recover_prev_close_page")
-    ("r" . "insert_or_refresh_page")
-    ("g" . "insert_or_scroll_to_begin")
-    ("x" . "insert_or_close_buffer")
-    ("G" . "insert_or_scroll_to_bottom")
-    ("-" . "insert_or_zoom_out")
-    ("=" . "insert_or_zoom_in")
-    ("0" . "insert_or_zoom_reset")
-    ("m" . "insert_or_save_as_bookmark")
-    ("C-a" . "select_all_or_input_text")
-    ("M-o" . "eval_js")
-    ("M-p" . "eval_js_file")
-    ("<f5>" . "refresh_page")
-    ("<f12>" . "open_dev_tool_page")
+    ("C-l" . "eaf-send-key-sequence")
+    ("C-a" . "eaf-send-key-sequence")
+    ("C-e" . "eaf-send-key-sequence")
+    ("C-u" . "eaf-send-key-sequence")
+    ("C-k" . "eaf-send-key-sequence")
+    ("C-y" . "eaf-send-key-sequence")
+    ("C-p" . "eaf-send-key-sequence")
+    ("C-n" . "eaf-send-key-sequence")
+    ("C-f" . "eaf-send-key-sequence")
+    ("C-b" . "eaf-send-key-sequence")
+    ("C-d" . "eaf-send-key-sequence")
+    ("M-b" . "eaf-send-key-sequence")
+    ("M-f" . "eaf-send-key-sequence")
+    ("M-d" . "eaf-send-key-sequence")
+    ("M-<" . "eaf-send-key-sequence")
+    ("M->" . "eaf-send-key-sequence")
+    ("<C-return>" . "eaf-send-ctrl-return-sequence")
+    ("<S-return>" . "eaf-send-shift-return-sequence")
     )
-  "The keybinding of EAF Mermaid."
+  "The keybinding of EAF Jupyter."
   :type 'cons)
 
 (defcustom eaf-pdf-extension-list
@@ -615,18 +676,13 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
   "The extension list of markdown previewer application."
   :type 'cons)
 
-(defcustom eaf-mermaid-extension-list
-  '("mmd")
-  "The extension list of mermaid application."
-  :type 'cons)
-
 (defcustom eaf-image-extension-list
   '("jpg" "jpeg" "png" "bmp" "gif" "svg" "webp")
   "The extension list of image viewer application."
   :type 'cons)
 
 (defcustom eaf-video-extension-list
-  '("avi" "rmvb" "ogg" "mp4" "mkv")
+  '("avi" "webm" "rmvb" "ogg" "mp4" "mkv" "m4v")
   "The extension list of video player application."
   :type 'cons)
 
@@ -648,6 +704,10 @@ Try not to modify this alist directly.  Use `eaf-setq' to modify instead."
 (defcustom eaf-office-extension-list
   '("docx" "doc" "ppt" "pptx" "xlsx" "xls")
   "The extension list of office application."
+  :type 'cons)
+
+(defcustom eaf-find-file-ext-blacklist '()
+  "A blacklist of extensions to avoid when opening `find-file' file using EAF."
   :type 'cons)
 
 (defcustom eaf-mua-get-html
@@ -676,10 +736,29 @@ and will re-open them when calling `eaf-browser-restore-buffers' in the future s
   "Proxy Type used by EAF Browser.  The value is either \"http\" or \"socks5\"."
   :type 'string)
 
+(defcustom eaf-elfeed-split-direction "below"
+  "Elfeed browser page display location.
+Default is `below', you can chang it with `right'."
+  :type 'string)
+
 (defcustom eaf-enable-debug nil
   "If you got segfault error, please turn this option.
 Then EAF will start by gdb, please send new issue with `*eaf*' buffer content when next crash."
   :type 'boolean)
+
+(defcustom eaf-wm-name ""
+  "The desktop name, set by function `eaf--get-current-desktop-name'."
+  :type 'string)
+
+(defcustom eaf-wm-focus-fix-wms
+  `(
+    "i3"                                ;i3
+    "LG3D"                              ;qtile
+    "Xpra"
+    )
+  "Set mouse cursor to frame bottom in these wms, to make EAF receive input event.
+Add NAME of command `wmctrl -m' to this list."
+  :type 'list)
 
 (defvar eaf-app-binding-alist
   '(("browser" . eaf-browser-keybinding)
@@ -691,9 +770,8 @@ Then EAF will start by gdb, please send new issue with `*eaf*' buffer content wh
     ("terminal" . eaf-terminal-keybinding)
     ("markdown-previewer" . eaf-browser-keybinding)
     ("org-previewer" . eaf-browser-keybinding)
-    ("rss-reader" . eaf-rss-reader-keybinding)
     ("mindmap" . eaf-mindmap-keybinding)
-    ("mermaid" . eaf-mermaid-keybinding)
+    ("jupyter" . eaf-jupyter-keybinding)
     )
   "Mapping app names to keybinding variables.
 
@@ -701,8 +779,7 @@ Any new app should add the its name and the corresponding
 keybinding variable to this list.")
 
 (defvar eaf-app-display-function-alist
-  '(("mermaid" . eaf--mermaid-preview-display)
-    ("markdown-previewer" . eaf--markdown-preview-display)
+  '(("markdown-previewer" . eaf--markdown-preview-display)
     ("org-previewer" . eaf--org-preview-display))
   "Mapping app names to display functions.
 
@@ -724,7 +801,6 @@ A bookmark handler function is used as
 (defvar eaf-app-extensions-alist
   '(("pdf-viewer" . eaf-pdf-extension-list)
     ("markdown-previewer" . eaf-markdown-extension-list)
-    ("mermaid" . eaf-mermaid-extension-list)
     ("image-viewer" . eaf-image-extension-list)
     ("video-player" . eaf-video-extension-list)
     ("browser" . eaf-browser-extension-list)
@@ -737,8 +813,8 @@ A new app can use this to configure extensions which should
 handled by it.")
 
 (defvar eaf--monitor-configuration-p t
-  "When this variable is non-nil, `eaf-monitor-configuration-change' execute.
-This variable use to open buffer in backend and avoid graphics blink.
+  "When this variable is non-nil, `eaf-monitor-configuration-change' executes.
+This variable is used to open buffer in backend and avoid graphics blink.
 
 EAF call python method `new_buffer' to create EAF application buffer.
 EAF call python method `update_views' to create EAF application view.
@@ -758,6 +834,16 @@ Python process only create application view when Emacs window or buffer state ch
 
 (defvar-local eaf--bookmark-title nil)
 
+(defvar-local eaf-mindmap--current-add-mode nil)
+
+(defmacro eaf-for-each-eaf-buffer (&rest body)
+  "A syntactic sugar to loop through each EAF buffer and evaluat BODY.
+
+Within BODY, `buffer' can be used to"
+  `(dolist (buffer (eaf--get-eaf-buffers))
+     (with-current-buffer buffer
+       ,@body)))
+
 (defun eaf-browser-restore-buffers ()
   "EAF restore all opened EAF Browser buffers in the previous Emacs session.
 
@@ -772,7 +858,7 @@ This should be used after setting `eaf-browser-continue-where-left-off' to t."
              (browser-url-list
               (with-temp-buffer (insert-file-contents browser-restore-file-path)
                                 (split-string (buffer-string) "\n" t))))
-        (if (process-live-p eaf-process)
+        (if (epc:live-p eaf-epc-process)
             (dolist (url browser-url-list)
               (eaf-open-browser url))
           (dolist (url browser-url-list)
@@ -799,6 +885,13 @@ For now only EAF browser app is supported."
     (defaults . ,(list eaf--bookmark-title))
     (filename . ,(eaf-get-path-or-url))))
 
+(defun eaf--browser-chrome-bookmark (name url)
+  "Restore EAF buffer according to chrome bookmark of given title and web URL."
+  `((handler . eaf--bookmark-restore)
+    (eaf-app . "browser")
+    (defaults . ,(list name))
+    (filename . ,url)))
+
 (defun eaf--pdf-viewer-bookmark ()
   "Restore EAF buffer according to pdf bookmark from the current file path or web URL."
   `((handler . eaf--bookmark-restore)
@@ -814,6 +907,7 @@ For now only EAF browser app is supported."
           ((equal app "pdf-viewer")
            (eaf-open (cdr (assq 'filename bookmark)))))))
 
+;;;###autoload
 (defun eaf-open-bookmark ()
   "Command to open or create EAF bookmarks with completion."
   (interactive)
@@ -832,34 +926,121 @@ For now only EAF browser app is supported."
            ;; create new one for current buffer with provided name
            (bookmark-set cand)))))
 
+(defun eaf-import-chrome-bookmarks ()
+  "Command to import chrome bookmarks."
+  (interactive)
+  (when (eaf-read-input "Are you sure to import chrome bookmarks to EAF" "yes-or-no" "")
+    (if (not (file-exists-p eaf-chrome-bookmark-file))
+        (message "Chrome bookmark file: '%s' is not exist, check `eaf-chrome-bookmark-file` setting." eaf-chrome-bookmark-file)
+      (let ((orig-bookmark-record-fn bookmark-make-record-function)
+            (data (json-read-file eaf-chrome-bookmark-file)))
+        (cl-labels ((fn (item)
+                        (pcase (alist-get 'type item)
+                          ("url"
+                           (let ((name (alist-get 'name item))
+                                 (url (alist-get 'url item)))
+                             (if (not (equal "chrome://bookmarks/" url))
+                                 (progn
+                                   (setq-local bookmark-make-record-function
+                                               #'(lambda () (eaf--browser-chrome-bookmark name url)))
+                                   (bookmark-set name)))))
+                          ("folder"
+                           (mapc #'fn (alist-get 'children item))))))
+          (fn (alist-get 'bookmark_bar (alist-get 'roots data)))
+          (setq-local bookmark-make-record-function orig-bookmark-record-fn)
+          (bookmark-save)
+          (message "Import success."))))))
+
+(defalias 'eaf--browser-firefox-bookmark 'eaf--browser-chrome-bookmark)
+
+(defvar eaf--existing-bookmarks nil
+  "Existing bookmarks in Emacs.
+A hashtable, key is url and value is title.")
+
+(defvar eaf--firefox-bookmarks nil
+  "Bookmarks that should be imported from firefox.")
+
+(defun eaf--load-existing-bookmarks()
+  "Load existing bookmarks."
+  (let ((bookmarks (make-hash-table :test 'equal)))
+    (dolist (bm bookmark-alist)
+      (let* ((name (car bm))
+             (file (bookmark-get-filename name)))
+        (puthash file name bookmarks)))
+    bookmarks))
+
+(defun eaf--useful-firefox-bookmark? (uri)
+  "Check whether uri is a website url."
+  (or (string-prefix-p "http://" uri)
+      (string-prefix-p "https://" uri)))
+
+(defun eaf--firefox-bookmark-to-import? (title uri)
+  "Check whether uri should be imported."
+  (when (eaf--useful-firefox-bookmark? uri)
+    (let ((old (gethash uri eaf--existing-bookmarks)))
+      (when (or
+             (not old)
+             (and (string-equal old "") (not (string-equal title ""))))
+        t))))
+
+(defun eaf--firefox-bookmark-to-import (title uri)
+  (puthash uri title eaf--existing-bookmarks)
+  (add-to-list 'eaf--firefox-bookmarks (cons uri title)))
+
+(defun eaf-import-firefox-bookmarks ()
+  "Command to import firefox bookmarks."
+  (interactive)
+  (when (eaf-read-input "In order to import, you should first backup firefox's bookmarks to a json file. Continue?" "yes-or-no" "")
+    (let ((fx-bookmark-file (read-file-name "Choose firefox bookmark file:")))
+      (if (not (file-exists-p fx-bookmark-file))
+          (message "Firefox bookmark file: '%s' is not exist." fx-bookmark-file)
+        (setq eaf--firefox-bookmarks nil)
+        (setq eaf--existing-bookmarks (eaf--load-existing-bookmarks))
+        (let ((orig-bookmark-record-fn bookmark-make-record-function)
+              (data (json-read-file fx-bookmark-file)))
+          (cl-labels ((fn (item)
+                          (pcase (alist-get 'typeCode item)
+                            (1
+                             (let ((title (alist-get 'title item ""))
+                                   (uri (alist-get 'uri item)))
+                               (when (eaf--firefox-bookmark-to-import? title uri)
+                                 (eaf--firefox-bookmark-to-import title uri))))
+                            (2
+                             (mapc #'fn (alist-get 'children item))))))
+            (fn data)
+            (dolist (bm eaf--firefox-bookmarks)
+              (let ((uri (car bm))
+                    (title (cdr bm)))
+                (setq-local bookmark-make-record-function
+                            #'(lambda () (eaf--browser-firefox-bookmark title uri)))
+                (bookmark-set title)))
+            (setq-local bookmark-make-record-function orig-bookmark-record-fn)
+            (bookmark-save)
+            (message "Import success.")))))))
+
 (defun eaf-open-external ()
   "Command to open current path or url with external application."
   (interactive)
   (let ((path-or-url (eaf-get-path-or-url)))
-    (cond ((string-equal system-type "windows-nt")
+    (cond ((memq system-type '(cygwin windows-nt ms-dos))
            (w32-shell-execute "open" path-or-url))
-          ((string-equal system-type "darwin")
+          ((eq system-type 'darwin)
            (concat "open " (shell-quote-argument path-or-url)))
-          ((string-equal system-type "gnu/linux")
+          ((eq system-type 'gnu/linux)
            (let ((process-connection-type nil))
              (start-process "" nil "xdg-open" path-or-url))))))
 
-(defun eaf-call (method &rest args)
-  "Call EAF Python process using `dbus-call-method' with METHOD and ARGS."
-  (let ((result (apply #'dbus-call-method
-                       :session                   ; use the session (not system) bus
-                       "com.lazycat.eaf"          ; service name
-                       "/com/lazycat/eaf"         ; path name
-                       "com.lazycat.eaf"          ; interface name
-                       method
-                       :timeout 1000000
-                       args)))
-    (cond ((equal result "True") t)
-          ((equal result "False") nil)
-          (t result))))
+(defun eaf-call-async (method &rest args)
+  "Call Python EPC function METHOD and ARGS asynchronously."
+  (deferred:$
+    (epc:call-deferred eaf-epc-process (read method) args)))
+
+(defun eaf-call-sync (method &rest args)
+  "Call Python EPC function METHOD and ARGS synchronously."
+  (epc:call-sync eaf-epc-process (read method) args))
 
 (defun eaf-get-emacs-xid (frame)
-  "Get emacs FRAME xid."
+  "Get Emacs FRAME xid."
   (frame-parameter frame 'window-id))
 
 (defun eaf-serialization-var-list ()
@@ -869,51 +1050,59 @@ For now only EAF browser app is supported."
 (defun eaf-start-process ()
   "Start EAF process if it isn't started."
   (cond
-   ((eq eaf--active-buffers nil)
+   ((not eaf--active-buffers)
     (user-error "[EAF] Please initiate EAF with eaf-open-... functions only"))
-   ((process-live-p eaf-process)
+   ((epc:live-p eaf-epc-process)
     (user-error "[EAF] Process is already running")))
-  (let ((eaf-args (append
-                   (list eaf-python-file)
-                   (eaf-get-render-size)
-                   (list eaf-proxy-host eaf-proxy-port eaf-proxy-type eaf-config-location)
-                   (list (eaf-serialization-var-list))
-                   ))
-        (gdb-args (list "-batch" "-ex" "run" "-ex" "bt" "--args" eaf-python-command)))
-    (setq eaf-process
-          (if eaf-enable-debug
-              (apply #'start-process eaf-name eaf-name "gdb" (append gdb-args eaf-args))
-            (apply #'start-process eaf-name eaf-name eaf-python-command eaf-args))))
-  (set-process-query-on-exit-flag eaf-process nil)
-  (set-process-sentinel
-   eaf-process
-   #'(lambda (process event)
-       (when (string-prefix-p "exited abnormally with code" event)
-         (switch-to-buffer eaf-name))
-       (message "[EAF] %s %s" process (replace-regexp-in-string "\n$" "" event))))
+  (let* ((eaf-args (append
+                    (list eaf-python-file)
+                    (eaf-get-render-size)
+                    (list eaf-proxy-host eaf-proxy-port eaf-proxy-type)
+                    (list eaf-config-location)
+                    (list (number-to-string eaf-server-port))
+                    (list (eaf-serialization-var-list))
+                    ))
+         (gdb-args (list "-batch" "-ex" "run" "-ex" "bt" "--args" eaf-python-command))
+         (process-environment (cl-copy-list process-environment)))
+
+    (let ((wayland-display (getenv "WAYLAND_DISPLAY")))
+      (when (and wayland-display (not (string= wayland-display "")))
+        (setenv "QT_QPA_PLATFORM" "xcb")))
+
+    ;; Start emacs server.
+    (eaf-server-start eaf-server-port)
+
+    ;; Start python process.
+    (if eaf-enable-debug
+        (progn
+          (setq eaf-internal-process-prog "gdb")
+          (setq eaf-internal-process-args (append gdb-args eaf-args)))
+      (setq eaf-internal-process-prog eaf-python-command)
+      (setq eaf-internal-process-args eaf-args))
+
+    (setq eaf-internal-process
+          (apply 'start-process
+                 eaf-name eaf-name
+                 eaf-internal-process-prog eaf-internal-process-args))
+    (set-process-query-on-exit-flag eaf-internal-process nil))
   (message "[EAF] Process starting..."))
 
 (defun eaf-stop-process (&optional restart)
   "Stop EAF process and kill all EAF buffers.
 
-When RESTART is non-nil, cached URL and app-name will not be cleared."
+If RESTART is non-nil, cached URL and app-name will not be cleared."
   (interactive)
-  ;; Kill EAF buffers.
-  (let ((count 0))
-    (dolist (buffer (buffer-list))
-      (set-buffer buffer)
-      (when (derived-mode-p 'eaf-mode)
-        (cl-incf count)
-        (kill-buffer buffer)))
-    ;; Just report to me when EAF buffer exists.
-    (if (> count 1)
-        (message "[EAF] Killed %s EAF buffer%s" count (if (> count 1) "s" ""))))
-  (when (get-buffer eaf-name)
-    (kill-buffer eaf-name))
-
-  ;; Clear active buffers
   (unless restart
-    (setq eaf--active-buffers nil))
+    ;; Clear active buffers
+    (setq eaf--active-buffers nil)
+    ;; Remove all EAF related hooks since the EAF process is stopped.
+    (remove-hook 'kill-buffer-hook #'eaf--monitor-buffer-kill)
+    (remove-hook 'kill-emacs-hook #'eaf--monitor-emacs-kill)
+    (remove-hook 'after-save-hook #'eaf--org-preview-monitor-buffer-save)
+    (remove-hook 'kill-buffer-hook #'eaf--org-preview-monitor-kill)
+    (remove-hook 'window-size-change-functions #'eaf-monitor-window-size-change)
+    (remove-hook 'window-configuration-change-hook #'eaf-monitor-configuration-change)
+    (eaf-server-stop eaf-server-port))
 
   ;; Clean `eaf-org-file-list' and `eaf-org-killed-file-list'.
   (dolist (org-file-name eaf-org-file-list)
@@ -921,6 +1110,14 @@ When RESTART is non-nil, cached URL and app-name will not be cleared."
   (setq eaf-org-file-list nil)
   (setq eaf-org-killed-file-list nil)
   (setq-local eaf-fullscreen-p nil)
+
+  ;; Kill EAF-mode buffers.
+  (let* ((eaf-buffers (eaf--get-eaf-buffers))
+         (count (length eaf-buffers)))
+    (dolist (buffer eaf-buffers)
+      (kill-buffer buffer))
+    ;; Just report to me when EAF buffer exists.
+    (message "[EAF] Killed %s EAF buffer%s" count (if (> count 1) "s!" "!")))
 
   ;; Kill process after kill buffer, make application can save session data.
   (eaf--kill-python-process))
@@ -930,10 +1127,13 @@ When RESTART is non-nil, cached URL and app-name will not be cleared."
 (defun eaf--kill-python-process ()
   "Kill EAF background python process."
   (interactive)
-  (if (process-live-p eaf-process)
+  (if (epc:live-p eaf-epc-process)
       ;; Delete EAF server process.
       (progn
-        (delete-process eaf-process)
+        (epc:stop-epc eaf-epc-process)
+        ;; Kill *eaf* buffer.
+        (when (get-buffer eaf-name)
+          (kill-buffer eaf-name))
         (message "[EAF] Process terminated."))
     (message "[EAF] Process already terminated.")))
 
@@ -941,10 +1141,8 @@ When RESTART is non-nil, cached URL and app-name will not be cleared."
   "Stop and restart EAF process."
   (interactive)
   (setq eaf--active-buffers nil)
-  (dolist (buffer (buffer-list))
-    (set-buffer buffer)
-    (when (derived-mode-p 'eaf-mode)
-      (push `(,eaf--buffer-url ,eaf--buffer-app-name ,eaf--buffer-args) eaf--active-buffers)))
+  (eaf-for-each-eaf-buffer
+   (push `(,eaf--buffer-url ,eaf--buffer-app-name ,eaf--buffer-args) eaf--active-buffers))
   (eaf-stop-process t)
   (eaf-start-process))
 
@@ -962,12 +1160,13 @@ We need calcuate render allocation to make sure no black border around render co
   "Get WINDOW allocation."
   (let* ((window-edges (window-pixel-edges window))
          (x (nth 0 window-edges))
-         ;; Support emacs 27 tab-line-mode.
-         ;; Tab-line-mode news: https://github.com/emacs-mirror/emacs/blob/master/etc/NEWS.27#L2755
          (y (+ (nth 1 window-edges)
-               (window-header-line-height window)
-               (if (require 'tab-line nil t)
-                   (if tab-line-mode (window-tab-line-height window) 0)
+               (if (version< emacs-version "27.0")
+                   (window-header-line-height window)
+                 (window-tab-line-height window))
+               (if (and (require 'tab-line nil t)
+                        tab-line-mode) ; Support emacs 27 tab-line-mode
+                   (window-tab-line-height window)
                  0)))
          (w (- (nth 2 window-edges) x))
          (h (- (nth 3 window-edges) (window-mode-line-height window) y)))
@@ -1001,14 +1200,14 @@ When called interactively, copy to ‘kill-ring’."
   (interactive)
   (if (derived-mode-p 'eaf-mode)
       (if (called-interactively-p 'any)
-          (message "%s" (kill-new (eaf-call "call_function" eaf--buffer-id "get_url")))
-        (eaf-call "call_function" eaf--buffer-id "get_url"))
+          (message "%s" (kill-new (eaf-call-sync "call_function" eaf--buffer-id "get_url")))
+        (eaf-call-sync "call_function" eaf--buffer-id "get_url"))
     (user-error "This command can only be called in an EAF buffer!")))
 
 (defun eaf-toggle-fullscreen ()
   "Toggle fullscreen."
   (interactive)
-  (eaf-call "execute_function" eaf--buffer-id "toggle_fullscreen" (key-description (this-command-keys-vector))))
+  (eaf-call-async "execute_function" eaf--buffer-id "toggle_fullscreen" (key-description (this-command-keys-vector))))
 
 (defun eaf-share-path-or-url ()
   "Share the current file path or web URL as QRCode."
@@ -1024,7 +1223,7 @@ When called interactively, copy to ‘kill-ring’."
           (interactive)
           ;; Ensure this is only called from EAF buffer
           (if (derived-mode-p 'eaf-mode)
-              (eaf-call "execute_function" eaf--buffer-id fun (key-description (this-command-keys-vector)))
+              (eaf-call-async "execute_function" eaf--buffer-id fun (key-description (this-command-keys-vector)))
             (message "%s command can only be called in an EAF buffer!" sym)))
         (format
          "Proxy function to call \"%s\" on the Python side.
@@ -1034,24 +1233,35 @@ Please ONLY use `eaf-bind-key' and use the unprefixed command name (\"%s\")
 to edit EAF keybindings!" fun fun)))
     sym))
 
-(defun eaf--gen-keybinding-map (keybinding)
+(defun eaf--gen-keybinding-map (keybinding &optional no-inherit-eaf-mode-map*)
   "Configure the `eaf-mode-map' from KEYBINDING, one of the eaf-.*-keybinding variables."
   (setq eaf-mode-map
         (let ((map (make-sparse-keymap)))
-          (set-keymap-parent map eaf-mode-map*)
+          (unless no-inherit-eaf-mode-map*
+            (set-keymap-parent map eaf-mode-map*))
           (cl-loop for (key . fun) in keybinding
                    do (define-key map (kbd key)
                         (cond
                          ;; If command is normal symbol, just call it directly.
                          ((symbolp fun)
                           fun)
-                         ;; If command is string and include _ , it's command in python side, build elisp proxy function to call it.
-                         ((string-match "_" fun)
-                          (eaf--make-proxy-function fun))
                          ;; If command is string and include - , it's elisp function, use `intern' build elisp function from function name.
                          ((string-match "-" fun)
-                          (intern fun))))
-                   finally return map))))
+                          (intern fun))
+                         ;; If command is not built-in function and not include char '-'
+                         ;; it's command in python side, build elisp proxy function to call it.
+                         (t
+                          (eaf--make-proxy-function fun))
+                         ))
+                   finally return map)))
+  )
+
+(defun eaf--toggle-caret-browsing (caret-status)
+  "Toggle caret browsing given CARET-STATUS."
+  (if caret-status
+      (eaf--gen-keybinding-map eaf-browser-caret-mode-keybinding t)
+    (eaf--gen-keybinding-map eaf-browser-keybinding))
+  (setq eaf--buffer-map-alist (list (cons t eaf-mode-map))))
 
 (defun eaf--get-app-bindings (app-name)
   "Get the specified APP-NAME keybinding.
@@ -1067,9 +1277,12 @@ keybinding variable to eaf-app-binding-alist."
   (let* ((eaf-buffer-name (if (equal (file-name-nondirectory url) "")
                               url
                             (file-name-nondirectory url)))
-         (eaf-buffer (generate-new-buffer eaf-buffer-name)))
+         (eaf-buffer (generate-new-buffer eaf-buffer-name))
+         (url-directory (or (file-name-directory url) url)))
     (with-current-buffer eaf-buffer
       (eaf-mode)
+      (when (file-accessible-directory-p url-directory)
+        (setq-local default-directory url-directory))
       ;; `eaf-buffer-url' should record full path of url, otherwise `eaf-open' will open duplicate PDF tab for same url.
       (set (make-local-variable 'eaf--buffer-url) url)
       (set (make-local-variable 'eaf--buffer-app-name) app-name)
@@ -1078,61 +1291,47 @@ keybinding variable to eaf-app-binding-alist."
       (setq mode-name (concat "EAF/" app-name)))
     eaf-buffer))
 
-(defun eaf-is-support (url)
-  (dbus-call-method
-   :session "com.lazycat.eaf"
-   "/com/lazycat/eaf"
-   "com.lazycat.eaf"
-   "is_support"
-   url))
-
-
 (defun eaf-monitor-window-size-change (frame)
-  "Update eaf view once emacs FRAME size changed."
-  (when (process-live-p eaf-process)
+  "Delay some time and run `eaf-try-adjust-view-with-frame-size' to compare with Emacs FRAME size."
+  (when (epc:live-p eaf-epc-process)
     (setq eaf-last-frame-width (frame-pixel-width frame))
     (setq eaf-last-frame-height (frame-pixel-height frame))
-    (run-with-timer 1 nil (lambda () (eaf-try-adjust-view-with-frame-size)))))
+    (run-with-timer 1 nil (lambda () (eaf-try-adjust-view-with-frame-size frame)))))
 
-(defun eaf-try-adjust-view-with-frame-size ()
-  "Update eaf view once emacs window size changed."
-  (when (and (equal (frame-pixel-width) eaf-last-frame-width)
-             (equal (frame-pixel-height) eaf-last-frame-height))
+(defun eaf-try-adjust-view-with-frame-size (frame)
+  "Update EAF view once Emacs window size of the FRAME is changed."
+  (unless (and (equal (frame-pixel-width frame) eaf-last-frame-width)
+               (equal (frame-pixel-height frame) eaf-last-frame-height))
     (eaf-monitor-configuration-change)))
 
 (defun eaf-monitor-configuration-change (&rest _)
+  "EAF function to respond when detecting a window configuration change."
   (when (and eaf--monitor-configuration-p
-             (process-live-p eaf-process))
+             (epc:live-p eaf-epc-process))
     (ignore-errors
       (let (view-infos)
         (dolist (frame (frame-list))
           (dolist (window (window-list frame))
-            (let ((buffer (window-buffer window)))
-              (with-current-buffer buffer
-                (if (derived-mode-p 'eaf-mode)
-                    ;; Use frame size if just have one window in current frame and `eaf-fullscreen-p' is non-nil.
-                    (if (and (equal (length (window-list)) 1)
-                             eaf-fullscreen-p)
-                        (push (format "%s:%s:%s:%s:%s:%s"
-                                      eaf--buffer-id
-                                      (eaf-get-emacs-xid frame)
-                                      0 0 (frame-pixel-width) (frame-pixel-height))
-                              view-infos)
-                      (let* ((window-allocation (eaf-get-window-allocation window))
-                             (x (nth 0 window-allocation))
-                             (y (nth 1 window-allocation))
-                             (w (nth 2 window-allocation))
-                             (h (nth 3 window-allocation)))
-                        (push (format "%s:%s:%s:%s:%s:%s"
-                                      eaf--buffer-id
-                                      (eaf-get-emacs-xid frame)
-                                      x y w h)
-                              view-infos)
-                        )))))))
-        ;; I don't know how to make Emacs send dbus-message with two-dimensional list.
-        ;; So I package two-dimensional list in string, then unpack on server side. ;)
-        (eaf-call "update_views" (mapconcat #'identity view-infos ","))
-        ))))
+            (with-current-buffer (window-buffer window)
+              (when (derived-mode-p 'eaf-mode)
+                ;; When `eaf-fullscreen-p' is non-nil, and only the EAF window is present, use frame size
+                (if (and eaf-fullscreen-p (equal (length (window-list frame)) 1))
+                    (push (format "%s:%s:%s:%s:%s:%s"
+                                  eaf--buffer-id
+                                  (eaf-get-emacs-xid frame)
+                                  0 0 (frame-pixel-width frame) (frame-pixel-height frame))
+                          view-infos)
+                  (let* ((window-allocation (eaf-get-window-allocation window))
+                         (x (nth 0 window-allocation))
+                         (y (nth 1 window-allocation))
+                         (w (nth 2 window-allocation))
+                         (h (nth 3 window-allocation)))
+                    (push (format "%s:%s:%s:%s:%s:%s"
+                                  eaf--buffer-id
+                                  (eaf-get-emacs-xid frame)
+                                  x y w h)
+                          view-infos)))))))
+        (eaf-call-async "update_views" (mapconcat #'identity view-infos ","))))))
 
 (defun eaf--delete-org-preview-file (org-file)
   "Delete the org-preview file when given ORG-FILE name."
@@ -1149,14 +1348,30 @@ keybinding variable to eaf-app-binding-alist."
       (eaf--delete-org-preview-file org-killed-buffer)))
   (setq eaf-org-killed-file-list nil))
 
+(defun eaf--get-eaf-buffers ()
+  "A function that return a list of EAF buffers."
+  (cl-remove-if-not
+   (lambda (buffer)
+     (with-current-buffer buffer
+       (derived-mode-p 'eaf-mode)))
+   (buffer-list)))
+
 (defun eaf--monitor-buffer-kill ()
-  "Function monitoring when an EAF buffer is killed."
+  "A function monitoring when an EAF buffer is killed."
   (ignore-errors
-    (eaf-call "kill_buffer" eaf--buffer-id)
-    (message "[EAF] Killed %s." eaf--buffer-id)))
+    (eaf-call-async "kill_buffer" eaf--buffer-id))
+
+  ;; Kill eaf process when last eaf buffer closed.
+  ;; We need add timer to avoid the last web page kill when terminal is exited.
+  (run-at-time
+   5 nil
+   (lambda ()
+     (when (equal (length (eaf--get-eaf-buffers)) 0)
+       (eaf--kill-python-process))
+     )))
 
 (defun eaf--monitor-emacs-kill ()
-  "Function monitoring when Emacs is killed, kill all EAF buffers."
+  "Function monitoring when Emacs is killed."
   (ignore-errors
     (when eaf-browser-continue-where-left-off
       (let* ((browser-restore-file-path
@@ -1166,12 +1381,12 @@ keybinding variable to eaf-app-binding-alist."
                       "restore.txt"))
              (browser-urls ""))
         (write-region
-         (dolist (buffer (buffer-list) browser-urls)
-           (set-buffer buffer)
-           (when (and (derived-mode-p 'eaf-mode) (equal eaf--buffer-app-name "browser"))
-             (setq browser-urls (concat eaf--buffer-url "\n" browser-urls))))
+         (dolist (buffer (eaf--get-eaf-buffers) browser-urls)
+           (with-current-buffer buffer
+             (when (equal eaf--buffer-app-name "browser")
+               (setq browser-urls (concat eaf--buffer-url "\n" browser-urls)))))
          nil browser-restore-file-path)))
-    (eaf-call "kill_emacs")))
+    (eaf-call-async "kill_emacs")))
 
 (defun eaf--org-preview-monitor-kill ()
   "Function monitoring when org-preview application is killed."
@@ -1186,69 +1401,84 @@ keybinding variable to eaf-app-binding-alist."
 
 (defun eaf--org-preview-monitor-buffer-save ()
   "Save org-preview buffer."
-  (when (process-live-p eaf-process)
+  (when (epc:live-p eaf-epc-process)
     (ignore-errors
       ;; eaf-org-file-list?
       (org-html-export-to-html)
-      (eaf-call "update_buffer_with_url" "app.org-previewer.buffer" (buffer-file-name) "")
+      (eaf-call-async "update_buffer_with_url" "app.org-previewer.buffer" (buffer-file-name) "")
       (message "[EAF] Export %s to HTML." (buffer-file-name)))))
 
 (defun eaf-keyboard-quit ()
   "Wrap around `keyboard-quit' and signals a ‘quit’ condition to EAF applications."
   (interactive)
-  (eaf-call "action_quit" eaf--buffer-id)
+  (eaf-call-async "action_quit" eaf--buffer-id)
   (call-interactively 'keyboard-quit))
 
 (defun eaf-send-key ()
   "Directly send key to EAF Python side."
   (interactive)
-  (eaf-call "send_key" eaf--buffer-id (key-description (this-command-keys-vector))))
+  (eaf-call-async "send_key" eaf--buffer-id (key-description (this-command-keys-vector))))
+
+(defun eaf-send-left-key ()
+  "Directly send left key to EAF Python side."
+  (interactive)
+  (eaf-call-async "send_key" eaf--buffer-id "<left>"))
+
+(defun eaf-send-right-key ()
+  "Directly send right key to EAF Python side."
+  (interactive)
+  (eaf-call-async "send_key" eaf--buffer-id "<right>"))
 
 (defun eaf-send-down-key ()
   "Directly send down key to EAF Python side."
   (interactive)
-  (eaf-call "send_key" eaf--buffer-id "<down>"))
+  (eaf-call-async "send_key" eaf--buffer-id "<down>"))
 
 (defun eaf-send-up-key ()
   "Directly send up key to EAF Python side."
   (interactive)
-  (eaf-call "send_key" eaf--buffer-id "<up>"))
+  (eaf-call-async "send_key" eaf--buffer-id "<up>"))
 
 (defun eaf-send-return-key ()
   "Directly send return key to EAF Python side."
   (interactive)
-  (eaf-call "send_key" eaf--buffer-id "RET"))
+  (eaf-call-async "send_key" eaf--buffer-id "RET"))
 
 (defun eaf-send-key-sequence ()
   "Directly send key sequence to EAF Python side."
   (interactive)
-  (eaf-call "send_key_sequence" eaf--buffer-id (key-description (this-command-keys-vector))))
+  (eaf-call-async "send_key_sequence" eaf--buffer-id (key-description (this-command-keys-vector))))
 
 (defun eaf-send-ctrl-return-sequence ()
   "Directly send Ctrl-Return key sequence to EAF Python side."
   (interactive)
-  (eaf-call "send_key_sequence" eaf--buffer-id "C-RET"))
+  (eaf-call-async "send_key_sequence" eaf--buffer-id "C-RET"))
 
 (defun eaf-send-alt-backspace-sequence ()
   "Directly send Alt-Backspace key sequence to EAF Python side."
   (interactive)
-  (eaf-call "send_key_sequence" eaf--buffer-id "M-<backspace>"))
+  (eaf-call-async "send_key_sequence" eaf--buffer-id "M-<backspace>"))
+
+(defun eaf-send-shift-return-sequence ()
+  "Directly send Shift-Return key sequence to EAF Python side."
+  (interactive)
+  (eaf-call-async "send_key_sequence" eaf--buffer-id "S-RET"))
 
 (defun eaf-send-second-key-sequence ()
   "Send second part of key sequence to terminal."
   (interactive)
-  (eaf-call "send_key_sequence"
-            eaf--buffer-id
-            (nth 1 (split-string (key-description (this-command-keys-vector))))))
+  (eaf-call-async "send_key_sequence"
+                  eaf--buffer-id
+                  (nth 1 (split-string (key-description (this-command-keys-vector))))))
 
 (defun eaf-set (sym val)
   "Similar to `set', but store SYM with VAL in EAF Python side, and return VAL.
 
 For convenience, use the Lisp macro `eaf-setq' instead."
   (setf (map-elt eaf-var-list sym) val)
-  (when (process-live-p eaf-process)
+  (when (epc:live-p eaf-epc-process)
     ;; Update python side variable dynamically.
-    (eaf-call "update_emacs_var_dict" (eaf-serialization-var-list)))
+    (eaf-call-async "update_emacs_var_dict" (eaf-serialization-var-list)))
   val)
 
 (defmacro eaf-setq (var val)
@@ -1277,50 +1507,26 @@ of `eaf--buffer-app-name' inside the EAF buffer."
               (symbol-name command)
             `(quote ,command))))
 
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "focus_emacs_buffer"
- #'eaf-focus-buffer)
-
 (defun eaf-focus-buffer (focus-buffer-id)
   "Focus the buffer given the FOCUS-BUFFER-ID."
-  (catch 'find-window
-    (dolist (frame (frame-list))
-      (dolist (window (window-list frame))
-        (let ((buffer (window-buffer window)))
-          (with-current-buffer buffer
-            (when (and (derived-mode-p 'eaf-mode)
-                       (string= eaf--buffer-id focus-buffer-id)
-              (select-window window)
-              (throw 'find-window t)))))))))
+  (catch 'found-eaf
+    (eaf-for-each-eaf-buffer
+     (when (string= eaf--buffer-id focus-buffer-id)
+       (let ((buffer-window (get-buffer-window buffer)))
+         (when buffer-window
+           (select-window buffer-window)))
+       (throw 'found-eaf t)))))
 
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "message_to_emacs"
- (lambda (format-string) (message (concat "[EAF/" eaf--buffer-app-name "] " format-string))))
+(defun eaf--show-message (format-string)
+  (message (concat "[EAF/" eaf--buffer-app-name "] " (base64-decode-string format-string))))
 
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "set_emacs_var"
- #'eaf--set-emacs-var)
+(defun eaf--set-emacs-var (name value eaf-specific)
+  "Set Lisp variable NAME with VALUE on the Emacs side.
 
-(defun eaf--set-emacs-var (var-name var-value)
-  "Used by Python applications to set Lisp variable VAR-NAME with value VAR-VALUE on the Emacs side."
-  (set (intern var-name) var-value))
-
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "eval_in_emacs"
- #'eaf--eval-in-emacs)
-
-(defun eaf--eval-in-emacs (elisp-code-string)
-  "Used by Python applications to evaluate ELISP-CODE-STRING as Emacs Lisp code on the Emacs side."
-  (eval (read elisp-code-string) 'lexical))
-
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "create_new_browser_buffer"
- #'eaf--create-new-browser-buffer)
+If EAF-SPECIFIC is true, this is modifying variables in `eaf-var-list'"
+  (if (string= eaf-specific "true")
+      (eaf-set (intern name) value)
+    (set (intern name) value)))
 
 (defun eaf--create-new-browser-buffer (new-window-buffer-id)
   "Function for creating a new browser buffer with the specified NEW-WINDOW-BUFFER-ID."
@@ -1332,31 +1538,28 @@ of `eaf--buffer-app-name' inside the EAF buffer."
       (set (make-local-variable 'eaf--buffer-app-name) "browser"))
     (switch-to-buffer eaf-buffer)))
 
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "request_kill_buffer"
- #'eaf-request-kill-buffer)
-
 (defun eaf-request-kill-buffer (kill-buffer-id)
   "Function for requesting to kill the given buffer with KILL-BUFFER-ID."
-  (catch 'found-match-buffer
-    (dolist (buffer (buffer-list))
-      (set-buffer buffer)
-      (when (and (derived-mode-p 'eaf-mode)
-                 (string= eaf--buffer-id kill-buffer-id))
-        (kill-buffer buffer)
-        (message "[EAF] Request to kill buffer %s." kill-buffer-id)
-        (throw 'found-match-buffer t)))))
+  (catch 'found-eaf
+    (eaf-for-each-eaf-buffer
+     (when (string= eaf--buffer-id kill-buffer-id)
+       (kill-buffer buffer)
+       (throw 'found-eaf t)))))
 
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "first_start"
- #'eaf--first-start)
-
-(defun eaf--first-start (webengine-include-private-codec)
+(defun eaf--first-start (eaf-epc-port webengine-include-private-codec)
   "Call `eaf--open-internal' upon receiving `start_finish' signal from server.
 
 WEBENGINE-INCLUDE-PRIVATE-CODEC is only useful when app-name is video-player."
+  ;; Make EPC process.
+  (setq eaf-epc-process (make-epc:manager
+                         :server-process eaf-internal-process
+                         :commands (cons eaf-internal-process-prog eaf-internal-process-args)
+                         :title (mapconcat 'identity (cons eaf-internal-process-prog eaf-internal-process-args) " ")
+                         :port eaf-epc-port
+                         :connection (epc:connect "localhost" eaf-epc-port)
+                         ))
+  (epc:init-epc-layer eaf-epc-process)
+
   ;; If webengine-include-private-codec and app name is "video-player", replace by "js-video-player".
   (setq eaf--webengine-include-private-codec webengine-include-private-codec)
   (let* ((first-buffer-info (pop eaf--active-buffers))
@@ -1364,7 +1567,7 @@ WEBENGINE-INCLUDE-PRIVATE-CODEC is only useful when app-name is video-player."
          (first-start-app-name (nth 1 first-buffer-info))
          (first-start-args (nth 2 first-buffer-info)))
     (when (and (string-equal first-start-app-name "video-player")
-               webengine-include-private-codec)
+               (string-equal eaf--webengine-include-private-codec "True"))
       (setq first-start-app-name "js-video-player"))
     ;; Start first app.
     (eaf--open-internal first-start-url first-start-app-name first-start-args))
@@ -1372,15 +1575,10 @@ WEBENGINE-INCLUDE-PRIVATE-CODEC is only useful when app-name is video-player."
   (dolist (buffer-info eaf--active-buffers)
     (eaf--open-internal (nth 0 buffer-info) (nth 1 buffer-info) (nth 2 buffer-info))))
 
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "update_buffer_details"
- #'eaf--update-buffer-details)
-
 (defun eaf--update-buffer-details (buffer-id title url)
   "Function for updating buffer details with its BUFFER-ID, TITLE and URL."
   (when (> (length title) 0)
-    (catch 'find-buffer
+    (catch 'found-eaf
       (dolist (window (window-list))
         (let ((buffer (window-buffer window)))
           (with-current-buffer buffer
@@ -1391,29 +1589,19 @@ WEBENGINE-INCLUDE-PRIVATE-CODEC is only useful when app-name is video-player."
               (setq-local eaf--bookmark-title title)
               (setq-local eaf--buffer-url url)
               (rename-buffer (format eaf-buffer-title-format title) t)
-              (throw 'find-buffer t))))))))
-
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "translate_text"
- #'eaf-translate-text)
+              (throw 'found-eaf t))))))))
 
 (defun eaf-translate-text (text)
   "Use sdcv to translate selected TEXT."
   (when (featurep 'sdcv)
     (sdcv-search-input+ text)))
 
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "input_message"
- #'eaf--input-message)
-
 (defun eaf--input-message (input-buffer-id interactive-string callback-tag interactive-type initial-content)
   "Handles input message INTERACTIVE-STRING on the Python side given INPUT-BUFFER-ID and CALLBACK-TYPE."
   (let* ((input-message (eaf-read-input (concat "[EAF/" eaf--buffer-app-name "] " interactive-string) interactive-type initial-content)))
     (if input-message
-        (eaf-call "handle_input_message" input-buffer-id callback-tag input-message)
-      (eaf-call "cancel_input_message" input-buffer-id callback-tag))))
+        (eaf-call-async "handle_input_response" input-buffer-id callback-tag input-message)
+      (eaf-call-async "cancel_input_response" input-buffer-id callback-tag))))
 
 (defun eaf-read-input (interactive-string interactive-type initial-content)
   "EAF's multi-purpose read-input function which read an INTERACTIVE-STRING with INITIAL-CONTENT, determines the function base on INTERACTIVE-TYPE."
@@ -1428,18 +1616,10 @@ WEBENGINE-INCLUDE-PRIVATE-CODEC is only useful when app-name is video-player."
 
 (defun eaf--open-internal (url app-name args)
   "Open an EAF application internally with URL, APP-NAME and ARGS."
-  (let* ((buffer (eaf--create-buffer url app-name args))
-         (buffer-result
-          (with-current-buffer buffer
-            (eaf-call "new_buffer"
-                      eaf--buffer-id url app-name args))))
-    (cond ((equal buffer-result "")
-           (eaf--display-app-buffer app-name buffer))
-          (t
-           ;; Kill buffer and show error message from python server.
-           (kill-buffer buffer)
-           (switch-to-buffer eaf-name)
-           (message buffer-result))))
+  (let* ((buffer (eaf--create-buffer url app-name args)))
+    (with-current-buffer buffer
+      (eaf-call-async "new_buffer" eaf--buffer-id url app-name args))
+    (eaf--display-app-buffer app-name buffer))
   (eaf--post-open-actions url app-name args))
 
 (defun eaf--post-open-actions (url app-name args)
@@ -1449,15 +1629,6 @@ WEBENGINE-INCLUDE-PRIVATE-CODEC is only useful when app-name is video-player."
            (when office-pdf
              (with-current-buffer (file-name-nondirectory url)
                (rename-buffer (concat "[Converted] " (substring args 0 (- office-pdf 1))) t)))))))
-
-(defun eaf--mermaid-preview-display (buf)
-  "Given BUF, split window to show file and previewer."
-  (eaf-split-preview-windows
-   (buffer-local-value
-    'eaf--buffer-url buf))
-  (switch-to-buffer buf)
-  (other-window +1)
-  (markdown-mode))
 
 (defun eaf--markdown-preview-display (buf)
   "Given BUF, split window to show file and previewer."
@@ -1552,27 +1723,11 @@ In that way the corresponding function will be called to retrieve the HTML
       (insert html))
     (eaf-open file "browser" "temp_html_file")))
 
-;;;###autoload
-(defun eaf-open-rss-reader ()
-  "Open EAF RSS Reader."
-  (interactive)
-  (eaf-open "RSS Reader" "rss-reader"))
-
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "open_dev_tools_page"
- #'eaf-open-dev-tool-page)
-
 (defun eaf-open-dev-tool-page ()
   (delete-other-windows)
   (split-window (selected-window) (/ (* (nth 3 (eaf-get-window-allocation (selected-window))) 2) 3) nil t)
   (other-window 1)
   (eaf-open "about:blank" "browser" "dev_tools"))
-
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "open_url_in_new_tab"
- #'eaf-open-browser)
 
 ;;;###autoload
 (defun eaf-open-browser (url &optional args)
@@ -1580,51 +1735,39 @@ In that way the corresponding function will be called to retrieve the HTML
   (interactive "M[EAF/browser] URL: ")
   (eaf-open (eaf-wrap-url url) "browser" args))
 
+(defun eaf-browser--duplicate-page-in-new-tab (url)
+  "Duplicate a new tab for the dedicated URL."
+  (eaf-open (eaf-wrap-url url) "browser" nil t))
+
 (defun eaf-is-valid-url (url)
   "Return the same URL if it is valid."
-  (when (and
-         url
-         ;; URL should not include blank char.
-         (< (length (split-string url)) 2)
-         ;; Use regexp matching URL.
-         (or
-          (and
-           (string-prefix-p "file://" url)
-           (string-suffix-p ".html" url))
-          ;; Normal url address.
-          (string-match "^\\(https?://\\)?[a-z0-9]+\\([-.][a-z0-9]+\\)*.+\\..+[a-z0-9.]\\{1,6\\}\\(:[0-9]{1,5}\\)?\\(/.*\\)?$" url)
-          ;; Localhost url.
-          (string-match "^\\(https?://\\)?\\(localhost\\|127.0.0.1\\):[0-9]+/?" url)))
+  (when (and url
+             ;; URL should not include blank char.
+             (< (length (split-string url)) 2)
+             ;; Use regexp matching URL.
+             (or (and
+                  (string-prefix-p "file://" url)
+                  (string-suffix-p ".html" url))
+                 ;; Normal url address.
+                 (string-match "^\\(https?://\\)?[a-z0-9]+\\([-.][a-z0-9]+\\)*.+\\..+[a-z0-9.]\\{1,6\\}\\(:[0-9]{1,5}\\)?\\(/.*\\)?$" url)
+                 ;; Localhost url.
+                 (string-match "^\\(https?://\\)?\\(localhost\\|127.0.0.1\\):[0-9]+/?" url)))
     url))
 
 (defun eaf-wrap-url (url)
   "Wraps URL with prefix http:// if URL does not include it."
   (if (or (string-prefix-p "http://" url)
           (string-prefix-p "https://" url)
-          (string-prefix-p "file://" url))
+          (string-prefix-p "file://" url)
+          (string-prefix-p "chrome://" url))
       url
     (concat "http://" url)))
-
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "open_url_in_background_tab"
- #'eaf-open-browser-in-background)
-
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "goto_left_tab"
- #'eaf-goto-left-tab)
 
 (defun eaf-goto-left-tab ()
   "Go to left tab when awesome-tab exists."
   (interactive)
   (when (ignore-errors (require 'awesome-tab))
     (awesome-tab-backward-tab)))
-
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "goto_right_tab"
- #'eaf-goto-right-tab)
 
 (defun eaf-goto-right-tab ()
   "Go to right tab when awesome-tab exists."
@@ -1661,12 +1804,12 @@ This function works best if paired with a fuzzy search package."
                    (if history-file-exists
                        (mapcar
                         (lambda (h) (when (string-match history-pattern h)
-                                  (format "[%s] ⇰ %s" (match-string 1 h) (match-string 2 h))))
+                                      (format "[%s] ⇰ %s" (match-string 1 h) (match-string 2 h))))
                         (with-temp-buffer (insert-file-contents browser-history-file-path)
                                           (split-string (buffer-string) "\n" t)))
                      nil)))
-         (history-url (eaf-is-valid-url (when (string-match "[^\s]+$" history)
-                                          (match-string 0 history)))))
+         (history-url (eaf-is-valid-url (when (string-match "⇰\s\\(.+\\)$" history)
+                                          (match-string 1 history)))))
     (cond (history-url (eaf-open-browser history-url))
           ((eaf-is-valid-url history) (eaf-open-browser history))
           (t (eaf-search-it history)))))
@@ -1690,7 +1833,9 @@ choose a search engine defined in `eaf-browser-search-engines'"
                                eaf-browser-search-engines))
                    (error (format "[EAF/browser] Search engine %s is unknown to EAF!" real-search-engine))))
          (current-symbol (if mark-active
-                             (buffer-substring (region-beginning) (region-end))
+                             (if (eq major-mode 'pdf-view-mode)
+                                 (car (pdf-view-active-region-text))
+                               (buffer-substring (region-beginning) (region-end)))
                            (symbol-at-point)))
          (search-url (if search-string
                          (format link search-string)
@@ -1701,7 +1846,7 @@ choose a search engine defined in `eaf-browser-search-engines'"
     (eaf-open search-url "browser")))
 
 ;;;###autoload
-(define-obsolete-function-alias 'eaf-open-url #'eaf-open-browser)
+(define-obsolete-function-alias 'eaf-open-url #'eaf-open-browser "20191224")
 
 ;;;###autoload
 (defun eaf-open-demo ()
@@ -1721,6 +1866,17 @@ choose a search engine defined in `eaf-browser-search-engines'"
   (if (executable-find "ipython")
       (eaf-terminal-run-command-in-dir "ipython" (eaf--non-remote-default-directory))
     (message "[EAF/terminal] Please install ipython first.")))
+
+(defun eaf-open-jupyter ()
+  "Open jupyter."
+  (interactive)
+  (if (executable-find "jupyter-qtconsole")
+      (let* ((data (json-read-from-string (shell-command-to-string "jupyter kernelspec list --json")))
+             (kernel (completing-read "Jupyter Kernels: " (mapcar #'car (alist-get 'kernelspecs data))))
+             (args (make-hash-table :test 'equal)))
+        (puthash "kernel" kernel args)
+        (eaf-open (format "eaf-jupyter-%s" kernel) "jupyter" (json-encode-hash-table args) t))
+    (message "[EAF/jupyter] Please install qtconsole first.")))
 
 ;;;###autoload
 (defun eaf-open-terminal ()
@@ -1745,7 +1901,8 @@ If ALWAYS-NEW is non-nil, always open a new terminal for the dedicated DIR."
 
 (defun eaf--non-remote-default-directory ()
   "Return `default-directory' itself if is not part of remote, otherwise return $HOME."
-  (if (file-remote-p default-directory)
+  (if (or (file-remote-p default-directory)
+          (not (file-exists-p default-directory)))
       (getenv "HOME")
     default-directory))
 
@@ -1760,31 +1917,13 @@ If ALWAYS-NEW is non-nil, always open a new terminal for the dedicated DIR."
                   return app)))
     (if (string-equal app-name "video-player")
         ;; Use Browser play video if QWebEngine include private codec.
-        (if eaf--webengine-include-private-codec "js-video-player" "video-player")
+        (if (string-equal eaf--webengine-include-private-codec "True") "js-video-player" "video-player")
       app-name)))
 
 ;;;###autoload
 (defun eaf-get-file-name-extension (file)
   "A wrapper around `file-name-extension' that downcases the extension of the FILE."
   (downcase (file-name-extension file)))
-
-(defun eaf-open-this-from-dired ()
-  "Open html/pdf/image/video files whenever possible with EAF in dired.
-Other files will open normally with `dired-find-file' or `dired-find-alternate-file'"
-  (interactive)
-  (dolist (file (dired-get-marked-files))
-    (cond
-     ((member (eaf-get-file-name-extension file) eaf-office-extension-list)
-      (eaf-open-office file))
-     ((eaf--get-app-for-extension
-       (eaf-get-file-name-extension file))
-      (eaf-open file))
-     (eaf-find-alternate-file-in-dired
-      (dired-find-alternate-file))
-     (t (dired-find-file)))))
-
-;;;###autoload
-(define-obsolete-function-alias 'eaf-file-open-in-dired #'eaf-open-this-from-dired)
 
 ;;;###autoload
 (defun eaf-open (url &optional app-name args always-new)
@@ -1807,11 +1946,6 @@ When called interactively, URL accepts a file that can be opened by EAF."
       ;; Initialize url, app-name and args
       (setq app-name (eaf--get-app-for-extension extension-name))
       (cond
-       ((equal app-name "markdown-previewer")
-        ;; Try get user's github token if `eaf-grip-token' is nil.
-        (setq args
-              (or eaf-grip-token
-                  (read-string (concat "[EAF/" app-name "] Fill your own Github token (or set `eaf-grip-token' with token string): ")))))
        ((equal app-name "browser")
         (setq url (concat "file://" url)))
        ((equal app-name "office")
@@ -1820,11 +1954,11 @@ When called interactively, URL accepts a file that can be opened by EAF."
   (unless app-name
     ;; Output error to user if app-name is empty string.
     (user-error (concat (if app-name (concat "[EAF/" app-name "] ") "[EAF] ")
-                     (cond
-                      ((not (or (string-prefix-p "/" url)
-                                (string-prefix-p "~" url))) "File %s cannot be opened.")
-                      ((file-exists-p url) "File %s cannot be opened.")
-                      (t "File %s does not exist.")))
+                        (cond
+                         ((not (or (string-prefix-p "/" url)
+                                   (string-prefix-p "~" url))) "File %s cannot be opened.")
+                         ((file-exists-p url) "File %s cannot be opened.")
+                         (t "File %s does not exist.")))
                 url))
   (unless args (setq args ""))
   (setq always-new (or always-new current-prefix-arg))
@@ -1832,17 +1966,15 @@ When called interactively, URL accepts a file that can be opened by EAF."
   (add-hook 'window-size-change-functions #'eaf-monitor-window-size-change)
   (add-hook 'window-configuration-change-hook #'eaf-monitor-configuration-change)
   ;; Open URL with EAF application
-  (if (process-live-p eaf-process)
+  (if (epc:live-p eaf-epc-process)
       (let (exists-eaf-buffer)
         ;; Try to open buffer
-        (catch 'found-match-buffer
-          (dolist (buffer (buffer-list))
-            (set-buffer buffer)
-            (when (derived-mode-p 'eaf-mode)
-              (when (and (string= eaf--buffer-url url)
-                         (string= eaf--buffer-app-name app-name))
-                (setq exists-eaf-buffer buffer)
-                (throw 'found-match-buffer t)))))
+        (catch 'found-eaf
+          (eaf-for-each-eaf-buffer
+           (when (and (string= eaf--buffer-url url)
+                      (string= eaf--buffer-app-name app-name))
+             (setq exists-eaf-buffer buffer)
+             (throw 'found-eaf t))))
         ;; Switch to existing buffer,
         ;; if no match buffer found, call `eaf--open-internal'.
         (if (and exists-eaf-buffer
@@ -1883,7 +2015,7 @@ When called interactively, URL accepts a file that can be opened by EAF."
       (setq input-string current-symbol))
     (eaf-open input-string "airshare")))
 
-(define-obsolete-function-alias 'eaf-file-transfer-airshare #'eaf-open-airshare)
+(define-obsolete-function-alias 'eaf-file-transfer-airshare #'eaf-open-airshare "20191224")
 
 (defun eaf-file-sender-qrcode (file)
   "Open EAF File Sender application.
@@ -1903,7 +2035,7 @@ the file at current cursor position in dired."
 (defun eaf-file-browser-qrcode (dir)
   "Open EAF File Browser application.
 
-Select directory DIR to share file.
+Select directory DIR to share file from the smartphone.
 
 Make sure that your smartphone is connected to the same WiFi network as this computer."
   (interactive "D[EAF/file-browser] Specify Destination: ")
@@ -1917,25 +2049,42 @@ Make sure that your smartphone is connected to the same WiFi network as this com
   (message "[EAF/%s] Edit cancelled!" eaf--buffer-app-name))
 
 (defun eaf-edit-buffer-confirm ()
-  "Confirm EAF Browser focus text input and send the text to EAF Browser."
+  "Confirm input text and send the text to corresponding EAF app."
   (interactive)
   ;; Note: pickup buffer-id from buffer name and not restore buffer-id from buffer local variable.
   ;; Then we can switch edit buffer to any other mode, such as org-mode, to confirm buffer string.
-  (eaf-call "update_focus_text"
-            (replace-regexp-in-string "eaf-\\(.*?\\)-edit-focus-text-" "" (buffer-name))
-            (buffer-string))
+  (cond ((equal eaf-mindmap--current-add-mode "sub")
+         (eaf-call-async "update_multiple_sub_nodes"
+                         eaf--buffer-id
+                         (buffer-string)))
+        ((equal eaf-mindmap--current-add-mode "brother")
+         (eaf-call-async "update_multiple_brother_nodes"
+                         eaf--buffer-id
+                         (buffer-string)))
+        ((equal eaf-mindmap--current-add-mode "middle")
+         (eaf-call-async "update_multiple_middle_nodes"
+                         eaf--buffer-id
+                         (buffer-string)))
+        (t
+         (eaf-call-async "update_focus_text"
+                         eaf--buffer-id
+                         (base64-encode-string (encode-coding-string (buffer-string) 'utf-8)))))
   (kill-buffer)
   (delete-window))
 
 (defun eaf-edit-buffer-switch-to-org-mode ()
   "Switch to org-mode to edit table handly."
   (interactive)
-  (org-mode)
-  (outline-show-all)
-  (beginning-of-buffer)
-  (local-set-key (kbd "C-c C-c") 'eaf-edit-buffer-confirm)
-  (local-set-key (kbd "C-c C-k") 'eaf-edit-buffer-cancel)
-  (eaf--edit-set-header-line))
+  (let ((buffer-app-name eaf--buffer-app-name)
+        (buffer-id eaf--buffer-id))
+    (org-mode)
+    (set (make-local-variable 'eaf--buffer-app-name) buffer-app-name)
+    (set (make-local-variable 'eaf--buffer-id) buffer-id)
+    (outline-show-all)
+    (beginning-of-buffer)
+    (local-set-key (kbd "C-c C-c") 'eaf-edit-buffer-confirm)
+    (local-set-key (kbd "C-c C-k") 'eaf-edit-buffer-cancel)
+    (eaf--edit-set-header-line)))
 
 (defun eaf-create-mindmap ()
   "Create a new Mindmap file."
@@ -1972,20 +2121,20 @@ Make sure that your smartphone is connected to the same WiFi network as this com
                          (eaf-open pdf-file "pdf-viewer" (concat file-name-base "_office-pdf")))))))
     (error "[EAF/office] libreoffice is required convert Office file to PDF!")))
 
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "edit_focus_text"
- #'eaf--edit-focus-text)
-
-(defun eaf--edit-focus-text (buffer-id focus-text)
+(defun eaf--atomic-edit (buffer-id focus-text)
   "EAF Browser: edit FOCUS-TEXT with Emacs's BUFFER-ID."
   (split-window-below -10)
   (other-window 1)
-  (let ((edit-text-buffer (generate-new-buffer (format "eaf-%s-edit-focus-text-%s" eaf--buffer-app-name buffer-id))))
+  (let ((edit-text-buffer (generate-new-buffer (format "eaf-%s-atomic-edit" eaf--buffer-app-name)))
+        (buffer-app-name eaf--buffer-app-name))
+    (with-current-buffer edit-text-buffer
+      (eaf-edit-mode)
+      (set (make-local-variable 'eaf--buffer-app-name) buffer-app-name)
+      (set (make-local-variable 'eaf--buffer-id) buffer-id))
     (switch-to-buffer edit-text-buffer)
-    (eaf-edit-mode)
+    (setq-local eaf-mindmap--current-add-mode "")
     (eaf--edit-set-header-line)
-    (insert focus-text)
+    (insert (base64-decode-string focus-text))
     ;; When text line number above
     (when (> (line-number-at-pos) 30)
       (beginning-of-buffer))
@@ -2003,39 +2152,47 @@ Make sure that your smartphone is connected to the same WiFi network as this com
           "Switch to org-mode with `\\[eaf-edit-buffer-switch-to-org-mode]'. "
           ))))
 
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "enter_fullscreen_request"
- #'eaf--enter_fullscreen_request)
-
-(defun eaf--enter_fullscreen_request ()
-  "Entering EAF browser fullscreen use emacs frame's size."
+(defun eaf--enter-fullscreen-request ()
+  "Entering EAF browser fullscreen use Emacs frame's size."
   (setq-local eaf-fullscreen-p t)
   (eaf-monitor-configuration-change))
-
-(dbus-register-signal
- :session "com.lazycat.eaf" "/com/lazycat/eaf"
- "com.lazycat.eaf" "exit_fullscreen_request"
- #'eaf--exit_fullscreen_request)
 
 (defun eaf--exit_fullscreen_request ()
   "Exit EAF browser fullscreen."
   (setq-local eaf-fullscreen-p nil)
   (eaf-monitor-configuration-change))
 
-(dbus-register-service :session "com.lazycat.emacs")
+(defun eaf-browser-send-esc-or-exit-fullscreen ()
+  "Escape fullscreen status if browser current is fullscreen.
+Otherwise send key 'esc' to browser."
+  (interactive)
+  (if eaf-fullscreen-p
+      (eaf-call-async "execute_function" eaf--buffer-id "exit_fullscreen" "<escape>")
+    (eaf-call-async "send_key" eaf--buffer-id "<escape>")))
 
 ;; Update and load the theme
 (defun eaf-get-theme-mode ()
   (format "%s"(frame-parameter nil 'background-mode)))
 
+(defun eaf-get-theme-background-color ()
+  (format "%s"(frame-parameter nil 'background-color)))
+
+(defun eaf-get-theme-foreground-color ()
+  (format "%s"(frame-parameter nil 'foreground-color)))
+
 (eaf-setq eaf-emacs-theme-mode (eaf-get-theme-mode))
+
+(eaf-setq eaf-emacs-theme-background-color (eaf-get-theme-background-color))
+
+(eaf-setq eaf-emacs-theme-foreground-color (eaf-get-theme-foreground-color))
 
 (advice-add 'load-theme :around #'eaf-monitor-load-theme)
 (defun eaf-monitor-load-theme (orig-fun &optional arg &rest args)
   "Update `eaf-emacs-theme-mode' after execute `load-theme'."
   (apply orig-fun arg args)
-  (eaf-setq eaf-emacs-theme-mode (eaf-get-theme-mode)))
+  (eaf-setq eaf-emacs-theme-mode (eaf-get-theme-mode))
+  (eaf-setq eaf-emacs-theme-background-color (eaf-get-theme-background-color))
+  (eaf-setq eaf-emacs-theme-foreground-color (eaf-get-theme-foreground-color)))
 
 (define-minor-mode eaf-pdf-outline-mode
   "EAF pdf outline mode."
@@ -2048,7 +2205,8 @@ Make sure that your smartphone is connected to the same WiFi network as this com
   "Create PDF outline."
   (interactive)
   (let ((buffer-name (buffer-name (current-buffer)))
-        (toc (eaf-call "call_function" eaf--buffer-id "get_toc")))
+        (toc (eaf-call-sync "call_function" eaf--buffer-id "get_toc"))
+        (page-number (string-to-number (eaf-call-sync "call_function" eaf--buffer-id "current_page"))))
     ;; Save window configuration before outline.
     (setq eaf-pdf-outline-window-configuration (current-window-configuration))
 
@@ -2057,9 +2215,13 @@ Make sure that your smartphone is connected to the same WiFi network as this com
       (setq buffer-read-only nil)
       (erase-buffer)
       (insert toc)
-      (goto-char (point-min))
+      (setq toc (mapcar (lambda (line)
+                          (string-to-number (car (last (split-string line " ")))))
+                        (butlast (split-string (buffer-string) "\n"))))
+      (goto-line (seq-count (apply-partially #'>= page-number) toc))
       (set (make-local-variable 'eaf-pdf-outline-original-buffer-name) buffer-name)
-      (read-only-mode 1)
+      (let ((view-read-only nil))
+        (read-only-mode 1))
       (eaf-pdf-outline-mode 1))
 
     ;; Popup ouline buffer.
@@ -2072,12 +2234,115 @@ Make sure that your smartphone is connected to the same WiFi network as this com
          (page-num (replace-regexp-in-string "\n" "" (car (last (s-split " " line))))))
     ;; Jump to page.
     (switch-to-buffer-other-window eaf-pdf-outline-original-buffer-name)
-    (eaf-call "call_function_with_args" eaf--buffer-id "jump_to_page_with_num" (format "%s" page-num))
+    (eaf-call-sync "call_function_with_args" eaf--buffer-id "jump_to_page_with_num" (format "%s" page-num))
 
     ;; Restore window configuration before outline operation.
     (when eaf-pdf-outline-window-configuration
       (set-window-configuration eaf-pdf-outline-window-configuration)
       (setq eaf-pdf-outline-window-configuration nil))))
+
+(defun eaf-pdf-get-annots (page)
+  "Return a map of annotations on PAGE.
+
+The key is the annot id on PAGE."
+  (eaf-call-sync "call_function_with_args" eaf--buffer-id "get_annots" (format "%s" page)))
+
+(defun eaf-pdf-jump-to-annot (annot)
+  "Jump to specifical pdf annot."
+  (let ((rect (gethash "rect" annot))
+        (page (gethash "page" annot)))
+    (eaf-call-sync "call_function_with_args" eaf--buffer-id "jump_to_rect" (format "%s" page) rect)))
+
+(defun eaf--get-current-desktop-name ()
+  "Get current desktop name by `wmctrl'."
+  (if (string-empty-p eaf-wm-name)
+      (if (executable-find "wmctrl")
+          ;; Get desktop name by command `wmctrl -m'.
+          (cl-second (split-string (cl-first (split-string (shell-command-to-string "wmctrl -m") "\n")) ": "))
+        ;; Otherwise notify user and return emptry string.
+        (message "You need install wmctrl to get the name of desktop.")
+        "")
+    eaf-wm-name))
+
+(defun eaf--activate-emacs-win32-window()
+  "Use vbs activate emacs win32 window."
+  (let* ((activate-window-file-path
+          (concat eaf-config-location "activate-window.vbs"))
+         (activate-window-file-exists (file-exists-p activate-window-file-path)))
+    (unless activate-window-file-exists
+      (with-temp-file activate-window-file-path
+        (insert "set WshShell = CreateObject(\"WScript.Shell\")\nWshShell.AppActivate Wscript.Arguments(0)")))
+    (shell-command-to-string (format "cscript %s %s" activate-window-file-path (emacs-pid)))))
+
+(defun eaf--activate-emacs-linux-window ()
+  "Activate emacs window by `wmctrl'."
+  (if (member (eaf--get-current-desktop-name) eaf-wm-focus-fix-wms)
+      ;; When switch app focus in WM, such as, i3 or qtile.
+      ;; Emacs window cannot get the focus normally if mouse in EAF buffer area.
+      ;;
+      ;; So we move mouse to frame bottom of Emacs, to make EAF receive input event.
+      (if (executable-find "xdotool")
+          (shell-command-to-string (format "xdotool mousemove %d %d" (car (frame-edges)) (nth 3 (frame-edges))))
+        (message "Please install xdotool to make mouse to frame bottom automatically."))
+
+    ;; When press Alt + Tab in DE, such as KDE.
+    ;; Emacs window cannot get the focus normally if mouse in EAF buffer area.
+    ;;
+    ;; So we use wmctrl activate on Emacs window after Alt + Tab operation.
+    (if (executable-find "wmctrl")
+        (shell-command-to-string (format "wmctrl -i -a $(wmctrl -lp | awk -vpid=$PID '$3==%s {print $1; exit}')" (emacs-pid)))
+      (message "Please install wmctrl to active emacs window."))))
+
+(defun eaf-activate-emacs-window()
+  "Activate emacs window."
+  (if (memq system-type '(cygwin windows-nt ms-dos))
+      (eaf--activate-emacs-win32-window)
+    (eaf--activate-emacs-linux-window)))
+
+(defun eaf-elfeed-open-url ()
+  "Display the currently selected item in an eaf buffer."
+  (interactive)
+  (if (featurep 'elfeed)
+      (let ((entry (elfeed-search-selected :ignore-region)))
+        (require 'elfeed-show)
+        (when (elfeed-entry-p entry)
+          ;; Move to next feed item.
+          (elfeed-untag entry 'unread)
+          (elfeed-search-update-entry entry)
+          (unless elfeed-search-remain-on-entry (forward-line))
+
+          ;; Open elfeed item in other window,
+          ;; and scroll EAF browser content by command `scroll-other-window'.
+          (delete-other-windows)
+          (pcase eaf-elfeed-split-direction
+            ("below"
+             (split-window-no-error nil 30 'up)
+             (eaf--select-window-by-direction "down")
+             (eaf-open-browser (elfeed-entry-link entry))
+             (eaf--select-window-by-direction "up"))
+            ("right"
+             (split-window-no-error nil 60 'right)
+             (eaf--select-window-by-direction "right")
+             (eaf-open-browser (elfeed-entry-link entry))
+             (eaf--select-window-by-direction "left")))
+          ))
+    (message "Please install elfeed first.")))
+
+(defun eaf--select-window-by-direction (direction)
+  "Select the most on the side according to the direction."
+  (ignore-errors
+    (dotimes (i 50)
+      (pcase direction
+        ("left" (windmove-left))
+        ("right" (windmove-right))
+        ("up" (windmove-up))
+        ("below" (windmove-down))
+        ))))
+
+(defun eaf--change-default-directory (directory)
+  "Change default directory to DIRECTORY."
+  (when (file-accessible-directory-p (file-name-directory directory))
+    (setq-local default-directory directory)))
 
 ;;;;;;;;;;;;;;;;;;;; Utils ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (defun eaf-get-view-info ()
@@ -2089,18 +2354,19 @@ Make sure that your smartphone is connected to the same WiFi network as this com
     (format "%s:%s:%s:%s:%s" eaf--buffer-id x y w h)))
 
 (defun eaf-generate-keymap-doc ()
-  "This command use for generate keybindings document."
+  "This command use for generate keybindings document Wiki."
   (interactive)
   (let ((vars (list 'eaf-browser-keybinding
+                    'eaf-browser-caret-mode-keybinding
                     'eaf-pdf-viewer-keybinding
                     'eaf-video-player-keybinding
                     'eaf-js-video-player-keybinding
                     'eaf-image-viewer-keybinding
                     'eaf-terminal-keybinding
                     'eaf-camera-keybinding
-                    'eaf-rss-reader-keybinding
                     'eaf-mindmap-keybinding
-                    'eaf-mermaid-keybinding)))
+                    'eaf-jupyter-keybinding
+                    )))
     (erase-buffer)
     (insert "**** Entire document automatically generated by command =eaf-generate-keymap-doc=.\n\n")
     (insert "* Overview
@@ -2110,16 +2376,21 @@ Make sure that your smartphone is connected to the same WiFi network as this com
   #+BEGIN_SRC emacs-lisp
     (eaf-bind-key scroll_up \"C-n\" eaf-pdf-viewer-keybinding)
   #+END_SRC
+  To *unbind* an existing keybinding, use the following:
+  #+begin_src emacs-lisp
+    (eaf-bind-key nil \"C-n\" eaf-pdf-viewer-keybinding)
+  #+end_src
 
 * Global keybindings
-  | Key   | Event                 |
-  |-------+-----------------------|
-  | C-h m | eaf-describe-bindings |
-  | C-c b | eaf-open-bookmark     |
-  | C-c e | eaf-open-external     |
-  | M-/   | eaf-get-path-or-url   |
-  | M-'   | eaf-toggle-fullscreen |
-  | M-[   | eaf-share-path-or-url |
+  | Key   | Event                       |
+  |-------+-----------------------------|
+  | C-h m | eaf-describe-bindings       |
+  | C-c b | eaf-open-bookmark           |
+  | C-c e | eaf-open-external           |
+  | C-c i | eaf-import-chrome-bookmarks |
+  | M-/   | eaf-get-path-or-url         |
+  | M-'   | eaf-toggle-fullscreen       |
+  | M-[   | eaf-share-path-or-url       |
 
 * Browser Edit Mode
   | Key     | Event                              |
@@ -2152,8 +2423,8 @@ Make sure that your smartphone is connected to the same WiFi network as this com
   (other-window +1)
   (if (derived-mode-p 'eaf-mode)
       (progn
-        (eaf-call "scroll_other_buffer" (eaf-get-view-info) "up"
-                  (if arg "line" "page"))
+        (eaf-call-async "scroll_other_buffer" (eaf-get-view-info) "up"
+                        (if arg "line" "page"))
         (other-window -1))
     (other-window -1)
     (apply orig-fun arg args)))
@@ -2164,8 +2435,8 @@ Make sure that your smartphone is connected to the same WiFi network as this com
   (other-window +1)
   (if (derived-mode-p 'eaf-mode)
       (progn
-        (eaf-call "scroll_other_buffer" (eaf-get-view-info) "down"
-                  (if arg "line" "page"))
+        (eaf-call-async "scroll_other_buffer" (eaf-get-view-info) "down"
+                        (if arg "line" "page"))
         (other-window -1))
     (other-window -1)
     (apply orig-fun arg args)))
@@ -2178,12 +2449,54 @@ Make sure that your smartphone is connected to the same WiFi network as this com
   (other-window +1)
   (if (derived-mode-p 'eaf-mode)
       (progn
-        (eaf-call "scroll_other_buffer" (eaf-get-view-info)
-                  (if (string-equal direction "up") "up" "down")
-                  (if line "line" "page"))
+        (eaf-call-async "scroll_other_buffer" (eaf-get-view-info)
+                        (if (string-equal direction "up") "up" "down")
+                        (if line "line" "page"))
         (other-window -1))
     (other-window -1)
     (apply orig-fun direction line args)))
+
+(defun eaf--find-file-ext-p (ext)
+  "Determine file extension EXT can be opened by EAF directly by `find-file'.
+
+You can configure a blacklist using `eaf-find-file-ext-blacklist'"
+  (and ext
+       (member (downcase ext) (append eaf-pdf-extension-list eaf-video-extension-list
+                                      eaf-image-extension-list eaf-mindmap-extension-list))
+       (not (member ext eaf-find-file-ext-blacklist))))
+
+;; Make EAF as default app for supported extensions.
+;; Use `eaf-open' in `find-file'
+(defun eaf--find-file-advisor (orig-fn file &rest args)
+  "Advisor of `find-file' that opens EAF supported file using EAF.
+
+It currently identifies PDF, videos, images, and mindmap file extensions."
+  (let ((fn (if (commandp 'eaf-open)
+                #'(lambda (file)
+                    (eaf-open file))
+              orig-fn))
+        (ext (file-name-extension file)))
+    (if (eaf--find-file-ext-p ext)
+        (apply fn file nil)
+      (apply orig-fn file args))))
+(advice-add #'find-file :around #'eaf--find-file-advisor)
+
+;; Use `eaf-open' in `dired-find-file' and `dired-find-alternate-file'
+(defun eaf--dired-find-file-advisor (orig-fn)
+  "Advisor of `dired-find-file' and `dired-find-alternate-file' that opens EAF supported file using EAF.
+
+It currently identifies PDF, videos, images, and mindmap file extensions."
+  (dolist (file (dired-get-marked-files))
+    (let ((fn (if (commandp 'eaf-open)
+                  #'(lambda (file)
+                      (eaf-open file))
+                orig-fn))
+          (ext (file-name-extension file)))
+      (if (eaf--find-file-ext-p ext)
+          (apply fn file nil)
+        (funcall-interactively orig-fn)))))
+(advice-add #'dired-find-file :around #'eaf--dired-find-file-advisor)
+(advice-add #'dired-find-alternate-file :around #'eaf--dired-find-file-advisor)
 
 (provide 'eaf)
 

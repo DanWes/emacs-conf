@@ -49,12 +49,18 @@ class AppBuffer(BrowserBuffer):
         self.buffer_widget.translate_selected_text.connect(self.translate_text)
 
         self.buffer_widget.open_url_in_new_tab.connect(self.open_url_in_new_tab)
+        self.buffer_widget.duplicate_page_in_new_tab.connect(self.duplicate_page_in_new_tab)
         self.buffer_widget.open_url_in_background_tab.connect(self.open_url_in_background_tab)
 
-        # Reset to default zoom when page init or url changed.
-        self.reset_default_zoom()
+        self.buffer_widget.urlChanged.connect(self.set_adblocker)
+        self.buffer_widget.urlChanged.connect(self.caret_exit)
+
+        # Record url when url changed.
         self.buffer_widget.urlChanged.connect(self.update_url)
 
     def update_url(self, url):
-        self.reset_default_zoom()
         self.url = self.buffer_widget.url().toString()
+
+    def set_adblocker(self, url):
+        if self.emacs_var_dict["eaf-browser-enable-adblocker"] == "true" and not self.page_closed:
+            self.buffer_widget.load_adblocker()

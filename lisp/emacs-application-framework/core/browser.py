@@ -19,11 +19,11 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-from PyQt5 import QtCore
-from PyQt5.QtCore import QUrl, Qt, QEvent, QPointF, QEventLoop, QVariant, QTimer, QRectF
+from PyQt5 import QtCore, QtWidgets
+from PyQt5.QtCore import QUrl, Qt, QEvent, QPointF, QEventLoop, QVariant, QTimer, QRectF, QFile
 from PyQt5.QtGui import QBrush, QColor
 from PyQt5.QtNetwork import QNetworkCookie
-from PyQt5.QtWebEngineWidgets import QWebEngineView, QWebEnginePage, QWebEngineContextMenuData, QWebEngineProfile, QWebEngineSettings
+from PyQt5.QtWebEngineWidgets import QWebEngineView, QWebEnginePage, QWebEngineScript, QWebEngineContextMenuData, QWebEngineProfile, QWebEngineSettings
 from PyQt5.QtWidgets import QApplication, QWidget
 from core.utils import touch, is_port_in_use, string_to_base64, popen_and_call, call_and_check_code, interactive
 from core.buffer import Buffer
@@ -33,6 +33,7 @@ import subprocess
 import re
 import base64
 from functools import partial
+import sqlite3
 
 
 MOUSE_BACK_BUTTON = 8
@@ -41,16 +42,18 @@ MOUSE_FORWARD_BUTTON = 16
 class BrowserView(QWebEngineView):
 
     open_url_in_new_tab = QtCore.pyqtSignal(str)
+    duplicate_page_in_new_tab = QtCore.pyqtSignal(str)
     open_url_in_background_tab = QtCore.pyqtSignal(str)
     translate_selected_text = QtCore.pyqtSignal(str)
     trigger_focus_event = QtCore.pyqtSignal(str)
 
-    def __init__(self, buffer_id, config_dir):
+    def __init__(self, buffer_id, config_dir, emacs_var_dict):
         super(QWebEngineView, self).__init__()
 
         self.installEventFilter(self)
         self.buffer_id = buffer_id
         self.config_dir = config_dir
+        self.emacs_var_dict = emacs_var_dict
 
         self.web_page = BrowserPage()
         self.setPage(self.web_page)
@@ -61,27 +64,68 @@ class BrowserView(QWebEngineView):
 
         self.selectionChanged.connect(self.select_text_change)
 
-        self.urlChanged.connect(lambda url: self.search_quit())
+        self.urlChanged.connect(lambda url: self.action_quit())
 
         self.load_cookie()
 
         self.search_term = ""
 
-        self.get_markers_raw = self.read_js_content("get_markers.js")
-        self.goto_marker_raw = self.read_js_content("goto_marker.js")
-        self.get_codes_raw = self.read_js_content("get_codes.js")
-        self.goto_code_raw = self.read_js_content("goto_code.js")
+        self.marker_js_raw = self.read_js_content("marker.js")
         self.get_focus_text_js = self.read_js_content("get_focus_text.js")
         self.set_focus_text_raw = self.read_js_content("set_focus_text.js")
         self.clear_focus_js = self.read_js_content("clear_focus.js")
         self.select_input_text_js = self.read_js_content("select_input_text.js")
         self.dark_mode_js = self.read_js_content("dark_mode.js")
+        self.caret_browsing_js_raw = self.read_js_content("caret_browsing.js")
         self.get_selection_text_js = self.read_js_content("get_selection_text.js")
         self.focus_input_js = self.read_js_content("focus_input.js")
 
-    def open_download_manage_page(self):
-        ''' Open aria2-webui download manage page. '''
-        self.open_url_new_buffer("file://" + (os.path.join(os.path.dirname(__file__), "aria2-webui", "index.html")))
+    def load_css(self, path, name):
+        path = QFile(path)
+        if not path.open(QFile.ReadOnly | QtCore.QFile.Text):
+            return
+        css = path.readAll().data().decode("utf-8")
+        SCRIPT = """
+        (function() {
+        try {
+        css = document.createElement('style');
+        css.type = 'text/css';
+        css.id = "%s";
+        document.head.appendChild(css);
+        css.innerText = `%s`;
+        } catch(e) {}
+        })()
+        """ % (name, css)
+
+        script = QWebEngineScript()
+        self.web_page.runJavaScript(SCRIPT, QWebEngineScript.ApplicationWorld)
+        script.setName(name)
+        script.setSourceCode(SCRIPT)
+        script.setInjectionPoint(QWebEngineScript.DocumentReady)
+        script.setRunsOnSubFrames(True)
+        script.setWorldId(QWebEngineScript.ApplicationWorld)
+        self.web_page.scripts().insert(script)
+
+    def load_adblocker(self):
+        self.load_css(os.path.join(os.path.dirname(__file__), "adblocker.css"),'adblocker')
+
+    def remove_css(self, name, immediately):
+        SCRIPT =  """
+        (function() {
+        var element = document.getElementById('%s');
+        element.outerHTML = '';
+        delete element;
+        })()
+         """ % (name)
+        if immediately:
+            self.web_page.runJavaScript(SCRIPT, QWebEngineScript.ApplicationWorld)
+        script = self.web_page.scripts().findScript(name)
+        self.web_page.scripts().remove(script)
+
+    def open_downloads_setting(self):
+        ''' Open aria2 download manage page. '''
+        index_file = os.path.join(os.path.dirname(__file__), "aria2-ng", "index.html")
+        self.open_url_new_buffer(QUrl.fromLocalFile(index_file).toString())
 
     def read_js_content(self, js_file):
         ''' Read content of JavaScript(js) files.'''
@@ -126,7 +170,43 @@ class BrowserView(QWebEngineView):
         else:
             self.web_page.findText(self.search_term)
 
-    @interactive()
+    @interactive
+    def toggle_adblocker(self):
+        ''' Change adblocker status.'''
+        if self.buffer.emacs_var_dict["eaf-browser-enable-adblocker"] == "true":
+            self.buffer.set_emacs_var.emit("eaf-browser-enable-adblocker", "false", "true")
+            self.remove_css('adblocker',True)
+            self.buffer.message_to_emacs.emit("Successfully disabled adblocker!")
+        elif self.buffer.emacs_var_dict["eaf-browser-enable-adblocker"] == "false":
+            self.buffer.set_emacs_var.emit("eaf-browser-enable-adblocker", "true", "true")
+            self.load_adblocker()
+            self.buffer.message_to_emacs.emit("Successfully enabled adblocker!")
+
+    @interactive
+    def save_page_password(self):
+        ''' Record form data.'''
+        if self.buffer.emacs_var_dict["eaf-browser-enable-autofill"] == "true":
+            self.buffer.add_password_entry()
+            self.buffer.message_to_emacs.emit("Successfully recorded current page's password!")
+        else:
+            self.buffer.message_to_emacs.emit("Autofill is not enabled! Enable it with C-t")
+
+    @interactive
+    def toggle_password_autofill(self):
+        ''' Toggle Autofill status for password data'''
+        if self.buffer.emacs_var_dict["eaf-browser-enable-autofill"] == "false":
+            self.buffer.set_emacs_var.emit("eaf-browser-enable-autofill", "true", "true")
+            self.buffer.autofill_id = self.buffer.auto_fill(0)
+            self.buffer.message_to_emacs.emit("Successfully enabled autofill!")
+        else:
+            self.buffer.autofill_id = self.buffer.auto_fill(self.buffer.autofill_id)
+            if self.buffer.autofill_id == 0:
+                self.buffer.set_emacs_var.emit("eaf-browser-enable-autofill", "false", "true")
+                self.buffer.message_to_emacs.emit("Successfully disabled autofill!")
+            else:
+                self.buffer.message_to_emacs.emit("Successfully changed autofill data!")
+
+    @interactive
     def search_text_forward(self):
         ''' Forward Search Text.'''
         if self.search_term == "":
@@ -134,7 +214,7 @@ class BrowserView(QWebEngineView):
         else:
             self._search_text(self.search_term)
 
-    @interactive()
+    @interactive
     def search_text_backward(self):
         ''' Backward Search Text.'''
         if self.search_term == "":
@@ -142,26 +222,39 @@ class BrowserView(QWebEngineView):
         else:
             self._search_text(self.search_term, True)
 
-    @interactive(new_name = "action_quit")
-    def search_quit(self):
-        ''' Quit search.'''
+    @interactive
+    def action_quit(self):
+        ''' Quit action.'''
         if self.search_term != "":
             self._search_text("")
+        if self.buffer.caret_browsing_mode:
+            if self.buffer.caret_browsing_mark_activated:
+                self.buffer.caret_toggle_mark()
+            else:
+                self.buffer.caret_exit()
 
     def select_text_change(self):
         ''' Change selected text.'''
-        modifiers = QApplication.keyboardModifiers()
-        if modifiers == Qt.ControlModifier:
-            self.translate_selected_text.emit(self.selectedText())
+        # Not translate text if just exit caret mode.
+        if self.buffer.caret_browsing_exit_flag:
+            self.buffer.caret_browsing_exit_flag = False
+            return
+
+        # Only translate text when not in caret mode.
+        if not self.buffer.caret_browsing_mode:
+            modifiers = QApplication.keyboardModifiers()
+            if modifiers == Qt.ControlModifier and self.selectedText().strip() != "":
+                self.translate_selected_text.emit(self.selectedText())
 
     def load_cookie(self):
         ''' Load cookies.'''
         for cookie in self.cookie_storage.load_cookie():
             self.cookie_store.setCookie(cookie)
 
-    def clear_cookies(self):
+    def _clear_cookies(self):
         ''' Clear cookies.'''
         self.cookie_storage.clear_cookies(self.cookie_store)
+        self.buffer.message_to_emacs.emit("Cleared all cookies.")
 
     def createWindow(self, window_type):
         ''' Create new browser window.'''
@@ -178,6 +271,20 @@ class BrowserView(QWebEngineView):
 
     def eventFilter(self, obj, event):
         ''' Handle event.'''
+        # Control mouse cursor.
+        # if event.type() != 1:
+        #     import time
+        #     print(time.time(), event.type(), self.rect())
+
+        if event.type() in [QEvent.MouseMove]:
+            # Hide cursor in fullscreen.
+            if self.buffer.is_fullscreen:
+                self.buffer.show_cursor()
+                self.buffer.try_hide_cursor()
+            # Show cursor if not in fullscreen.
+            else:
+                self.buffer.show_cursor()
+
         # Focus emacs buffer when user click view.
         if event.type() in [QEvent.MouseButtonPress, QEvent.MouseButtonRelease,
                             QEvent.MouseButtonDblClick, QEvent.Wheel]:
@@ -221,11 +328,19 @@ class BrowserView(QWebEngineView):
     def zoom_in(self):
         ''' Zoom in.'''
         self.setZoomFactor(min(5, self.zoomFactor() + 0.25))
+        if float(self.buffer.emacs_var_dict["eaf-browser-default-zoom"]) == self.zoomFactor():
+            self.buffer.zoom_data.delete_entry(urlparse(self.buffer.current_url).hostname)
+        else:
+            self.buffer.zoom_data.add_entry(urlparse(self.buffer.current_url).hostname, self.zoomFactor())
 
     @interactive(insert_or_do=True)
     def zoom_out(self):
         ''' Zoom out.'''
         self.setZoomFactor(max(0.25, self.zoomFactor() - 0.25))
+        if float(self.buffer.emacs_var_dict["eaf-browser-default-zoom"]) == self.zoomFactor():
+            self.buffer.zoom_data.delete_entry(urlparse(self.buffer.current_url).hostname)
+        else:
+            self.buffer.zoom_data.add_entry(urlparse(self.buffer.current_url).hostname, self.zoomFactor())
 
     @interactive(insert_or_do=True)
     def zoom_reset(self):
@@ -264,10 +379,23 @@ class BrowserView(QWebEngineView):
         ''' Scroll down.'''
         self.eval_js("document.scrollingElement.scrollBy(0, -50)")
 
-    @interactive(insert_or_do=True)
+    @interactive
     def scroll_up_page(self):
-        ''' Scroll up a page.'''
+        ''' Scroll page up.'''
         self.eval_js("document.scrollingElement.scrollBy({left: 0, top: window.innerHeight/2, behavior: '" + self.buffer.emacs_var_dict["eaf-browser-scroll-behavior"] + "'})")
+
+    @interactive
+    def insert_or_scroll_up_page(self):
+        '''
+If input is focus send space key to insert space.
+If browser is fullscreen, send space key to play/pause video.
+
+Otherwise, scroll page up.
+        '''
+        if self.buffer.is_focus() or self.buffer.is_fullscreen:
+            self.buffer.fake_key_event(self.buffer.current_event_string)
+        else:
+            self.scroll_up_page()
 
     @interactive(insert_or_do=True)
     def scroll_down_page(self):
@@ -284,6 +412,7 @@ class BrowserView(QWebEngineView):
         ''' Scroll to the bottom.'''
         self.eval_js("document.scrollingElement.scrollTo({left: 0, top: document.body.scrollHeight, behavior: '" + self.buffer.emacs_var_dict["eaf-browser-scroll-behavior"] + "'})")
 
+    @interactive
     def get_selection_text(self):
         ''' Get the selected text.'''
         return self.execute_js(self.get_selection_text_js)
@@ -293,9 +422,12 @@ class BrowserView(QWebEngineView):
         ''' Refresh the page.'''
         self.reload()
 
+    @interactive(insert_or_do=True)
     def copy_text(self):
         ''' Copy selected text.'''
         self.triggerPageAction(self.web_page.Copy)
+        if self.buffer.caret_browsing_mode and self.buffer.caret_browsing_mark_activated:
+            self.buffer.caret_exit()
 
     @interactive(msg_emacs="Yank selected text.")
     def yank_text(self):
@@ -307,17 +439,17 @@ class BrowserView(QWebEngineView):
         ''' Cut selected text.'''
         self.triggerPageAction(self.web_page.Cut)
 
-    @interactive()
+    @interactive
     def undo_action(self):
         ''' Undo action.'''
         self.triggerPageAction(self.web_page.Undo)
 
-    @interactive()
+    @interactive
     def redo_action(self):
         ''' Redo action.'''
         self.triggerPageAction(self.web_page.Redo)
 
-    @interactive()
+    @interactive
     def exit_fullscreen(self):
         ''' Exit full screen.'''
         self.triggerPageAction(self.web_page.ExitFullScreen)
@@ -337,77 +469,100 @@ class BrowserView(QWebEngineView):
         ''' Select input text.'''
         self.eval_js(self.select_input_text_js)
 
-    @interactive()
+    @interactive
     def get_url(self):
         ''' Get current url.'''
-        return self.execute_js("window.location.href;")
+        return self.url().toString().replace(" ", "%20")
 
-    def cleanup_links(self):
+    def load_marker_file(self):
+        self.eval_js(self.marker_js_raw.replace("%1", self.emacs_var_dict["eaf-marker-letters"]))
+
+    def cleanup_links_dom(self):
         ''' Clean up links.'''
-        self.eval_js("document.querySelector('.eaf-marker-container').remove();")
-        self.eval_js("document.querySelector('.eaf-style').remove();")
+        self.load_marker_file()
+        self.eval_js("Marker.cleanupLinks();")
 
     def get_link_markers(self):
         ''' Get link markers.'''
-        self.eval_js(self.get_markers_raw.replace("%1", self.buffer.emacs_var_dict["eaf-marker-letters"]));
+        self.load_marker_file()
+        self.eval_js("Marker.generateMarker(Marker.generateClickMarkerList());")
+
+    def get_text_markers(self):
+        ''' Get visiable text markers.'''
+        self.load_marker_file()
+        self.eval_js("Marker.generateMarker(Marker.generateTextMarkerList());");
 
     def get_marker_link(self, marker):
         ''' Get marker's link.'''
-        self.goto_marker_js = self.goto_marker_raw.replace("%1", str(marker));
-        link = self.execute_js(self.goto_marker_js)
-        self.cleanup_links()
-        return link
+        # print(self.execute_js("Marker.getMarkerSelector('%s')" % str(marker)))
+        self.load_marker_file()
+        link = self.execute_js("Marker.gotoMarker('%s', Marker.getMarkerAction)" % str(marker))
+        self.cleanup_links_dom()
+        if link is None or link.startswith("eaf::"):
+            print(link)
+            return False
+        else:
+            return link
 
-    def jump_to_link(self, marker):
+    def _open_link(self, marker):
         ''' Jump to link according to marker.'''
         link = self.get_marker_link(marker)
-        if link != "":
-            self.open_url(link)
+        if link: self.open_url(link)
 
-    def jump_to_link_new_buffer(self, marker):
-        ''' Jump to a new buffer of the link.'''
+    def _open_link_new_buffer(self, marker):
+        ''' Open the link at the markre in a new buffer.'''
         link = self.get_marker_link(marker)
-        if link != "":
-            self.open_url_new_buffer(link)
+        if link: self.open_url_new_buffer(link)
 
-    def jump_to_link_background_buffer(self, marker):
-        ''' Jump to the bacground buffer of the link.'''
+    def _open_link_background_buffer(self, marker):
+        ''' Open link at the marker in the background.'''
         link = self.get_marker_link(marker)
-        if link != "":
-            self.open_url_background_buffer(link)
+        if link: self.open_url_background_buffer(link)
 
-    def copy_link(self, marker):
+    def _copy_link(self, marker):
         ''' Copy the link.'''
         link = self.get_marker_link(marker)
-        if link != "":
-            clipboard = QApplication.clipboard()
-            clipboard.setText(link)
-            self.buffer.message_to_emacs.emit("Copy link")
+        if link:
+            self.buffer.set_clipboard_text(link)
+            self.buffer.message_to_emacs.emit("Copied " + link)
 
     def get_code_markers(self):
         ''' Get the code markers.'''
-        self.eval_js(self.get_codes_raw.replace("%1", self.buffer.emacs_var_dict["eaf-marker-letters"]));
+        self.load_marker_file()
+        self.eval_js("Marker.generateMarker(document.querySelectorAll('pre'))")
 
     def get_code_content(self, marker):
         ''' Get the code content according to marker.'''
-        self.goto_code_js = self.goto_code_raw.replace("%1", str(marker));
-        content = self.execute_js(self.goto_code_js)
-        self.cleanup_links()
+        self.load_marker_file()
+        content = self.execute_js("Marker.gotoMarker('%s', (e)=> e.textContent)" % str(marker))
+        self.cleanup_links_dom()
         return content
+
+    def _caret_at_line(self, marker):
+        '''Enable caret by marker'''
+        self.load_marker_file()
+        self.execute_js("Marker.gotoMarker('%s', (e) => window.getSelection().collapse(e, 0))" % str(marker))
+        self.cleanup_links_dom()
+
+        self.eval_js("CaretBrowsing.setInitialCursor(true);")
+        self.buffer.caret_browsing_mode = True
+        self.buffer.eval_in_emacs.emit('eaf--toggle-caret-browsing', ["'t" if self.buffer.caret_browsing_mode else "'nil"])
+        self.buffer.caret_toggle_mark()
+        self.buffer.caret_next_word()
+
 
     def copy_code_content(self, marker):
         ''' Copy the code content according to marker.'''
         content = self.get_code_content(marker)
         if content != "":
-            clipboard = QApplication.clipboard()
-            clipboard.setText(content)
-            self.buffer.message_to_emacs.emit("Copy code")
+            self.buffer.set_clipboard_text(content)
+            self.buffer.message_to_emacs.emit("Copied code block!")
 
     def get_focus_text(self):
         ''' Get the focus text.'''
         return self.execute_js(self.get_focus_text_js)
 
-    @interactive()
+    @interactive
     def set_focus_text(self, new_text):
         ''' Set the focus text.'''
         self.set_focus_text_js = self.set_focus_text_raw.replace("%1", string_to_base64(new_text));
@@ -418,15 +573,21 @@ class BrowserView(QWebEngineView):
         ''' input in focus.'''
         self.execute_js(self.focus_input_js)
 
-    @interactive()
+    @interactive
     def clear_focus(self):
         ''' Clear the focus.'''
         self.eval_js(self.clear_focus_js)
 
-    @interactive()
+    @interactive(insert_or_do=True)
     def dark_mode(self):
         ''' Dark mode support.'''
         self.eval_js(self.dark_mode_js)
+
+    @interactive(insert_or_do=True)
+    def disable_dark_mode(self):
+        ''' Remove dark mode support.'''
+        self.eval_js("""Window.EAF_DARK_READER && Window.EAF_DARK_READER.disable();""")
+
 
 class BrowserPage(QWebEnginePage):
     def __init__(self):
@@ -474,7 +635,6 @@ class BrowserCookieStorage:
     def clear_cookies(self, cookie_store):
         ''' Clear cookies.'''
         cookie_store.deleteAllCookies()
-
         open(self.cookie_file, 'w').close()
 
 class HistoryPage():
@@ -492,9 +652,15 @@ class BrowserBuffer(Buffer):
     def __init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path, fit_to_view):
         Buffer.__init__(self, buffer_id, url, arguments, emacs_var_dict, module_path, fit_to_view)
 
-        self.add_widget(BrowserView(buffer_id, config_dir))
+        self.add_widget(BrowserView(buffer_id, config_dir, emacs_var_dict))
 
         self.config_dir = config_dir
+        self.page_closed = False
+
+        self.autofill = PasswordDb(os.path.join(os.path.dirname(config_dir), "browser", "password.db"))
+        self.autofill_id = 0
+
+        self.zoom_data = ZoomSizeDb(os.path.join(os.path.dirname(config_dir), "browser", "zoom_data.db"))
 
         self.history_list = []
         if self.emacs_var_dict["eaf-browser-remember-history"] == "true":
@@ -505,7 +671,7 @@ class BrowserBuffer(Buffer):
             self.nopostfix_url_pattern = re.compile("^[^#\?]*")
             self.history_close_file_path = os.path.join(self.config_dir, "browser", "history", "close.txt")
             touch(self.history_log_file_path)
-            with open(self.history_log_file_path, "r") as f:
+            with open(self.history_log_file_path, "r", encoding="utf-8") as f:
                 raw_list = f.readlines()
                 for raw_his in raw_list:
                     his_line = re.match(self.history_pattern, raw_his)
@@ -524,15 +690,26 @@ class BrowserBuffer(Buffer):
 
         self.draw_progressbar = False
         self.eval_dark_js = False
+        self.eval_caret_js = False
+        self.caret_browsing_mode = False
+        self.caret_browsing_exit_flag = True
+        self.caret_browsing_mark_activated = False
+        self.caret_browsing_search_text = ""
         self.progressbar_progress = 0
-        self.progressbar_color = QColor(233, 129, 35, 255)
+        self.progressbar_color = QColor(self.emacs_var_dict["eaf-emacs-theme-foreground-color"])
         self.progressbar_height = 2
         self.light_mode_mask_color = QColor("#FFFFFF")
         self.dark_mode_mask_color = QColor("#242525")
+        self.is_dark_mode_enabled = self.dark_mode_is_enable()
+
+        # Reverse background and foreground color, to help cursor recognition.
+        self.caret_foreground_color = QColor(self.emacs_var_dict["eaf-emacs-theme-background-color"])
+        self.caret_background_color = QColor(self.emacs_var_dict["eaf-emacs-theme-foreground-color"])
 
         self.current_url = ""
         self.request_url = ""
         self.no_need_draw_background = False
+        self.try_hide_cursor_timer = None
 
         self.init_background_color()
 
@@ -544,13 +721,35 @@ class BrowserBuffer(Buffer):
         self.buffer_widget.web_page.pdfPrintingFinished.connect(self.notify_print_message)
         self.profile.defaultProfile().downloadRequested.connect(self.handle_download_request)
 
-        settings = QWebEngineSettings.globalSettings()
+        self.settings = QWebEngineSettings.globalSettings()
         try:
-            settings.setAttribute(QWebEngineSettings.PluginsEnabled, self.emacs_var_dict["eaf-browser-enable-plugin"] == "true")
-            settings.setAttribute(QWebEngineSettings.JavascriptEnabled, self.emacs_var_dict["eaf-browser-enable-javascript"] == "true")
-            settings.setAttribute(QWebEngineSettings.FullScreenSupportEnabled, True)
-            settings.setAttribute(QWebEngineSettings.PlaybackRequiresUserGesture, False)
-            settings.setAttribute(QWebEngineSettings.DnsPrefetchEnabled, True)
+            self.settings.setAttribute(QWebEngineSettings.PluginsEnabled, self.emacs_var_dict["eaf-browser-enable-plugin"] == "true")
+            self.settings.setAttribute(QWebEngineSettings.JavascriptEnabled, self.emacs_var_dict["eaf-browser-enable-javascript"] == "true")
+            self.settings.setAttribute(QWebEngineSettings.FullScreenSupportEnabled, True)
+            self.settings.setAttribute(QWebEngineSettings.PlaybackRequiresUserGesture, False)
+            self.settings.setAttribute(QWebEngineSettings.DnsPrefetchEnabled, True)
+            self.settings.setAttribute(QWebEngineSettings.FocusOnNavigationEnabled, True)
+
+            if self.emacs_var_dict["eaf-browser-unknown-url-scheme-policy"] == "DisallowUnknownUrlSchemes":
+                self.settings.setUnknownUrlSchemePolicy(self.settings.DisallowUnknownUrlSchemes)
+            elif self.emacs_var_dict["eaf-browser-unknown-url-scheme-policy"] == "AllowUnknownUrlSchemesFromUserInteraction":
+                self.settings.setUnknownUrlSchemePolicy(self.settings.AllowUnknownUrlSchemesFromUserInteraction)
+            elif self.emacs_var_dict["eaf-browser-unknown-url-scheme-policy"] == "AllowAllUnknownUrlSchemes":
+                self.settings.setUnknownUrlSchemePolicy(self.settings.AllowAllUnknownUrlSchemes)
+
+            font_family = self.emacs_var_dict[ 'eaf-browser-font-family']
+            if font_family:
+                for ff in (
+                    self.settings.StandardFont,
+                    self.settings.FixedFont,
+                    self.settings.SerifFont,
+                    self.settings.SansSerifFont,
+                    # What's these font families?
+                    # self.settings.CursiveFont,
+                    # self.settings.FantasyFont,
+                    # self.settings.PictographFont
+                ):
+                    self.settings.setFontFamily(ff, font_family)
         except Exception:
             pass
 
@@ -558,6 +757,55 @@ class BrowserBuffer(Buffer):
         self.build_all_methods(self)
         self.build_interactive_method(self.buffer_widget, "back", "history_backward", insert_or_do=True)
         self.build_interactive_method(self.buffer_widget, "forward", "history_forward", insert_or_do=True)
+
+        # Reset to default zoom when page init or page url changed.
+        self.reset_default_zoom()
+        self.buffer_widget.urlChanged.connect(lambda url: self.reset_default_zoom())
+
+    def add_password_entry(self):
+        password, form_data = self.buffer_widget.execute_js("""
+        var password = "";
+        var form_data = {};
+        var input_list=document.getElementsByTagName("input");
+        for(var i=0;i<input_list.length && input_list[i];i++){
+            if(input_list[i].type === "password" && input_list[i].value != ""){
+                password = input_list[i].value;
+            }
+            else if(input_list[i].type != "hidden" && input_list[i].value != "" && input_list[i].id != ""){
+                form_data[input_list[i].id] = input_list[i].value;
+            }
+        }
+        [password, form_data]
+        """)
+        self.autofill.add_entry(urlparse(self.current_url).hostname, password, form_data)
+
+    def auto_fill(self, id):
+        result = self.autofill.get_entries(urlparse(self.url).hostname, id)
+        new_id = 0
+        for row in result:
+            new_id = row[0]
+            password = row[2]
+            form_data = row[3]
+            self.buffer_widget.execute_js(
+            """
+            var form_data = %s;
+            var input_list=document.getElementsByTagName("input");
+            for(var i=0;i<input_list.length && input_list[i];i++){
+                if(input_list[i].type === "password"){
+                    input_list[i].value = "%s";
+                }
+                else if(input_list[i].type != "hidden" && input_list[i].id != ""){
+                    input_list[i].value = form_data[input_list[i].id];
+                }
+            }
+            """ % (form_data,password))
+            break
+        return new_id
+
+
+    def init_auto_fill(self):
+        if self.emacs_var_dict["eaf-browser-enable-autofill"] == "true":
+            self.autofill_id = self.auto_fill(0)
 
     def notify_print_message(self, file_path, success):
         ''' Notify the print as pdf message.'''
@@ -589,24 +837,38 @@ class BrowserBuffer(Buffer):
         ''' Record the url.'''
         self.request_url = url.toString()
 
+        self.draw_background_filter()
+
+    def draw_background_filter(self):
+        '''Because Qt WebEngine will draw light background before loading new page.
+        We draw dark background to avoid page flash when dark mode.
+
+        This function include a white-list to control variable no_need_draw_background,
+        we can add url to white-list if you found unnecessary loading at same page, such as, scroll to anchor.
+        '''
         if self.dark_mode_is_enable():
             current_urls = self.current_url.rsplit("/", 1)
             request_urls = self.request_url.rsplit("/", 1)
-            # Emacs-china forum thread don't need draw background that avoid flash.
+
             if self.request_url == "https://emacs-china.org/":
                 self.no_need_draw_background = False
+
             if self.current_url.startswith("https://emacs-china.org/t/") and self.request_url.startswith("https://emacs-china.org/t/"):
                 self.no_need_draw_background = current_urls[0] == request_urls[0] or self.request_url == current_urls[0]
             elif self.current_url.startswith("https://livebook.manning.com/book/") and self.request_url.startswith("https://livebook.manning.com/book/"):
                 self.no_need_draw_background = current_urls[0] == request_urls[0]
             elif self.current_url.startswith("https://web.telegram.org") and self.request_url.startswith("https://web.telegram.org"):
                 self.no_need_draw_background = True
+            elif self.current_url.startswith("https://www.wikiwand.com/"):
+                self.no_need_draw_background = True
+            elif self.current_url.startswith("https://vk.com"):
+                self.no_need_draw_background = True
 
     def dark_mode_is_enable(self):
         ''' Return bool of whether dark mode is enabled.'''
         module_name = self.module_path.split(".")[1]
         return (self.emacs_var_dict["eaf-browser-dark-mode"] == "true" or \
-                (self.emacs_var_dict["eaf-browser-dark-mode"] == "" and self.emacs_var_dict["eaf-emacs-theme-mode"] == "dark")) \
+                (self.emacs_var_dict["eaf-browser-dark-mode"] == "follow" and self.emacs_var_dict["eaf-emacs-theme-mode"] == "dark")) \
                 and module_name in ["browser", "terminal", "mindmap", "js-video-player"] \
                 and self.url != "devtools://devtools/bundled/devtools_app.html"
 
@@ -657,9 +919,37 @@ class BrowserBuffer(Buffer):
         ''' Update the Progress Bar.'''
         if progress < 100:
             # Update progres.
+            self.eval_caret_js = False
             self.progressbar_progress = progress
             self.update()
         elif progress == 100 and self.draw_progressbar:
+            self.init_auto_fill()
+            self.buffer_widget.load_marker_file()
+
+            cursor_foreground_color = ""
+            cursor_background_color = ""
+
+            if self.dark_mode_is_enable():
+                if self.emacs_var_dict["eaf-browser-dark-mode"] == "follow":
+                    cursor_foreground_color = self.caret_background_color.name()
+                    cursor_background_color = self.caret_foreground_color.name()
+                else:
+                    cursor_foreground_color = "#FFF"
+                    cursor_background_color = "#000"
+            else:
+                if self.emacs_var_dict["eaf-browser-dark-mode"] == "follow":
+                    cursor_foreground_color = self.caret_background_color.name()
+                    cursor_background_color = self.caret_foreground_color.name()
+                else:
+                    cursor_foreground_color = "#000"
+                    cursor_background_color = "#FFF"
+
+            self.caret_browsing_js = self.buffer_widget.caret_browsing_js_raw.replace("%1", cursor_foreground_color).replace("%2", cursor_background_color)
+            self.buffer_widget.eval_js(self.caret_browsing_js)
+            self.eval_caret_js = True
+
+            if self.emacs_var_dict["eaf-browser-enable-adblocker"] == "true":
+                self.buffer_widget.load_adblocker()
             if self.dark_mode_is_enable():
                 if not self.eval_dark_js:
                     self.dark_mode()
@@ -675,8 +965,12 @@ class BrowserBuffer(Buffer):
         ''' Handle fullscreen request.'''
         if request.toggleOn():
             self.enter_fullscreen_request.emit()
+
+            self.try_hide_cursor()
         else:
             self.exit_fullscreen_request.emit()
+
+            self.show_cursor()
 
         request.accept()
 
@@ -702,10 +996,38 @@ class BrowserBuffer(Buffer):
 
             self.message_to_emacs.emit("Downloading: " + download_url)
 
+    def show_cursor(self):
+        if self.try_hide_cursor_timer:
+            self.try_hide_cursor_timer.stop()
+
+        QtWidgets.qApp.restoreOverrideCursor()
+
+    def hide_cursor(self):
+        QtWidgets.qApp.setOverrideCursor(Qt.BlankCursor)
+
+    def try_hide_cursor(self):
+        self.try_hide_cursor_timer = QTimer.singleShot(5000, self.hide_cursor)
+
+    def _save_as_pdf(self):
+        parsed = urlparse(self.url)
+        qd = parse_qs(parsed.query, keep_blank_values=True)
+        pdf_path = os.path.join(os.path.expanduser(self.emacs_var_dict["eaf-browser-download-path"]), "{}.pdf".format(parsed.netloc))
+        self.message_to_emacs.emit("Saving as pdf...")
+        self.buffer_widget.web_page.printToPdf(pdf_path)
+
     @interactive(insert_or_do=True)
     def save_as_pdf(self):
         ''' Request to save as pdf.'''
         self.send_input_message("Save current webpage as PDF?", "save_as_pdf", "yes-or-no")
+
+    def _save_as_single_file(self):
+        parsed = urlparse(self.url)
+        qd = parse_qs(parsed.query, keep_blank_values=True)
+        file_path = os.path.join(os.path.expanduser(self.emacs_var_dict["eaf-browser-download-path"]), "{}.html".format(parsed.netloc))
+        self.message_to_emacs.emit("Saving as single file...")
+        args = ["monolith", self.url, "-o", file_path]
+        handler = partial(self.notify_monolith_message, self.emacs_var_dict["eaf-browser-download-path"], file_path, self.title)
+        call_and_check_code(args, handler)
 
     @interactive(insert_or_do=True)
     def save_as_single_file(self):
@@ -719,7 +1041,7 @@ class BrowserBuffer(Buffer):
     def destroy_buffer(self):
         ''' Destroy the buffer.'''
         # Record close page.
-        self.close_page.emit(self.buffer_widget.url().toString())
+        self.close_page.emit(self.buffer_widget.get_url())
 
         # Load blank page to stop video playing, such as youtube.com.
         self.buffer_widget.open_url("about:blank")
@@ -747,56 +1069,57 @@ class BrowserBuffer(Buffer):
             else:
                 self.scroll_down()
 
-    def handle_input_message(self, result_tag, result_content):
+    def handle_input_response(self, callback_tag, result_content):
         ''' Handle input message.'''
-        if result_tag == "search_text_forward":
-            self.buffer_widget._search_text(str(result_content))
-        elif result_tag == "search_text_backward":
-            self.buffer_widget._search_text(str(result_content), True)
-        elif result_tag == "jump_link":
-            self.buffer_widget.jump_to_link(str(result_content).strip())
-        elif result_tag == "jump_link_new_buffer":
-            self.buffer_widget.jump_to_link_new_buffer(str(result_content).strip())
-        elif result_tag == "jump_link_background_buffer":
-            self.buffer_widget.jump_to_link_background_buffer(str(result_content).strip())
-        elif result_tag == "copy_link":
-            self.buffer_widget.copy_link(str(result_content).strip())
-        elif result_tag == "eval_js_file":
-            self.buffer_widget.eval_js_file(str(result_content))
-        elif result_tag == "eval_js":
-            self.buffer_widget.eval_js(str(result_content))
-        elif result_tag == "save_as_pdf":
-            parsed = urlparse(self.url)
-            qd = parse_qs(parsed.query, keep_blank_values=True)
-            pdf_path = os.path.join(os.path.expanduser(self.emacs_var_dict["eaf-browser-download-path"]), "{}.pdf".format(parsed.netloc))
-            self.message_to_emacs.emit("Saving as pdf...")
-            self.buffer_widget.web_page.printToPdf(pdf_path)
-        elif result_tag == "save_as_single_file":
-            parsed = urlparse(self.url)
-            qd = parse_qs(parsed.query, keep_blank_values=True)
-            file_path = os.path.join(os.path.expanduser(self.emacs_var_dict["eaf-browser-download-path"]), "{}.html".format(parsed.netloc))
-            self.message_to_emacs.emit("Saving as single file...")
-            args = ["monolith", self.url, "-o", file_path]
-            handler = partial(self.notify_monolith_message, self.emacs_var_dict["eaf-browser-download-path"], file_path, self.title)
-            call_and_check_code(args, handler)
-        elif result_tag == "edit_url":
-            self.buffer_widget.open_url(str(result_content))
-        elif result_tag == "copy_code":
-            self.buffer_widget.copy_code_content(str(result_content).strip())
+        result_content = str(result_content)
+        if callback_tag == "search_text_forward":
+            self.buffer_widget._search_text(result_content)
+        elif callback_tag == "search_text_backward":
+            self.buffer_widget._search_text(result_content, True)
+        elif callback_tag == "caret_search_text_forward":
+            self._caret_search_text(result_content)
+        elif callback_tag == "caret_search_text_backward":
+            self._caret_search_text(result_content, True)
+        elif callback_tag == "caret_at_line":
+            self.buffer_widget._caret_at_line(result_content.strip())
+        elif callback_tag == "open_link" or callback_tag == "select_marker_text":
+            self.buffer_widget._open_link(result_content.strip())
+        elif callback_tag == "open_link_new_buffer":
+            self.buffer_widget._open_link_new_buffer(result_content.strip())
+        elif callback_tag == "jump_link_background_buffer":
+            self.buffer_widget._open_link_background_buffer(result_content.strip())
+        elif callback_tag == "copy_link":
+            self.buffer_widget._copy_link(result_content.strip())
+        elif callback_tag == "eval_js_file":
+            self.buffer_widget.eval_js_file(result_content)
+        elif callback_tag == "eval_js":
+            self.buffer_widget.eval_js(result_content)
+        elif callback_tag == "save_as_pdf":
+            self._save_as_pdf()
+        elif callback_tag == "save_as_single_file":
+            self._save_as_single_file()
+        elif callback_tag == "edit_url":
+            self.buffer_widget.open_url(result_content)
+        elif callback_tag == "copy_code":
+            self.buffer_widget.copy_code_content(result_content.strip())
+        elif callback_tag == "clear_history":
+            self._clear_history()
+        elif callback_tag == "import_chrome_history":
+            self._import_chrome_history()
+        elif callback_tag == "clear_cookies":
+            self.buffer_widget._clear_cookies()
 
-    def cancel_input_message(self, result_tag):
+    def cancel_input_response(self, callback_tag):
         ''' Cancel input message.'''
-        if result_tag == "jump_link" or \
-           result_tag == "jump_link_new_buffer" or \
-           result_tag == "jump_link_background_buffer" or \
-           result_tag == "copy_link" or \
-           result_tag == "edit_url":
-            self.buffer_widget.cleanup_links()
-
-    def clear_cookies(self):
-        ''' Clear all cookies.'''
-        self.buffer_widget.clear_cookies()
-        self.message_to_emacs.emit("Cleared all cookies.")
+        if callback_tag == "open_link" or \
+           callback_tag == "open_link_new_buffer" or \
+           callback_tag == "jump_link_background_buffer" or \
+           callback_tag == "select_marker_text" or \
+           callback_tag == "caret_at_line" or \
+           callback_tag == "copy_link" or \
+           callback_tag == "copy_code" or \
+           callback_tag == "edit_url":
+            self.buffer_widget.cleanup_links_dom()
 
     def try_start_aria2_daemon(self):
         ''' Try to start aria2 daemon.'''
@@ -821,34 +1144,188 @@ class BrowserBuffer(Buffer):
 
                 subprocess.Popen(aria2_args, stdout=null_file)
 
+    def caret_toggle_browsing(self):
+        ''' Init caret browsing.'''
+        if self.eval_caret_js:
+            if self.caret_browsing_mode:
+                self.buffer_widget.eval_js("CaretBrowsing.shutdown();")
+                self.message_to_emacs.emit("Caret browsing deactivated.")
+                self.caret_browsing_mode = False
+            else:
+                self.buffer_widget.eval_js("CaretBrowsing.setInitialCursor();")
+                self.message_to_emacs.emit("Caret browsing activated.")
+                self.caret_browsing_mode = True
+            self.eval_in_emacs.emit('eaf--toggle-caret-browsing', ["'t" if self.caret_browsing_mode else "'nil"])
+
+    def caret_exit(self):
+        ''' Exit caret browsing.'''
+        if self.caret_browsing_mode:
+            # Avoid popup tranlsate tips when exit caret mode.
+            self.caret_browsing_exit_flag = True
+
+            self.caret_toggle_browsing()
+
+    @interactive
+    def caret_next_sentence(self):
+        ''' Switch to next line in caret browsing.'''
+        if self.caret_browsing_mode:
+            self.buffer_widget.eval_js("CaretBrowsing.move('forward', 'sentence');")
+
+    @interactive
+    def caret_previous_sentence(self):
+        ''' Switch to previous line in caret browsing.'''
+        if self.caret_browsing_mode:
+            self.buffer_widget.eval_js("CaretBrowsing.move('backward', 'sentence');")
+
+    @interactive
+    def caret_next_line(self):
+        ''' Switch to next line in caret browsing.'''
+        if self.caret_browsing_mode:
+            self.buffer_widget.eval_js("CaretBrowsing.move('forward', 'line');")
+
+    @interactive
+    def caret_previous_line(self):
+        ''' Switch to previous line in caret browsing.'''
+        if self.caret_browsing_mode:
+            self.buffer_widget.eval_js("CaretBrowsing.move('backward', 'line');")
+
+    @interactive
+    def caret_next_character(self):
+        ''' Switch to next character in caret browsing.'''
+        if self.caret_browsing_mode:
+            self.buffer_widget.eval_js("CaretBrowsing.move('forward', 'character');")
+
+    @interactive
+    def caret_previous_character(self):
+        ''' Switch to previous character in caret browsing.'''
+        if self.caret_browsing_mode:
+            self.buffer_widget.eval_js("CaretBrowsing.move('backward', 'character');")
+
+    @interactive
+    def caret_next_word(self):
+        ''' Switch to next word in caret browsing.'''
+        if self.caret_browsing_mode:
+            self.buffer_widget.eval_js("CaretBrowsing.move('forward', 'word');")
+
+    @interactive
+    def caret_previous_word(self):
+        ''' Switch to previous word in caret browsing.'''
+        if self.caret_browsing_mode:
+            self.buffer_widget.eval_js("CaretBrowsing.move('backward', 'word');")
+
+    @interactive
+    def caret_to_bottom(self):
+        ''' Switch to next word in caret browsing.'''
+        if self.caret_browsing_mode:
+            self.buffer_widget.eval_js("CaretBrowsing.move('forward', 'documentboundary');")
+
+    @interactive
+    def caret_to_top(self):
+        ''' Switch to previous word in caret browsing.'''
+        if self.caret_browsing_mode:
+            self.buffer_widget.eval_js("CaretBrowsing.move('backward', 'documentboundary');")
+
+    @interactive
+    def caret_rotate_selection(self):
+        ''' Rotate selection.'''
+        if self.caret_browsing_mode:
+            if self.caret_browsing_mark_activated:
+                self.buffer_widget.eval_js("CaretBrowsing.rotateSelection();")
+
+    @interactive
+    def caret_toggle_mark(self):
+        ''' Toggle mark in caret browsing.'''
+        if self.caret_browsing_mode:
+            self.buffer_widget.eval_js("CaretBrowsing.toggleMark();")
+            if self.buffer_widget.execute_js("CaretBrowsing.markEnabled"):
+                self.caret_browsing_mark_activated = True
+                self.message_to_emacs.emit("Caret Mark set")
+            else:
+                self.caret_browsing_mark_activated = False
+                self.message_to_emacs.emit("Caret Mark deactivated")
+
+    @interactive
+    def caret_clear_search(self):
+        ''' Clear search text in caret browsing.'''
+        if self.caret_browsing_mode:
+            if self.caret_browsing_mark_activated:
+                self.caret_browsing_search_text = ""
+                self.message_to_emacs.emit("Cleared caret search text.")
+
+    @interactive
+    def caret_search_forward(self):
+        ''' Search Text forward in caret browsing.'''
+        if self.caret_browsing_mode:
+            if self.caret_browsing_mark_activated:
+                if self.caret_browsing_search_text == "":
+                    self.send_input_message("Forward Search Text and Select: ", "caret_search_text_forward")
+                else:
+                    self._caret_search_text(self.caret_browsing_search_text)
+
+    @interactive
+    def caret_search_backward(self):
+        ''' Search Text backward in caret browsing.'''
+        if self.caret_browsing_mode:
+            if self.caret_browsing_mark_activated:
+                if self.caret_browsing_search_text == "":
+                    self.send_input_message("Backward Search Text and Select: ", "caret_search_text_backward")
+                else:
+                    self._caret_search_text(self.caret_browsing_search_text,True)
+
+    def _caret_search_text(self, text, is_backward = False):
+        if self.caret_browsing_search_text != text:
+            self.caret_browsing_search_text = text
+        if is_backward:
+            if not self.buffer_widget.execute_js("window.find('"+text+"',false,true)"):
+                self.message_to_emacs.emit("Unable to find more, please try forward search.")
+        else:
+            if not self.buffer_widget.execute_js("window.find('"+text+"')"):
+                self.message_to_emacs.emit("Unable to find more, please try backward search.")
+
+    @interactive
+    def caret_translate_text(self):
+        if self.buffer_widget.selectedText().strip() != "":
+            self.buffer_widget.translate_selected_text.emit(self.buffer_widget.selectedText())
+
     @interactive(insert_or_do=True)
-    def open_download_manage_page(self):
+    def open_downloads_setting(self):
         ''' Open download manage page.'''
         self.try_start_aria2_daemon()
-        self.buffer_widget.open_download_manage_page()
+        self.buffer_widget.open_downloads_setting()
 
     def copy_text(self):
         ''' Copy selected text.'''
         self.buffer_widget.copy_text()
-        self.message_to_emacs.emit("Copy selected text.")
+        self.message_to_emacs.emit("Copied selected text.")
 
-    @interactive(insert_or_do=True)
+    @interactive
     def copy_code(self):
         ''' Copy code.'''
         self.buffer_widget.get_code_markers()
         self.send_input_message("Copy code: ", "copy_code");
 
     @interactive(insert_or_do=True)
+    def select_text(self):
+        ''' Select Text.'''
+        self.buffer_widget.get_text_markers()
+        self.send_input_message("Select Text: ", "select_marker_text");
+
+    @interactive(insert_or_do=True)
+    def caret_at_line(self):
+        self.buffer_widget.get_text_markers()
+        self.send_input_message("Toggle Caret Browsing at Line: ", "caret_at_line");
+
+    @interactive(insert_or_do=True)
     def open_link(self):
-        ''' Open Link.'''
+        ''' Open Link through a marker.'''
         self.buffer_widget.get_link_markers()
-        self.send_input_message("Open Link: ", "jump_link");
+        self.send_input_message("Open Link: ", "open_link");
 
     @interactive(insert_or_do=True)
     def open_link_new_buffer(self):
         ''' Open Link in New Buffer.'''
         self.buffer_widget.get_link_markers()
-        self.send_input_message("Open Link in New Buffer: ", "jump_link_new_buffer");
+        self.send_input_message("Open Link in New Buffer: ", "open_link_new_buffer");
 
     @interactive(insert_or_do=True)
     def open_link_background_buffer(self):
@@ -856,7 +1333,7 @@ class BrowserBuffer(Buffer):
         self.buffer_widget.get_link_markers()
         self.send_input_message("Open Link in Background Buffer: ", "jump_link_background_buffer");
 
-    @interactive(insert_or_do=True)
+    @interactive
     def copy_link(self):
         ''' Copy link.'''
         self.buffer_widget.get_link_markers()
@@ -870,9 +1347,13 @@ class BrowserBuffer(Buffer):
     def reset_default_zoom(self):
         ''' Reset default magnification.'''
         if hasattr(self, "buffer_widget"):
-            self.buffer_widget.setZoomFactor(float(self.emacs_var_dict["eaf-browser-default-zoom"]))
+            result = self.zoom_data.get_entry(urlparse(self.url).hostname)
+            zoom_factor = float(self.emacs_var_dict["eaf-browser-default-zoom"])
+            for row in result:
+                zoom_factor = float(row[0])
+            self.buffer_widget.setZoomFactor(zoom_factor)
 
-    def edit_focus_text(self):
+    def atomic_edit(self):
         ''' Edit the focus text.'''
         text = self.buffer_widget.get_focus_text()
         if text != None:
@@ -884,58 +1365,105 @@ class BrowserBuffer(Buffer):
         ''' Return bool of whether the buffer is focused.'''
         return self.buffer_widget.get_focus_text() != None or self.url == "devtools://devtools/bundled/devtools_app.html"
 
+    def _record_history(self, new_title, new_url):
+        # Throw traceback info if algorithm has bug and protection of historical record is not erased.
+        try:
+            noprefix_new_url_match = re.match(self.noprefix_url_pattern, new_url)
+            if noprefix_new_url_match is not None:
+                found = False
+                for history in self.history_list:
+                    noprefix_url_match = re.match(self.noprefix_url_pattern, history.url)
+                    if noprefix_url_match is not None:
+                        noprefix_url = noprefix_url_match.group(2)
+                        noprefix_new_url = noprefix_new_url_match.group(2)
+                        nopostfix_new_url_match = re.match(self.nopostfix_url_pattern, noprefix_new_url)
+
+                        if noprefix_url == noprefix_new_url: # found unique url
+                            history.title = new_title
+                            history.url = new_url
+                            history.hit += 0.5
+                            found = True
+                        elif nopostfix_new_url_match is not None and noprefix_url == nopostfix_new_url_match.group():
+                            # also increment parent
+                            history.hit += 0.25
+
+                if not found:
+                    self.history_list.append(HistoryPage(new_title, new_url, 1))
+
+            self.history_list.sort(key = lambda x: x.hit, reverse = True)
+
+            with open(self.history_log_file_path, "w", encoding="utf-8") as f:
+                f.writelines(map(lambda history: history.title + "ᛝ" + history.url + "ᛡ" + str(history.hit) + "\n", self.history_list))
+        except Exception:
+            import traceback
+            self.message_to_emacs.emit("Error in record_history: " + str(traceback.print_exc()))
+
     def record_history(self, new_title):
         ''' Record browser history.'''
-        new_url = self.buffer_widget.filter_url(self.buffer_widget.url().toString())
+        new_url = self.buffer_widget.filter_url(self.buffer_widget.get_url())
         if self.emacs_var_dict["eaf-browser-remember-history"] == "true" and self.buffer_widget.filter_title(new_title) != "" and \
            self.arguments != "temp_html_file" and new_title != "about:blank" and new_url != "about:blank":
-            # Throw traceback info if algorithm has bug and protection of historical record is not erased.
-            try:
-                noprefix_new_url_match = re.match(self.noprefix_url_pattern, new_url)
-                if noprefix_new_url_match is not None:
-                    found = False
-                    for history in self.history_list:
-                        noprefix_url_match = re.match(self.noprefix_url_pattern, history.url)
-                        if noprefix_url_match is not None:
-                            noprefix_url = noprefix_url_match.group(2)
-                            noprefix_new_url = noprefix_new_url_match.group(2)
-                            nopostfix_new_url_match = re.match(self.nopostfix_url_pattern, noprefix_new_url)
-
-                            if noprefix_url == noprefix_new_url: # found unique url
-                                history.title = new_title
-                                history.url = new_url
-                                history.hit += 0.5
-                                found = True
-                            elif nopostfix_new_url_match is not None and noprefix_url == nopostfix_new_url_match.group():
-                                # also increment parent
-                                history.hit += 0.25
-
-                    if not found:
-                        self.history_list.append(HistoryPage(new_title, new_url, 1))
-
-                self.history_list.sort(key = lambda x: x.hit, reverse = True)
-
-                with open(self.history_log_file_path, "w") as f:
-                    f.writelines(map(lambda history: history.title + "ᛝ" + history.url + "ᛡ" + str(history.hit) + "\n", self.history_list))
-            except Exception:
-                import traceback
-                self.message_to_emacs.emit("Error in record_history: " + str(traceback.print_exc()))
+            self._record_history(new_title, new_url)
 
     @interactive(insert_or_do=True)
     def new_blank_page(self):
         ''' Open new blank page.'''
-        self.eval_in_emacs.emit('''(eaf-open \"{0}\" \"browser\" \"\" t)'''''.format(self.emacs_var_dict["eaf-browser-blank-page-url"]))
+        self.eval_in_emacs.emit('eaf-open', [self.emacs_var_dict["eaf-browser-blank-page-url"], "browser", "", 't'])
 
-    def clear_history(self):
-        ''' Clear browsing history.'''
+    def _clear_history(self):
         if os.path.exists(self.history_log_file_path):
             os.remove(self.history_log_file_path)
             self.message_to_emacs.emit("Cleared browsing history.")
         else:
             self.message_to_emacs.emit("There is no browsing history.")
 
+    @interactive
+    def clear_history(self):
+        ''' Clear browsing history.'''
+        self.send_input_message("Are you sure you want to clear all browsing history?", "clear_history", "yes-or-no")
+
+    def _import_chrome_history(self):
+        dbpath = os.path.expanduser(self.emacs_var_dict["eaf-browser-chrome-history-file"])
+        if not os.path.exists(dbpath):
+            self.message_to_emacs.emit("The chrome history file: '{}' not exist, please check your setting.".format(dbpath))
+            return
+
+        self.message_to_emacs.emit("Importing from {}...".format(dbpath))
+
+        conn = sqlite3.connect(dbpath)
+        # Keep lastest entry in dict by last_visit_time asc order.
+        sql = 'select title, url from urls order by last_visit_time asc'
+        # May fetch many by many not fetch all,
+        # but this should called only once, so not important now.
+        try:
+            chrome_histories = conn.execute(sql).fetchall()
+        except sqlite3.OperationalError as e:
+            if e.args[0] == 'database is locked':
+                self.message_to_emacs.emit("The chrome history file is locked, please close your chrome app first.")
+            else:
+                self.message_to_emacs.emit("Failed to read chrome history entries: {}.".format(e))
+            return
+
+        histories = dict(chrome_histories)  # Drop duplications with same title.
+        total = len(histories)
+        for i, (title, url) in enumerate(histories.items(), 1):
+            self._record_history(title, url)
+            self.message_to_emacs.emit("Importing {} / {} ...".format(i, total))
+        self.message_to_emacs.emit("{} chrome history entries imported.".format(total))
+
+    @interactive
+    def import_chrome_history(self):
+        ''' Import history entries from chrome history db.'''
+        self.send_input_message("Are you sure you want to import all history from chrome?", "import_chrome_history", "yes-or-no")
+
+    @interactive
+    def clear_cookies(self):
+        ''' Clear cookies.'''
+        self.send_input_message("Are you sure you want to clear all browsing cookies?", "clear_cookies", "yes-or-no")
+
     def record_close_page(self, url):
         ''' Record closing pages.'''
+        self.page_closed = True
         if self.emacs_var_dict["eaf-browser-remember-history"] == "true" and self.arguments != "temp_html_file" and url != "about:blank":
             touch(self.history_close_file_path)
             with open(self.history_close_file_path, "r") as f:
@@ -964,9 +1492,13 @@ class BrowserBuffer(Buffer):
             self.message_to_emacs.emit("No page need recovery.")
 
     @interactive(insert_or_do=True)
+    def duplicate_page(self):
+        self.buffer_widget.duplicate_page_in_new_tab.emit(self.current_url)
+
+    @interactive(insert_or_do=True)
     def open_browser(self):
         ''' Open browser.'''
-        self.eval_in_emacs.emit('''(call-interactively 'eaf-open-browser-with-history)''')
+        self.eval_in_emacs.emit('call-interactively', ['\'eaf-open-browser-with-history'])
 
     def select_all_or_input_text(self):
         ''' Select all or input text.'''
@@ -980,10 +1512,10 @@ class BrowserBuffer(Buffer):
         self.send_input_message("Eval JS file: ", "eval_js_file", "file")
 
     def eval_js(self):
-        ''' Eval JS.'''
+        ''' Eval JS interactively.'''
         self.send_input_message("Eval JS: ", "eval_js")
 
-    def open_dev_tool_page(self):
+    def open_devtools(self):
         ''' Open dev-tool page.'''
         self.open_dev_tools_tab.emit(self.buffer_widget.web_page)
 
@@ -1000,6 +1532,14 @@ class BrowserBuffer(Buffer):
 
         self.refresh_page()
 
+    @interactive
+    def toggle_dark_mode(self):
+        self.is_dark_mode_enabled = not self.is_dark_mode_enabled
+        if self.is_dark_mode_enabled:
+            self.dark_mode()
+        else:
+            self.disable_dark_mode()
+
     @interactive(insert_or_do=True)
     def download_youtube_video(self):
         ''' Download Youtube Video.'''
@@ -1012,7 +1552,7 @@ class BrowserBuffer(Buffer):
 
     def download_youtube_file(self, only_audio=False):
         ''' Download Youtube File.'''
-        url = self.buffer_widget.url().toString()
+        url = self.buffer_widget.get_url()
         if url.startswith("https://www.youtube.com"):
             import shutil
 
@@ -1039,3 +1579,73 @@ class BrowserBuffer(Buffer):
                 self.message_to_emacs.emit("Please install youtube-dl to use this feature.")
         else:
             self.message_to_emacs.emit("Only videos from YouTube can be downloaded for now.")
+
+class PasswordDb(object):
+    def __init__(self, dbpath):
+        self._conn = sqlite3.connect(dbpath)
+        self._conn.execute("""
+        CREATE TABLE IF NOT EXISTS autofill
+        (id INTEGER PRIMARY KEY AUTOINCREMENT, host TEXT,
+         password TEXT, form_data TEXT)
+        """)
+
+    def add_entry(self, host, password, form_data):
+        result = self._conn.execute("""
+        SELECT id, host, password, form_data FROM autofill
+        WHERE host=? AND form_data=? ORDER BY id
+        """, (host, str(form_data)))
+        if len(list(result))>0:
+            self._conn.execute("""
+            UPDATE autofill SET password=?
+            WHERE host=? and form_data=?
+            """, (password, host, str(form_data)))
+        else:
+            self._conn.execute("""
+            INSERT INTO autofill (host, password, form_data)
+            VALUES (?, ?, ?)
+            """, (host, password, str(form_data)))
+        self._conn.commit()
+
+    def get_entries(self, host, id):
+        return self._conn.execute("""
+        SELECT id, host, password, form_data FROM autofill
+        WHERE host=? and id>? ORDER BY id
+        """, (host, id))
+
+class ZoomSizeDb(object):
+    def __init__(self, dbpath):
+        self._conn = sqlite3.connect(dbpath)
+        self._conn.execute("""
+        CREATE TABLE IF NOT EXISTS ZoomSize
+        (Host TEXT PRIMARY KEY, ZoomScale REAL)
+        """)
+
+    def add_entry(self, host, zoom_scale):
+        result = self._conn.execute("""
+        SELECT Host, ZoomScale FROM ZoomSize
+        WHERE Host=?
+        """, (host,))
+        if len(list(result))>0:
+            self._conn.execute("""
+            UPDATE ZoomSize SET ZoomScale=?
+            WHERE Host=?
+            """, (zoom_scale, host))
+        else:
+            self._conn.execute("""
+            INSERT INTO ZoomSize (Host, ZoomScale)
+            VALUES (?, ?)
+            """, (host, zoom_scale))
+        self._conn.commit()
+
+    def get_entry(self, host):
+        return self._conn.execute("""
+        SELECT ZoomScale FROM ZoomSize
+        WHERE Host=?
+        """, (host,))
+
+    def delete_entry(self, host):
+        self._conn.execute("""
+        DELETE FROM ZoomSize
+        WHERE Host=?
+        """, (host,))
+        self._conn.commit()
