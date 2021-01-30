@@ -93,6 +93,12 @@ a bunch of online resources.
 | f5        |                      | in org export to html                     |
 | f6        |                      | in org export to LaTeX                    |
 
+#+caption: Multiple cursors
+| M-m s m a | mc/mark-all-dwim | try to mark all at point           |
+| C-v       |                  | jump to next cursor                |
+| M-v       |                  | jump to previous cursor            |
+| C-'       |                  | hide/unhide lines without a cursor |
+
 * Packages
 - rainbow-mode.el :: https://elpa.gnu.org/packages/rainbow-mode.html
   rainbow-mode is a minor mode for Emacs which displays strings representing
@@ -110,3 +116,5 @@ see bib2htmlxxxxxx.blg for errors, e.g.
 - I couldn't open style file acmu.bst
 copy/merge the texmf directory into your home directory.
 
+# gogs bug having the last table in the footer
+||
