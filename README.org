@@ -1,4 +1,6 @@
 #+TITLE: Emacs Configuration
+#+HTML_DOCTYPE: xhtml
+# xhtml for gogs needed, bug showing table in the footer, bc/ html5 creates <col> instead of <col />
 
 This is an ongoing evolution of Emacs configuration files, inspired by
 a bunch of online resources.
@@ -115,6 +117,3 @@ file. See [[https://www.emacswiki.org/info-ref?find=Interlocking][Interlocking]]
 see bib2htmlxxxxxx.blg for errors, e.g.
 - I couldn't open style file acmu.bst
 copy/merge the texmf directory into your home directory.
-
-# gogs bug having the last table in the footer
-||

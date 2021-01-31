@@ -1,19 +1,19 @@
 
 # Table of Contents
 
-1.  [Requirements](#org5fc1f22)
-2.  [Installation](#org4c25348)
-3.  [Key bindings and functions](#org46a4614)
-4.  [Packages](#orge169506)
-5.  [Information](#org4ba5f93)
-6.  [Errors](#orgd16b916)
-    1.  [failed execution of bibtex2html](#org110db80)
+1.  [Requirements](#orgcb9390d)
+2.  [Installation](#orgf9a7dd2)
+3.  [Key bindings and functions](#org4741345)
+4.  [Packages](#org62b82b1)
+5.  [Information](#orgc744d51)
+6.  [Errors](#org27051a8)
+    1.  [failed execution of bibtex2html](#orga0059df)
 
 This is an ongoing evolution of Emacs configuration files, inspired by
 a bunch of online resources.
 
 
-<a id="org5fc1f22"></a>
+<a id="orgcb9390d"></a>
 
 # Requirements
 
@@ -38,7 +38,7 @@ external packages:
 Optional package for EAF see in Installation.
 
 
-<a id="org4c25348"></a>
+<a id="orgf9a7dd2"></a>
 
 # Installation
 
@@ -66,19 +66,19 @@ edit `PGKBUILD` file for `python-pymupdf` to:
     }
 
 
-<a id="org46a4614"></a>
+<a id="org4741345"></a>
 
 # Key bindings and functions
 
-<table>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 1:</span> General</caption>
 
 <colgroup>
-<col  class="org-left">
+<col  class="org-left" />
 
-<col  class="org-left">
+<col  class="org-left" />
 
-<col  class="org-left">
+<col  class="org-left" />
 </colgroup>
 <tbody>
 <tr>
@@ -145,15 +145,15 @@ edit `PGKBUILD` file for `python-pymupdf` to:
 </tbody>
 </table>
 
-<table>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 2:</span> Org</caption>
 
 <colgroup>
-<col  class="org-left">
+<col  class="org-left" />
 
-<col  class="org-left">
+<col  class="org-left" />
 
-<col  class="org-left">
+<col  class="org-left" />
 </colgroup>
 <tbody>
 <tr>
@@ -255,15 +255,15 @@ edit `PGKBUILD` file for `python-pymupdf` to:
 </tbody>
 </table>
 
-<table>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 3:</span> Custom and changed keys</caption>
 
 <colgroup>
-<col  class="org-left">
+<col  class="org-left" />
 
-<col  class="org-left">
+<col  class="org-left" />
 
-<col  class="org-left">
+<col  class="org-left" />
 </colgroup>
 <tbody>
 <tr>
@@ -344,15 +344,15 @@ edit `PGKBUILD` file for `python-pymupdf` to:
 </tbody>
 </table>
 
-<table>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 4:</span> Multiple cursors</caption>
 
 <colgroup>
-<col  class="org-left">
+<col  class="org-left" />
 
-<col  class="org-left">
+<col  class="org-left" />
 
-<col  class="org-left">
+<col  class="org-left" />
 </colgroup>
 <tbody>
 <tr>
@@ -385,7 +385,7 @@ edit `PGKBUILD` file for `python-pymupdf` to:
 </table>
 
 
-<a id="orge169506"></a>
+<a id="org62b82b1"></a>
 
 # Packages
 
@@ -394,7 +394,7 @@ edit `PGKBUILD` file for `python-pymupdf` to:
     colors with the color they represent as background.
 
 
-<a id="org4ba5f93"></a>
+<a id="orgc744d51"></a>
 
 # Information
 
@@ -404,12 +404,12 @@ but interlocks to prevent the simultaneous editing of the same
 file. See [Interlocking](https://www.emacswiki.org/info-ref?find=Interlocking) in the [EmacsManual](https://www.emacswiki.org/emacs/EmacsManual) for details.
 
 
-<a id="orgd16b916"></a>
+<a id="org27051a8"></a>
 
 # Errors
 
 
-<a id="org110db80"></a>
+<a id="orga0059df"></a>
 
 ## failed execution of bibtex2html
 
@@ -418,17 +418,4 @@ see bib2htmlxxxxxx.blg for errors, e.g.
 -   I couldn&rsquo;t open style file acmu.bst
 
 copy/merge the texmf directory into your home directory.
-
-<table>
-
-
-<colgroup>
-<col  class="org-left">
-</colgroup>
-<tbody>
-<tr>
-<td class="org-left">&#xa0;</td>
-</tr>
-</tbody>
-</table>
 
