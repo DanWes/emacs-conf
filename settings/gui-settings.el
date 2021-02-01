@@ -91,6 +91,7 @@
   )
 
 (use-package tab-bar
+  :defer 0.5
   :config
   (tab-bar-mode)
   (tab-bar-rename-tab "Default")

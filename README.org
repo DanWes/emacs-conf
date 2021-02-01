@@ -1,4 +1,6 @@
 #+TITLE: Emacs Configuration
+#+HTML_DOCTYPE: xhtml
+# xhtml for gogs needed, bug showing table in the footer, bc/ html5 creates <col> instead of <col />
 
 This is an ongoing evolution of Emacs configuration files, inspired by
 a bunch of online resources.
@@ -93,6 +95,12 @@ a bunch of online resources.
 | f5        |                      | in org export to html                     |
 | f6        |                      | in org export to LaTeX                    |
 
+#+caption: Multiple cursors
+| M-m s m a | mc/mark-all-dwim | try to mark all at point           |
+| C-v       |                  | jump to next cursor                |
+| M-v       |                  | jump to previous cursor            |
+| C-'       |                  | hide/unhide lines without a cursor |
+
 * Packages
 - rainbow-mode.el :: https://elpa.gnu.org/packages/rainbow-mode.html
   rainbow-mode is a minor mode for Emacs which displays strings representing
@@ -109,4 +117,3 @@ file. See [[https://www.emacswiki.org/info-ref?find=Interlocking][Interlocking]]
 see bib2htmlxxxxxx.blg for errors, e.g.
 - I couldn't open style file acmu.bst
 copy/merge the texmf directory into your home directory.
-
