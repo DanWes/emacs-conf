@@ -8,5 +8,9 @@
     (add-hook 'org-mode-hook 'my-org-link-color-hook)
     (add-hook 'org-ctrl-c-ctrl-c-hook 'my-org-table-cell-color-attr)))
 
+(use-package my-org-letter
+  :load-path "lisp/my"
+  :after (org))
+
 (provide 'my-settings)
 ;;; my-settings.el ends here
