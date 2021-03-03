@@ -86,14 +86,16 @@
 (org-export-define-derived-backend 'letter-latex 'latex
 
   :menu-entry
-  '(?L "Export to LaTeX (Letter)"
-       ((?L "As LaTeX buffer" my-org-letter-latex-export-as-latex)
-	      (?l "As LaTeX file" my-org-letter-latex-export-to-latex)
-	      (?p "As PDF file" my-org-letter-latex-export-to-pdf)
-	      (?o "As PDF file and open"
+  '(?l ?l
+       (
+        ;;(?T "As LaTeX buffer" my-org-letter-latex-export-as-latex)
+	      ;;(?t "As LaTeX file" my-org-letter-latex-export-to-latex)
+	      (?t "As PDF-letter file" my-org-letter-latex-export-to-pdf)
+	      (?T "As PDF-letter file and open"
 	          (lambda (a s v b)
 	            (if a (my-org-letter-latex-export-to-pdf t s v b)
 		            (org-open-file (my-org-letter-latex-export-to-pdf nil s v b)))))))
+
   :options-alist
   '((:with-toc nil "toc" my-org-letter-export-with-toc)
     (:latex-class "LATEX_CLASS" nil my-org-letter-latex-default-class t)
