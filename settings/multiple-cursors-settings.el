@@ -19,7 +19,9 @@
          ("M-m s m s n" . mc/insert-numbers)
          ("M-m s m s r" . set-rectangular-region-anchor)
          ("M-m s m s s" . mc/sort-regions)
-         ("M-m s m s t" . mc/reverse-regions)))
+         ("M-m s m s t" . mc/reverse-regions))
+  :config
+  (setq mc/list-file (concat user-cache-directory "mc-lists.el")))
 
 (provide 'multiple-cursors-settings)
 ;;; multiple-cursors-settings.el ends here
