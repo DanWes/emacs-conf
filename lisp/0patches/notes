@@ -1,0 +1,6 @@
+org-ob-core.el-add-ability-to-use-closures-as-default-header-args.patch
+- patch -d "$HOME/.config/emacs/lisp/org" -p1 -i $HOME/.config/emacs/lisp/0patches/org-ob-core.el-add-ability-to-use-closures-as-default-header-args.patch
+- patch -R -d "$HOME/.config/emacs/lisp/org" -p1 -i $HOME/.config/emacs/lisp/0patches/org-ob-core.el-add-ability-to-use-closures-as-default-header-args.patch
+- https://orgmode.org/list/87ftflikkc.fsf@gmail.com/t/
+- https://lists.gnu.org/archive/html/emacs-orgmode/2020-09/msg00464.html
+- https://lists.gnu.org/archive/html/emacs-orgmode/2020-09/txtzi_PffIaG1.txt
