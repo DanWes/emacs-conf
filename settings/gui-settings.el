@@ -449,7 +449,9 @@ See also `dashboard-insert-section'."
   :custom-face (focus-unfocused ((t :inherit shadow))))
 
 (use-package iscroll
-  :hook ((special-mode text-mode) . iscroll-mode))
+  :commands iscroll-mode
+  ;; :hook ((special-mode text-mode) . iscroll-mode)
+  )
 
 (use-package virtual-auto-fill
   :delight (virtual-auto-fill-mode "Ⓥｆ")
