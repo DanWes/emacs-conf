@@ -55,9 +55,14 @@
   (setq auto-save-file-name-transforms `((".*" ,auto-saves-dir t)))
   (setq auto-save-list-file-prefix (concat auto-saves-dir ".saves-"))
   (setq tramp-backup-directory-alist `((".*" . ,backup-dir)))
-  (setq tramp-auto-save-directory auto-saves-dir)
-  )
+  (setq tramp-auto-save-directory auto-saves-dir))
 (setq-default delete-by-moving-to-trash t)  ;; Delete files to trash
+
+(use-package tramp
+  :defer t
+  :config
+  ;; tramp-cache.el
+  (setq tramp-persistency-file-name (concat user-cache-directory "tramp")))
 
 (if (fboundp 'save-place-mode)
     (save-place-mode)

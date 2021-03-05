@@ -2,6 +2,7 @@
 
 # Emacs
 *.elc
+.\#*
 custom.el
 
 # cache files
