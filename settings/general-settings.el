@@ -55,9 +55,14 @@
   (setq auto-save-file-name-transforms `((".*" ,auto-saves-dir t)))
   (setq auto-save-list-file-prefix (concat auto-saves-dir ".saves-"))
   (setq tramp-backup-directory-alist `((".*" . ,backup-dir)))
-  (setq tramp-auto-save-directory auto-saves-dir)
-  )
+  (setq tramp-auto-save-directory auto-saves-dir))
 (setq-default delete-by-moving-to-trash t)  ;; Delete files to trash
+
+(use-package tramp
+  :defer t
+  :config
+  ;; tramp-cache.el
+  (setq tramp-persistency-file-name (concat user-cache-directory "tramp")))
 
 (if (fboundp 'save-place-mode)
     (save-place-mode)
@@ -69,6 +74,17 @@
 ;; minibuffer history, e.g. M-x with amex
 (setq savehist-file (concat user-cache-directory "history"))
 (savehist-mode)
+
+(use-package x-win
+  :defer t
+  :config
+  ;; overwrite
+  (defun emacs-session-filename (session-id)
+    "Construct a filename to save the session in based on SESSION-ID.
+Return a filename in `user-emacs-directory', unless the session file
+already exists in the home directory."
+    (let ((basename (concat "session." session-id)))
+      (concat user-cache-directory basename))))
 
 ;;; desktop
 (require 'desktop)
