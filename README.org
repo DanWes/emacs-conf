@@ -9,11 +9,11 @@ a bunch of online resources.
   :PROPERTIES:
   :CUSTOM_ID: installation
   :END:
-  Run one of the following install script commands.
+  Run one of the following install script commands (using curl, wget or fetch).
   #+begin_src sh
-  curl sh -c "$(curl -fsSL http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
-  wget sh -c "$(wget -O- http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
-  fetch sh -c "$(fetch -o - http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
+  sh -c "$(curl -fsSL http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
+  sh -c "$(wget -O- http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
+  sh -c "$(fetch -o - http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
   #+end_src
 
   Installation path is =~/.config/emacs=. See details and other

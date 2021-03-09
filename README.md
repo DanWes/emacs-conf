@@ -18,11 +18,11 @@ a bunch of online resources.
 
 # Installation
 
-Run one of the following install script commands.
+Run one of the following install script commands (using curl, wget or fetch).
 
-    curl sh -c "$(curl -fsSL http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
-    wget sh -c "$(wget -O- http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
-    fetch sh -c "$(fetch -o - http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
+    sh -c "$(curl -fsSL http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
+    sh -c "$(wget -O- http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
+    sh -c "$(fetch -o - http://gogs.weseng.de/daniel/emacs/raw/master/scripts/install.sh)"
 
 Installation path is `~/.config/emacs`. See details and other
 installed linux packages as requirements inside `sripts/install.sh`.
