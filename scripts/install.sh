@@ -20,15 +20,17 @@
 
 # INTERNAL
 distro=$(lsb_release -is)
+if test $distro = "ArcoLinux"; then distro=Arch; fi
 # echo $distro
 
+echo "install"
 case $distro in
-  "Arch")
+  Arch)
     echo "Arch found"
     echo "Emacs installation"
-    yay -Syu --needed emacs-git \
-        yay -S ttf-inconsolata ttf-opensans noto-fonts-cjk \
-        yay -S aspell aspell-de aspell-en \
+    yay -Syu --needed --answerclean y --answerdiff n emacs-git \
+        ttf-inconsolata ttf-opensans noto-fonts-cjk \
+        aspell aspell-de aspell-en \
         hunspell hunspell-de hunspell-en_US \
         languagetool \
         biber bibtex2html texlive-bibtexextra texlive-core \
@@ -43,16 +45,10 @@ case $distro in
         python-feedparser python-dbus python-pyinotify python-markdown \
         python-grip filebrowser-bin python-epc mupdf \
         ditaa plantuml r
-    # TODO: python-pymupdf
-    #   PGKBUILD with patch
-    #   yay --editmenu -S python-pymupdf
-    # prepare() {
-    #   cd "${_name}-${pkgver}"
-    #   patch --forward --strip=1 --input="${HOME}/.config/emacs/scripts/fix-pymupdf-library-linking-for-arcolinux.patch"
-    # }
+    # workaround for python-pymupdf see below
     ;;
 
-  "Debian")
+  Debian)
     echo "Debian found"
     echo "Emacs installation"
     sudo apt-get update
@@ -104,12 +100,9 @@ case $distro in
     ;;
 esac
 
-
-
+echo "config"
 case $distro in
   Arch|Debian)
-    echo "Emacs configuration"
-
     folder="${HOME}/.config/emacs"
     mkdir -p $folder
     echo "git clone"
@@ -123,7 +116,21 @@ case $distro in
     ;;
 esac
 
-# TODO: texmf
+echo "post install"
+case $distro in
+  Arch)
+    # workaround for python-pymupdf
+    folder="${HOME}/.cache/yay/python-pymupdf.custom"
+    rm -rf "$folder"
+    mkdir -p "$folder"
+    cd "$folder"
+    git clone https://aur.archlinux.org/python-pymupdf.git .
+    # same as, but will create a folder same as package: yay -G python-pymupdf
+    patch --forward --strip=1 --input="${HOME}/.config/emacs/scripts/fix-pymupdf-library-linking-for-arcolinux-PKGBUILD.patch"
+    # yay -S --mflags "-p PKGBUILD" --answerclean y --answerdiff n python-pymupdf
+    makepkg -si
+    ;;
+esac
 
 
 #
