@@ -47,7 +47,7 @@
   :type 'integer
   :safe #'integerp)
 
-(defcustom my-org-article-export-with-sub-superscripts {}
+(defcustom my-org-article-export-with-sub-superscripts '{}
   "See `org-export-with-sub-superscripts'."
   :group 'my-org-export-article
   :version "24.4"
