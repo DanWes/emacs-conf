@@ -4,6 +4,9 @@
 1.  [Installation](#installation)
 2.  [Packages](#packages)
     1.  [Org](#org)
+        1.  [HTML export](#export-html)
+        2.  [LaTeX export](#export-latex)
+        3.  [Article export (HTML and LaTeX)](#export-article)
     2.  [Multiple cursors](#multiple-cursors)
     3.  [Other packages](#other-packages)
 3.  [Information](#information)
@@ -323,10 +326,104 @@ installed linux packages as requirements inside `sripts/install.sh`.
             .eps (figure) files.
     -   `\%` `\%%` can also be used for HTML SVG export
 
+
+<a id="export-html"></a>
+
+### HTML export
+
+-   `C-c C-e h h` (org-html-export-to-html) to export Org document as HTML file, i.e. no spectial settings.
+-   `C-c C-e T t` (org-tufte-export-to-file) to export Org document as Tufte-HTML file, i.e. with tufte syling.
+-   `C-c C-e h a` (my-org-article-html-export-to-html) to export Org document as HTML-article file, see also Article export
+
+
+<a id="export-latex"></a>
+
+### LaTeX export
+
+-   `C-c C-e l l` (org-latex-export-to-pdf) to export Org document as PDF file, i.e. no spectial settings.
+-   `C-c C-e l a` (my-org-article-latex-export-to-pdf) to export Org document as PDF-article file, see also Article export.
+-   `C-c C-e l t` (my-org-article-latex-export-to-letter) to export Org document as PDF-letter file.
+
 Links
 
 -   <https://tex.stackexchange.com/questions/167583/include-custom-file-into-header-with-org-mode/201674>
 -   <https://orgmode.org/manual/LaTeX-specific-export-settings.html>
+
+
+<a id="export-article"></a>
+
+### Article export (HTML and LaTeX)
+
+-   `C-c C-e h a` (my-org-article-html-export-to-html) to export Org document as HTML-article file.
+-   `C-c C-e l a` (my-org-article-latex-export-to-pdf) to export Org document as PDF-article file.
+
+Template for an article
+
+    # -*- ispell-local-dictionary: "english" -*-
+    #+LANGUAGE: en
+    #+TITLE: My article
+    #+SUBTITLE: 
+    #+AUTHOR: Daniel
+    #+EMAIL: name@example.org
+    #+DATE: May 12, 2021
+    #+KEYWORDS: 
+    #+DESCRIPTION:
+    
+    * Abstract                                                  :ignore:noexport:
+    #+BEGIN_ABSTRACT
+    *Abstract*\\
+    This is the abstract of the article.
+    #+END_ABSTRACT
+    
+    * List of contents & figures & tables & listings                     :ignore:
+      :PROPERTIES:
+      :VISIBILITY: folded
+      :CLEARPAGE: t
+      :END:
+    #+LATEX: \begin{spacing}{1.25}\begingroup\renewcommand*{\addvspace}[1]{}
+    #+LATEX: \clearpage
+    # #+LATEX: \tableofcontents
+    #+TOC: headlines
+    #+LATEX: \clearpage
+    #+LATEX: \listoffigures
+    # #+TOC: figures is not implemented yet in the HTML backend. And not working with LaTeX, see listing
+    # #+TOC: figures
+    # #+LATEX: \listoftables
+    #+TOC: tables
+    # for latex listing is figures
+    #+TOC: listings
+    #+LATEX: \endgroup\end{spacing}
+    
+    * List of Symbols                                                    :ignore:
+      :PROPERTIES:
+      :CUSTOM_ID: list-of-symbols
+      :UNNUMBERED: t
+      :END:
+    
+    #+LATEX: \pagenumbering{arabic}\setcounter{page}{1}
+
+Examples for an article
+
+    # -*- ispell-local-dictionary: "german" -*-
+    #+LANGUAGE: de
+    
+    * Header not listed in toc                                           :ignore:
+      bla bla bla
+    
+    * Section not exported                                             :noexport:
+      bla bla bla, this will not be exported
+    
+    * Header listed unnumbered
+      :PROPERTIES:
+      :UNNUMBERED: t
+      :END:
+      bla bla bla
+    
+    * Section will start on a clear page (LaTeX)
+      :PROPERTIES:
+      :CLEARPAGE: t
+      :END:
+      bla bla bla
 
 
 <a id="multiple-cursors"></a>
