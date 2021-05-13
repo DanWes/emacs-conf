@@ -7,7 +7,8 @@
 ;; Requirements: git gnuplot ledger
 
 ;;; Code:
-(require 'pre-settings "~/.config/emacs/settings/pre-settings.el")  ;; use-package delight functions variables
+(setq config-dir (file-name-directory (file-truename user-init-file)))  ;; user-init-file: ~/.config/emacs/init, file-truename: /opt/emacs-conf/init
+(require 'pre-settings (concat config-dir "settings/pre-settings.el"))  ;; use-package delight functions variables
 (require 'which-key-settings)                      ;; https://melpa.org/#/which-key
 (require 'general-settings)                        ;; requires which-key
 (require 'my-settings)

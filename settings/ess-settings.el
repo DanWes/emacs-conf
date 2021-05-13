@@ -18,7 +18,7 @@
 
 ;;; Code:
 (use-package ess-site  ;; all ESS features
-  :load-path "lisp/ess"
+  :load-path (lambda() (concat config-dir "lisp/ess"))
   :commands ess-r-mode)  ;; only R related features
 
 (use-package ess-R-data-view

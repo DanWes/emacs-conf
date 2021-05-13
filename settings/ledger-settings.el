@@ -14,7 +14,7 @@
 
 ;;; Code:
 (use-package ledger-mode
-  :load-path "lisp/ledger-mode"
+  :load-path (lambda() (concat config-dir "lisp/ledger-mode"))
   :delight
   (ledger-mode "🅛ｄ") ; "Le "
   (ledger-report-mode "🅛dr") ; "LeR 🅖⒭"

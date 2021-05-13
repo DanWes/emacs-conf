@@ -11,7 +11,7 @@
 
 ;;; Code:
 (use-package gnuplot-mode
-  :load-path "lisp/gnuplot"
+  :load-path (lambda() (concat config-dir "lisp/gnuplot"))
   :commands gnuplot-mode
   :mode "\\.gp\\'")
 

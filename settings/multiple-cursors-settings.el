@@ -7,7 +7,7 @@
 
 ;;; Code:
 (use-package multiple-cursors
-  :load-path "lisp/multiple-cursors"
+  :load-path (lambda() (concat config-dir "lisp/multiple-cursors"))
   :bind (;; see kbd prefix description in which-key-settings
          ("M-m s m a" . mc/mark-all-dwim)
          ("M-m s m b" . mc/mark-all-like-this)

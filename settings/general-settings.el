@@ -295,7 +295,7 @@ Version 2016-07-13"
 (setq bookmark-default-file (concat user-cache-directory "bookmarks"))
 
 (use-package transient
-  :load-path (lambda() (concat user-emacs-directory "lisp/transient"))
+  :load-path (lambda() (concat config-dir "lisp/transient"))
   :defer t
   :config
   (setq transient-levels-file (concat user-cache-directory "transient/levels.el"))

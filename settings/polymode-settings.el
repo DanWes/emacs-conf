@@ -2,7 +2,7 @@
 ;;; Commentary:
 ;;; Code:
 (use-package polymode
-  :load-path "lisp/polymode"
+  :load-path (lambda() (concat config-dir "lisp/polymode"))
   :commands poly-python-web-mode
   :config
   

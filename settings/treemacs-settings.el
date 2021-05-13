@@ -11,7 +11,7 @@
 ;;   hydra.el  https://elpa.gnu.org/packages/hydra.html
 ;; treemacs-magit ;; http://melpa.org/#/treemacs-magit
 (use-package treemacs
-  :load-path "lisp/treemacs"
+  :load-path (lambda() (concat config-dir "lisp/treemacs"))
   :commands treemacs
   :init
   ;; get rid of the message:
