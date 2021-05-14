@@ -178,6 +178,7 @@ Possible PACKAGE values are `company'."
   ;; see also variable yas-snippet-dirs, the yasnippet-snippets
   ;; collection dir is added via require 'yasnippet-snipets
   :config
+  (setq yas-snippet-dirs (list (concat config-dir "snippets")))
   ;; global
   ;;(yas-global-mode 1)
   ;; on a per-buffer basis
