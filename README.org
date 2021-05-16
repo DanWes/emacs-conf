@@ -173,6 +173,49 @@ a bunch of online resources.
         bla bla bla
     #+end_src
 
+*** Letter export (LaTex)
+    :PROPERTIES:
+    :CUSTOM_ID: export-letter
+    :END:
+    #+begin_src org
+      # -*- ispell-local-dictionary: "german" -*-
+      :FORM:
+      ,#+LANGUAGE: de
+      ,#+FROM_ASSOCIATION: XYZ AG
+      ,#+FROM_NAME: Max Mustermann
+      ,#+FROM_STREET: Regenbogenstrasse 7
+      ,#+FROM_PLACE: 12345 Hamburg
+      ,#+FROM_PHONE: 0123456789
+      ,#+FROM_URL: www.beispiel.de
+      ,#+FROM_EMAIL: mail@example.de
+
+      ,#+TO_ASSOCIATION: Firma AG
+      ,#+TO_NAME: Karl Marx
+      ,#+TO_STREET: Firmstrasse 13
+      ,#+TO_PLACE: Berlin
+
+      ,#+PLACE: Hamburg
+      ,#+DATE: \today
+      # #+DATE: 3. Januar 2020
+      :END:
+
+      ,#+SUBJECT: Abrechnung
+      ,#+SUBJECT: 2020
+      ,#+SUBJECT_EXTRA: Kontonummer
+      ,#+SUBJECT_EXTRA: März
+
+      ,#+OPENING: Sehr geehte Frau \toname,
+
+      hiermit sende ich Ihnen die angeforderten Unterlagen zu und ...
+
+      ,#+CLOSING: MfG,
+
+      ,#+ATTACHMENT: analage 1
+      ,#+ATTACHMENT: anlage 2
+      ,#+ATTACHMENT: analage 3
+      ,#+ATTACHMENT: analage 6
+    #+end_src
+    
 ** Multiple cursors
    :PROPERTIES:
    :CUSTOM_ID: multiple-cursors

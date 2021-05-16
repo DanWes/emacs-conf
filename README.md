@@ -7,6 +7,7 @@
         1.  [HTML export](#export-html)
         2.  [LaTeX export](#export-latex)
         3.  [Article export (HTML and LaTeX)](#export-article)
+        4.  [Letter export (LaTex)](#export-letter)
     2.  [Multiple cursors](#multiple-cursors)
     3.  [Other packages](#other-packages)
 3.  [Information](#information)
@@ -424,6 +425,48 @@ Examples for an article
       :CLEARPAGE: t
       :END:
       bla bla bla
+
+
+<a id="export-letter"></a>
+
+### Letter export (LaTex)
+
+    # -*- ispell-local-dictionary: "german" -*-
+    :FORM:
+    #+LANGUAGE: de
+    #+FROM_ASSOCIATION: XYZ AG
+    #+FROM_NAME: Max Mustermann
+    #+FROM_STREET: Regenbogenstrasse 7
+    #+FROM_PLACE: 12345 Hamburg
+    #+FROM_PHONE: 0123456789
+    #+FROM_URL: www.beispiel.de
+    #+FROM_EMAIL: mail@example.de
+    
+    #+TO_ASSOCIATION: Firma AG
+    #+TO_NAME: Karl Marx
+    #+TO_STREET: Firmstrasse 13
+    #+TO_PLACE: Berlin
+    
+    #+PLACE: Hamburg
+    #+DATE: \today
+    # #+DATE: 3. Januar 2020
+    :END:
+    
+    #+SUBJECT: Abrechnung
+    #+SUBJECT: 2020
+    #+SUBJECT_EXTRA: Kontonummer
+    #+SUBJECT_EXTRA: März
+    
+    #+OPENING: Sehr geehte Frau \toname,
+    
+    hiermit sende ich Ihnen die angeforderten Unterlagen zu und ...
+    
+    #+CLOSING: MfG,
+    
+    #+ATTACHMENT: analage 1
+    #+ATTACHMENT: anlage 2
+    #+ATTACHMENT: analage 3
+    #+ATTACHMENT: analage 6
 
 
 <a id="multiple-cursors"></a>
