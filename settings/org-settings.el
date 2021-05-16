@@ -874,11 +874,17 @@ contextual information."
   :config
   (setq org-latex-compiler "lualatex")   ;; %latex in org-latex-pdf-process
   (setq org-latex-bib-compiler "biber")  ;; %bib in org-latex-pdf-process
+  ;; pdflatex
+  ;; (setq org-latex-pdf-process
+  ;;       '("%latex -shell-escape -interaction nonstopmode -output-directory %o %f"
+  ;;         "%bib %b"
+  ;;         "%latex -shell-escape -interaction nonstopmode -output-directory %o %f"
+  ;;         "%latex -shell-escape -interaction nonstopmode -output-directory %o %f"))
   (setq org-latex-pdf-process
-        '("%latex -shell-escape -interaction nonstopmode -output-directory %o %f"
-          "%bib %b"
-          "%latex -shell-escape -interaction nonstopmode -output-directory %o %f"
-          "%latex -shell-escape -interaction nonstopmode -output-directory %o %f"))
+        '("lualatex --interaction=nonstopmode --output-directory=%o %f"
+          "biber %b"
+          "lualatex --interaction=nonstopmode --output-directory=%o %f"
+          "laulatex --interaction=nonstopmode --output-directory=%o %f"))
   (setq org-latex-listings t)
   (setq org-latex-listings-options
         '(("numbers" "left")
