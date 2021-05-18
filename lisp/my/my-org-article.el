@@ -554,9 +554,9 @@ points to references.bib")
    ;; APPENDIX
    :mtcselectlanguage-en ""
    :mtcselectlanguage-de "\\mtcselectlanguage{german}"
-   ;; LISTINGS
+   ;; LISTINGS  lstlistingname for the caption of listings and lstlistlistingname for the table of listings
    :lstlistingname-en ""
-   :lstlistingname-de "\\renewcommand{\\lstlistingname}{Programmausdruck}"
+   :lstlistingname-de "\\renewcommand{\\lstlistingname}{Programmausdruck}\\renewcommand{\\lstlistlistingname}{Programmausdrucke}"
    )
   "
 :documentclass-xx used in `my-org-article-latex-default-class-options'
