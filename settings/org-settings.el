@@ -884,7 +884,7 @@ contextual information."
         '("lualatex --interaction=nonstopmode --output-directory=%o %f"
           "biber %b"
           "lualatex --interaction=nonstopmode --output-directory=%o %f"
-          "laulatex --interaction=nonstopmode --output-directory=%o %f"))
+          "lualatex --interaction=nonstopmode --output-directory=%o %f"))
   (setq org-latex-listings t)
   (setq org-latex-listings-options
         '(("numbers" "left")
