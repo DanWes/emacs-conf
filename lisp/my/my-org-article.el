@@ -85,11 +85,6 @@
 (setq org-babel-default-header-args:latex
       `((:results . "latex")
         (:exports . "results")
-        (:prologue . (lambda ()
-                       (concat (by-backend
-                                (latex gnuplot-init-light)
-                                (article-latex gnuplot-init-light)
-                                (t gnuplot-init-dark)))))
         (:headers . (lambda ()
                     (if (org-export-derived-backend-p org-export-current-backend 'latex)
                         ""
