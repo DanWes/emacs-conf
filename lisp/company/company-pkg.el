@@ -1,6 +1,6 @@
-(define-package "company" "20210103.1124" "Modular text completion framework"
-  '((emacs "24.3"))
-  :commit "6116c4617a7934acfe84cb82a058e9b198f0f480" :authors
+(define-package "company" "20220103.351" "Modular text completion framework"
+  '((emacs "25.1"))
+  :commit "6eeaf46b869552b7cb70cab7d4590120c64cc175" :authors
   '(("Nikolaj Schumacher"))
   :maintainer
   '("Dmitry Gutov" . "dgutov@yandex.ru")
