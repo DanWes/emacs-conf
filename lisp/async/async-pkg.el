@@ -1,11 +1,11 @@
-(define-package "async" "20200809.501" "Asynchronous processing in Emacs"
-  '((emacs "24.3"))
-  :commit "14f48de586b0977e3470f053b810d77b07ea427a" :authors
+(define-package "async" "20210823.528" "Asynchronous processing in Emacs"
+  '((emacs "24.4"))
+  :commit "fd7a9fca4a7bd0690e2e7e209397f493194e4f12" :authors
   '(("John Wiegley" . "jwiegley@gmail.com"))
   :maintainer
   '("John Wiegley" . "jwiegley@gmail.com")
   :keywords
-  '("convenience" "async")
+  '("async")
   :url "https://github.com/jwiegley/emacs-async")
 ;; Local Variables:
 ;; no-byte-compile: t
