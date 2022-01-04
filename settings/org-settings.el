@@ -293,7 +293,7 @@ Example defines
 
   (add-to-list 'image-file-name-extensions "eps" t))  ;; TODO: eps not needed?
 
-(use-package org-conrib
+(use-package org-contrib
   :load-path (lambda () (list (concat config-dir "lisp/org-contrib"))))
 
 (use-package org-id  ;; used by org-brain
