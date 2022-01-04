@@ -74,6 +74,62 @@
     }
 })
 
+.ess.helpLinks <- function(topic, package) {
+    tryCatch(
+        warning = function(...) NULL,
+        error = function(...) NULL,
+        {
+            ast <- .ess.fetchParsedRd(topic, package)
+            .ess.findLinks(ast)
+        }
+    )
+}
+
+.ess.fetchParsedRd <- function(topic, package) {
+    path <- utils:::index.search(topic, find.package(package))
+    utils:::.getHelpFile(path)
+}
+
+.ess.findLinks <- function(x) {
+    links <- NULL
+    findLinksRec <- function(x) {
+        if (.ess.isRdLink(x)) {
+            ## Ignore `pkg` for now
+            links <<- c(links, .ess.getRdLink(x)[[2]])
+        } else if (is.list(x)) {
+            for (elt in x)
+                findLinksRec(elt)
+        }
+    }
+
+    findLinksRec(x)
+    links
+}
+
+.ess.isRdLink <- function(x) {
+    identical(attr(x, "Rd_tag"), "\\link")
+}
+
+## From `tools:::get_link()`
+.ess.getRdLink <- function(x) {
+    pkg <- ""
+    dest <- paste(unlist(x), collapse = "")
+
+    opt <- attr(x, "Rd_option")
+    if (!is.null(opt)) {
+        if (grepl("^=", opt, perl = TRUE, useBytes = TRUE)) {
+            dest <- sub("^=", "", opt)
+        } else if (grepl(":", opt, perl = TRUE, useBytes = TRUE)) {
+    	    dest <- sub("^[^:]*:", "", opt)
+            pkg <- sub(":.*", "", opt)
+        } else {
+            pkg <- as.character(opt)
+        }
+    }
+
+    c(pkg, dest)
+}
+
 ### SOURCING
 .ess.eval <- function(string, visibly = TRUE, output = FALSE,
                       max.deparse.length = 300,
@@ -154,9 +210,9 @@ if(.ess.Rversion < "1.8")
     ## It is possible that the REPL is marked as non-busy when the
     ## output is sinked because prompts are not sinked. In that case,
     ## redirect the sinked output temporarily to ESS.
-    sinked <- sink.number() != 0
+    sinked <- !identical(stdout(), getConnection(1))
     if (sinked)
-        sink(.ess.stdout)
+        sink(getConnection(1))
 
     on.exit({
         writeLines(paste0(sentinel, "-END"))
@@ -165,6 +221,10 @@ if(.ess.Rversion < "1.8")
     })
 
     writeLines(paste0(sentinel, "-START"))
+
+    .ess.environment.state$env <- parent.frame()
+    on.exit(.ess.environment.state$env <- NULL, add = TRUE)
+
 
     ## Don't interrupt `browser()` sessions (#1081)
     restart <- function(...) {
@@ -186,8 +246,8 @@ if(.ess.Rversion < "1.8")
     invisible(.Last.value)
 }
 
-## stdout() always returns the current file where output is sinked to.
-## If there is any sink, it returns that file rather than connection 1.
-## Since we can't get the default stdout connection when a sink is
-## active we save it here.
-.ess.stdout <- stdout()
+.ess.environment.state <- new.env(parent = emptyenv())
+
+.ess.environment <- function() {
+    .ess.environment.state$env
+}

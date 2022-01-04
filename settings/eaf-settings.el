@@ -5,11 +5,6 @@
 ;; https://github.com/manateelazycat/emacs-application-framework
 
 ;;; Code:
-;; required by eaf
-(use-package epc
-  :load-path (lambda() (concat config-dir "lisp/epc"))
-  :defer t)
-
 (use-package eaf
   :load-path (lambda() (concat config-dir "lisp/emacs-application-framework"))
   ;;:after (org)  ;; eaf requires eaf-interleave requires org

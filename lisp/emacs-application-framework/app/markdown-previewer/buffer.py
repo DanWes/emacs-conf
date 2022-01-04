@@ -23,30 +23,44 @@
 from PyQt5 import QtCore
 from PyQt5.QtCore import QUrl, QFileSystemWatcher, QTimer
 from retrying import retry
-from core.browser import BrowserBuffer
-from core.utils import get_free_port
+from core.webengine import BrowserBuffer
+from core.utils import get_free_port, message_to_emacs, eval_in_emacs, get_emacs_var
 from urllib.error import URLError
 from urllib.request import urlopen
 from urllib.parse import urlencode
 import os
+import platform
 import subprocess
 import tempfile
 
 class AppBuffer(BrowserBuffer):
 
-    def __init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path):
-        BrowserBuffer.__init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path, False)
+    def __init__(self, buffer_id, url, arguments):
+        BrowserBuffer.__init__(self, buffer_id, url, arguments, False)
 
         self.url = url
         self.preview_file = tempfile.mkstemp(prefix='eaf-', suffix='.html', text=True)[1]
         self.render_js = os.path.join(os.path.dirname(__file__), "render.js")
         self.server_port = get_free_port()
         self.dark_mode = "false"
-        if emacs_var_dict["eaf-markdown-dark-mode"] == "true" or \
-           (emacs_var_dict["eaf-markdown-dark-mode"] == "follow" and emacs_var_dict["eaf-emacs-theme-mode"] == "dark"):
+        dark_mode = get_emacs_var("eaf-markdown-dark-mode")
+        if (dark_mode == "force" or \
+            dark_mode == True or \
+            (dark_mode == "follow" and self.theme_mode == "dark")):
             self.dark_mode = "true"
 
+        self.buffer_widget.dark_mode_js = open(os.path.join(os.path.dirname(__file__),
+                                                            "node_modules",
+                                                            "darkreader",
+                                                            "darkreader.js")).read()
+
         self.draw_progressbar = True
+
+        # Check puml code and Java is installed.
+        with open(url) as f:
+            import shutil
+            if "```puml" in f.read() and shutil.which("java") is None:
+                message_to_emacs("Have PlantUML code in file '{}', you need to install Java to preview normally.".format(os.path.basename(url)))
 
         self.run_render_server()
         self.render()
@@ -77,5 +91,7 @@ class AppBuffer(BrowserBuffer):
             resp = f.read().decode("utf-8")
             if resp == "ok":
                 self.buffer_widget.load(QUrl.fromLocalFile(self.preview_file))
+                if platform.system() == "Windows":
+                    eval_in_emacs('eaf-activate-emacs-window', [])
             else:
-                self.message_to_emacs.emit("preview failed: {}".format(resp))
+                message_to_emacs("preview failed: {}".format(resp))

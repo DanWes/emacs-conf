@@ -22,8 +22,8 @@
 from PyQt5.QtCore import QUrl, QTimer, QPointF, Qt
 from PyQt5.QtGui import QColor
 from PyQt5.QtWidgets import QApplication
-from core.browser import BrowserBuffer
-from core.utils import PostGui, get_free_port, interactive
+from core.webengine import BrowserBuffer
+from core.utils import PostGui, get_free_port, interactive, string_to_base64, eval_in_emacs, message_to_emacs, get_emacs_vars
 import os
 import subprocess
 import signal
@@ -35,17 +35,19 @@ from http.server import SimpleHTTPRequestHandler
 from socketserver import TCPServer
 
 class AppBuffer(BrowserBuffer):
-    def __init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path):
-        BrowserBuffer.__init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path, False)
+    def __init__(self, buffer_id, url, arguments):
+        BrowserBuffer.__init__(self, buffer_id, url, arguments, False)
 
         # Get free port.
         self.port = get_free_port()
         self.http_url = "http://127.0.0.1:{0}".format(get_free_port())
         self.url = url
 
+        (self.terminal_font_size, self.terminal_font_family) = get_emacs_vars(["eaf-terminal-font-size", "eaf-terminal-font-family"])
+
         arguments_dict = json.loads(arguments)
         self.command = arguments_dict["command"]
-        self.start_directory = arguments_dict["directory"]
+        self.start_directory = arguments_dict["directory"].rstrip('/')
         self.current_directory = self.start_directory
         self.executing_command = ""
         self.index_file = "{0}/index.html".format(self.http_url)
@@ -65,6 +67,16 @@ class AppBuffer(BrowserBuffer):
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             shell=False)
+
+        # The background process (server.js) might take time to start.
+        # If we open the terminal page before it's up and running, we'll get a
+        # "connection refused" error when connecting to the websocket port.
+        # User will have to reload the page to get a terminal.
+        # Adding this extra step seems to solve this timing problem.
+        try:
+            outs, errs = self.background_process.communicate(timeout=1)
+        except Exception:
+            print("Terminal: timed out when communicating with server.js.")
 
         self.open_terminal_page()
 
@@ -91,13 +103,18 @@ class AppBuffer(BrowserBuffer):
 
     @PostGui()
     def open_terminal_page(self):
-        theme = "light"
-        if self.emacs_var_dict["eaf-terminal-dark-mode"] == "true" or \
-           (self.emacs_var_dict["eaf-terminal-dark-mode"] == "follow" and self.emacs_var_dict["eaf-emacs-theme-mode"] == "dark"):
-            theme = "dark"
+        theme = "dark" if self.dark_mode_is_enabled() else "light"
 
         with request.urlopen(self.index_file) as f:
-            html = f.read().decode("utf-8").replace("%1", str(self.port)).replace("%2", self.http_url).replace("%3", theme).replace("%4", self.emacs_var_dict["eaf-terminal-font-size"]).replace("%5", self.current_directory).replace("%6", self.emacs_var_dict["eaf-terminal-font-family"])
+            html = f.read().decode("utf-8").replace("%{port}", str(self.port))\
+                                           .replace("%{http_url}", self.http_url)\
+                                           .replace("%{theme}", theme)\
+                                           .replace("%{terminal_font_size}", str(self.terminal_font_size))\
+                                           .replace("%{current_directory}", self.current_directory)\
+                                           .replace("%{terminal_font_family}", self.terminal_font_family)\
+                                           .replace("%{theme_background_color}", self.theme_background_color)\
+                                           .replace("%{theme_foreground_color}", self.theme_foreground_color)
+
             self.buffer_widget.setHtml(html)
 
     def checking_status(self):
@@ -112,7 +129,7 @@ class AppBuffer(BrowserBuffer):
         elif changed_executing_command == "" and self.executing_command != "" or not changed_directory == self.current_directory:
             self.change_title(changed_directory)
             if not changed_directory == self.current_directory:
-                self.eval_in_emacs.emit('eaf--change-default-directory', [changed_directory])
+                eval_in_emacs('eaf--change-default-directory', [self.buffer_id, changed_directory])
                 self.current_directory = changed_directory
             if self.executing_command != "":
                 self.executing_command = ""
@@ -128,15 +145,15 @@ class AppBuffer(BrowserBuffer):
     def copy_text(self):
         text = self.buffer_widget.execute_js("get_selection();")
         if text == "":
-            self.message_to_emacs.emit("Nothing selected")
+            message_to_emacs("Nothing selected")
         else:
             self.set_clipboard_text(text)
-            self.message_to_emacs.emit("Copy text")
+            message_to_emacs("Copy text")
 
     @interactive
     def yank_text(self):
         text = self.get_clipboard_text()
-        self.buffer_widget.eval_js("paste(`{}`);".format(text))
+        self.buffer_widget.eval_js("paste('{}');".format(string_to_base64(text)))
 
     @interactive
     def scroll_other_buffer(self, scroll_direction, scroll_type):
@@ -218,3 +235,11 @@ class AppBuffer(BrowserBuffer):
             self._search_text(str(result_content))
         elif callback_tag == "search_text_backward":
             self._search_text(str(result_content), True)
+
+    def dark_mode_is_enabled(self):
+        ''' Return bool of whether dark mode is enabled.'''
+        (terminal_dark_mode, ) = get_emacs_vars(["eaf-terminal-dark-mode"])
+        return (terminal_dark_mode == "force" or \
+                terminal_dark_mode == True or \
+                (terminal_dark_mode == "follow" and \
+                 self.theme_mode == "dark"))

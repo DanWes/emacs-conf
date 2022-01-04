@@ -1,11 +1,11 @@
 ;;; dashboard-widgets.el --- A startup screen extracted from Spacemacs  -*- lexical-binding: t -*-
 
-;; Copyright (c) 2016-2020 Rakan Al-Hneiti <rakan.alhneiti@gmail.com>
-;; Copyright (c) 2019-2020 Jesús Martínez <jesusmartinez93@gmail.com>
-;; Copyright (c) 2020 Shen, Jen-Chieh <jcs090218@gmail.com>
+;; Copyright (c) 2016-2021 emacs-dashboard maintainers
 ;;
-;; Author: Rakan Al-Hneiti
-;; URL: https://github.com/emacs-dashboard/emacs-dashboard
+;; Author     : Rakan Al-Hneiti <rakan.alhneiti@gmail.com>
+;; Maintainer : Jesús Martínez <jesusmartinez93@gmail.com>
+;;              Shen, Jen-Chieh <jcs090218@gmail.com>
+;; URL        : https://github.com/emacs-dashboard/emacs-dashboard
 ;;
 ;; This file is not part of GNU Emacs.
 ;;
@@ -14,7 +14,7 @@
 ;; Created: October 05, 2016
 ;; Package-Version: 1.8.0-SNAPSHOT
 ;; Keywords: startup, screen, tools, dashboard
-;; Package-Requires: ((emacs "25.3") (page-break-lines "0.11"))
+;; Package-Requires: ((emacs "26.1"))
 ;;; Commentary:
 
 ;; An extensible Emacs dashboard, with sections for
@@ -23,6 +23,8 @@
 ;;; Code:
 
 (require 'cl-lib)
+(require 'subr-x)
+(require 'image)
 
 ;; Compiler pacifier
 (declare-function all-the-icons-icon-for-dir "ext:all-the-icons.el")
@@ -41,6 +43,7 @@
 (declare-function org-agenda-format-item "ext:org-agenda.el")
 (declare-function org-compile-prefix-format "ext:org-agenda.el")
 (declare-function org-entry-is-done-p "ext:org.el")
+(declare-function org-in-archived-heading-p "ext:org.el")
 (declare-function org-get-category "ext:org.el")
 (declare-function org-get-deadline-time "ext:org.el")
 (declare-function org-get-heading "ext:org.el")
@@ -52,12 +55,16 @@
 (declare-function org-get-todo-face "ext:org.el")
 (declare-function org-get-todo-state "ext:org.el")
 (declare-function org-entry-is-todo-p "ext:org.el")
+(declare-function org-release-buffers "ext:org.el")
+(declare-function recentf-cleanup "ext:recentf.el")
 (defalias 'org-time-less-p 'time-less-p)
-(defvar org-level-faces "ext:org-faces.el")
+(defvar org-level-faces)
+(defvar org-agenda-new-buffers)
+(defvar org-todo-keywords-1)
 (defvar all-the-icons-dir-icon-alist)
 (defvar package-activated-list)
 
-(defcustom dashboard-page-separator "\n\f\n"
+(defcustom dashboard-page-separator "\n\n"
   "Separator to use between the different pages."
   :type 'string
   :group 'dashboard)
@@ -111,7 +118,6 @@ preserved."
   '("The one true editor, Emacs!"
     "Who the hell uses VIM anyway? Go Evil!"
     "Free as free speech, free as free Beer"
-    "Richard Stallman is proud of you"
     "Happy coding!"
     "Vi Vi Vi, the editor of the beast"
     "Welcome to the church of Emacs"
@@ -124,13 +130,6 @@ preserved."
 (defcustom dashboard-show-shortcuts t
   "Whether to show shortcut keys for each section."
   :type 'boolean
-  :group 'dashboard)
-
-(defcustom dashboard-org-agenda-categories nil
-  "Specify the Categories to consider when using agenda in dashboard.
-Example:
-'(\"Tasks\" \"Habits\")"
-  :type 'list
   :group 'dashboard)
 
 (defconst dashboard-banners-directory
@@ -163,16 +162,17 @@ Example:
   :group 'dashboard)
 
 (defcustom dashboard-init-info
-  (let ((package-count 0) (time (emacs-init-time)))
-    (when (bound-and-true-p package-alist)
-      (setq package-count (length package-activated-list)))
-    (when (boundp 'straight--profile-cache)
-      (setq package-count (+ (hash-table-size straight--profile-cache) package-count)))
-    (if (zerop package-count)
-        (format "Emacs started in %s" time)
-      (format "%d packages loaded in %s" package-count time)))
+  (lambda ()
+    (let ((package-count 0) (time (emacs-init-time)))
+      (when (bound-and-true-p package-alist)
+        (setq package-count (length package-activated-list)))
+      (when (boundp 'straight--profile-cache)
+        (setq package-count (+ (hash-table-size straight--profile-cache) package-count)))
+      (if (zerop package-count)
+          (format "Emacs started in %s" time)
+        (format "%d packages loaded in %s" package-count time))))
   "Init info with packages loaded and init time."
-  :type 'boolean
+  :type '(function string)
   :group 'dashboard)
 
 (defcustom dashboard-footer
@@ -258,6 +258,18 @@ Will be of the form `(list-type . keys)' as understood by
 value is nil, that item's shortcut is disbaled.  See
 `dashboard-items' for possible values of list-type.'"
   :type '(repeat (alist :key-type symbol :value-type string))
+  :group 'dashboard)
+
+(defcustom dashboard-item-names nil
+  "Association list of item heading names.
+When an item is nil or not present, the default name is used.
+Will be of the form `(default-name . new-name)'.
+Possible values for default-name are:
+\"Recent Files:\" \"Bookmarks:\" \"Agenda for today:\",
+\"Agenda for the coming week:\" \"Registers:\" \"Projects:\"."
+  :type '(alist :key-type string :value-type string)
+  :options '("Recent Files:" "Bookmarks:" "Agenda for today:"
+             "Agenda for the coming week:" "Registers:" "Projects:")
   :group 'dashboard)
 
 (defcustom dashboard-items-default-length 20
@@ -349,14 +361,10 @@ If nil it is disabled.  Possible values for list-type are:
 ;;
 ;; Generic widget helpers
 ;;
-(defun dashboard-subseq (seq start end)
-  "Return the subsequence of SEQ from START to END..
-Uses `cl-subseq`, but accounts for end points greater than the size of the
-list.
-Return entire list if `END' is omitted."
+(defun dashboard-subseq (seq end)
+  "Return the subsequence of SEQ from 0 to END."
   (let ((len (length seq)))
-    (cl-subseq seq start (and (number-or-marker-p end)
-                              (min len end)))))
+    (butlast seq (- len (min len end)))))
 
 (defun dashboard-get-shortcut (item)
   "Get the shortcut to be used for ITEM."
@@ -396,7 +404,7 @@ Optionally, provide NO-NEXT-LINE to move the cursor forward a line."
 If MESSAGEBUF is not nil then MSG is also written in message buffer."
   (with-current-buffer (get-buffer-create dashboard-buffer-name)
     (goto-char (point-max))
-    (let ((buffer-read-only nil)) (insert msg))))
+    (let (buffer-read-only) (insert msg))))
 
 (defun dashboard-modify-heading-icons (alist)
   "Append ALIST items to `dashboard-heading-icons' to modify icons."
@@ -409,8 +417,7 @@ If MESSAGEBUF is not nil then MSG is also written in message buffer."
 
 (defun dashboard-insert-heading (heading &optional shortcut)
   "Insert a widget HEADING in dashboard buffer, adding SHORTCUT if provided."
-  (when (and (display-graphic-p)
-             dashboard-set-heading-icons)
+  (when (and (display-graphic-p) dashboard-set-heading-icons)
     ;; Try loading `all-the-icons'
     (unless (or (fboundp 'all-the-icons-octicon)
                 (require 'all-the-icons nil 'noerror))
@@ -437,6 +444,16 @@ If MESSAGEBUF is not nil then MSG is also written in message buffer."
     (insert " "))
 
   (insert (propertize heading 'face 'dashboard-heading))
+
+  ;; Turn the inserted heading into an overlay, so that we may freely change
+  ;; its name without breaking any of the functions that expect the default name.
+  ;; If there isn't a suitable entry in `dashboard-item-names',
+  ;; we fallback to using HEADING.  In that case we still want it to be an
+  ;; overlay to maintain consistent behavior (such as the point movement)
+  ;; between modified and default headings.
+  (let ((ov (make-overlay (- (point) (length heading)) (point) nil t)))
+    (overlay-put ov 'display (or (cdr (assoc heading dashboard-item-names)) heading))
+    (overlay-put ov 'face 'dashboard-heading))
   (when shortcut (insert (format " (%s)" shortcut))))
 
 (defun dashboard-center-line (string)
@@ -468,6 +485,12 @@ If MESSAGEBUF is not nil then MSG is also written in message buffer."
     (put-text-property 0 (length ascii-banner) 'face 'dashboard-text-banner ascii-banner)
     (insert ascii-banner)))
 
+(defun dashboard--type-is-gif-p (image-path)
+  "Return if image is a gif.
+String -> bool.
+Argument IMAGE-PATH path to the image."
+  (eq 'gif (image-type image-path)))
+
 (defun dashboard-insert-image-banner (banner)
   "Display an image BANNER."
   (when (file-exists-p banner)
@@ -478,19 +501,25 @@ If MESSAGEBUF is not nil then MSG is also written in message buffer."
                     (when (> dashboard-image-banner-max-height 0)
                       (list :max-height dashboard-image-banner-max-height))))
            (spec
-            (if (image-type-available-p 'imagemagick)
-                (apply 'create-image banner 'imagemagick nil size-props)
-              (apply 'create-image banner nil nil
-                     (when (and (fboundp 'image-transforms-p)
-                                (memq 'scale (funcall 'image-transforms-p)))
-                       size-props))))
-           (size (image-size spec))
+            (cond ((dashboard--type-is-gif-p banner)
+                   (create-image banner))
+                  ((image-type-available-p 'imagemagick)
+                   (apply 'create-image banner 'imagemagick nil size-props))
+                  (t
+                   (apply 'create-image banner nil nil
+                          (when (and (fboundp 'image-transforms-p)
+                                     (memq 'scale (funcall 'image-transforms-p)))
+                            size-props)))))
+           ;; TODO: For some reason, `elisp-lint' is reporting error void
+           ;; function `image-size'.
+           (size (when (fboundp 'image-size) (image-size spec)))
            (width (car size))
            (left-margin (max 0 (floor (- dashboard-banner-length width) 2))))
       (goto-char (point-min))
       (insert "\n")
       (insert (make-string left-margin ?\ ))
       (insert-image spec)
+      (when (dashboard--type-is-gif-p banner) (image-animate spec 0 t))
       (insert "\n\n")
       (when title
         (dashboard-center-line title)
@@ -502,8 +531,11 @@ If MESSAGEBUF is not nil then MSG is also written in message buffer."
 (defun dashboard-insert-init-info ()
   "Insert init info when `dashboard-set-init-info' is t."
   (when dashboard-set-init-info
-    (dashboard-center-line dashboard-init-info)
-    (insert (propertize dashboard-init-info 'face 'font-lock-comment-face))))
+    (let ((init-info (if (functionp dashboard-init-info)
+                         (funcall dashboard-init-info)
+                       dashboard-init-info)))
+      (dashboard-center-line init-info)
+      (insert (propertize init-info 'face 'font-lock-comment-face)))))
 
 (defun dashboard-get-banner-path (index)
   "Return the full path to banner with index INDEX."
@@ -536,8 +568,7 @@ If MESSAGEBUF is not nil then MSG is also written in message buffer."
 (defun dashboard-insert-banner ()
   "Insert Banner at the top of the dashboard."
   (goto-char (point-max))
-  (let ((banner (dashboard-choose-banner))
-        (buffer-read-only nil))
+  (let ((banner (dashboard-choose-banner)) buffer-read-only)
     (when banner
       (if (image-type-available-p (intern (file-name-extension banner)))
           (dashboard-insert-image-banner banner)
@@ -596,7 +627,7 @@ WIDGET-PARAMS are passed to the \"widget-create\" function."
      (if ,list
          (when (and (dashboard-insert-section-list
                      ,section-name
-                     (dashboard-subseq ,list 0 ,list-size)
+                     (dashboard-subseq ,list ,list-size)
                      ,action
                      ,@widget-params)
                     ,shortcut)
@@ -623,7 +654,8 @@ WIDGET-PARAMS are passed to the \"widget-create\" function."
                                   (file-directory-p path))
                              (all-the-icons-icon-for-dir path nil "")
                            (cond
-                            ((string-equal ,section-name "Agenda for today:")
+                            ((or (string-equal ,section-name "Agenda for today:")
+                                 (string-equal ,section-name "Agenda for the coming week:"))
                              (all-the-icons-octicon "primitive-dot" :height 1.0 :v-adjust 0.01))
                             ((file-remote-p path)
                              (all-the-icons-octicon "radio-tower" :height 1.0 :v-adjust 0.01))
@@ -660,6 +692,16 @@ WIDGET-PARAMS are passed to the \"widget-create\" function."
 ;;
 ;; Truncate
 ;;
+(defcustom dashboard-shorten-by-window-width nil
+  "Shorten path by window edges."
+  :type 'boolean
+  :group 'dashboard)
+
+(defcustom dashboard-shorten-path-offset 0
+  "Shorten path offset on the edges."
+  :type 'integer
+  :group 'dashboard)
+
 (defun dashboard-f-filename (path)
   "Return file name from PATH."
   (file-name-nondirectory path))
@@ -700,21 +742,42 @@ WIDGET-PARAMS are passed to the \"widget-create\" function."
       (if (and back (< 0 dashboard-path-max-length))
           (concat back dashboard-path-shorten-string) ""))))
 
-(defun dashboard-shorten-path (path)
-  "Shorten the PATH."
-  (setq path (abbreviate-file-name path))
-  (cl-case dashboard-path-style
-    (truncate-beginning (dashboard-shorten-path-beginning path))
-    (truncate-middle (dashboard-shorten-path-middle path))
-    (truncate-end (dashboard-shorten-path-end path))
-    (t path)))
+(defun dashboard--get-base-length (path type)
+  "Return the length of the base from the PATH by TYPE."
+  (let* ((is-dir (file-directory-p path))
+         (base (if is-dir (dashboard-f-base path) (dashboard-f-filename path)))
+         (option (cl-case type
+                   (recents 'dashboard-recentf-show-base)
+                   (bookmarks 'dashboard-bookmarks-show-base)
+                   (projects 'dashboard-projects-show-base)))
+         (option-val (symbol-value option))
+         base-len)
+    (cl-case option-val
+      (`align (setq base-len (dashboard--align-length-by-type type)))
+      (`nil (setq base-len 0))
+      (t (setq base-len (length base))))
+    base-len))
 
-(defun dashboard-shorten-paths (paths alist)
-  "Shorten all path from PATHS and store it to ALIST."
+(defun dashboard-shorten-path (path type)
+  "Shorten the PATH by TYPE."
+  (setq path (abbreviate-file-name path))
+  (let ((dashboard-path-max-length
+         (if (and dashboard-path-style dashboard-shorten-by-window-width)
+             (- (window-width) (dashboard--get-base-length path type)
+                dashboard-shorten-path-offset)
+           dashboard-path-max-length)))
+    (cl-case dashboard-path-style
+      (truncate-beginning (dashboard-shorten-path-beginning path))
+      (truncate-middle (dashboard-shorten-path-middle path))
+      (truncate-end (dashboard-shorten-path-end path))
+      (t path))))
+
+(defun dashboard-shorten-paths (paths alist type)
+  "Shorten all path from PATHS by TYPE and store it to ALIST."
   (let (lst-display abbrev (index 0))
     (setf (symbol-value alist) nil)  ; reset
     (dolist (item paths)
-      (setq abbrev (dashboard-shorten-path item)
+      (setq abbrev (dashboard-shorten-path item type)
             ;; Add salt here, and use for extraction.
             ;; See function `dashboard-extract-key-path-alist'.
             abbrev (format "%s|%s" index abbrev))
@@ -740,16 +803,33 @@ WIDGET-PARAMS are passed to the \"widget-create\" function."
             (concat "-" (number-to-string len))
             (substring fmt pos (length fmt)))))
 
-(defun dashboard--get-align-length (alist &optional dir)
-  "Return maximum align length from ALIST.
-
-If optional argument DIR is non-nil; align with directory name instead."
-  (let ((align-length -1) path len-path)
-    (dolist (item alist)
-      (setq path (cdr item)
-            path (if dir (dashboard-f-base path) (dashboard-f-filename path))
-            len-path (length path)
-            align-length (max len-path align-length)))
+(defun dashboard--align-length-by-type (type)
+  "Return the align length by TYPE of the section."
+  (let ((len-item (cdr (assoc type dashboard-items))) (count 0) (align-length -1)
+        len-list base)
+    (cl-case type
+      (recents
+       (require 'recentf)
+       (setq len-list (length recentf-list))
+       (while (and (< count len-item) (< count len-list))
+         (setq base (nth count recentf-list)
+               align-length (max align-length (length (dashboard-f-filename base))))
+         (cl-incf count)))
+      (bookmarks
+       (let ((bookmarks-lst (bookmark-all-names)))
+         (setq len-list (length bookmarks-lst))
+         (while (and (< count len-item) (< count len-list))
+           (setq base (nth count bookmarks-lst)
+                 align-length (max align-length (length base)))
+           (cl-incf count))))
+      (projects
+       (let ((projects-lst (dashboard-projects-backend-load-projects)))
+         (setq len-list (length projects-lst))
+         (while (and (< count len-item) (< count len-list))
+           (setq base (nth count projects-lst)
+                 align-length (max align-length (length (dashboard-f-base base))))
+           (cl-incf count))))
+      (t (error "Unknown type for align length: %s" type)))
     align-length))
 
 ;;
@@ -778,9 +858,10 @@ If optional argument DIR is non-nil; align with directory name instead."
   "Add the list of LIST-SIZE items from recently edited files."
   (setq dashboard--recentf-cache-item-format nil)
   (recentf-mode)
+  (let ((inhibit-message t) message-log-max) (recentf-cleanup))
   (dashboard-insert-section
    "Recent Files:"
-   (dashboard-shorten-paths recentf-list 'dashboard-recentf-alist)
+   (dashboard-shorten-paths recentf-list 'dashboard-recentf-alist 'recents)
    list-size
    (dashboard-get-shortcut 'recents)
    `(lambda (&rest ignore)
@@ -789,35 +870,58 @@ If optional argument DIR is non-nil; align with directory name instead."
           (filename (dashboard-f-filename file))
           (path (dashboard-extract-key-path-alist el dashboard-recentf-alist)))
      (cl-case dashboard-recentf-show-base
-       (align
+       (`align
         (unless dashboard--recentf-cache-item-format
-          (let* ((len-align (dashboard--get-align-length dashboard-recentf-alist))
+          (let* ((len-align (dashboard--align-length-by-type 'recents))
                  (new-fmt (dashboard--generate-align-format
                            dashboard-recentf-item-format len-align)))
             (setq dashboard--recentf-cache-item-format new-fmt)))
         (format dashboard--recentf-cache-item-format filename path))
-       (nil (format dashboard-recentf-item-format filename path))
-       (t path)))))
+       (`nil path)
+       (t (format dashboard-recentf-item-format filename path))))))
 
 ;;
 ;; Bookmarks
 ;;
-(defvar dashboard-bookmark-alist nil
-  "Alist records shorten's recent files and it's full paths.")
+(defcustom dashboard-bookmarks-show-base t
+  "Show the base file name infront of it's path."
+  :type '(choice
+          (const :tag "Don't show the base infront" nil)
+          (const :tag "Respect format" t)
+          (const :tag "Align the from base" align))
+  :group 'dashboard)
+
+(defcustom dashboard-bookmarks-item-format "%s - %s"
+  "Format to use when showing the base of the file name."
+  :type 'string
+  :group 'dashboard)
+
+(defvar dashboard--bookmarks-cache-item-format nil
+  "Cache to record the new generated align format.")
 
 (defun dashboard-insert-bookmarks (list-size)
   "Add the list of LIST-SIZE items of bookmarks."
   (require 'bookmark)
   (dashboard-insert-section
    "Bookmarks:"
-   (dashboard-subseq (bookmark-all-names) 0 list-size)
+   (dashboard-subseq (bookmark-all-names) list-size)
    list-size
    (dashboard-get-shortcut 'bookmarks)
    `(lambda (&rest ignore) (bookmark-jump ,el))
-   (let ((file (bookmark-get-filename el)))
-     (if file
-         (format "%s - %s" el (dashboard-shorten-path file))
-       el))))
+   (if-let* ((filename el)
+             (path (bookmark-get-filename el))
+             (path-shorten (dashboard-shorten-path path 'bookmarks)))
+       (cl-case dashboard-bookmarks-show-base
+         (`align
+          (unless dashboard--bookmarks-cache-item-format
+            (let* ((len-align (dashboard--align-length-by-type 'bookmarks))
+                   (new-fmt (dashboard--generate-align-format
+                             dashboard-bookmarks-item-format len-align)))
+              (setq dashboard--bookmarks-cache-item-format new-fmt)))
+          (format dashboard--bookmarks-cache-item-format filename path-shorten))
+         (`nil path-shorten)
+         (t (format dashboard-bookmarks-item-format filename path-shorten)))
+     el)))
 
 ;;
 ;; Projects
@@ -856,8 +960,8 @@ switch to."
   (dashboard-insert-section
    "Projects:"
    (dashboard-shorten-paths
-    (dashboard-subseq (dashboard-projects-backend-load-projects) 0 list-size)
-    'dashboard-projects-alist)
+    (dashboard-subseq (dashboard-projects-backend-load-projects) list-size)
+    'dashboard-projects-alist 'projects)
    list-size
    (dashboard-get-shortcut 'projects)
    `(lambda (&rest ignore)
@@ -867,50 +971,50 @@ switch to."
           (filename (dashboard-f-base file))
           (path (dashboard-extract-key-path-alist el dashboard-projects-alist)))
      (cl-case dashboard-projects-show-base
-       (align
+       (`align
         (unless dashboard--projects-cache-item-format
-          (let* ((len-align (dashboard--get-align-length dashboard-projects-alist t))
+          (let* ((len-align (dashboard--align-length-by-type 'projects))
                  (new-fmt (dashboard--generate-align-format
                            dashboard-projects-item-format len-align)))
             (setq dashboard--projects-cache-item-format new-fmt)))
         (format dashboard--projects-cache-item-format filename path))
-       (nil (format dashboard-projects-item-format filename path))
-       (t path)))))
+       (`nil path)
+       (t (format dashboard-projects-item-format filename path))))))
 
 (defun dashboard-projects-backend-load-projects ()
   "Depending on `dashboard-projects-backend' load corresponding backend.
 Return function that returns a list of projects."
-  (cond
-   ((eq dashboard-projects-backend 'projectile)
-    (require 'projectile)
-    (let ((inhibit-message t) (message-log-max nil))
-      (projectile-cleanup-known-projects))
-    (projectile-load-known-projects))
-   ((eq dashboard-projects-backend 'project-el)
-    (require 'project)
-    (project-known-project-roots))
-   (t
-    (display-warning '(dashboard)
-                     "Invalid value for `dashboard-projects-backend'"
-                     :error))))
+  (cl-case dashboard-projects-backend
+    (`projectile
+     (require 'projectile)
+     (let ((inhibit-message t) message-log-max)
+       (projectile-cleanup-known-projects))
+     (projectile-load-known-projects))
+    (`project-el
+     (require 'project)
+     (project-known-project-roots))
+    (t
+     (display-warning '(dashboard)
+                      "Invalid value for `dashboard-projects-backend'"
+                      :error))))
 
 (defun dashboard-projects-backend-switch-function ()
   "Return the function to switch to a project.
 Custom variable `dashboard-projects-switch-function' variable takes preference
 over custom backends."
   (or dashboard-projects-switch-function
-      (cond
-       ((eq dashboard-projects-backend 'projectile)
-        'projectile-switch-project-by-name)
-       ((eq dashboard-projects-backend 'project-el)
-        (lambda (project)
-          "This function is used to switch to `PROJECT'."
-          (let ((default-directory project))
-            (project-find-file))))
-       (t
-        (display-warning '(dashboard)
-                         "Invalid value for `dashboard-projects-backend'"
-                         :error)))))
+      (cl-case dashboard-projects-backend
+        (`projectile 'projectile-switch-project-by-name)
+        (`project-el
+         (lambda (project)
+           "This function is used to switch to `PROJECT'."
+           (let ((default-directory project))
+             (project-find-file))))
+        (t
+         (display-warning '(dashboard)
+                          "Invalid value for `dashboard-projects-backend'"
+                          :error)))))
+
 ;;
 ;; Org Agenda
 ;;
@@ -930,32 +1034,58 @@ It is the MATCH attribute for `org-map-entries'"
   :type 'string
   :group 'dashboard)
 
-(defun dashboard-agenda-entry-time (schedule-time)
-  "Format SCHEDULE-TIME with custom format.
-If SCHEDULE-TIME is nil returns a blank string which length
+(defcustom dashboard-agenda-release-buffers nil
+  "If not nil use `org-release-buffers' after getting the entries."
+  :type 'boolean
+  :group 'dashboard)
+
+(defcustom dashboard-filter-agenda-entry 'dashboard-filter-agenda-by-time
+  "Function to filter `org-agenda' entries."
+  :type '(choice
+          (const :tag "No filter" dashboard-no-filter-agenda)
+          (const :tag "Filter by time" dashboard-filter-agenda-by-time)
+          (const :tag "Filter by todo" dashboard-filter-agenda-by-todo)
+          (function :tag "Custom function"))
+  :group 'dashboard)
+
+(defcustom dashboard-agenda-sort-strategy nil
+  "A list of strategies to sort the agenda.  If nil agenda is not sorted."
+  :type '(repeat (choice (const time-up) (const time-down)
+                         (const todo-state-up) (const todo-state-down)))
+  :group 'dashboard)
+
+(defun dashboard-agenda-entry-time (entry-time)
+  "Format ENTRY-TIME with custom format.
+If ENTRY-TIME is nil returns a blank string which length
 is todays date format."
-  (let* ((time (or schedule-time (org-today)))
+  (let* ((time (or entry-time (org-today)))
          (formated-time (format-time-string
                          dashboard-agenda-time-string-format time)))
-    (if schedule-time
+    (if entry-time
         formated-time
       (replace-regexp-in-string "." " " formated-time))))
 
 (defun dashboard-agenda-entry-format ()
   "Format agenda entry to show it on dashboard."
-  (let* ((schedule-time (org-get-scheduled-time (point)))
+  (let* ((scheduled-time (org-get-scheduled-time (point)))
          (deadline-time (org-get-deadline-time (point)))
+         (entry-time (or scheduled-time deadline-time))
          (item (org-agenda-format-item
-                (dashboard-agenda-entry-time (or schedule-time deadline-time))
+                (dashboard-agenda-entry-time entry-time)
                 (org-get-heading)
                 (org-outline-level)
                 (org-get-category)
                 (org-get-tags)
                 t))
          (loc (point))
-         (file (buffer-file-name)))
+         (file (buffer-file-name))
+         (todo-state (org-get-todo-state))
+         (todo-index (and todo-state
+                          (length (member todo-state org-todo-keywords-1))))
+         (entry-data (list (cons 'time entry-time)
+                           (cons 'todo-index todo-index))))
     (dashboard-agenda--set-agenda-headline-face item)
-    (list item loc file)))
+    (list item loc file entry-data)))
 
 (defun dashboard-agenda--set-agenda-headline-face (headline)
   "Set agenda faces to `HEADLINE' when face text property is nil."
@@ -983,15 +1113,16 @@ Do nothing if `TEXT' has already a face property or is nil."
     (time-add (current-time) 86400)))
 
 (defun dashboard-filter-agenda-by-time ()
-  "Include entry if it has a schedule-time or deadline-time in the future.
+  "Include entry if it has a scheduled-time or deadline-time in the future.
 An entry is included if this function returns nil and excluded
 if returns a point."
-  (let ((schedule-time (org-get-scheduled-time (point)))
+  (let ((scheduled-time (org-get-scheduled-time (point)))
         (deadline-time (org-get-deadline-time (point)))
         (due-date (dashboard-due-date-for-agenda)))
     (unless (and (not (org-entry-is-done-p))
-                 (or (and schedule-time
-                          (org-time-less-p schedule-time due-date))
+                 (not (org-in-archived-heading-p))
+                 (or (and scheduled-time
+                          (org-time-less-p scheduled-time due-date))
                      (and deadline-time
                           (org-time-less-p deadline-time due-date))))
       (point))))
@@ -1001,47 +1132,103 @@ if returns a point."
 An entry is included if this function returns nil and excluded
 if returns a point."
   (unless (and (org-entry-is-todo-p)
-               (not (org-entry-is-done-p)))
+               (not (org-entry-is-done-p))
+               (not (org-in-archived-heading-p)))
     (point)))
 
 (defun dashboard-no-filter-agenda ()
   "No filter agenda entries."
   (when (org-entry-is-done-p) (point)))
 
-(defcustom dashboard-filter-agenda-entry 'dashboard-filter-agenda-by-time
-  "Function to filter `org-agenda' entries."
-  :type '(choice
-          (const :tag "No filter" dashboard-no-filter-agenda)
-          (const :tag "Filter by time" dashboard-filter-agenda-by-time)
-          (const :tag "Filter by todo" dashboard-filter-agenda-by-todo)
-          (function :tag "Custom function"))
-  :group 'dashboard)
-
 (defun dashboard-get-agenda ()
   "Get agenda items for today or for a week from now."
   (org-compile-prefix-format 'agenda)
-  (org-map-entries 'dashboard-agenda-entry-format
-                   dashboard-match-agenda-entry
-                   'agenda
-                   dashboard-filter-agenda-entry))
+  (prog1 (org-map-entries 'dashboard-agenda-entry-format
+                          dashboard-match-agenda-entry
+                          'agenda
+                          dashboard-filter-agenda-entry)
+    (dashboard-agenda--release-buffers)))
+
+(defun dashboard-agenda--release-buffers ()
+  "Release agenda buffers buffers.
+This is what `org-agenda-exit' do."
+  (when dashboard-agenda-release-buffers
+    (org-release-buffers org-agenda-new-buffers)
+    (setq org-agenda-new-buffers nil)))
+
+(defun dashboard-agenda--sorted-agenda ()
+  "Return agenda sorted by time.
+For now, it only works when dashboard-agenda has been filter by time
+and dashboard-agenda-sort is not nil."
+  (let ((agenda (dashboard-get-agenda))
+        (sort-function (dashboard-agenda--sort-function)))
+    (sort agenda sort-function)))
+
+(defun dashboard-agenda--sort-function ()
+  "Get the function use to sorted the agenda.
+Depending on the list `dashboard-agenda-sorting-strategy' use this strategies to
+build a predicate to compare each enty.
+This is similar as `org-entries-lessp' but with a different aproach."
+  (dashboard-agenda--build-sort-function dashboard-agenda-sort-strategy))
+
+(defun dashboard-agenda--build-sort-function (strategies)
+  "Build a predicate to sort the dashboard agenda.
+If `STRATEGIES' is nil then sort using the nil predicate.  Look for the strategy
+predicate, the attributes of the entry and compare entries.  If no predicate is
+found for the strategy it uses nil predicate."
+  (if (null strategies) (lambda (_dont _care) nil)
+    (let ((predicate (dashboard-agenda--build-sort-function-predicate
+                      (car strategies)))
+          (attribute (dashboard-agenda--build-sort-function-attribute
+                      (car strategies))))
+      (if (null predicate) (lambda (_dont _care) nil)
+        (lambda (entry1 entry2)
+          (dashboard-agenda--compare-entries entry1 entry2 (cdr strategies)
+                                             predicate attribute))))))
+
+(defun dashboard-agenda--build-sort-function-predicate (strategy)
+  "Return the predicate to compare two entryes depending on the `STRATEGY'."
+  (cl-case strategy
+    (`time-up 'org-time-less-p)
+    (`time-down (lambda (a b) (org-time-less-p b a)))
+    (`todo-state-up '>)
+    (`todo-state-down '<)))
+
+(defun dashboard-agenda--build-sort-function-attribute (strategy)
+  "Return the argument to compare two entries depending to the `STRATEGY'."
+  (cond
+   ((memq strategy '(time-up time-down)) 'time)
+   ((memq strategy '(todo-state-up todo-state-down)) 'todo-index)
+   (t nil)))
+
+(defun dashboard-agenda--compare-entries (entry1 entry2 strategies predicate attribute)
+  "Compare `ENTRY1' and `ENTRY2' by `ATTRIBUTE' using `PREDICATE'.
+If both attributes are nil or equals the next strategy in `STRATEGIES' is used to compare."
+  (let ((arg1 (alist-get attribute (nth 3 entry1)))
+        (arg2 (alist-get attribute (nth 3 entry2))))
+    (cond
+     ((or (and (null arg1) (null arg2)) (equal arg1 arg2))
+      (apply (dashboard-agenda--build-sort-function strategies) (list entry1 entry2)))
+     ((null arg1) nil)
+     ((null arg2) t)
+     (t (apply predicate (list arg1 arg2))))))
 
 (defun dashboard-insert-agenda (list-size)
   "Add the list of LIST-SIZE items of agenda."
   (require 'org-agenda)
-  (let ((agenda (dashboard-get-agenda)))
-    (dashboard-insert-section
-     (if dashboard-week-agenda
-         "Agenda for the coming week:"
-       "Agenda for today:")
-     agenda
-     list-size
-     (dashboard-get-shortcut 'agenda)
-     `(lambda (&rest ignore)
-        (let ((buffer (find-file-other-window (nth 2 ',el))))
-          (with-current-buffer buffer
-            (goto-char (nth 1 ',el))
-            (switch-to-buffer buffer))))
-     (format "%s" (nth 0 el)))))
+  (dashboard-insert-section
+   (if dashboard-week-agenda
+       "Agenda for the coming week:"
+     "Agenda for today:")
+   (dashboard-agenda--sorted-agenda)
+   list-size
+   (dashboard-get-shortcut 'agenda)
+   `(lambda (&rest ignore)
+      (let ((buffer (find-file-other-window (nth 2 ',el))))
+        (with-current-buffer buffer
+          (goto-char (nth 1 ',el))
+          (switch-to-buffer buffer))))
+   (format "%s" (nth 0 el))))
 
 ;;
 ;; Registers

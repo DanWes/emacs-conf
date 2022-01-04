@@ -24,20 +24,20 @@ from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QColor, QFont
 from PyQt5.QtWidgets import QWidget, QLabel, QVBoxLayout
 from core.buffer import Buffer
-from core.utils import get_free_port, get_local_ip
+from core.utils import get_free_port, get_local_ip, message_to_emacs
 import http.server as BaseHTTPServer
 import os
 import qrcode
 import shutil
-import sys
 import threading
 import socket
+from urllib.parse import quote
 
 class AppBuffer(Buffer):
-    def __init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path):
-        Buffer.__init__(self, buffer_id, url, arguments, emacs_var_dict, module_path, False)
+    def __init__(self, buffer_id, url, arguments):
+        Buffer.__init__(self, buffer_id, url, arguments, False)
 
-        self.add_widget(FileTransferWidget(url, QColor(0, 0, 0, 255)))
+        self.add_widget(FileTransferWidget(url, self.theme_foreground_color))
 
 class SimpleHTTPRequestHandler(BaseHTTPServer.BaseHTTPRequestHandler):
 
@@ -49,7 +49,7 @@ class SimpleHTTPRequestHandler(BaseHTTPServer.BaseHTTPRequestHandler):
             with open(local_file_path, 'rb') as f:
                 self.send_response(200)
                 self.send_header("Content-Type", 'application/octet-stream')
-                self.send_header("Content-Disposition", 'attachment; filename="{}"'.format(os.path.basename(local_file_path)))
+                self.send_header("Content-Disposition", 'attachment; filename="{}"'.format(quote(os.path.basename(local_file_path))))
                 fs = os.fstat(f.fileno())
                 self.send_header("Content-Length", str(fs.st_size))
                 self.end_headers()
@@ -82,9 +82,9 @@ class Image(qrcode.image.base.BaseImage):
         pass
 
 class FileTransferWidget(QWidget):
-    def __init__(self, url, color):
+    def __init__(self, url, foreground_color):
         QWidget.__init__(self)
-        self.setStyleSheet("background-color: black")
+        self.setStyleSheet("background-color: transparent;")
 
         file_path = os.path.expanduser(url)
 
@@ -95,7 +95,7 @@ class FileTransferWidget(QWidget):
         self.file_name_label.setText(file_path)
         self.file_name_label.setFont(self.file_name_font)
         self.file_name_label.setAlignment(Qt.AlignCenter)
-        self.file_name_label.setStyleSheet("color: #eee")
+        self.file_name_label.setStyleSheet("color: {}".format(foreground_color))
 
         self.qrcode_label = QLabel(self)
 
@@ -105,7 +105,7 @@ class FileTransferWidget(QWidget):
         self.notify_label.setText("Scan QR code above to download this file on your smartphone.\nMake sure the smartphone is connected to the same WiFi network as this computer.")
         self.notify_label.setFont(self.notify_font)
         self.notify_label.setAlignment(Qt.AlignCenter)
-        self.notify_label.setStyleSheet("color: #eee")
+        self.notify_label.setStyleSheet("color: {}".format(foreground_color))
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -141,7 +141,7 @@ class FileTransferWidget(QWidget):
     def destroy_buffer(self):
         global local_file_path
 
-        self.message_to_emacs.emit("Stop file sender server: http://{0}:{1}/{2}".format(self.local_ip, self.port, local_file_path))
+        message_to_emacs("Stop file sender server: http://{0}:{1}/{2}".format(self.local_ip, self.port, local_file_path))
         self.sender_thread.stop()
 
         super().destroy_buffer()

@@ -182,8 +182,7 @@ ignored."
                        (format command object)
                      command)))
       (ess-command (or command (ess-build-help-command object))
-                   (current-buffer)
-                   nil nil nil nil nil ess-help--aliases-timeout))
+                   (current-buffer)))
     (ess-help-underline)
     (unless (string= ess-language "STA")
       (ess-nuke-help-bs))
@@ -207,36 +206,12 @@ ignored."
 (defun ess-display-help-in-browser ()
   "Displaying HTML help where available, using \\[browse-url]."
   (interactive)
-  ;; Three ways to find HTML help, 1) ask sub-process 2) get URL/file from subprocess
-  ;; 3) call elisp function to get the file path
-  ;; For 2 and 3 call browse-url on the output
-  (let (com-html-help                   ;1) command for sub-process to trigger
-                                        ;help, must contain %s for help obj
-        com-get-file-path               ;2) command for sub-process to return a
-                                        ; location for the help page, must
-                                        ; contain %s for help obj
-        fun-get-file-path               ;3) elisp function to return the
-                                        ;location, gets one argument, help topic
-        not-implemented
-        )
-    (cond
-     ((string-match "^R" ess-dialect)
-      (setq com-html-help "help('%s', help_type='html')\n"))
-     (t (setq not-implemented t))
-     )
-    (if not-implemented
-        (message "Sorry, not implemented for %s " ess-dialect)
-      (if (or (not ess-help-object)
-              (not (eq ess-help-type 'help)))
-          (message "No help topic found")
-        (if com-html-help
-            (ess-command (format com-html-help  ess-help-object))
-          (require 'browse-url)
-          (if com-get-file-path
-              (browse-url (car (ess-get-words-from-vector
-                                (format com-get-file-path ess-help-object))))
-            (when (functionp fun-get-file-path)
-              (browse-url (funcall fun-get-file-path ess-help-object)))))))))
+  (unless (string-match "^R" ess-dialect)
+    (user-error "Sorry, not implemented for %s " ess-dialect))
+  (if (or (not ess-help-object)
+          (not (eq ess-help-type 'help)))
+      (message "No help topic found")
+    (ess-command (format "help('%s', help_type='html')\n" ess-help-object))))
 
 (defun ess--button-action (&optional button)
   "Provide help on object at the beginning of line.
@@ -249,12 +224,15 @@ if necessary.  It is bound to RET and C-m in R-index pages."
 (cl-defgeneric ess-help-commands ()
   "Return an alist of dialect specific retriever commands.
 Currently understood commands:
- - package-for-object - command to get the package of current help object
- - packages - command to get a list of available packages (REQUIRED)
- - package-index - command to get the package index (REQUIRED)
- - index-keyword-reg - regexp used to find keywords for linking in index listing
-                 only (1st subexpression is used)
- - index-start-reg - regexp from where to start searching for keywords in index listing"
+- package-for-object - command to get the package of current
+  help object
+- packages - command to get a list of available
+  packages (REQUIRED)
+- package-index - command to get the package index (REQUIRED)
+- index-keyword-reg - regexp used to find keywords for linking in
+  index listing only (1st subexpression is used)
+- index-start-reg - regexp from where to start searching for
+   keywords in index listing"
   (user-error "Not implemented for %s " ess-dialect))
 
 (cl-defmethod ess-help-commands (&context (ess-dialect "R"))

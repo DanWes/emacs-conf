@@ -27,10 +27,10 @@ from core.buffer import Buffer
 import qrcode
 
 class AppBuffer(Buffer):
-    def __init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path):
-        Buffer.__init__(self, buffer_id, url, arguments, emacs_var_dict, module_path, False)
+    def __init__(self, buffer_id, url, arguments):
+        Buffer.__init__(self, buffer_id, url, arguments, False)
 
-        self.add_widget(AirShareWidget(url, QColor(0, 0, 0, 255)))
+        self.add_widget(AirShareWidget(url, self.theme_foreground_color))
 
 class Image(qrcode.image.base.BaseImage):
     def __init__(self, border, width, box_size):
@@ -56,9 +56,9 @@ class Image(qrcode.image.base.BaseImage):
         pass
 
 class AirShareWidget(QWidget):
-    def __init__(self, url, color):
+    def __init__(self, url, foreground_color):
         QWidget.__init__(self)
-        self.setStyleSheet("background-color: black")
+        self.setStyleSheet("background-color: transparent;")
 
         self.file_name_font = QFont()
         self.file_name_font.setPointSize(24)
@@ -67,7 +67,7 @@ class AirShareWidget(QWidget):
         self.file_name_label.setText(url)
         self.file_name_label.setFont(self.file_name_font)
         self.file_name_label.setAlignment(Qt.AlignCenter)
-        self.file_name_label.setStyleSheet("color: #eee")
+        self.file_name_label.setStyleSheet("color: {}".format(foreground_color))
 
         self.qrcode_label = QLabel(self)
 
@@ -77,7 +77,7 @@ class AirShareWidget(QWidget):
         self.notify_label.setText("Scan QR code above to copy data.")
         self.notify_label.setFont(self.notify_font)
         self.notify_label.setAlignment(Qt.AlignCenter)
-        self.notify_label.setStyleSheet("color: #eee")
+        self.notify_label.setStyleSheet("color: {}".format(foreground_color))
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -90,15 +90,3 @@ class AirShareWidget(QWidget):
         layout.addStretch()
 
         self.qrcode_label.setPixmap(qrcode.make(url, image_factory=Image).pixmap())
-
-if __name__ == "__main__":
-    from PyQt5.QtWidgets import QApplication
-    import sys
-    import signal
-    app = QApplication(sys.argv)
-
-    test = AirShareWidget("/home/andy/rms/1.jpg", QColor(0, 0, 0, 255))
-    test.show()
-
-    signal.signal(signal.SIGINT, signal.SIG_DFL)
-    sys.exit(app.exec_())

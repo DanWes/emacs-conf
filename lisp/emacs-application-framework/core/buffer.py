@@ -20,15 +20,13 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 from PyQt5 import QtCore
-from PyQt5.QtGui import QBrush, QColor
-from PyQt5.QtGui import QFocusEvent
-from PyQt5.QtWidgets import QGraphicsScene
-from PyQt5.QtCore import Qt, QEvent
-from PyQt5.QtGui import QKeyEvent
-from PyQt5.QtWidgets import QApplication
-from core.utils import interactive, abstract, get_clipboard_text, set_clipboard_text
+from PyQt5.QtGui import QKeyEvent, QCursor, QFocusEvent, QBrush, QColor
+from PyQt5.QtWidgets import QGraphicsScene, QApplication, qApp
+from PyQt5.QtCore import Qt, QEvent, QThread
+from core.utils import interactive, abstract, get_clipboard_text, set_clipboard_text, eval_in_emacs, message_to_emacs, input_message, get_emacs_vars, get_emacs_var, get_emacs_func_result, get_emacs_theme_mode, get_emacs_theme_foreground, get_emacs_theme_background
 import abc
 import string
+import time
 
 qt_key_dict = {}
 
@@ -90,7 +88,8 @@ qt_key_dict.update({
     '''<next>''': Qt.Key_PageDown,
     '''<delete>''': Qt.Key_Delete,
     '''<backspace>''': Qt.Key_Backspace,
-    '''<return>''': Qt.Key_Return
+    '''<return>''': Qt.Key_Return,
+    '''<escape>''': Qt.Key_Escape
 })
 
 qt_text_dict = {
@@ -100,45 +99,38 @@ qt_text_dict = {
 class Buffer(QGraphicsScene):
     __metaclass__ = abc.ABCMeta
 
-    update_buffer_details = QtCore.pyqtSignal(str, str, str)
-    open_url_in_new_tab = QtCore.pyqtSignal(str)
-    duplicate_page_in_new_tab = QtCore.pyqtSignal(str)
-    open_url_in_background_tab = QtCore.pyqtSignal(str)
-    translate_text = QtCore.pyqtSignal(str)
-    input_message = QtCore.pyqtSignal(str, str, str, str, str)
-    request_close_buffer = QtCore.pyqtSignal(str)
-    message_to_emacs = QtCore.pyqtSignal(str)
-    set_emacs_var = QtCore.pyqtSignal(str, str, str)
-    eval_in_emacs = QtCore.pyqtSignal(str, list)
-    goto_left_tab = QtCore.pyqtSignal()
-    goto_right_tab = QtCore.pyqtSignal()
     aspect_ratio_change = QtCore.pyqtSignal()
     enter_fullscreen_request = QtCore.pyqtSignal()
     exit_fullscreen_request = QtCore.pyqtSignal()
 
-    def __init__(self, buffer_id, url, arguments, emacs_var_dict, module_path, fit_to_view):
+    def __init__(self, buffer_id, url, arguments, fit_to_view):
         super(QGraphicsScene, self).__init__()
 
         self.buffer_id = buffer_id
         self.url = url
         self.arguments = arguments
-        self.emacs_var_dict = emacs_var_dict
-        self.module_path = module_path
         self.fit_to_view = fit_to_view
-
         self.title = ""
+        self.current_event_string = ""
 
         self.buffer_widget = None
-
         self.is_fullscreen = False
-
-        self.current_event_string = ""
 
         self.aspect_ratio = 0
         self.vertical_padding_ratio = 1.0 / 8
 
+        self.fetch_marker_input_thread = None
+        self.fetch_search_input_thread = None
+
+        self.theme_mode = get_emacs_theme_mode()
+        self.theme_foreground_color = get_emacs_theme_foreground()
+        self.theme_background_color = get_emacs_theme_background()
+
         self.enter_fullscreen_request.connect(self.enable_fullscreen)
         self.exit_fullscreen_request.connect(self.disable_fullscreen)
+
+    def base_class_name(self):
+        return self.__class__.__bases__[0].__name__
 
     def build_all_methods(self, origin_class):
         ''' Build all methods.'''
@@ -146,15 +138,17 @@ class Buffer(QGraphicsScene):
         for func_name in method_list:
             func_attr = getattr(origin_class, func_name)
             if hasattr(func_attr, "interactive"):
-                self.build_interactive_method(origin_class, func_name, getattr(func_attr, "new_name"), getattr(func_attr, "msg_emacs"), getattr(func_attr, "insert_or_do"))
+                self.build_interactive_method(
+                    origin_class,
+                    func_name,
+                    getattr(func_attr, "new_name"),
+                    getattr(func_attr, "insert_or_do"))
 
-    def build_interactive_method(self, origin_class, class_method_name, new_method_name=None, msg_emacs=None, insert_or_do=False):
+    def build_interactive_method(self, origin_class, class_method_name, new_method_name=None, insert_or_do=False):
         ''' Build interactive methods.'''
         new_name = class_method_name if new_method_name is None else new_method_name
         if (not hasattr(self, class_method_name)) or hasattr(getattr(self, class_method_name), "abstract"):
             self.__dict__.update({new_name: getattr(origin_class, class_method_name)})
-        if msg_emacs is not None:
-            self.message_to_emacs.emit(msg_emacs)
         if insert_or_do:
             self.build_insert_or_do(new_name)
 
@@ -162,7 +156,7 @@ class Buffer(QGraphicsScene):
         ''' Build insert or do.'''
         def _do ():
             if self.is_focus():
-                self.fake_key_event(self.current_event_string)
+                self.send_key(self.current_event_string)
             else:
                 getattr(self, method_name)()
         setattr(self, "insert_or_{}".format(method_name), _do)
@@ -177,10 +171,19 @@ class Buffer(QGraphicsScene):
     def enable_fullscreen(self):
         ''' Enable full screen.'''
         self.is_fullscreen = True
+        eval_in_emacs('eaf--enter-fullscreen-request', [])
 
     def disable_fullscreen(self):
         ''' Disable full screen.'''
         self.is_fullscreen = False
+        eval_in_emacs('eaf--exit_fullscreen_request', [])
+
+    def move_cursor_to_corner(self):
+        '''
+        Move cursor to bottom right corner of screen.
+        '''
+        screen = qApp.primaryScreen()
+        QCursor().setPos(screen, screen.size().width(), screen.size().height())
 
     def set_aspect_ratio(self, aspect_ratio):
         ''' Set aspect ratio.'''
@@ -189,6 +192,10 @@ class Buffer(QGraphicsScene):
 
     def add_widget(self, widget):
         ''' Add widget.'''
+        # Init background color before addWidget.
+        if not hasattr(self, "background_color"):
+            self.background_color = QColor(self.theme_background_color)
+
         self.buffer_widget = widget
         self.addWidget(self.buffer_widget)
 
@@ -205,12 +212,12 @@ class Buffer(QGraphicsScene):
         ''' Change title.'''
         if new_title != "about:blank":
             self.title = new_title
-            self.update_buffer_details.emit(self.buffer_id, new_title, self.url)
+            eval_in_emacs('eaf--update-buffer-details', [self.buffer_id, new_title, self.url])
 
     @interactive(insert_or_do=True)
     def close_buffer(self):
         ''' Close buffer.'''
-        self.request_close_buffer.emit(self.buffer_id)
+        eval_in_emacs('eaf-request-kill-buffer', [self.buffer_id])
 
     @abstract
     def all_views_hide(self):
@@ -235,11 +242,41 @@ class Buffer(QGraphicsScene):
 
         CALLBACK_TAG is the reference tag when handle_input_message is invoked.
 
-        INPUT_TYPE must be one of "string", "file", or "yes-or-no".
+        INPUT_TYPE must be one of "string", "file", "yes-or-no", "marker" or "search".
 
         INITIAL_CONTENT is the intial content of the user response, it is only useful when INPUT_TYPE is "string".
         '''
-        self.input_message.emit(self.buffer_id, message, callback_tag, input_type, initial_content)
+        input_message(self.buffer_id, message, callback_tag, input_type, initial_content)
+
+        if input_type == "marker" and (not hasattr(getattr(self, "fetch_marker_callback"), "abstract")):
+            self.start_marker_input_monitor_thread(callback_tag)
+        elif input_type == "search":
+            self.start_search_input_monitor_thread(callback_tag)
+
+    @abstract
+    def fetch_marker_callback(self):
+        pass
+
+    def start_marker_input_monitor_thread(self, callback_tag):
+        self.fetch_marker_input_thread = FetchMarkerInputThread(callback_tag, self.fetch_marker_callback)
+        self.fetch_marker_input_thread.match_marker.connect(self.handle_input_response)
+        self.fetch_marker_input_thread.start()
+
+    def stop_marker_input_monitor_thread(self):
+        if self.fetch_marker_input_thread != None and self.fetch_marker_input_thread.isRunning():
+            self.fetch_marker_input_thread.running_flag = False
+            self.fetch_marker_input_thread = None
+
+    def start_search_input_monitor_thread(self, callback_tag):
+        self.fetch_search_input_thread = FetchSearchInputThread(callback_tag)
+        self.fetch_search_input_thread.search_changed.connect(self.handle_input_response)
+        self.fetch_search_input_thread.search_finish.connect(self.handle_search_finish)
+        self.fetch_search_input_thread.start()
+
+    def stop_search_input_monitor_thread(self):
+        if self.fetch_search_input_thread != None and self.fetch_search_input_thread.isRunning():
+            self.fetch_search_input_thread.stop()
+            self.fetch_search_input_thread = None
 
     @abstract
     def handle_input_response(self, callback_tag, result_content):
@@ -251,6 +288,18 @@ class Buffer(QGraphicsScene):
 
     @abstract
     def cancel_input_response(self, callback_tag):
+        pass
+
+    @abstract
+    def handle_search_forward(self, callback_tag):
+        pass
+
+    @abstract
+    def handle_search_backward(self, callback_tag):
+        pass
+
+    @abstract
+    def handle_search_finish(self, callback_tag):
         pass
 
     @abstract
@@ -268,23 +317,43 @@ class Buffer(QGraphicsScene):
     def update_with_data(self, update_data):
         pass
 
-    def execute_function(self, function_name):
+    def eval_function(self, function_name):
         ''' Execute function.'''
         getattr(self, function_name)()
 
-    def call_function(self, function_name):
+    @abstract
+    def eval_js_function(self, function_name, function_arguments):
+        ''' Eval JavaScript function.'''
+        pass
+
+    @abstract
+    def execute_js_function(self, function_name, function_arguments):
+        ''' Execute JavaScript function and return result.'''
+        return None
+
+    @abstract
+    def eval_js_code(self, function_name, function_arguments):
+        ''' Eval JavaScript function.'''
+        pass
+
+    @abstract
+    def execute_js_code(self, function_name, function_arguments):
+        ''' Execute JavaScript function and return result.'''
+        return None
+
+    def execute_function(self, function_name):
         ''' Call function.'''
         return getattr(self, function_name)()
 
-    def call_function_with_args(self, function_name, *args, **kwargs):
+    def execute_function_with_args(self, function_name, *args, **kwargs):
         ''' Call function with arguments.'''
         return getattr(self, function_name)(*args, **kwargs)
 
     @abstract
-    def fake_key_event_filter(self, event_string):
+    def send_key_filter(self, event_string):
         pass
 
-    def fake_key_event(self, event_string):
+    def send_key(self, event_string):
         ''' Fake key event.'''
         # Init.
         text = event_string
@@ -312,9 +381,9 @@ class Buffer(QGraphicsScene):
         for widget in self.get_key_event_widgets():
             QApplication.sendEvent(widget, key_press)
 
-        self.fake_key_event_filter(event_string)
+        self.send_key_filter(event_string)
 
-    def fake_key_sequence(self, event_string):
+    def send_key_sequence(self, event_string):
         ''' Fake key sequence.'''
         event_list = event_string.split("-")
 
@@ -354,20 +423,92 @@ class Buffer(QGraphicsScene):
     @interactive(insert_or_do=True)
     def save_as_bookmark(self):
         ''' Save as bookmark.'''
-        self.eval_in_emacs.emit('bookmark-set', [])
+        eval_in_emacs('bookmark-set', [])
 
     @interactive(insert_or_do=True)
     def select_left_tab(self):
         ''' Select left tab.'''
-        self.goto_left_tab.emit()
+        eval_in_emacs('eaf-goto-left-tab', [])
 
     @interactive(insert_or_do=True)
     def select_right_tab(self):
         ''' Select right tab.'''
-        self.goto_right_tab.emit()
+        eval_in_emacs('eaf-goto-right-tab', [])
 
     def focus_widget(self, event=None):
         '''Focus buffer widget.'''
         if event is None:
             event = QFocusEvent(QEvent.FocusIn, Qt.MouseFocusReason)
         QApplication.sendEvent(self.buffer_widget.focusProxy(), event)
+
+        # Activate emacs window when call focus widget, avoid first char is not
+        eval_in_emacs('eaf-activate-emacs-window', [])
+
+class FetchMarkerInputThread(QThread):
+
+    match_marker = QtCore.pyqtSignal(str, str)
+
+    def __init__(self, callback_tag, fetch_marker_callback):
+        QThread.__init__(self)
+
+        self.callback_tag = callback_tag
+        self.running_flag = True
+
+        self.fetch_marker_callback = fetch_marker_callback
+        self.marker_quit_keys = get_emacs_var("eaf-marker-quit-keys") or ""
+        self.markers = self.fetch_marker_callback()
+
+    def run(self):
+        while self.running_flag:
+            ## In some cases, the markers may not be ready when fetch_marker_callback is first called,
+            ## so we need to call fetch_marker_callback multiple times.
+            if self.markers is None or len(self.markers) == 0:
+                self.markers = self.fetch_marker_callback()
+            minibuffer_input = get_emacs_func_result("minibuffer-contents-no-properties", [])
+
+            marker_input_quit = len(minibuffer_input) > 0 and minibuffer_input[-1] in self.marker_quit_keys
+            marker_input_finish = minibuffer_input in self.markers
+
+            if marker_input_quit:
+                self.running_flag = False
+                eval_in_emacs('exit-minibuffer', [])
+                message_to_emacs("Quit marker selection.")
+                self.match_marker.emit(self.callback_tag, minibuffer_input)
+            elif marker_input_finish:
+                self.running_flag = False
+                eval_in_emacs('exit-minibuffer', [])
+                message_to_emacs("Marker selected.")
+                self.match_marker.emit(self.callback_tag, minibuffer_input)
+
+            time.sleep(0.1)
+
+class FetchSearchInputThread(QThread):
+
+    search_changed = QtCore.pyqtSignal(str, str)
+    search_finish = QtCore.pyqtSignal(str)
+
+    def __init__(self, callback_tag):
+        QThread.__init__(self)
+
+        self.search_string = ""
+        self.callback_tag = callback_tag
+        self.running_flag = True
+
+    def run(self):
+        while self.running_flag:
+            in_minibuffer = get_emacs_func_result("minibufferp", [])
+
+            if in_minibuffer:
+                minibuffer_input = get_emacs_func_result("minibuffer-contents-no-properties", [])
+
+                if minibuffer_input != self.search_string:
+                    self.search_changed.emit(self.callback_tag, minibuffer_input)
+                    self.search_string = minibuffer_input
+            else:
+                self.stop()
+
+            time.sleep(0.1)
+
+    def stop(self):
+        self.search_finish.emit(self.callback_tag)
+        self.running_flag = False

@@ -20,7 +20,7 @@
 ;; Version: 18.10.3snapshot
 ;; URL: https://ess.r-project.org/
 ;; Package-Requires: ((emacs "25.1"))
-;; ESSR-Version: 1.6
+;; ESSR-Version: 1.7
 
 ;; This file is part of GNU Emacs.
 
@@ -64,7 +64,8 @@
 
 (defconst essr-version (eval-when-compile
                          (require 'lisp-mnt)
-                         (save-excursion (lm-header "ESSR-Version")))
+                         (lm-with-file (or load-file-name buffer-file-name)
+                           (lm-header "ESSR-Version")))
   "Version of ESSR package.")
 
 (defvar ess-revision nil
@@ -158,7 +159,7 @@ Is set  by \\[ess-version-string].")
 ;;; Timer
 
 (defcustom ess-idle-timer-interval 1
-  "Number of idle seconds to wait before running function in `ess-idle-timer-functions'."
+  "Number of seconds to wait before running function in `ess-idle-timer-functions'."
   :type '(integer)
   :group 'ess)
 

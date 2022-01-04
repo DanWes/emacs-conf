@@ -23,11 +23,11 @@ from PyQt5 import QtCore
 from PyQt5.QtCore import Qt, QEvent, QPoint
 from PyQt5.QtGui import QPainter, QWindow, QBrush, QColor
 from PyQt5.QtWidgets import QWidget, QVBoxLayout, QGraphicsView, QFrame
+from core.utils import eval_in_emacs, focus_emacs_buffer, get_emacs_func_result
+import platform
 import os
 
 class View(QWidget):
-
-    trigger_focus_event = QtCore.pyqtSignal(str)
 
     def __init__(self, buffer, view_info):
         super(View, self).__init__()
@@ -35,7 +35,13 @@ class View(QWidget):
         self.buffer = buffer
 
         # Init widget attributes.
-        self.setWindowFlags(Qt.FramelessWindowHint)
+        if get_emacs_func_result("eaf-emacs-running-in-wayland-native", []):
+            self.setWindowFlags(Qt.FramelessWindowHint | Qt.BypassWindowManagerHint)
+        elif get_emacs_func_result("eaf-emacs-not-use-reparent-technology", []):
+            self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.NoDropShadowWindowHint)
+        else:
+            self.setWindowFlags(Qt.FramelessWindowHint)
+
         self.setAttribute(Qt.WA_X11DoNotAcceptFocus, True)
         self.setContentsMargins(0, 0, 0, 0)
         self.installEventFilter(self)
@@ -43,7 +49,6 @@ class View(QWidget):
         # Init attributes.
         self.view_info = view_info
         (self.buffer_id, self.emacs_xid, self.x, self.y, self.width, self.height) = view_info.split(":")
-        self.emacs_xid = int(self.emacs_xid)
         self.x = int(self.x)
         self.y = int(self.y)
         self.width = int(self.width)
@@ -55,17 +60,14 @@ class View(QWidget):
         self.layout.setContentsMargins(0, 0, 0, 0)
         self.graphics_view = QGraphicsView(buffer, self)
 
-        # Set background color.
-        # When fit_to_view is True, QGraphicsView will fill color around app view.
-        # We fill color with buffer's attribute "background_color".
-        if hasattr(self.buffer, "background_color") and self.buffer.background_color:
-            self.graphics_view.setBackgroundBrush(QBrush(self.buffer.background_color))
-
         # Remove border from QGraphicsView.
         self.graphics_view.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.graphics_view.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.graphics_view.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform | QPainter.TextAntialiasing)
         self.graphics_view.setFrameStyle(QFrame.NoFrame)
+
+        # Fill background color.
+        self.graphics_view.setBackgroundBrush(QBrush(buffer.background_color))
 
         # Add graphics view.
         self.layout.addWidget(self.graphics_view)
@@ -110,12 +112,15 @@ class View(QWidget):
         # print(time.time(), event.type())
 
         if event.type() in [QEvent.ShortcutOverride]:
-            self.buffer.eval_in_emacs.emit('eaf-activate-emacs-window', [])
+            eval_in_emacs('eaf-activate-emacs-window', [self.buffer_id])
 
         # Focus emacs buffer when user click view.
-        if event.type() in [QEvent.MouseButtonPress, QEvent.MouseButtonRelease,
-                            QEvent.MouseButtonDblClick, QEvent.Wheel]:
-            self.trigger_focus_event.emit(self.buffer_id)
+        event_type = [QEvent.MouseButtonPress, QEvent.MouseButtonRelease, QEvent.MouseButtonDblClick]
+        if platform.system() != "Darwin":
+            event_type += [QEvent.Wheel]
+
+        if event.type() in event_type:
+            focus_emacs_buffer(self.buffer_id)
             # Stop mouse event.
             return True
 
@@ -125,14 +130,32 @@ class View(QWidget):
         # NOTE: we must reparent after widget show, otherwise reparent operation maybe failed.
         self.reparent()
 
+        if platform.system() in ["Windows", "Darwin"]:
+            eval_in_emacs('eaf-activate-emacs-window', [])
+
         # Make graphics view at left-top corner after show.
         self.graphics_view.verticalScrollBar().setValue(0)
         self.graphics_view.horizontalScrollBar().setValue(0)
 
     def reparent(self):
+        # print("Reparent: ", self.buffer.url)
         qwindow = self.windowHandle()
-        qwindow.setParent(QWindow.fromWinId(self.emacs_xid))
+
+        if not get_emacs_func_result("eaf-emacs-not-use-reparent-technology", []):
+            qwindow.setParent(QWindow.fromWinId(int(self.emacs_xid)))
+
         qwindow.setPosition(QPoint(self.x, self.y))
 
+    def try_show_top_view(self):
+        if get_emacs_func_result("eaf-emacs-not-use-reparent-technology", []):
+            self.setWindowFlag(Qt.WindowStaysOnTopHint, True)
+            self.show()
+
+    def try_hide_top_view(self):
+        if get_emacs_func_result("eaf-emacs-not-use-reparent-technology", []):
+            self.setWindowFlag(Qt.WindowStaysOnTopHint, False)
+            self.hide()
+
     def destroy_view(self):
+        # print("Destroy: ", self.buffer.url)
         self.destroy()

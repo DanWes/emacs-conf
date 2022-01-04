@@ -364,6 +364,34 @@ ess-[dialect]-font-lock-keywords variable."
                                             (ess--extract-fl-keywords)))
                  t])))
 
+(declare-function untrace-function "trace" ())
+(defvar ess--is-tracing nil)
+
+;;;###autoload
+(define-minor-mode ess-elisp-trace-mode
+  "Toggle tracing of ess-prefixed functions.
+Tracing is useful for debugging background ESS behaviour. When
+enabled, all functions prefixed in `ess-' and `inferior-ess' are
+instrumented with `trace-function'. Tracing is turned off by
+calling `untrace-function' on these functions."
+  :global t
+  :group 'ess
+  (let ((fns (append (all-completions "ess-" obarray)
+                     (all-completions "inferior-ess-" obarray)
+                     (list "update-ess-process-name-list"
+                           "forward-ess-r-expr"
+                           "forward-ess-r-sexp"
+                           "backward-ess-r-expr"
+                           "backward-ess-r-sexp"
+                           "company-ess-julia-objects"
+                           "run-ess-r"
+                           "run-ess-r-newest")))
+        (do (symbol-function (if ess-elisp-trace-mode
+                                 #'untrace-function
+                               #'trace-function))))
+    (dolist (fn fns)
+      (funcall do (intern fn)))))
+
 
 ;;*;; External modes
 
@@ -444,6 +472,23 @@ specifies inferior buffers."
     (setq-local company-backends
                 (cl-copy-list (append sources company-backends)))
     (delq 'company-capf company-backends)))
+
+(defun ess--setup-eldoc (fun)
+  "Setup support for eldoc.
+FUN is the function to return data for eldoc."
+  (when ess-use-eldoc
+    (if (not (boundp 'eldoc-documentation-functions))
+        ;; older versions of Eldoc included in Emacs 27 and previous
+        (add-function :before-until (local 'eldoc-documentation-function)
+                      fun)
+      ;; new eldoc, in Emacs 28+
+      (add-hook 'eldoc-documentation-functions fun nil t)
+      ;; Eldoc is on GNU ELPA so you can have new eldoc + Emacs 27.1
+      ;; or older, see bug#1130 and Emacs bug # 47388 for why we have
+      ;; to do this
+      (when (and (fboundp 'eldoc-documentation-default)
+                 (function-equal #'ignore eldoc-documentation-function))
+        (setq-local eldoc-documentation-function #'eldoc-documentation-default)))))
 
 (defmacro ess--execute-electric-command (map &optional prompt wait exit-form &rest args)
   "Execute single-key commands defined in MAP till a key is pressed which is not part of map.
@@ -734,7 +779,10 @@ Copied almost verbatim from gnus-utils.el (but with test for mac added)."
                   space "function\\s-*(" ; whitespace, function keyword, parenthesis
                   )))
     `(,part-1 ,part-2))
-  "Placeholder for use in constructing `ess-r-function-pattern' and `ess-s-function-pattern'.")
+  "Partial regex for matching functions.
+
+Placeholder for use in constructing `ess-r-function-pattern' and
+`ess-s-function-pattern'.")
 
 (defvar ess-r-function-pattern
   (concat (car ess--r-s-function-pattern)
@@ -796,7 +844,7 @@ Intended for completion."
     (and bounds
          (not (save-excursion
                 (goto-char (car bounds))
-                (looking-at "/\\|.[0-9]")))
+                (looking-at "/\\|[.0-9]")))
          bounds)))
 
 (defun ess-symbol-start ()
@@ -996,7 +1044,7 @@ nil and not t, query for each instance."
     nil))
 
 (defun ess--strip-final-newlines (string)
-  (replace-regexp-in-string "\n+" "" string))
+  (replace-regexp-in-string "\n+$" "" string))
 
 
 ;;*;; Debugging tools
@@ -1045,7 +1093,7 @@ VARS must be a list of symbols."
 (define-obsolete-function-alias 'ess-end-of-function 'end-of-defun "ESS 19.04")
 
 (with-no-warnings
-  (defalias 'ess-project-root
+  (defalias 'ess--project-root
     ;; TODO: Remove once we drop support for Emacs 27
     (if (and (fboundp 'project-root)
              ;; Issues caused unless we confirm `project-roots' is obsolete, see bug#1052

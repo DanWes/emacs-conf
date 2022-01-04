@@ -1,142 +1,151 @@
 English | [简体中文](./README.zh-CN.md)
 
-# Emacs Application Framework (EAF)
-EAF is a GUI application framework that revolutionizes Emacs graphical capabilities to ultimately *Live in Emacs*.
+<p align="center">
+  <img style='height: auto; width: 80%; object-fit: contain' src="./img/EAF_Banner_Transparent.png">
+  <br>A free/libre and open-source extensible framework that revolutionizes the graphical capabilities of Emacs, <br>the key to ultimately <i>Live in Emacs</i>
+</p>
 
-## EAF Application Overview
-EAF is an extensible framework, one can develop any Qt5 application and integrate it into Emacs.
+## Vision
+Emacs, the extensible *text editor*, is more than 45 years old. It is older than virtually all operating systems people use today, almost as old as the first UNIX system. During the decades of development, the world's brightest hackers have contributed their intelligence and creativity, together they've constructed the most comprehensive and richest ecosystem that you can find in any software to date.
 
-| Browser                                          | Markdown Previewer (support Mermaid and PlantUML)                                          |
+If you are a hacker who works with numerous languages and text, who's keyboard-driven and desires maximum freedom, extensibility, and introspectivity over your tool, maybe to the extent of *living* in it, Emacs will be your best bet.
+
+Unfortunately, this 45 years of age is also one of the greatest disadvantages of Emacs. Comparing with modern software, Emacs lacks performance, specifically Emacs Lisp lacks performance, it doesn't have proper multithreading and its graphical capabilities are seriously limited. It is far from what you'd expect on every GUI application today (such as IDEA or VSCode). You may think that Emacs, as a text-centric editor, doesn't need them, but have you ever run into a situation that, you sit comfortably typing commands and doing your Emacs sorcery, but can't stop to ponder:
+
+    What if Emacs has a real browser?
+    What if this PDF or video file can be viewed efficiently without leaving Emacs?
+
+Emacs, although infinitely extensible in text, is very limited in graphics. It shouldn't have to be this way. However, Emacs Lisp is *the* integral part of the Emacs culture, it carries decades of history with itself, it is what makes Emacs special. It is irreplaceable.
+
+The vision of the Emacs Application Framework (EAF) project is that, while fully retaining the rich history, culture and ecosystem of Emacs and Emacs Lisp, to open up completely new doors to the ecosystems of Python, Qt5, and even JavaScript. EAF extends Emacs to the world of modern graphics, but still preserving the extensibility and customizability of Emacs, it will be the key to ultimately *Live in Emacs*.
+
+
+## Applications
+
+EAF is very extensible, it already comes with a number of useful applications by default:
+
+| Browser                                          | PDF Viewer |
 | :--------:                                       | :----:                                                      |
-| <img src="./screenshot/browser.gif" width="400"> | <img src="./screenshot/markdown_previewer.gif" width="400"> |
+| <img src="./img/browser.png" width="400"> | <img src="./img/pdf-viewer.png" width="400"> |
 
-| Image Viewer                                          | Video Player                                          |
+| Music Player                            | File Manager                              |
 | :--------:                                            | :----:                                                |
-| <img src="./screenshot/image_viewer.gif" width="400"> | <img src="./screenshot/video_player.gif" width="400"> |
+| <img src="./img/music-player.png" width="400"> | <img src="./img/file-manager.png" width="400"> |
 |                                                       |                                                       |
 
-| PDF Viewer                                          | Camera                                          |
-| :--------:                                          | :----:                                          |
-| <img src="./screenshot/pdf_viewer.gif" width="400"> | <img src="./screenshot/camera.gif" width="400"> |
-|                                                     |                                                 |
+- [Browser](https://github.com/emacs-eaf/eaf-browser): Full-featured browser
+- [PDF Viewer](https://github.com/emacs-eaf/eaf-pdf-viewer): The fastest PDF reader
+- [Terminal](https://github.com/emacs-eaf/eaf-terminal): Full-featured terminal
+- [Video Player](https://github.com/emacs-eaf/eaf-video-player): Video player base on Qt
+- [Markdown Previewer](https://github.com/emacs-eaf/eaf-markdown-previewer): Markdown file previewer in Emacs
+- [Org Previewer](https://github.com/emacs-eaf/eaf-org-previewer): Org file previewer in Emacs
+- [Music Player](https://github.com/emacs-eaf/eaf-music-player): Music player, support playlist and an audio visualization
+- [RSS Reader](https://github.com/emacs-eaf/eaf-rss-reader): RSS reader, rendering html content in expected
+- [File Manager](https://github.com/emacs-eaf/eaf-file-manager): File manager, support file real-time preview
+- [Mindmap](https://github.com/emacs-eaf/eaf-mindmap): Mindmap with full-featured keyboard operation
+- [Jupyter](https://github.com/emacs-eaf/eaf-jupyter): Jupyter in Emacs
+- [Image Viewer](https://github.com/emacs-eaf/eaf-image-viewer): Picture viewer, supporting real-time zoom rotation
+- [Camera](https://github.com/emacs-eaf/eaf-camera): Use camera in Emacs
+- [System Monitor](https://github.com/emacs-eaf/eaf-system-monitor): System monitor base on Vue.js
+- [Netease Cloud Music](https://github.com/emacs-eaf/eaf-netease-cloud-music): EAF frontend for NetEase cloud music
+- [File Browser](https://github.com/emacs-eaf/eaf-file-browser): Browse file in mobile phone
+- [File Sender](https://github.com/emacs-eaf/eaf-file-sender): Share file between Emacs and mobile phone
+- [Airshare](https://github.com/emacs-eaf/eaf-airshare): Share text between Emacs and mobile phone
+- [Demo](https://github.com/emacs-eaf/eaf-demo): EAF Application demo base on Qt
+- [Vue Demo](https://github.com/emacs-eaf/eaf-vue-demo): EAF Application demo base on Vue.js
 
-| File Sender                                            | File Receiver                                          |
-| :--------:                                             | :----:                                                 |
-| <img src="./screenshot/file_transfer.png" width="400"> | <img src="./screenshot/file_browser.png" width="400"> |
-|                                                        |                                                        |
+In theory, you can use EAF to integrate any Qt5/Vue.js application into Emacs.
 
-
-| Air Share                                          | Org Previewer                                          |
-| :--------:                                         | :--------:                                             |
-| <img src="./screenshot/air_share.png" width="400"> | <img src="./screenshot/org_previewer.gif" width="400"> |
-|                                                    |                                                        |
-
-| Terminal Emulator                                 | RSS Reader (Integrated with Elfeed)                                           |
-| :--------:                                        | :------:                                            |
-| <img src="./screenshot/terminal.gif" width="400"> | <img src="./screenshot/rss_reader.gif" width="400"> |
-|                                                   |                                                     |
-
-| Aria2 Download Manager                         | Mind Map  |
-| :--------:                                     | :-------: |
-| <img src="./screenshot/aria2.gif" width="400"> | <img src="./screenshot/mindmap.gif" width="400"> |
-|                                                |           |
-
-
-| Jupyter                                          | EAF Interleave                                          |
-| :--------:                                       | :----------:                                            |
-| <img src="./screenshot/jupyter.png" width="400"> | <img src="./screenshot/eaf-interleave.gif" width="400"> |
-|                                                  |                                                         |
+EAF supports Linux X11、Linux Wayland and Windows, while macOS and FreeBSD support are in beta, some applications may not work normally.
 
 ## EmacsConf2020 - Extend Emacs to Modern GUI Applications with EAF
-- EAF talk & demo at EmacsConf2020, presented to you by [MatthewZMD](https://github.com/MatthewZMD)
-- Homepage (Q&A included): https://emacsconf.org/2020/talks/34/
-- Youtube link:
+A talk presented at the [EmacsConf2020](https://emacsconf.org/2020/talks/34/) that dwells into the internals of EAF.
 
 [![EmacsConf2020 - Extend Emacs to Modern GUI Applications with EAF](https://img.youtube.com/vi/HK_f8KTuR0s/0.jpg)](https://www.youtube.com/watch?v=HK_f8KTuR0s)
 
+## EmacsConf2021 - Emacs Application Framework: A 2021 Update
+A talk presented at the [EmacsConf2021](https://emacsconf.org/2021/talks/eaf/) that gives a summary of EAF progress throughout the 2021 year.
+
+[![EmacsConf2021 - Emacs Application Framework: A 2021 Update](https://img.youtube.com/vi/bh37zbefZk4/0.jpg)](https://www.youtube.com/watch?v=bh37zbefZk4)
+
 ## Install
-1. Download EAF
+#### 1. Download EAF
+
 ```Bash
-git clone --depth=1 -b master https://github.com/manateelazycat/emacs-application-framework.git ~/.emacs.d/site-lisp/emacs-application-framework/
+git clone --depth=1 -b master https://github.com/emacs-eaf/emacs-application-framework.git ~/.emacs.d/site-lisp/emacs-application-framework/
 ```
 
-Alternatively, you can use a [Quelpa recipe](https://github.com/quelpa/quelpa)
-```Emacs-lisp
-(quelpa '(eaf (:fetcher github
-               :repo  "manateelazycat/emacs-application-framework"
-               :files ("*"))))
-```
+#### 2. Install/Update EAF applications and dependencies
 
-2. Install EAF dependencies using `M-x install-eaf-dependencies`.
-
-If you prefer to manually call the installation script in the terminal,
-
-- If you use GNU/Linux,
+You can use `M-x eaf-install-and-update` or manually run the `install-eaf.py` script in the EAF directory:
 
 ```Bash
 cd emacs-application-framework
-chmod +x ./install-eaf.sh
-./install-eaf.sh
+chmod +x ./install-eaf.py
+./install-eaf.py
 ```
 
-- If you use Windows,
+There are many useful flags available for `install-eaf.py`, check it yourself using `--help`.
 
-```shell
-cd emacs-application-framework
-node ./install-eaf-win32.js
-```
+#### 3. Load EAF Core
 
-Feel free to inspect the install script yourself. An explanation of each dependency can be found at [Dependency List](#dependency-list).
-
-3. Install Elisp packages:
-- [emacs-ctable](https://github.com/kiwanami/emacs-ctable)
-- [emacs-deferred](https://github.com/kiwanami/emacs-deferred)
-- [emacs-epc](https://github.com/kiwanami/emacs-epc)
-- [s.el](https://github.com/magnars/s.el)
-
-4. From here on, you can either add the full path to the EAF installation directory to your Emacs ```load-path```, then add the following to `init.el`:
+From here on, you can either add the full path to the EAF installation directory to your Emacs ```load-path```, then add the following to `init.el`:
 
 ```Elisp
 (add-to-list 'load-path "~/.emacs.d/site-lisp/emacs-application-framework/")
 (require 'eaf)
 ```
-or, if you use [use-package](https://github.com/jwiegley/use-package), you can use the following *sample* configuration for your convenience.
+
+- If you use virtual/conda environment, or you simply want to use `python3` instead of `python` executable, you might want to set `eaf-python-command` to something like `/usr/bin/python3/`.
+- Alternatively, if you use [use-package](https://github.com/jwiegley/use-package), you can use the following *sample* configuration for your convenience.
+
+    ```Elisp
+    (use-package eaf
+      :load-path "~/.emacs.d/site-lisp/emacs-application-framework" ; Set to "/usr/share/emacs/site-lisp/eaf" if installed from AUR
+      :custom
+      ; See https://github.com/emacs-eaf/emacs-application-framework/wiki/Customization
+      (eaf-browser-continue-where-left-off t)
+      (eaf-browser-enable-adblocker t)
+      (browse-url-browser-function 'eaf-open-browser)
+      :config
+      (defalias 'browse-web #'eaf-open-browser)
+      (eaf-bind-key scroll_up "C-n" eaf-pdf-viewer-keybinding)
+      (eaf-bind-key scroll_down "C-p" eaf-pdf-viewer-keybinding)
+      (eaf-bind-key take_photo "p" eaf-camera-keybinding)
+      (eaf-bind-key nil "M-q" eaf-browser-keybinding)) ;; unbind, see more in the Wiki
+    ```
+
+#### 4. Load EAF Apps
+
+You can use below code to load applications `browser` and `pdf-viewer` that you installed, please check [Applications](https://github.com/emacs-eaf/emacs-application-framework#applications) for the full list:
 
 ```Elisp
-(use-package eaf
-  :load-path "~/.emacs.d/site-lisp/emacs-application-framework" ; Set to "/usr/share/emacs/site-lisp/eaf" if installed from AUR
-  :init
-  (use-package epc :defer t)
-  (use-package ctable :defer t)
-  (use-package deferred :defer t)
-  (use-package s :defer t :ensure t)
-  :custom
-  (eaf-browser-continue-where-left-off t)
-  :config
-  (eaf-setq eaf-browser-enable-adblocker "true")
-  (eaf-bind-key scroll_up "C-n" eaf-pdf-viewer-keybinding)
-  (eaf-bind-key scroll_down "C-p" eaf-pdf-viewer-keybinding)
-  (eaf-bind-key take_photo "p" eaf-camera-keybinding)
-  (eaf-bind-key nil "M-q" eaf-browser-keybinding)) ;; unbind, see more in the Wiki
+(require 'eaf-browser)
+(require 'eaf-pdf-viewer)
+...
 ```
+
+#### 5. Hooray!
+
+Congratulations, you just installed EAF! You can try `M-x eaf-open-demo` (that is if you have `demo` installed, of course) to see if everything works properly, and enjoy the new possibilities of Emacs.
+
+I **highly** encourage you to read the [Wiki](#Wiki) and [FAQ](#FAQ) if you have any questions.
+
+Also, you should regularly `git pull` **and** run `install-eaf.py` (`M-x eaf-install-and-update`) to update EAF, its applications, and relating dependencies. If you encounter a bug while using it, see the instruction on how to [Report bug](#report-bug).
 
 ### Dependency List
 
-Packages listed as **Core** are mandatory for EAF to work, whereas other packages are optional - install if you want to use corresponding EAF Application.
+| Package                        | Description                                           |
+| :--------                      | :------                                               |
+| python-epc                     | EPC for Python                                        |
+| python-pyqt5, python-pyqt5-sip | Essential GUI library                                 |
+| python-pyqtwebengine           | Chromium-based web rendering engine                   |
+| wmctrl                         | Activate Emacs window input focus                     |
+| pygetwindow                    | Activate Emacs window input focus on WSL from Windows |
+| mac-app-frontmost              | Monitor frontmost app on macOS                        |
+| nodejs                         | Installs dependencies, and for app communications     |
 
-| Package                        | Dependent                            | Description                                   |
-| :--------                      | :------                              | :------                                       |
-| python-pyqt5, python-pyqt5-sip | Core                                 | Essential GUI library                         |
-| python-pyqtwebengine           | Core                                 | Chromium based web rendering engine           |
-| wmctrl                         | Core                                 | Activate Emacs window input focus             |
-| python-pymupdf                 | PDF Viewer                           | PDF rendering engine                          |
-| python-qrcode                  | File Sender, File Receiver, Airshare | Render QR code pointing to local files        |
-| nodejs                         | Terminal                             | Communicate between browser and local TTY     |
-| aria2                          | Browser                              | Download files from the web                   |
-| libreoffice                    | Doc Viewer                           | Convert doc file to pdf                       |
-| filebrowser-bin                | File Browser                         | Share files between computer and smartphone   |
-| qtconsole                      | Jupyter                              | Provide RichJupyterWidget                     |
-| java-openjdk                      | Markdown Previewer                              | Make mume.js can render PlantUML content                     |
+You can check `app/name/dependencies.json` and `app/name/package.json` for application level dependencies.
 
 ## Launch EAF Applications
 | Application Name    | Launch                                                                 |
@@ -151,21 +160,47 @@ Packages listed as **Core** are mandatory for EAF to work, whereas other package
 | Org Previewer       | `M-x eaf-open` Org File                                                |
 | Camera              | `M-x eaf-open-camera`                                                  |
 | Terminal            | `M-x eaf-open-terminal`                                                |
+| File Manager   | `M-x eaf-open-in-file-manager`                                    |
 | File Sender         | `M-x eaf-file-sender-qrcode` or `eaf-file-sender-qrcode-in-dired`      |
 | File Browser        | `M-x eaf-file-browser-qrcode`                                          |
 | Airshare            | `M-x eaf-open-airshare`                                                |
 | Mindmap             | `M-x eaf-create-mindmap` or `M-x eaf-open-mindmap`                     |
 | MS Office Viewer    | `M-x eaf-open-office`                                                  |
 | Jupyter             | `M-x eaf-open-jupyter`                                                 |
+| Music Player        | `M-x eaf-open-music-player`                                            |
+| System Monitor      | `M-x eaf-open-system-monitor`                                          |
 | Demo                | `M-x eaf-open-demo` to verify basic functionality                      |
+| Vue Demo            | `M-x eaf-open-vue-demo` to verify vue.js functionality                 |
 
 - EAF Browser and PDF Viewer support Emacs built-in bookmark operation, with `M-x bookmark-set` (defaulted to `C-x r m`) and `M-x bookmark-bmenu-list` (defaulted to `C-x r l`).
 
+## Keybindings
+
+### Global Keybindings
+
+  | Key   | Event                       |
+  | :--   | :--                         |
+  | `C-h m` | eaf-describe-bindings       |
+  | `C-c b` | eaf-open-bookmark           |
+  | `C-c e` | eaf-open-external           |
+  | `C-c i` | eaf-import-chrome-bookmarks |
+  | `M-/`   | eaf-get-path-or-url         |
+  | `M-'`   | eaf-toggle-fullscreen       |
+  | `M-[`   | eaf-share-path-or-url       |
+
+### Bottom Pop Edit Buffer Keybindings
+
+  | Key     | Event                              |
+  | :--     | :--                                |
+  | `C-c C-c` | eaf-edit-buffer-confirm            |
+  | `C-c C-k` | eaf-edit-buffer-cancel             |
+  | `C-c C-t` | eaf-edit-buffer-switch-to-org-mode |
+
 ## Wiki
 
-It is **highly** suggested to read the [Wiki](https://github.com/manateelazycat/emacs-application-framework/wiki) first before using EAF.
+It is **highly** suggested to read the [Wiki](https://github.com/emacs-eaf/emacs-application-framework/wiki) first before using EAF.
 
-Wiki consists of documentations on:
+The wiki consists of documentations on:
 * Keybindings
 * Customization
 * Design
@@ -176,40 +211,41 @@ There also are some helpful tips to make EAF work with Docker, Helm, etc.
 ## FAQ
 
 ### How does EAF work?
+<p align="center">
+  <img style='height: auto; width: 100%; object-fit: contain' src="./img/framework.png">
+</p>
+
 EAF implements three major functionalities:
 1. Integrate PyQt program window into Emacs frame using QWindow Reparent technology.
-2. Listen to EAF buffer's keyboard event flow and control the keyboard input of PyQt program via Python EPC.
-3. Create a window compositer to make a PyQt program window adapt Emacs's Window/Buffer design.
+2. Listen to EAF buffer's keyboard event flow and control the keyboard input of the PyQt program via Python EPC.
+3. Create a window composite to make a PyQt program window adapt Emacs' Window/Buffer design.
 
-Learn more from the [Wiki](https://github.com/manateelazycat/emacs-application-framework/wiki/Hacking)!
+Learn more from the [Wiki](https://github.com/emacs-eaf/emacs-application-framework/wiki/Hacking)!
 
 ### EAF vs EXWM?
 1. EAF and EXWM share a common goal: enhance collaboration between the standard GNU Emacs with other GUI tools.
 2. EXWM is an X11 Window Manager, it manages and controls other software using a keyboard, but it cannot modify, customize and extend the behavior of other software.
 3. EAF is *not* a Window Manager, it utilizes the windows managing capabilities of Emacs to display its applications.
-4. The intention of EAF is to provide a framework to write PyQt5 applications that extends the multimedia experience of Emacs. From the perspective of Emacs' buffer/mode design, EAF is not different from any other package, with the former uses Qt for drawing contents while the latter uses Emacs' built-in text libraries instead.
+4. EAF intends to provide a framework to write PyQt5 applications that extends the multimedia experience of Emacs. From the perspective of Emacs' buffer/mode design, EAF is not different from any other package, with the former uses Qt for drawing contents while the latter uses Emacs' built-in text libraries instead.
 5. Through EAF's design, one can use Elisp to control Python and vice versa, and even able to use Elisp to control JavaScript in EAF Browser. EAF enables Emacs to the world of **multi-language scripting**.
 
 Both projects are similar in terms of interface, but they are two completely different projects with different goals in mind. Sometimes one may find EAF is more suitable than EXWM, sometimes it's the other way around. Please do not meaninglessly compare them.
 
-### EAF can't works on MacOS. Why?
-1. Qt5's QGraphicsScene technology does not work on MacOS.
-2. QWindow Reparent technology need use the original API of Mac platform for replacement.
+### macOS
+Currently, macOS is only partially supported and needs a lot of testing, not all functions can work normally, please check the [Wiki](https://github.com/emacs-eaf/emacs-application-framework/wiki/macOS) for details.
 
-If you've figure them out, PRs are always welcome!
+### Browser crashes
+Please DO NOT install PyQt5 through pip, pip version has a bug, please install PyQt5 from the OS software repository.
 
-### EAF js-video-player can't play some video on Windows. Why?
-`js-video-player` requires that qtwebengine built against ffmpeg to support proprietary codecs like `h264/aac`.
-
-### Why doesn't EAF receive input events on WM?
-EAF confirms that the desktop environment or window manager you can work includes: KDE, GNOME2, GNOME3, Mate, Xfce, LXDE, I3, QTILE, Xpra.
+### Why doesn't EAF receive input events on Linux Window Manager?
+EAF confirms that the desktop environment or window manager you can work with includes: KDE, Gnome2, Gnome3, Mate, Xfce, LXDE, Sway, i3, QTile, Xpra, EXWM.
 
 We suspect there are some issues with how all the Window Managers implement their x11 protocols.
 
 One workaround is to name of command `wmctrl -m` to the elisp list `eaf-wm-focus-fix-wms`. Fill an issue if it still doesn't work.
 
 ### Proxy
-If you need to use proxy to access internet, one can configure the proxy settings.
+If you need to use a proxy to access the internet, one can configure the proxy settings.
 
 ```Elisp
 (setq eaf-proxy-type "http")
@@ -217,11 +253,13 @@ If you need to use proxy to access internet, one can configure the proxy setting
 (setq eaf-proxy-port "1080")
 ```
 
-If you use Socks5 as local proxy, one can set proxy type with:
+If you use Socks5 as a local proxy, one can set proxy type with:
 
 ```Elisp
 (setq eaf-proxy-type "socks5")
 ```
+
+Customize rule proxy please check [Wiki](https://github.com/emacs-eaf/emacs-application-framework/wiki/Customize-Rule-Proxy)
 
 ## EAF in the community
 
@@ -230,21 +268,27 @@ A list of other community packages that use EAF to enhance their graphical exper
 If we missed your package, please make a PR to add it to the list.
 
 * ***[obr-viz](https://github.com/swhalemwo/obr-viz)***: visualizing [org-brain](https://github.com/Kungsgeten/org-brain) relationships using EAF
+* ***[netease-cloud-music](https://github.com/SpringHan/netease-cloud-music.el)***: A netease music client for emacs.
 
 ## Report bug
 
-### For any installation and configuration assistance, please read the [Wiki](https://github.com/manateelazycat/emacs-application-framework/wiki) first!
+### For any installation and configuration assistance, please read the [Wiki](https://github.com/emacs-eaf/emacs-application-framework/wiki) first!
 
-If you encounter a problem with EAF, and it occured after pulling the latest commit, please check the [Discussions](https://github.com/manateelazycat/emacs-application-framework/discussions/527) page first.
+If you encounter a problem with EAF, and it occurred after pulling the latest commit, please check the [Mandatory Procedures to Keep Your EAF Up-To-Date](https://github.com/emacs-eaf/emacs-application-framework/discussions/527?sort=new) page **first**.
 
 For any other problems, please use `emacs -q` and load a minimal setup with only EAF to verify that the bug is reproducible. If `emacs -q` works fine, probably something is wrong with your Emacs config.
 
-If the problem persists, please report it [here](https://github.com/manateelazycat/emacs-application-framework/issues/new) with `*eaf*` buffer content, it contains many clues that can help us locate the problem faster.
+If the problem persists, please report it [here](https://github.com/emacs-eaf/emacs-application-framework/issues/new) with `*eaf*` buffer content, it contains many clues that can help us locate the problem faster.
 
-If you got segfault error, please use the following way to collect crash information:
+If you get a segfault error, please use the following way to collect crash information:
 1. Install gdb and turn on option `eaf-enable-debug`
-2. Use command `eaf-stop-process` stop current process
+2. Use the command `eaf-stop-process` to stop the current process
 3. Restart eaf, send issue with `*eaf*` buffer content when next crash
+
+## Contributor
+<a href = "https://github.com/emacs-eaf/emacs-application-framework/graphs/contributors">
+  <img src = "https://contrib.rocks/image?repo=emacs-eaf/emacs-application-framework"/>
+</a>
 
 ## Join Us
 Do you want to make Emacs a real "operating system"?
@@ -253,13 +297,13 @@ Do you want to live in Emacs more comfortably?
 
 Do you want to revolutionize the capabilities of Emacs?
 
-[Let's hack together!](https://github.com/manateelazycat/emacs-application-framework/wiki/Hacking)
+[Let's hack together!](https://github.com/emacs-eaf/emacs-application-framework/wiki/Hacking)
 
 ## 打赏
 如果我的作品让你的生活充满快乐, 欢迎请我喝瓶啤酒, 哈哈哈哈
 
 ### ManateeLazyCat
 <p float="left">
-    <img src="./screenshot/alipay.jpg" width="188">
-    <img src="./screenshot/wechat.jpg" width="200">
+    <img src="./img/alipay.jpg" width="188">
+    <img src="./img/wechat.jpg" width="200">
 </p>

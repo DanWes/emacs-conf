@@ -400,6 +400,7 @@ keypress to repeat it, so if it is bound to \"C-c C-=\" pressing
                     (not (and (re-search-backward str
                                                   (- (point) (length str)) t)
                               (not (replace-match (car slist))))))))
+    (delete-horizontal-space)
     (insert (car ess-assign-list)))
   (set-transient-map
    (let ((map (make-sparse-keymap))
@@ -424,7 +425,8 @@ If `ess-language' is not \"S\", call `self-insert-command' with ARG."
                (if (and char (numberp event))
                    (replace-match char t t)
                  (replace-match "")))
-              (t (insert assign))))
+              (t (delete-horizontal-space) 
+                 (insert assign))))
     (funcall #'self-insert-command arg)))
 
 ;; In case people had this in their config don't cause errors:

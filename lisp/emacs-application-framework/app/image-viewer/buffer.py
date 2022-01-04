@@ -21,33 +21,47 @@
 
 from PyQt5.QtCore import QUrl
 from PyQt5.QtGui import QColor
-from core.browser import BrowserBuffer
-from core.utils import interactive
+from core.webengine import BrowserBuffer
+from core.utils import interactive, message_to_emacs
 from pathlib import Path
 import os
+import random
 
 class AppBuffer(BrowserBuffer):
-    def __init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path):
-        BrowserBuffer.__init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path, False)
+    def __init__(self, buffer_id, url, arguments):
+        BrowserBuffer.__init__(self, buffer_id, url, arguments, False)
 
         self.index_file = os.path.join(os.path.dirname(__file__), "index.html")
-        self.load_image(url)
+        self.url = url
+        self.parent_dir = os.path.abspath(os.path.join(url, os.pardir))
+        self.image_name = os.path.basename(url)
+
+        with open(self.index_file, "r") as f:
+            html = f.read().replace("%1", os.path.join(os.path.dirname(__file__))).replace("%2", os.path.join("file://", url)).replace("%3", self.theme_background_color)
+            self.buffer_widget.setHtml(html, QUrl("file://"))
 
     def load_image(self, url):
         self.url = url
         self.parent_dir = os.path.abspath(os.path.join(url, os.pardir))
         self.image_name = os.path.basename(url)
 
-        with open(self.index_file, "r") as f:
-            html = f.read().replace("%1", os.path.join(os.path.dirname(__file__))).replace("%2", os.path.join("file://", url))
-            self.buffer_widget.setHtml(html, QUrl("file://"))
+        load_image_js = "document.getElementById('image').setAttribute('src', '{0}?{1}');viewer.update();".format(
+            os.path.join("file://", self.url).replace("\\", "/"),
+            random.randint(1, 100000))
+
+        self.buffer_widget.eval_js(load_image_js)
 
     def is_image_file(self, f):
         return Path(f).suffix[1:].lower() in ["jpg", "jpeg", "png", "bmp", "gif", "svg", "webp"]
 
     def get_same_dir_images(self):
         files = [f for f in os.listdir(self.parent_dir) if os.path.isfile(os.path.join(self.parent_dir, f))]
-        return list(filter(self.is_image_file, files))
+        images = list(filter(self.is_image_file, files))
+        images.sort()
+        return images
+
+    def reload_image(self):
+        self.load_image(os.path.join(self.parent_dir, self.image_name))
 
     def load_next_image(self):
         images = self.get_same_dir_images()
@@ -76,34 +90,12 @@ class AppBuffer(BrowserBuffer):
             self.change_title(self.image_name)
 
     @interactive
-    def rotate_left(self):
-        self.buffer_widget.eval_js("rotate_left();")
+    def delete_current_image(self):
+        self.send_input_message("Are you sure you want to delete {0}?".format(self.image_name), "delete_image",  "yes-or-no")
 
-    @interactive
-    def rotate_right(self):
-        self.buffer_widget.eval_js("rotate_right();")
-
-    @interactive
-    def zoom_out(self):
-        self.buffer_widget.eval_js("zoom_out();")
-
-    @interactive
-    def zoom_in(self):
-        self.buffer_widget.eval_js("zoom_in();")
-
-    @interactive
-    def zoom_reset(self):
-        self.buffer_widget.eval_js("zoom_reset();")
-
-    @interactive
-    def zoom_toggle(self):
-        self.buffer_widget.eval_js("zoom_toggle();")
-
-    @interactive
-    def flip_horizontal(self):
-        self.buffer_widget.eval_js("flip_horizontal();")
-
-    @interactive
-    def flip_vertical(self):
-        self.buffer_widget.eval_js("flip_vertical();")
-
+    def handle_input_response(self, callback_tag, result_content):
+        if callback_tag == "delete_image":
+            image = self.url
+            self.load_next_image()
+            os.remove(image)
+            message_to_emacs("Delete image {} success.".format(image))

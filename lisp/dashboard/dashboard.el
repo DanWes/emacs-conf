@@ -1,11 +1,11 @@
 ;;; dashboard.el --- A startup screen extracted from Spacemacs  -*- lexical-binding: t -*-
 
-;; Copyright (c) 2016-2020 Rakan Al-Hneiti <rakan.alhneiti@gmail.com>
-;; Copyright (c) 2019-2020 Jesús Martínez <jesusmartinez93@gmail.com>
-;; Copyright (c) 2020 Shen, Jen-Chieh <jcs090218@gmail.com>
+;; Copyright (c) 2016-2021 emacs-dashboard maintainers
 ;;
-;; Author: Rakan Al-Hneiti
-;; URL: https://github.com/emacs-dashboard/emacs-dashboard
+;; Author     : Rakan Al-Hneiti <rakan.alhneiti@gmail.com>
+;; Maintainer : Jesús Martínez <jesusmartinez93@gmail.com>
+;;              Shen, Jen-Chieh <jcs090218@gmail.com>
+;; URL        : https://github.com/emacs-dashboard/emacs-dashboard
 ;;
 ;; This file is not part of GNU Emacs.
 ;;
@@ -14,7 +14,7 @@
 ;; Created: October 05, 2016
 ;; Package-Version: 1.8.0-SNAPSHOT
 ;; Keywords: startup, screen, tools, dashboard
-;; Package-Requires: ((emacs "25.3") (page-break-lines "0.11"))
+;; Package-Requires: ((emacs "26.1"))
 ;;; Commentary:
 
 ;; An extensible Emacs dashboard, with sections for
@@ -22,10 +22,14 @@
 
 ;;; Code:
 
-(require 'seq)
 (require 'recentf)
-
 (require 'dashboard-widgets)
+
+(declare-function page-break-lines-mode "ext:page-break-lines.el")
+
+(defgroup dashboard nil
+  "Extensible startup screen."
+  :group 'applications)
 
 ;; Custom splash screen
 (defvar dashboard-mode-map
@@ -53,9 +57,7 @@
   :type 'hook)
 
 (define-derived-mode dashboard-mode special-mode "Dashboard"
-  "Dashboard major mode for startup screen.
-\\<dashboard-mode-map>
-"
+  "Dashboard major mode for startup screen."
   :group 'dashboard
   :syntax-table nil
   :abbrev-table nil
@@ -64,14 +66,11 @@
   (linum-mode -1)
   (when (>= emacs-major-version 26)
     (display-line-numbers-mode -1))
-  (page-break-lines-mode 1)
+  (when (require 'page-break-lines nil t)
+    (page-break-lines-mode 1))
   (setq inhibit-startup-screen t
         buffer-read-only t
         truncate-lines t))
-
-(defgroup dashboard nil
-  "Extensible startup screen."
-  :group 'applications)
 
 (defcustom dashboard-center-content nil
   "Whether to center content within the window."
@@ -84,18 +83,17 @@
 (defvar dashboard--section-starts nil
   "List of section starting positions.")
 
+(defvar dashboard-force-refresh nil
+  "If non-nil, force refresh dashboard buffer.")
+
 (defun dashboard-previous-section ()
   "Navigate back to previous section."
   (interactive)
-  (let ((current-section-start nil)
-        (current-position (point))
-        (previous-section-start nil))
+  (let ((current-position (point)) current-section-start previous-section-start)
     (dolist (elt dashboard--section-starts)
-      (when (and current-section-start
-                 (not previous-section-start))
+      (when (and current-section-start (not previous-section-start))
         (setq previous-section-start elt))
-      (when (and (not current-section-start)
-                 (< elt current-position))
+      (when (and (not current-section-start) (< elt current-position))
         (setq current-section-start elt)))
     (goto-char (if (eq current-position current-section-start)
                    previous-section-start
@@ -104,8 +102,7 @@
 (defun dashboard-next-section ()
   "Navigate forward to next section."
   (interactive)
-  (let ((current-position (point))
-        (next-section-start nil)
+  (let ((current-position (point)) next-section-start
         (section-starts (reverse dashboard--section-starts)))
     (dolist (elt section-starts)
       (when (and (not next-section-start)
@@ -125,8 +122,7 @@ Optional prefix ARG says how many lines to move; default is one line."
 Optional prefix ARG says how many lines to move; default is one line."
   ;; code heavily inspired by `dired-next-line'
   (interactive "^p")
-  (let ((line-move-visual nil)
-        (goal-column nil))
+  (let (line-move-visual goal-column)
     (line-move arg t))
   ;; We never want to move point into an invisible line.  Dashboard doesn’t
   ;; use invisible text currently but when it does we’re ready!
@@ -138,10 +134,7 @@ Optional prefix ARG says how many lines to move; default is one line."
 (defun dashboard-return ()
   "Hit return key in dashboard buffer."
   (interactive)
-  (let ((start-ln (line-number-at-pos))
-        (fd-cnt 0)
-        (diff-line nil)
-        (entry-pt nil))
+  (let ((start-ln (line-number-at-pos)) (fd-cnt 0) diff-line entry-pt)
     (save-excursion
       (while (and (not diff-line)
                   (not (= (point) (point-min)))
@@ -194,13 +187,14 @@ Optional prefix ARG says how many lines to move; default is one line."
     ;; (this avoids many saves/loads that would result from
     ;; disabling/enabling recentf-mode)
     (when recentf-is-on
-      (setq recentf-list (seq-take recentf-list dashboard-num-recents)))
-    (when (or (not (eq dashboard-buffer-last-width (window-width)))
+      (setq recentf-list (dashboard-subseq recentf-list dashboard-num-recents)))
+    (when (or dashboard-force-refresh
+              (not (eq dashboard-buffer-last-width (window-width)))
               (not buffer-exists))
       (setq dashboard-banner-length (window-width)
             dashboard-buffer-last-width dashboard-banner-length)
       (with-current-buffer (get-buffer-create dashboard-buffer-name)
-        (let ((buffer-read-only nil))
+        (let (buffer-read-only)
           (erase-buffer)
           (dashboard-insert-banner)
           (dashboard-insert-page-break)
@@ -214,6 +208,8 @@ Optional prefix ARG says how many lines to move; default is one line."
                           (cdr-safe (assoc el dashboard-item-generators))))
                     (add-to-list 'dashboard--section-starts (point))
                     (funcall item-generator list-size)
+                    (when recentf-is-on
+                      (setq recentf-list origial-recentf-list))
                     (setq max-line-length
                           (max max-line-length (dashboard-maximum-section-length)))
                     (dashboard-insert-page-break)))
@@ -240,9 +236,7 @@ Optional prefix ARG says how many lines to move; default is one line."
 (defun dashboard-refresh-buffer ()
   "Refresh buffer."
   (interactive)
-  (when (get-buffer dashboard-buffer-name)
-    (kill-buffer dashboard-buffer-name))
-  (dashboard-insert-startupify-lists)
+  (let ((dashboard-force-refresh t)) (dashboard-insert-startupify-lists))
   (switch-to-buffer dashboard-buffer-name))
 
 (defun dashboard-resize-on-hook (&optional _)
@@ -263,11 +257,11 @@ assume a filename and skip displaying Dashboard."
     (add-hook 'after-init-hook (lambda ()
                                  ;; Display useful lists of items
                                  (dashboard-insert-startupify-lists)))
-    (add-hook 'emacs-startup-hook '(lambda ()
-                                     (switch-to-buffer dashboard-buffer-name)
-                                     (goto-char (point-min))
-                                     (redisplay)
-                                     (run-hooks 'dashboard-after-initialize-hook)))))
+    (add-hook 'emacs-startup-hook (lambda ()
+                                    (switch-to-buffer dashboard-buffer-name)
+                                    (goto-char (point-min))
+                                    (redisplay)
+                                    (run-hooks 'dashboard-after-initialize-hook)))))
 
 (provide 'dashboard)
 ;;; dashboard.el ends here

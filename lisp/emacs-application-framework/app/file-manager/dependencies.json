@@ -1,0 +1,26 @@
+{
+  "pacman": [
+    "fd"
+  ],
+  "apt": [
+    "fd-find"
+  ],
+  "dnf": [
+    "fd-find"
+  ],
+  "pkg": [
+    "fd-find"
+  ],
+  "zypper":[
+    "fd"
+  ],
+  "pip": {
+    "linux": [
+      "pypinyin"
+    ],
+    "win32": [
+      "pypinyin"
+    ]
+  },
+  "vue_install": true
+}

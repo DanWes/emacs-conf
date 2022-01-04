@@ -19,18 +19,41 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+from PyQt5 import QtCore
 from PyQt5.QtCore import QUrl
 from PyQt5.QtGui import QColor
-from core.browser import BrowserBuffer
+from core.webengine import BrowserBuffer
+from core.utils import get_emacs_var
 import os
 
 class AppBuffer(BrowserBuffer):
-    def __init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path):
-        BrowserBuffer.__init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path, False)
+    def __init__(self, buffer_id, url, arguments):
+        BrowserBuffer.__init__(self, buffer_id, url, arguments, False)
 
         self.url = url
 
+        self.dark_mode = False
+        dark_mode = get_emacs_var("eaf-org-dark-mode")
+        if (dark_mode == "force" or \
+            dark_mode == True or \
+            (dark_mode == "follow" and self.theme_mode == "dark")):
+            self.dark_mode = True
+
+        self.buffer_widget.dark_mode_js = open(os.path.join(os.path.dirname(__file__),
+                                                            "node_modules",
+                                                            "darkreader",
+                                                            "darkreader.js")).read()
+
+        self.buffer_widget.loadProgress.connect(self.update_progress)
+
         self.load_org_html_file()
+
+    @QtCore.pyqtSlot(int)
+    def update_progress(self, progress):
+        # We need load dark mode js always, otherwise will white flash when loading page.
+        if self.dark_mode:
+            self.buffer_widget.load_dark_mode_js()
+            self.buffer_widget.enable_dark_mode()
 
     def load_org_html_file(self):
         self.buffer_widget.setUrl(QUrl.fromLocalFile(os.path.splitext(self.url)[0]+".html"))

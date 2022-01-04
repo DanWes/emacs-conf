@@ -23,25 +23,28 @@ from PyQt5 import QtGui, QtCore
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QColor, QFont
 from PyQt5.QtWidgets import QWidget, QLabel, QVBoxLayout
-from core.utils import get_local_ip, get_free_port
+from core.utils import get_local_ip, get_free_port, message_to_emacs
 import subprocess
 import os
 import qrcode
 import signal
 import tempfile
+import uuid
 
 from core.buffer import Buffer
 
 class AppBuffer(Buffer):
-    def __init__(self, buffer_id, url, config_dir, argument, emacs_var_dict, module_path):
-        Buffer.__init__(self, buffer_id, url, argument, emacs_var_dict, module_path, False)
+    def __init__(self, buffer_id, url, argument):
+        Buffer.__init__(self, buffer_id, url, argument, False)
 
-        self.add_widget(FileUploaderWidget(url, QColor(0, 0, 0, 255)))
+        self.add_widget(FileUploaderWidget(url, self.theme_background_color, self.theme_foreground_color))
 
     def destroy_buffer(self):
         os.kill(self.buffer_widget.background_process.pid, signal.SIGKILL)
 
         super().destroy_buffer()
+
+        message_to_emacs("Stop: {0} -> {1}".format(self.buffer_widget.address, self.buffer_widget.url))
 
 class Image(qrcode.image.base.BaseImage):
     def __init__(self, border, width, box_size):
@@ -67,30 +70,31 @@ class Image(qrcode.image.base.BaseImage):
         pass
 
 class FileUploaderWidget(QWidget):
-    def __init__(self, url, color):
+    def __init__(self, url, background_color, foreground_color):
         QWidget.__init__(self)
-        url = os.path.expanduser(url)
 
-        self.setStyleSheet("background-color: black")
+        self.setStyleSheet("background-color: transparent;")
+
+        self.url = os.path.expanduser(url)
 
         self.file_name_font = QFont()
         self.file_name_font.setPointSize(24)
 
-        self.file_name_label = QLabel(self)
+        self.file_name_label = QLabel()
         self.file_name_label.setText("Your smartphone file will be shared at\n{0}".format(url))
         self.file_name_label.setFont(self.file_name_font)
         self.file_name_label.setAlignment(Qt.AlignCenter)
-        self.file_name_label.setStyleSheet("color: #eee")
+        self.file_name_label.setStyleSheet("color: {}".format(foreground_color))
 
-        self.qrcode_label = QLabel(self)
+        self.qrcode_label = QLabel()
 
         self.notify_font = QFont()
         self.notify_font.setPointSize(12)
-        self.notify_label = QLabel(self)
+        self.notify_label = QLabel()
         self.notify_label.setText("Scan the QR code above to upload a file from your smartphone.\nMake sure the smartphone is connected to the same WiFi network as this computer.")
         self.notify_label.setFont(self.notify_font)
         self.notify_label.setAlignment(Qt.AlignCenter)
-        self.notify_label.setStyleSheet("color: #eee")
+        self.notify_label.setStyleSheet("color: {}".format(foreground_color))
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -108,10 +112,11 @@ class FileUploaderWidget(QWidget):
 
         self.qrcode_label.setPixmap(qrcode.make(self.address, image_factory=Image).pixmap())
 
-        tmp_db_file = os.path.join(tempfile.gettempdir(), "filebrowser.db")
+        tmp_db_file = os.path.join(tempfile.gettempdir(), "filebrowser-" + uuid.uuid1().hex + ".db")
         self.background_process = subprocess.Popen(
             "filebrowser --noauth -d {0} --address {1} -p {2}".format(tmp_db_file, self.local_ip, self.port),
-            cwd=url,
+            cwd=self.url,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             shell=True)
+        message_to_emacs("Start: {0} -> {1}".format(self.address, self.url))

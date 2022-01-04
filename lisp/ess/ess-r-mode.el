@@ -1,4 +1,4 @@
-;;; ess-r-mode.el --- R customization
+;;; ess-r-mode.el --- R customization  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 1997-2020 Free Software Foundation, Inc.
 ;; Author: A.J. Rossini
@@ -47,24 +47,31 @@
 
 (declare-function ess-rdired "ess-rdired" ())
 
-(define-obsolete-variable-alias 'R-mode-hook 'ess-r-mode-hook "19.04")
 (defcustom ess-r-mode-hook nil
   "Hook run when entering `ess-r-mode'."
   :options '(electric-layout-local-mode)
   :type 'hook
   :group 'ess-R)
 
+;; Define and run old hook for backward compatibility. We don't
+;; obsolete it with warnings because this is a historically important
+;; user-facing variable and it would not be worth the trouble.
+(defvar R-mode-hook nil
+  "This variable is obsolete since ESS 19.04;
+use `ess-r-mode-hook' instead.")
+(add-hook 'ess-r-mode-hook (lambda () (run-hooks 'R-mode-hook)))
 
 (defcustom ess-r-fetch-ESSR-on-remotes nil
-  "If non-nil, fetch ESSR from the GitHub repository.
-Otherwise source from local ESS installation. When 'ess-remote,
-fetch only with `ess-remote'. When t, always fetch from remotes.
-Change this variable when loading ESSR code on remotes fails
-systematically.
+  "If non-nil, when loading ESSR, fetch it from the GitHub repository.
+Otherwise source from local ESS installation. When the value is
+'ess-remote, fetch only with ess-remote's and not with TRAMP
+connections. When t, always fetch from remotes. Change this
+variable when loading ESSR code on remotes fails for you.
 
 Fetching happens once per new ESSR version. The archive is stored
-in ~/.config/ESSR/ folder. You can download and place it there
-manually if the remote has restricted network access."
+in ~/.config/ESSR/ESSRv[VERSION].rds file. You can download and
+place it there manually if the remote has restricted network
+access."
   :type '(choice (const nil :tag "Never")
                  (const 'ess-remote :tag "With ess-remote only")
                  (const t :tag "Always"))
@@ -76,18 +83,9 @@ manually if the remote has restricted network access."
 ;; TODO: Refactor so as to not rely on dynamic scoping.  After that
 ;; refactor, also remove the file-local-variable byte-compile-warnings
 ;; (not lexical) at the bottom.
-(defvar block)
 (defvar containing-sexp)
 (defvar indent-point)
-(defvar infinite)
-(defvar last-newline)
-(defvar last-pos)
-(defvar offset)
-(defvar prefix-break)
 (defvar prev-containing-sexp)
-(defvar start-pos)
-(defvar style)
-(defvar type)
 
 (define-obsolete-variable-alias 'ess-r-versions 'ess-r-runner-prefixes "ESS 19.04")
 (defcustom ess-r-runner-prefixes
@@ -281,9 +279,9 @@ value by using `ess-r-runners-reset'."
     (modify-syntax-entry ?: "." table)
     (modify-syntax-entry ?@ "." table)
     (modify-syntax-entry ?$ "." table)
+    (modify-syntax-entry ?\\ "." table)
     table)
   "Syntax table for `ess-r-mode'.")
-
 
 (defvar ess-r-completion-syntax-table
   (let ((table (copy-syntax-table ess-r-mode-syntax-table)))
@@ -301,6 +299,59 @@ When t, loading a file into a namespaced will output information
 about which objects are exported and which stay hidden in the
 namespace.")
 
+;; The syntax class for '\' is punctuation character to handle R 4.1
+;; lambdas. Inside strings it should be treated as an escape
+;; character which we ensure here.
+(defun ess-r--syntax-propertize-backslash ()
+  (when (nth 3 (save-excursion (syntax-ppss (1- (point)))))
+    (string-to-syntax "\\")))
+
+;; Adapted from `python-syntax-stringify'
+(defun ess-r--syntax-propertize-raw-string-opening ()
+  (let* ((raw-beg (match-beginning 0))
+         (quote-beg (1+ raw-beg))
+         (ppss (save-excursion (goto-char raw-beg) (syntax-ppss)))
+         (string-start (and (eq t (nth 3 ppss)) (nth 8 ppss))))
+    (cond
+     ;; Inside a comment
+     ((nth 4 ppss)
+      nil)
+     ;; This set of quotes delimits the start of a string
+     ((null string-start)
+      (put-text-property quote-beg (1+ quote-beg)
+                         'syntax-table (string-to-syntax "|"))))))
+
+(defun ess-r--syntax-propertize-raw-string-closing ()
+  (let* ((quote-end (match-end 0))
+         (quote-chr (aref (match-string 3) 0))
+         (dashes (match-string 2))
+         (matching-delim (pcase (match-string 1)
+                           (`")" ?\() (`"}" ?{) (`"]" ?\[)))
+         (ppss (save-excursion (goto-char quote-end) (syntax-ppss)))
+         (string-start (and (eq t (nth 3 ppss)) (nth 8 ppss))))
+    (when string-start
+      (save-match-data
+        (save-excursion
+          (goto-char string-start)
+          (when (equal (char-after) quote-chr)
+            (forward-char)
+            (re-search-forward "-*" nil t)
+            (let ((matching-dashes (match-string 0)))
+              (when (or (not matching-dashes)
+                        (string= matching-dashes dashes))
+                (when (equal (char-after) matching-delim)
+                  (put-text-property (1- quote-end) quote-end
+                                     'syntax-table (string-to-syntax "|")))))))))))
+
+(defconst ess-r--syntax-propertize-function
+  (syntax-propertize-rules
+   ("[rR]\\([\"']\\)\\(-*\\)\\([([{]\\)"
+    (0 (ignore (ess-r--syntax-propertize-raw-string-opening))))
+   ("\\([])}]\\)\\(-*\\)\\([\"']\\)"
+    (0 (ignore (ess-r--syntax-propertize-raw-string-closing))))
+   ("\\\\"
+    (0 (ess-r--syntax-propertize-backslash)))))
+
 (defun ess-r-font-lock-syntactic-face-function (state)
   (if (nth 3 state)
       ;; string case
@@ -315,7 +366,7 @@ namespace.")
                 'ess-operator-face)
             (if (cdr (assq 'ess-R-fl-keyword:%op% ess-R-font-lock-keywords))
                 'ess-%op%-face
-              'default)))
+              nil)))
          ((save-excursion
             (and (cdr (assq 'ess-R-fl-keyword:fun-defs ess-R-font-lock-keywords))
                  (ess-goto-char string-end)
@@ -329,9 +380,17 @@ namespace.")
                  (ess-looking-at "(")))
           ess-function-call-face)
          ((eq (nth 3 state) ?`)
-          'default)
+          nil)
          (t
           font-lock-string-face)))
+    font-lock-comment-face))
+
+;; Don't fontify backquoted symbols as strings
+(defun inferior-ess-r-font-lock-syntactic-face-function (state)
+  (if (nth 3 state)
+      (if (eq (nth 3 state) ?`)
+          nil
+        font-lock-string-face)
     font-lock-comment-face))
 
 (defvar ess-r--non-fn-kwds
@@ -420,12 +479,12 @@ fill=TRUE); try(traceback(), silent=TRUE)})\n")
 (defvar ess-r-call-stack-command "traceback(1)\n")
 
 (defun ess-r-format-command (cmd &rest args)
-  (let ((sentinel (alist-get 'output-sentinel args)))
-    (format ".ess.command(%s, '%s')\n" cmd sentinel)))
+  (let ((sentinel (alist-get 'output-delimiter args)))
+    (format ".ess.command(local(%s), '%s')\n" cmd sentinel)))
 
 (defvar ess-r-format-command-alist
-  '((fun          . ess-r-format-command)
-    (use-sentinel . t)))
+  '((fun           . ess-r-format-command)
+    (use-delimiter . t)))
 
 (defvar ess-r-dump-filename-template
   (replace-regexp-in-string
@@ -454,18 +513,20 @@ fill=TRUE); try(traceback(), silent=TRUE)})\n")
     )
   "Alist of (key . string) pairs for use in help section searching.")
 
-(defvar ess-r-error-regexp-alist '(R R1 R2 R3 R4 R-recover)
+(defvar ess-r-error-regexp-alist '(R R1 R2 R3 R4 R-rlang R-recover)
   "List of symbols which are looked up in `compilation-error-regexp-alist-alist'.")
 
 (dolist (l '(;; Takes precedence over R1 below in English locales, and allows spaces in file path
-             (R "\\(\\(?: at \\|(@\\)\\([^#()\n]+\\)[#:]\\([0-9]+\\)\\)"  2 3 nil 2 1)
-             ;; valgrind style (stl_numeric.h:183)
-             (R1 "(\\([^ ):\n]+\\):\\([0-9]+\\)?)" 1 2 nil 2)
+             (R "\\(\\(?: at \\|(@\\)\\([^#()\n:]+\\)[#:]\\([0-9]+\\)\\)"  2 3 nil 2 1)
+             ;; valgrind, testthat, rlang/shiny style
+             ;; e.g. (stl_numeric.h:183), (test-parsers.R:238:3) [.../R/file.R#158]
+             (R1 "\\s(\\([^0-9][^ ():\n]+\\)[#:]\\([0-9]+\\)[#:]?\\([0-9]+\\)?\\s)" 1 2 nil 2)
              (R2 "(\\(\\w+ \\([^())\n]+\\)#\\([0-9]+\\)\\))"  2 3 nil 2 1)
              ;; Precedes R4 and allows spaces in file path, Starts at bol or with ": " (patterns 3,4,5,6,9)
              (R3 "\\(?:^ *\\|: ?\\)\\([^-+[:digit:] \t\n]:?[^: \t\n]*\\):\\([0-9]+\\):\\(?:\\([0-9]+\\):\\)?"  1 2 3 2 1)
              ;; Don't start with digit; no spaces
              (R4 "\\([^-+ [:digit:]][^: \t\n]+\\):\\([0-9]+\\):\\([0-9]+\\):"  1 2 3 2 1)
+             (R-rlang "^ *[0-9]+\\..* \\(\\([^ :]+\\):\\([0-9]+\\):\\([0-9]+\\)\\)$" 2 3 4 nil 1)
              (R-recover " *[0-9]+: +\\([^:\n\t]+?\\)#\\([0-9]+:\\)"  1 2 nil 2 1)))
   (cl-pushnew l compilation-error-regexp-alist-alist))
 
@@ -708,6 +769,7 @@ top level functions only."
 (define-derived-mode ess-r-mode ess-mode "ESS[R]"
   "Major mode for editing R source.  See `ess-mode' for more help."
   :group 'ess-R
+  (set-syntax-table ess-r-mode-syntax-table)
   (ess-setq-vars-local ess-r-customize-alist)
   (setq-local ess-font-lock-keywords 'ess-R-font-lock-keywords)
   (setq-local paragraph-start (concat "\\s-*$\\|" page-delimiter))
@@ -717,15 +779,12 @@ top level functions only."
   (setq-local comment-indent-function #'ess-calculate-indent)
   (setq-local add-log-current-defun-header-regexp "^\\(.+\\)\\s-+<-[ \t\n]*function")
   (setq-local font-lock-syntactic-face-function #'ess-r-font-lock-syntactic-face-function)
+  (setq-local syntax-propertize-function ess-r--syntax-propertize-function)
   (setq-local electric-layout-rules '((?{ . after)))
   ;; indentation
   (add-hook 'hack-local-variables-hook #'ess-set-style nil t)
   ;; eldoc
-  (if (boundp 'eldoc-documentation-functions)
-      (add-hook 'eldoc-documentation-functions #'ess-r-eldoc-function nil t)
-    (add-function :before-until (local 'eldoc-documentation-function)
-                  #'ess-r-eldoc-function))
-  (when ess-use-eldoc (eldoc-mode))
+  (ess--setup-eldoc #'ess-r-eldoc-function)
   ;; auto-complete
   (ess--setup-auto-complete ess-r-ac-sources)
   ;; company
@@ -1264,39 +1323,67 @@ selected (see `ess-r-set-evaluation-env')."
 
 ;;;*;;; Help
 
-(defun ess-r-namespaced-object-p (object)
-  (string-match "^[[:alnum:].]+::" object))
-
-(defun ess-r-build-help-command--qualified (object)
-  (when (ess-r-namespaced-object-p object)
-    (let* ((pkg-name (substring object (match-beginning 0) (- (match-end 0) 2)))
-           (object (concat "'" (substring object (match-end 0)) "'"))
-           (pkg (ess-r-arg "package" pkg-name t)))
-      (concat ".ess.help(" object pkg ")\n"))))
-
-(defun ess-r-build-help-command--get-package-dir (object)
-  ;; Ugly hack to avoid tcl/tk dialogues
-  (let ((pkgs (ess-get-words-from-vector
-               (format "as.character(utils::help('%s'))\n" object))))
-    (if (and (> (length pkgs) 1)
-             (not noninteractive))
-        (ess-completing-read "Choose location" pkgs nil t)
-      (car pkgs))))
-
-(defun ess-r-build-help-command--unqualified (object)
-  (if (eq ess-help-type 'index)
-      ;; we are in index page, qualify with namespace
-      (ess-r-build-help-command--qualified (format "%s::%s" ess-help-object object))
-    (let ((pkg-dir (ess-r-build-help-command--get-package-dir object))
-          (command (format inferior-ess-r-help-command object)))
-      (if pkg-dir
-          ;; Invoking `print.help_files_with_topic'
-          (format "base::evalq(do.call(structure, c('%s', attributes(%s))), base::as.environment('ESSR'))\n" pkg-dir command)
-        command))))
-
 (cl-defmethod ess-build-help-command (object &context (ess-dialect "R"))
-  (or (ess-r-build-help-command--qualified object)
-      (ess-r-build-help-command--unqualified object)))
+  (let ((info (ess-r--split-namespace object)))
+    (if info
+        (ess-r-help--build-help-command--qualified (car info) (cdr info))
+      (ess-r-help--build-help-command--unqualified object))))
+
+(defun ess-r--split-namespace (sym)
+  (when (string-match "^[[:alnum:].]+::" sym)
+      (let ((pkg (substring-no-properties sym (match-beginning 0) (- (match-end 0) 2)))
+            (obj (substring-no-properties sym (match-end 0))))
+        (cons pkg obj))))
+
+(defvar-local ess-r-help--local-object nil)
+(defvar-local ess-r-help--local-package nil)
+(put 'ess-r-help--local-object 'permanent-local t)
+(put 'ess-r-help--local-package 'permanent-local t)
+
+(defun ess-r-help--build-help-command--qualified (pkg obj)
+  (setq ess-r-help--local-package pkg)
+  (setq ess-r-help--local-object obj)
+  (let ((obj-arg (concat "'" obj "'"))
+        (pkg-arg (ess-r-arg "package" pkg t)))
+    (concat ".ess.help(" obj-arg pkg-arg ")\n")))
+
+(defun ess-r-help--build-help-command--unqualified (obj)
+  (if (eq ess-help-type 'index)
+      ;; We are in index page, qualify with namespace
+      (ess-r-help--build-help-command--qualified ess-help-object obj)
+    (let ((pkg (ess-r-help--find-package obj)))
+      (unless pkg
+        (error "Can't find documentation for `%s'" obj))
+      (ess-r-help--build-help-command--qualified pkg obj))))
+
+(defun ess-r-help--find-package (object)
+  "Find package where to find OBJECT.
+If there are multiple packages attached to the search path, the
+user is prompted for a package location. If OBJECT is not
+documented, returns nil."
+  (let* ((paths (ess-get-words-from-vector
+                 (format "as.character(utils::help('%s'))\n" object)))
+         (paths (if (> (length paths) 1)
+                    (cl-delete-if
+                     (lambda (x) (string-match-p "reexports$" x))
+                     paths)
+                  paths)))
+    (cond ((not paths)
+           nil)
+          ((and (> (length paths) 1)
+                (not noninteractive))
+           (let ((path (ess-completing-read "Choose location" paths nil t)))
+             (ess-r-help--get-pkg-from-help-path path)))
+          (t
+           (ess-r-help--get-pkg-from-help-path (car paths))))))
+
+(defun ess-r-help--get-pkg-from-help-path (path)
+  (file-name-nondirectory
+   (directory-file-name
+    (file-name-directory
+     (directory-file-name
+      (file-name-directory
+       path))))))
 
 (defconst inferior-ess-r--input-help (format "^ *help *(%s)" ess-help-arg-regexp))
 (defconst inferior-ess-r--input-?-help-regexp "^ *\\(?:\\(?1:[a-zA-Z ]*?\\?\\{1,2\\}\\) *\\(?2:.+\\)\\)")
@@ -1355,7 +1442,11 @@ selected (see `ess-r-set-evaluation-env')."
         (inferior-ess-input-sender proc string))))
 
 (defun ess-r-load-ESSR ()
-  "Load ESSR functionality."
+  "Load ESSR functionality into ESSR environment.
+On remotes, when `ess-r-fetch-ESSR-on-remotes' is non-nil we
+fetch ESSR environment from github to the remote machine.
+Otherwise (the default) we source ESSR files into the remote
+process."
   ;; `.ess.command()` is not defined until ESSR is loaded so disable
   ;; it temporarily. Would be helpful to implement an `inferior-ess-let'
   ;; macro .
@@ -1363,41 +1454,62 @@ selected (see `ess-r-set-evaluation-env')."
     (cond
      ((file-remote-p (ess-get-process-variable 'default-directory))
       (if (eq ess-r-fetch-ESSR-on-remotes t)
-          (ess-r--fetch-ESSR-remote)
+          (or (ess-r--fetch-ESSR-remote)
+              (ess-r--load-ESSR-remote))
         (ess-r--load-ESSR-remote)))
      ((and (bound-and-true-p ess-remote))
+      ;; NB: With ess-remote we send by chunks because sending large sources is
+      ;; fragile
       (if ess-r-fetch-ESSR-on-remotes
-          (ess-r--fetch-ESSR-remote)
+          (or (ess-r--fetch-ESSR-remote)
+              (ess-r--load-ESSR-remote t))
         (ess-r--load-ESSR-remote t)))
      (t (ess-r--load-ESSR-local)))))
 
 (defun ess-r--load-ESSR-local ()
+  "Load ESSR into a local process.
+Source the etc/ESSR/.load.R file into the R process. The
+.ess.ESSR.load function sources all of the contents of the
+etc/ESSR/R directory into the ESSR environment and attaches the
+environment to the search path."
   (let* ((src-dir (expand-file-name "ESSR/R" ess-etc-directory))
          (cmd (format "local({
                           source('%s/.load.R', local=TRUE) #define load.ESSR
-                          .ess.load.ESSR('%s')
+                          .ess.ESSR.load('%s')
                       })\n"
                       src-dir src-dir)))
-    (with-current-buffer (ess-command cmd nil nil nil nil nil nil 5)
+    (with-current-buffer (ess-command cmd)
       (let ((msg (buffer-string)))
         (when (> (length msg) 1)
           (message (format "Messages while loading ESSR: %s" msg)))))))
 
 (defun ess-r--load-ESSR-remote (&optional chunked)
-  (ess-command (format ".ess.ESSRversion <- '%s'\n" essr-version))
+  "Load ESSR into a remote process through the process connection.
+Send the contents of the etc/ESSR/R directory to the remote
+process through the process connection file by file. Then,
+collect all the objects into an ESSR environment and attach to
+the search path. If CHUNKED is non-nil, split each file by 
+separators and send chunk by chunk."
+  (ess-command (format ".ess.ESSRversion <<- '%s'\n" essr-version))
   (with-temp-message "Loading ESSR into remote ..."
     (let ((src-dir (expand-file-name "ESSR/R" ess-etc-directory)))
       (dolist (file (directory-files src-dir t "\\.R\\'"))
-        (ess--inject-code-from-file file chunked)))))
+        (ess--inject-code-from-file file chunked))
+      (ess-command ".ess.collect.ESSR.objects()\n"))))
 
 (defun ess-r--fetch-ESSR-remote ()
+  "Load ESSR into a remote process through a GitHub download.
+Downloads a file with a serialized version of the R ESSR
+environment from GitHub and attaches it to the search path. If
+the file already exists on disk from a previous download then the
+download step is omitted. This function returns t if the ESSR
+load is successful, and nil otherwise."
   (let ((loader (ess-file-content (expand-file-name "ESSR/LOADREMOTE" ess-etc-directory))))
-    (unless (ess-boolean-command (format loader essr-version) nil 0.1)
-      (let* ((errmsg (with-current-buffer " *ess-command-output*" (buffer-string)))
-             (src-dir (expand-file-name "ESSR/R" ess-etc-directory))
-             (files (directory-files src-dir t "\\.R\\'")))
-        (message (format "Couldn't load ESSR.rds. Injecting from local.\n Error: %s\n" errmsg))
-        (ess-r--load-ESSR-remote)))))
+    (or (with-temp-message "Fetching and loading ESSR into the remote ..."
+          (ess-boolean-command (format loader essr-version)))
+        (let ((errmsg (with-current-buffer " *ess-command-output*" (buffer-string))))
+          (message (format "Couldn't load or download ESSR.rds on the remote.\n Error: %s\n Injecting local copy of ESSR." errmsg))
+          nil))))
 
 (cl-defmethod ess-quit--override (arg &context (ess-dialect "R"))
   "With ARG, do not offer to save the workspace."
@@ -1772,10 +1884,12 @@ Returns nil if line starts inside a string, t if in a comment."
             (ess-calculate-indent--args-open-delim))
            ;; Indent from attached name
            ((eq type 'prev-call)
-            (ess-calculate-indent--args-prev-call))
+            (ess-calculate-indent--args-prev-call block))
            ;; Indent from previous line indentation
            ((eq type 'prev-line)
-            (ess-calculate-indent--args-prev-line))
+            (let ((out (ess-calculate-indent--args-prev-line type block offset)))
+              (setq offset (pop out))
+              (pop out)))
            (t
             (error "Malformed offset")))))
     (if max-col
@@ -1786,7 +1900,7 @@ Returns nil if line starts inside a string, t if in a comment."
   (forward-char)
   (current-column))
 
-(defun ess-calculate-indent--args-prev-call ()
+(defun ess-calculate-indent--args-prev-call (block)
   ;; Handle brackets chains such as ][ (cf data.table)
   (ess-climb-chained-delims)
   ;; Handle call chains
@@ -1804,7 +1918,7 @@ Returns nil if line starts inside a string, t if in a comment."
       (+ (ess-offset 'block) (current-column))
     (current-column)))
 
-(defun ess-calculate-indent--args-prev-line ()
+(defun ess-calculate-indent--args-prev-line (type block offset)
   (ess-at-indent-point
     (cond
      ;; Closing delimiters are actually not indented at
@@ -1813,13 +1927,13 @@ Returns nil if line starts inside a string, t if in a comment."
       (ess-up-list -1)
       (when (looking-at "{")
         (ess-climb-block-prefix))
-      (current-indentation))
+      (list offset (current-indentation)))
      ;; Function blocks need special treatment
      ((and (eq type 'prev-line)
            (eq block 'fun-decl))
       (goto-char containing-sexp)
       (ess-climb-block-prefix)
-      (current-indentation))
+      (list offset (current-indentation)))
      ;; Regular case
      (t
       ;; Find next non-empty line to indent from
@@ -1835,15 +1949,16 @@ Returns nil if line starts inside a string, t if in a comment."
       ;; The following ensures that only the first line
       ;; counts. Otherwise consecutive statements would get
       ;; increasingly more indented.
-      (when (and block
-                 containing-sexp
-                 (not (eq block 'unbraced))
-                 (save-excursion
-                   (/= (line-number-at-pos)
-                       (progn (goto-char containing-sexp)
-                              (line-number-at-pos)))))
-        (setq offset 0))
-      (current-indentation)))))
+      (let ((offset (if (and block
+                             containing-sexp
+                             (not (eq block 'unbraced))
+                             (save-excursion
+                               (/= (line-number-at-pos)
+                                   (progn (goto-char containing-sexp)
+                                          (line-number-at-pos)))))
+                        0
+                      offset)))
+        (list offset (current-indentation)))))))
 
 ;; Indentation of arguments needs to keep track of how previous
 ;; arguments are indented. If one of those has a smaller indentation,
@@ -2090,118 +2205,128 @@ state.")
              (setq ess-fill--style-level (1+ ess-fill--style-level))))))
   ess-fill--style-level)
 
-(defun ess-fill-args (&optional style)
-  (let ((start-pos (point-min))
-        (bounds (ess-args-bounds 'marker))
-        ;; Set undo boundaries manually
-        (undo-inhibit-record-point t)
-        last-pos last-newline prefix-break
-        infinite)
-    (when (not bounds)
-      (error "Could not find function bounds"))
-    (setq style (or style (ess-fill-style 'calls bounds)))
-    (if (= style 0)
-        (progn
-          (delete-region (car bounds) (marker-position (cadr bounds)))
-          (insert ess-fill--orig-state)
-          ;; Restore the point manually. (save-excursion) wouldn't
-          ;; work here because we delete the text rather than just
-          ;; modifying it.
-          (goto-char ess-fill--orig-pos)
-          (message "Back to original formatting"))
-      (when ess-blink-refilling
-        (ess-blink-region (nth 2 bounds)
-                          (1+ (marker-position (cadr bounds)))))
-      (undo-boundary)
-      (save-excursion
-        (ess-fill--unroll-lines bounds t)
-        (cond
-         ;; Some styles start with first argument on a newline
-         ((and (memq style '(2 4))
-               ess-fill-calls-newlines
-               (not (looking-at "[ \t]*#")))
-          (newline-and-indent))
-         ;; Third level, start a newline after N arguments
-         ((and (= style 3)
-               (not (looking-at "[ \t]*#")))
-          (let ((i (if (numberp current-prefix-arg)
-                       current-prefix-arg
-                     1)))
-            (while (and (> i 0)
-                        (ess-jump-arg)
-                        (ess-jump-char ","))
-              (setq i (1- i))))
-          (newline-and-indent)))
-        (ess-fill-args--roll-lines)
-        ;; Reindent surrounding context
-        (ess-indent-call (car bounds)))
-      ;; Signal marker for garbage collection
-      (set-marker (cadr bounds) nil)
-      (undo-boundary))))
+(let (_)
+  ;; FIXME: Transform these dynamic bindings to a state object
+  (defvar ess--infinite)
+  (defvar ess--prefix-break)
+  (defvar ess--start-pos)
+  (defvar ess--last-pos)
+  (defvar ess--last-newline)
 
-(defun ess-fill-args--roll-lines ()
-  (while (and (not (looking-at "[])]"))
-              (/= (point) (or last-pos 1))
-              (not infinite))
-    (setq prefix-break nil)
-    ;; Record start-pos as future breaking point to avoid breaking
-    ;; at `=' sign
-    (while (looking-at "[ \t]*[\n#]")
-      (forward-line)
-      (back-to-indentation))
-    (setq start-pos (point))
-    (while (and (< (current-column) fill-column)
-                (not (looking-at "[])]"))
-                (/= (point) (or last-pos 1))
-                ;; Break after one pass if prefix is active
-                (not prefix-break))
-      (when (memq style '(2 3))
-        (setq prefix-break t))
-      (ess-jump-token ",")
-      (setq last-pos (point))
-      ;; Jump expression and any continuations. Reindent all lines
-      ;; that were jumped over
-      (let ((cur-line (line-number-at-pos))
-            end-line)
-        (cond ((ess-jump-arg)
-               (setq last-newline nil))
-              ((ess-token-after= ",")
-               (setq last-newline nil)
-               (setq last-pos (1- (point)))))
+  (declare-function ess-fill-args--roll-lines "ess-r-mode")
+
+  (defun ess-fill-args (&optional style)
+    (let ((ess--start-pos (point-min))
+          (bounds (ess-args-bounds 'marker))
+          ;; Set undo boundaries manually
+          (undo-inhibit-record-point t)
+          ess--last-pos ess--last-newline ess--prefix-break
+          ess--infinite)
+      (when (not bounds)
+        (error "Could not find function bounds"))
+      (setq style (or style (ess-fill-style 'calls bounds)))
+      (if (= style 0)
+          (progn
+            (delete-region (car bounds) (marker-position (cadr bounds)))
+            (insert ess-fill--orig-state)
+            ;; Restore the point manually. (save-excursion) wouldn't
+            ;; work here because we delete the text rather than just
+            ;; modifying it.
+            (goto-char ess-fill--orig-pos)
+            (message "Back to original formatting"))
+        (when ess-blink-refilling
+          (ess-blink-region (nth 2 bounds)
+                            (1+ (marker-position (cadr bounds)))))
+        (undo-boundary)
         (save-excursion
-          (when (< cur-line (line-number-at-pos))
-            (setq end-line (line-number-at-pos))
-            (ess-goto-line (1+ cur-line))
-            (while (and (<= (line-number-at-pos) end-line)
-                        (/= (point) (point-max)))
-              (funcall indent-line-function)
-              (forward-line))))))
-    (when (or (>= (current-column) fill-column)
-              prefix-break
-              ;; Ensures closing delim on a newline
-              (and (= style 4)
-                   (looking-at "[ \t]*[])]")
-                   (setq last-pos (point))))
-      (if (and last-pos (/= last-pos start-pos))
-          (goto-char last-pos)
-        (ess-jump-char ","))
-      (cond ((looking-at "[ \t]*[#\n]")
-             (forward-line)
-             (funcall indent-line-function)
-             (setq last-newline nil))
-            ;; With levels 2 and 3, closing delim goes on a newline
-            ((looking-at "[ \t]*[])]")
-             (when (and (memq style '(2 3 4))
-                        ess-fill-calls-newlines
-                        (not last-newline))
+          (ess-fill--unroll-lines bounds t)
+          (cond
+           ;; Some styles start with first argument on a newline
+           ((and (memq style '(2 4))
+                 ess-fill-calls-newlines
+                 (not (looking-at "[ \t]*#")))
+            (newline-and-indent))
+           ;; Third level, start a newline after N arguments
+           ((and (= style 3)
+                 (not (looking-at "[ \t]*#")))
+            (let ((i (if (numberp current-prefix-arg)
+                         current-prefix-arg
+                       1)))
+              (while (and (> i 0)
+                          (ess-jump-arg)
+                          (ess-jump-char ","))
+                (setq i (1- i))))
+            (newline-and-indent)))
+          (ess-fill-args--roll-lines style)
+          ;; Reindent surrounding context
+          (ess-indent-call (car bounds)))
+        ;; Signal marker for garbage collection
+        (set-marker (cadr bounds) nil)
+        (undo-boundary))))
+
+  (defun ess-fill-args--roll-lines (style)
+    (while (and (not (looking-at "[])]"))
+                (/= (point) (or ess--last-pos 1))
+                (not ess--infinite))
+      (setq ess--prefix-break nil)
+      ;; Record ess--start-pos as future breaking point to avoid breaking
+      ;; at `=' sign
+      (while (looking-at "[ \t]*[\n#]")
+        (forward-line)
+        (back-to-indentation))
+      (setq ess--start-pos (point))
+      (while (and (< (current-column) fill-column)
+                  (not (looking-at "[])]"))
+                  (/= (point) (or ess--last-pos 1))
+                  ;; Break after one pass if prefix is active
+                  (not ess--prefix-break))
+        (when (memq style '(2 3))
+          (setq ess--prefix-break t))
+        (ess-jump-token ",")
+        (setq ess--last-pos (point))
+        ;; Jump expression and any continuations. Reindent all lines
+        ;; that were jumped over
+        (let ((cur-line (line-number-at-pos))
+              end-line)
+          (cond ((ess-jump-arg)
+                 (setq ess--last-newline nil))
+                ((ess-token-after= ",")
+                 (setq ess--last-newline nil)
+                 (setq ess--last-pos (1- (point)))))
+          (save-excursion
+            (when (< cur-line (line-number-at-pos))
+              (setq end-line (line-number-at-pos))
+              (ess-goto-line (1+ cur-line))
+              (while (and (<= (line-number-at-pos) end-line)
+                          (/= (point) (point-max)))
+                (funcall indent-line-function)
+                (forward-line))))))
+      (when (or (>= (current-column) fill-column)
+                ess--prefix-break
+                ;; Ensures closing delim on a newline
+                (and (= style 4)
+                     (looking-at "[ \t]*[])]")
+                     (setq ess--last-pos (point))))
+        (if (and ess--last-pos (/= ess--last-pos ess--start-pos))
+            (goto-char ess--last-pos)
+          (ess-jump-char ","))
+        (cond ((looking-at "[ \t]*[#\n]")
+               (forward-line)
+               (funcall indent-line-function)
+               (setq ess--last-newline nil))
+              ;; With levels 2 and 3, closing delim goes on a newline
+              ((looking-at "[ \t]*[])]")
+               (when (and (memq style '(2 3 4))
+                          ess-fill-calls-newlines
+                          (not ess--last-newline))
+                 (newline-and-indent)
+                 ;; Prevent indenting infinitely
+                 (setq ess--last-newline t)))
+              ((not ess--last-newline)
                (newline-and-indent)
-               ;; Prevent indenting infinitely
-               (setq last-newline t)))
-            ((not last-newline)
-             (newline-and-indent)
-             (setq last-newline t))
-            (t
-             (setq infinite t))))))
+               (setq ess--last-newline t))
+              (t
+               (setq ess--infinite t)))))))
 
 (defun ess-fill-continuations (&optional style)
   (let ((bounds (ess-continuations-bounds 'marker))
@@ -2272,19 +2397,17 @@ state.")
   :group 'ess-proc
   (ess-setq-vars-local ess-r-customize-alist)
   (setq-local ess-font-lock-keywords 'inferior-ess-r-font-lock-keywords)
+  (setq-local font-lock-syntactic-face-function #'ess-r-font-lock-syntactic-face-function)
   (setq-local comint-process-echoes (eql ess-eval-visibly t))
   (setq-local comint-prompt-regexp inferior-S-prompt)
+  (setq-local syntax-propertize-function ess-r--syntax-propertize-function)
   (setq comint-input-sender 'inferior-ess-r-input-sender)
   (remove-hook 'completion-at-point-functions 'ess-filename-completion 'local) ;; should be first
   (add-hook 'completion-at-point-functions 'ess-r-object-completion nil 'local)
   (add-hook 'completion-at-point-functions 'ess-filename-completion nil 'local)
   (add-hook 'xref-backend-functions #'ess-r-xref-backend nil 'local)
   ;; eldoc
-  (if (boundp 'eldoc-documentation-functions)
-      (add-hook 'eldoc-documentation-functions #'ess-r-eldoc-function nil t)
-    (add-function :before-until (local 'eldoc-documentation-function)
-                  #'ess-r-eldoc-function))
-  (when ess-use-eldoc (eldoc-mode))
+  (ess--setup-eldoc #'ess-r-eldoc-function)
   ;; auto-complete
   (ess--setup-auto-complete ess-r-ac-sources t)
   ;; company
@@ -2325,61 +2448,25 @@ state.")
         ess-help-sec-regex ess-help-r-sec-regex
         ess-help-sec-keys-alist ess-help-r-sec-keys-alist ; TODO: Still necessary?
         inferior-ess-help-command inferior-ess-r-help-command)
-  (ess-r-help-add-links))
+  (ess-r-help--add-links))
 
-(defun ess-r-help-usage-objects ()
-  "Return a list of objects in the usage section for the current help buffer.
-In other words, if in the help buffer for \"qt\", return
-
-'((\"dt\" \"x\" \"df\" \"ncp\" \"log\")
-  (\"pt\" \"q\" \"df\" \"ncp\" \"lower.tail\" \"log.p\")
-  (\"qt\" \"p\" \"df\" \"ncp\" \"lower.tail\" \"log.p\")
-  (\"rt\" \"n\" \"df\" \"ncp\")).
-
-If the current buffer does not have a usage section, return nil."
-  (unless (derived-mode-p 'ess-r-help-mode)
-    (error "Not an R help buffer"))
-  (save-excursion
-    (save-restriction
-      (let (usage-objects)
-        (widen)
-        (goto-char (point-min))
-        ;; Narrow the buffer to just the "Usage" section
-        (when-let ((usage-beg (re-search-forward "^Usage:" nil t))
-                   (usage-end (re-search-forward "^[^[:space:]]" nil t)))
-          (forward-line -1)
-          (narrow-to-region usage-beg (point))
-          (goto-char (point-min))
-          (forward-whitespace 1)
-          (while (not (eobp))
-            (if (looking-at (rx (group (1+ (not (any whitespace)))) "("))
-                (progn
-                  (push (match-string-no-properties 1) usage-objects)
-                  ;; Skip past function arguments
-                  (forward-list))
-              (forward-whitespace 1))))
-        (when usage-objects
-          ;; Get arguments:
-          (setq usage-objects
-                (mapcar (lambda (u) (cons u (ess-get-words-from-vector (concat "names(formals(" u "))\n"))))
-                        usage-objects)))
-        (nreverse usage-objects)))))
-
-(define-button-type 'ess-r-help-link
+(define-button-type 'ess-r-help--link
   'follow-link t
-  'action (lambda (_) (ess-r-help-button-action)))
+  'action (lambda (_) (ess-r-help--button-action)))
 
-(defun ess-r-help-button-action ()
+(defun ess-r-help--button-action ()
   "Display help for button at point."
-  (let ((text (get-text-property (point) 'ess-r-help-link-text)))
+  (let ((text (get-text-property (point) 'ess-r-help--link-text)))
     (ess-display-help-on-object text)))
 
-(defun ess-r-help-add-links ()
+(defun ess-r-help--add-links ()
   "Add links to the help buffer."
-  (let ((help-topics (when (ess-process-live-p)
-                       (ess-help-get-topics ess-local-process-name)))
-        (inhibit-read-only t)
-        (usage-objects (ess-flatten-list (ess-r-help-usage-objects))))
+  (let ((links (when (ess-process-live-p)
+                 (ess-get-words-from-vector
+                  (format ".ess.helpLinks('%s' %s)\n"
+                          ess-r-help--local-object
+                          (ess-r-arg "package" ess-r-help--local-package t)))))
+        (inhibit-read-only t))
     (save-excursion
       ;; Search for fancy quotes only. If users have
       ;; options(useFancyQuotes) set to something other than TRUE this
@@ -2387,16 +2474,14 @@ If the current buffer does not have a usage section, return nil."
       ;; searching through the whole buffer takes too long.
       (while (re-search-forward "‘\\([^[:space:]]+?\\)’" nil t)
         (let* ((text (match-string 1))
-               (text (if (string-match-p ".*()\\'" text)
-                         (substring text nil (- (length text) 2))
-                       text)))
-          (when (and (member text help-topics)
-                     (not (member text usage-objects))
-                     (not (member text usage-objects)))
+               (text-stripped (if (string-match-p ".*()\\'" text)
+                                  (substring text nil (- (length text) 2))
+                                text)))
+          (when (member text-stripped links)
             (delete-region (match-beginning 0) (match-end 0))
             (insert-text-button text
-                                'ess-r-help-link-text text
-                                'type 'ess-r-help-link
+                                'ess-r-help--link-text text-stripped
+                                'type 'ess-r-help--link
                                 'help-echo (format "mouse-2, RET: Help on %s" text))))))))
 
 (cl-defmethod ess--display-vignettes-override (all &context (ess-dialect "R"))
@@ -2613,10 +2698,12 @@ from all installed packages, which can be very slow."
 Use the repositories as listed by getOptions(\"repos\") in the
 current R session."
   (interactive)
-  (ess-r-package--list-packages (concat ".ess.rutils.ops <- options(width = 10000);"
-                                        "print(available.packages(fields=c(\"Title\"))[, c(\"Title\", \"Version\")]);"
-                                        "options(.ess.rutils.ops); rm(.ess.rutils.ops);"
-                                        "\n")))
+  (ess-r-package--list-packages
+   "{
+       .ess.rutils.ops <- options(width = 10000)
+       print(available.packages(fields=c(\"Title\"))[, c(\"Title\", \"Version\")])
+       options(.ess.rutils.ops); rm(.ess.rutils.ops)
+    }\n"))
 
 (define-obsolete-function-alias 'ess-rutils-mark-install #'ess-r-package-mark-install "ESS 19.04")
 (defun ess-r-package-mark-install ()
@@ -2809,10 +2896,5 @@ given field. Options should be separated by value of
 (add-to-list 'auto-mode-alist '("DESCRIPTION\\'" . conf-colon-mode))
 
 (provide 'ess-r-mode)
-
-;;; Local variables:
-;;; mode: emacs-lisp
-;;; byte-compile-warnings: (not lexical)
-;;; End:
 
 ;;; ess-r-mode.el ends here

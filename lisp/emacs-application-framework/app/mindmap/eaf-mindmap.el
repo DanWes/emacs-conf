@@ -84,17 +84,90 @@
 
 ;;; Code:
 
+(defcustom eaf-mindmap-dark-mode "follow"
+  ""
+  :type 'string)
+
+(defcustom eaf-mindmap-save-path "~/Documents"
+  ""
+  :type 'string)
+
+(defcustom eaf-mindmap-edit-mode nil
+  ""
+  :type 'boolean)
+
+
+(defcustom eaf-mindmap-keybinding
+  '(("TAB" . "add_sub_node")
+    ("RET" . "add_brother_node")
+    ("<deletechar>" . "remove_node")
+    ("M-m" . "update_node_topic")
+    ("M-e" . "update_node_topic_inline")
+    ("M-r" . "refresh_page")
+    ("C--" . "zoom_out")
+    ("C-=" . "zoom_in")
+    ("C-0" . "zoom_reset")
+    ("M-q" . "add_multiple_sub_nodes")
+    ("M-RET" . "add_multiple_brother_nodes")
+    ("M-i" . "add_multiple_middle_nodes")
+    ("M-j" . "select_down_node")
+    ("M-k" . "select_up_node")
+    ("M-h" . "select_left_node")
+    ("M-l" . "select_right_node")
+    ("C-n" . "eaf-send-down-key")
+    ("C-p" . "eaf-send-up-key")
+    ("C-f" . "eaf-send-right-key")
+    ("C-b" . "eaf-send-left-key")
+    ("SPC" . "insert_or_toggle_node_selection")
+    ("x" . "insert_or_close_buffer")
+    ("j" . "insert_or_select_down_node")
+    ("k" . "insert_or_select_up_node")
+    ("h" . "insert_or_select_left_node")
+    ("l" . "insert_or_select_right_node")
+    ("w" . "insert_or_copy_node_topic")
+    ("y" . "insert_or_paste_node_topic")
+    ("W" . "insert_or_cut_node_tree")
+    ("Y" . "insert_or_paste_node_tree")
+    ("J" . "insert_or_select_left_tab")
+    ("K" . "insert_or_select_right_tab")
+    ("-" . "insert_or_zoom_out")
+    ("=" . "insert_or_zoom_in")
+    ("0" . "insert_or_zoom_reset")
+    ("d" . "insert_or_remove_node")
+    ("D" . "insert_or_remove_middle_node")
+    ("i" . "insert_or_add_middle_node")
+    ("f" . "insert_or_update_node_topic")
+    ("t" . "insert_or_toggle_node")
+    ("b" . "insert_or_change_node_background")
+    ("c" . "insert_or_change_background_color")
+    ("C" . "insert_or_change_text_color")
+    ("1" . "insert_or_save_screenshot")
+    ("2" . "insert_or_save_file")
+    ("3" . "insert_or_save_org_file")
+    ("4" . "insert_or_save_freemind_file")
+    ("M-o" . "eval_js")
+    ("M-O" . "eval_js_file")
+    ("<f12>" . "open_devtools")
+    )
+  "The keybinding of EAF Mindmap."
+  :type 'cons)
+
+(defcustom eaf-mindmap-extension-list
+  '("emm" "mm")
+  "The extension list of mindmap application."
+  :type 'cons)
+
 (defun eaf--export-org-json (org-json-content org-file-path)
   (let (org-parse-data)
     (with-temp-buffer
       (insert org-json-content)
-      (beginning-of-buffer)
+      (goto-char (point-min))
       (let* ((json (json-read))
              (root-node-name (cdr (assoc 'topic (assoc 'data json))))
              (children-node (cdr (assoc 'children (assoc 'data json)))))
         ;; (message "%s" (org-json-decode (cdr (assoc 'data json))))
         (insert (org-json-decode (cdr (assoc 'data json))))
-        (beginning-of-buffer)
+        (goto-char (point-min))
         (while (search-forward-regexp "\\*\\s-topic\\s-\"" nil t)
           (let ((header-string (buffer-substring (save-excursion
                                                    (beginning-of-line)
@@ -110,9 +183,9 @@
                                                     (backward-char 1)
                                                     (point)))))
             (let ((loop-times (/ (- (length header-string) 1) 2)))
-            (while (> loop-times 0)
-              (setq loop-times (- loop-times 1))
-              (setq header-string (string-remove-prefix "*" header-string))))
+              (while (> loop-times 0)
+                (setq loop-times (- loop-times 1))
+                (setq header-string (string-remove-prefix "*" header-string))))
             (setq org-parse-data (concat org-parse-data (format "%s%s\n" header-string content-string)))))
 
         (with-temp-file org-file-path
@@ -308,19 +381,19 @@ actural call `org-json-gen-alist1' to work."
       (eaf-edit-mode)
       (set (make-local-variable 'eaf--buffer-id) buffer-id))
     (switch-to-buffer edit-text-buffer)
-    (setq-local eaf-mindmap--current-add-mode "sub")
+    (setq-local eaf-edit-confirm-action "mindmap-sub")
     (setq header-line-format
-	  (substitute-command-keys
-	   (concat
-	    "\\<eaf-edit-mode-map>"
-	    " EAF/" eaf--buffer-app-name " EDIT: "
-	    "Confirm with `\\[eaf-edit-buffer-confirm]', "
-	    "Cancel with `\\[eaf-edit-buffer-cancel]', "
-	    "Separate diffrent nodes with 'RET'. "
-	    )))
+          (substitute-command-keys
+           (concat
+            "\\<eaf-edit-mode-map>"
+            " EAF/" eaf--buffer-app-name " EDIT: "
+            "Confirm with `\\[eaf-edit-buffer-confirm]', "
+            "Cancel with `\\[eaf-edit-buffer-cancel]', "
+            "Separate diffrent nodes with 'RET'. "
+            )))
     ;; When text line number above
     (when (> (line-number-at-pos) 30)
-      (beginning-of-buffer))
+      (goto-char (point-min)))
     ))
 
 (defun eaf--add-multiple-brother-nodes (buffer-id)
@@ -332,19 +405,19 @@ actural call `org-json-gen-alist1' to work."
       (eaf-edit-mode)
       (set (make-local-variable 'eaf--buffer-id) buffer-id))
     (switch-to-buffer edit-text-buffer)
-    (setq-local eaf-mindmap--current-add-mode "brother")
+    (setq-local eaf-edit-confirm-action "mindmap-brother")
     (setq header-line-format
-	  (substitute-command-keys
-	   (concat
-	    "\\<eaf-edit-mode-map>"
-	    " EAF/" eaf--buffer-app-name " EDIT: "
-	    "Confirm with `\\[eaf-edit-buffer-confirm]', "
-	    "Cancel with `\\[eaf-edit-buffer-cancel]', "
-	    "Separate diffrent nodes with 'RET'. "
-	    )))
+          (substitute-command-keys
+           (concat
+            "\\<eaf-edit-mode-map>"
+            " EAF/" eaf--buffer-app-name " EDIT: "
+            "Confirm with `\\[eaf-edit-buffer-confirm]', "
+            "Cancel with `\\[eaf-edit-buffer-cancel]', "
+            "Separate diffrent nodes with 'RET'. "
+            )))
     ;; When text line number above
     (when (> (line-number-at-pos) 30)
-      (beginning-of-buffer))
+      (goto-char (point-min)))
     ))
 
 (defun eaf--add-multiple-middle-nodes (buffer-id)
@@ -356,20 +429,56 @@ actural call `org-json-gen-alist1' to work."
       (eaf-edit-mode)
       (set (make-local-variable 'eaf--buffer-id) buffer-id))
     (switch-to-buffer edit-text-buffer)
-    (setq-local eaf-mindmap--current-add-mode "middle")
+    (setq-local eaf-edit-confirm-action "mindmap-middle")
     (setq header-line-format
-	  (substitute-command-keys
-	   (concat
-	    "\\<eaf-edit-mode-map>"
-	    " EAF/" eaf--buffer-app-name " EDIT: "
-	    "Confirm with `\\[eaf-edit-buffer-confirm]', "
-	    "Cancel with `\\[eaf-edit-buffer-cancel]', "
-	    "Separate diffrent nodes with 'RET'. "
-	    )))
+          (substitute-command-keys
+           (concat
+            "\\<eaf-edit-mode-map>"
+            " EAF/" eaf--buffer-app-name " EDIT: "
+            "Confirm with `\\[eaf-edit-buffer-confirm]', "
+            "Cancel with `\\[eaf-edit-buffer-cancel]', "
+            "Separate diffrent nodes with 'RET'. "
+            )))
     ;; When text line number above
     (when (> (line-number-at-pos) 30)
-      (beginning-of-buffer))
+      (goto-char (point-min)))
     ))
+
+;;;###autoload
+(defun eaf-open-mindmap (file)
+  "Open a given Mindmap FILE."
+  (interactive "F[EAF/mindmap] Select Mindmap file: ")
+  (eaf-open file "mindmap"))
+
+(defalias 'eaf-create-mindmap 'eaf-open-mindmap "For compatibility")
+
+(add-to-list 'eaf-app-binding-alist '("mindmap" . eaf-mindmap-keybinding))
+
+(setq path (concat (file-name-directory load-file-name) "buffer.py"))
+(add-to-list 'eaf-app-module-path-alist '("mindmap" . path))
+
+(add-to-list 'eaf-app-extensions-alist '("mindmap" . eaf-mindmap-extension-list))
+
+(defun eaf-mindmap-confirm-sub-nodes ()
+  (eaf-call-async "execute_function_with_args"
+                  eaf--buffer-id
+                  "update_multiple_sub_nodes"
+                  (buffer-string)))
+(add-to-list 'eaf-edit-confirm-function-alist '("mindmap-sub" . eaf-mindmap-confirm-sub-nodes))
+
+(defun eaf-mindmap-confirm-brother-nodes ()
+  (eaf-call-async "execute_function_with_args"
+                  eaf--buffer-id
+                  "update_multiple_brother_nodes"
+                  (buffer-string)))
+(add-to-list 'eaf-edit-confirm-function-alist '("mindmap-brother" . eaf-mindmap-confirm-brother-nodes))
+
+(defun eaf-mindmap-confirm-middle-nodes ()
+  (eaf-call-async "execute_function_with_args"
+                  eaf--buffer-id
+                  "update_multiple_middle_nodes"
+                  (buffer-string)))
+(add-to-list 'eaf-edit-confirm-function-alist '("mindmap-middle" . eaf-mindmap-confirm-middle-nodes))
 
 (provide 'eaf-mindmap)
 

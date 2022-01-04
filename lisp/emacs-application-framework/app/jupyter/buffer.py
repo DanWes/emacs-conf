@@ -26,20 +26,21 @@ from qtconsole import styles
 from qtconsole.rich_jupyter_widget import RichJupyterWidget
 from qtconsole.manager import QtKernelManager
 from core.buffer import Buffer
-from core.utils import interactive
-from core.kill_ring import EafKillRing
+from core.utils import interactive, get_emacs_vars, get_emacs_theme_mode
+from app.jupyter.kill_ring import EafKillRing
 
 class AppBuffer(Buffer):
-    def __init__(self, buffer_id, url, config_dir, arguments, emacs_var_dict, module_path):
-        Buffer.__init__(self, buffer_id, url, arguments, emacs_var_dict, module_path, False)
+    def __init__(self, buffer_id, url, arguments):
+        Buffer.__init__(self, buffer_id, url, arguments, False)
 
         arguments_dict = json.loads(arguments)
         self.kernel = arguments_dict["kernel"]
 
-        font_size = int(self.emacs_var_dict["eaf-jupyter-font-size"])
-        font_family = self.emacs_var_dict["eaf-jupyter-font-family"]
+        (font_size, font_family) = get_emacs_vars(["eaf-jupyter-font-size", "eaf-jupyter-font-family"])
 
-        self.add_widget(EafJupyterWidget(emacs_var_dict, self.kernel, font_size=font_size, font_family=font_family))
+        self.add_widget(EafJupyterWidget(self.kernel,
+                                         self.theme_background_color, self.theme_foreground_color,
+                                         font_size=font_size, font_family=font_family))
 
         QTimer.singleShot(500, self.focus_widget)
 
@@ -57,14 +58,16 @@ class AppBuffer(Buffer):
 
         super().destroy_buffer()
 
-
 class EafJupyterWidget(RichJupyterWidget):
-    def __init__(self, emacs_var_dict, kernel, *args, **kwargs):
-        bg_color = emacs_var_dict["eaf-emacs-theme-background-color"]
-        fg_color = emacs_var_dict["eaf-emacs-theme-foreground-color"]
-        dark_mode = emacs_var_dict["eaf-jupyter-dark-mode"] == "true" or \
-           (emacs_var_dict["eaf-jupyter-dark-mode"] == "follow" and emacs_var_dict["eaf-emacs-theme-mode"] == "dark")
-        self._init_style(bg_color, fg_color, dark_mode)
+    def __init__(self, kernel, theme_background_color, theme_foreground_color, *args, **kwargs):
+        (jupyter_dark_mode, ) = get_emacs_vars(["eaf-jupyter-dark-mode"])
+
+        self.theme_mode = get_emacs_theme_mode()
+
+        dark_mode = (jupyter_dark_mode == "force" or \
+                     jupyter_dark_mode == True or \
+                     (jupyter_dark_mode == "follow" and self.theme_mode == "dark"))
+        self._init_style(theme_background_color, theme_foreground_color, dark_mode)
 
         self.scrollbar_visibility = False
 

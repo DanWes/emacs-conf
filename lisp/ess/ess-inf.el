@@ -331,13 +331,12 @@ name. Abbreviation is performed by `abbreviate-file-name'. See
 
 (defun ess-gen-proc-buffer-name:project-or-simple (proc-name)
   "Function to generate buffer name in the form *PROC-NAME:PROJECT-ROOT*.
-PROC-NAME is a string representing an internal process name.
-PROJECT-ROOT is directory name returned by `ess-project-root'. If no
-project directory has been found use
+PROC-NAME is a string representing an internal process name. If
+no project directory has been found use
 `ess-gen-proc-buffer-name:simple'. See
 `ess-gen-proc-buffer-name-function'."
   (if-let ((p (project-current))
-           (proj (ess-project-root p)))
+           (proj (ess--project-root p)))
       (format "*%s:%s*" proc-name (file-name-nondirectory
                                    (directory-file-name proj)))
     (ess-gen-proc-buffer-name:simple proc-name)))
@@ -345,12 +344,12 @@ project directory has been found use
 (defun ess-gen-proc-buffer-name:project-or-directory (proc-name)
   "Function to generate buffer name in the form *PROC-NAME:PROJECT-ROOT*.
 PROC-NAME is a string representing an internal process name.
-PROJECT-ROOT is directory name returned by `ess-project-root' if
+PROJECT-ROOT is directory name returned by `ess--project-root' if
 defined. If no project directory has been found, use
 `ess-gen-proc-buffer-name:directory'. See
 `ess-gen-proc-buffer-name-function'."
   (if-let ((p (project-current))
-           (proj (ess-project-root p)))
+           (proj (ess--project-root p)))
       (format "*%s:%s*" proc-name (file-name-nondirectory
                                    (directory-file-name proj)))
     (ess-gen-proc-buffer-name:directory proc-name)))
@@ -407,23 +406,83 @@ Return non-nil if the process is in a ready (not busy) state."
                    (string-match (concat "\\(" inferior-ess-secondary-prompt "\\)\\'") string)))
     ready))
 
-(defun inferior-ess--set-status-sentinel (proc output-buf sentinel)
-  (with-current-buffer output-buf
+(defun ess--command-delimited-output-info (buf delim)
+  "Detect positions of accumulated output.
+Return positions after START, before END, after prompt. If any is
+not found, returns nil. The last position marks the start of new
+output, if any."
+  (with-current-buffer buf
     (save-excursion
       (save-match-data
-        ;; The only assumption is that the prompt finishes with "> "
-        (goto-char (- (point-max) 2))
-        (when (looking-at inferior-ess-primary-prompt)
-          (goto-char (point-min))
-          (when (re-search-forward (inferior-ess--sentinel-start-re sentinel) nil t)
-            (delete-region (match-beginning 0) (1+ (match-end 0))))
-          (when (re-search-forward (concat "^\\(" sentinel "-END[\n\r]+\\)") nil t)
-            (delete-region (match-beginning 0) (match-end 0))
-            (process-put proc 'busy nil)
-            (process-put proc 'ess-output-sentinel nil)))))))
+        (goto-char (point-min))
+        (when (re-search-forward (ess--delimiter-start-re delim) nil t)
+          (let ((start (1+ (match-end 0))))
+            (when (re-search-forward (ess--delimiter-end-re delim) nil t)
+              (when (not (equal (line-beginning-position)
+                                (match-beginning 0)))
+                (error "Missing newline in command output"))
+              (let ((end (max (1- (match-beginning 0))
+                              start)))
+                (goto-char (1+ (match-end 0)))
+                (when (re-search-forward inferior-ess-primary-prompt nil t)
+                  (let* ((prompt-end (match-end 0))
+                         (new (when (> (point-max) prompt-end)
+                                prompt-end)))
+                    (list start end new)))))))))))
 
-(defun inferior-ess--sentinel-start-re (sentinel)
-  (concat "^\\(" sentinel "-START$\\)"))
+(defun ess--command-output-info (buf)
+  "Detect positions of accumulated output.
+Like `ess--command-delimited-output-info' but detects prompts
+without the benefit of output delimiters. This is much less
+robust. This might leave parasite output at the start of BUF
+(e.g. `+' prompts with multiline commands). The result might be
+incomplete if the command output includes a line that ends with
+`> ' and which happens to be the last characters in a partial
+output (process output passed to filters is split in batches at
+arbitrary locations). In that case the rest of the output will be
+inserted in the process buffer instead of the command buffer."
+  (with-current-buffer buf
+    (save-excursion
+      (save-match-data
+        (goto-char (point-min))
+        (when (re-search-forward (concat inferior-ess-primary-prompt
+                                         "\\(\n\\|\\'\\)")
+                                 nil t)
+          (goto-char (match-beginning 0))
+          (let ((end (max (1- (line-beginning-position))
+                          (point-min)))
+                (new (when (> (point-max) (line-end-position))
+                       (1+ (line-end-position)))))
+            (list (point-min) end new)))))))
+
+;; Be careful that new output might come in after the closing
+;; delimiter or prompt. This could happen when a background command is
+;; interrupted asynchronously and the user has sent new inputs before
+;; the process has finished interrupting.
+(defun ess--command-set-status (proc buf info)
+  (with-current-buffer buf
+    (unwind-protect
+        (progn
+          (let* ((beg (nth 0 info))
+                 (end (nth 1 info))
+                 (new (nth 2 info))
+                 (output (buffer-substring beg end))
+                 (new-output (when new
+                               (buffer-substring new (point-max)))))
+            ;; Delete the start delimiter and anything before it.
+            ;; This takes care of `+` continuation lines that occur
+            ;; with multi-line commands. Delete anything after the
+            ;; end delimiter, including the prompt and new output
+            (delete-region (point-min) (point-max))
+            (insert output)
+            new-output))
+      (process-put proc 'busy nil))))
+
+(defun ess--delimiter-start-re (delim)
+  (concat "\\(" delim "-START$\\)"))
+
+(defun ess--delimiter-end-re (delim)
+  (concat "\\(" delim "-END\\)"))
 
 (defun inferior-ess-mark-as-busy (proc)
   "Put PROC's busy value to t."
@@ -546,7 +605,8 @@ process-less buffer because it was created with
                  proc-name
                  inferior-ess-program
                  nil
-                 (split-string switches)))
+                 (when switches
+                   (split-string switches))))
   (let ((proc (get-buffer-process buf)))
     ;; Set the process hooks
     (set-process-sentinel proc 'ess-process-sentinel)
@@ -817,8 +877,13 @@ to `ess-completing-read'."
                   (ess--with-no-pop-to-buffer
                     (ess-start-process-specific ess-language ess-dialect))
                   (caar ess-process-name-list))))))
-    (unless noswitch
-      (pop-to-buffer (ess-get-process-buffer proc)))
+    ;; Always display buffer if auto-started but do not select it if
+    ;; NOSWITCH is set
+    (when (or auto-started? (not noswitch))
+      (let ((proc-buf (ess-get-process-buffer proc)))
+        (if noswitch
+            (display-buffer proc-buf)
+          (pop-to-buffer proc-buf))))
     proc))
 
 (defun ess-force-buffer-current (&optional prompt force no-autostart ask-if-1)
@@ -1002,16 +1067,36 @@ Returns nil if TIMEOUT was reached, non-nil otherwise."
     (< elapsed timeout)))
 
 (defun inferior-ess-ordinary-filter (proc string)
-  (let ((sentinel (process-get proc 'ess-output-sentinel)))
-    (unless sentinel
-      (inferior-ess--set-status proc string)
-      (inferior-ess-run-callback proc string))
-    (ess--if-verbose-write-process-state proc string "ordinary-filter")
-    (with-current-buffer (process-buffer proc)
-      (insert string))
-    (when sentinel
-      (inferior-ess--set-status-sentinel proc (process-buffer proc) sentinel)
-      (inferior-ess-run-callback proc string))))
+  (ess--if-verbose-write-process-state proc string "ordinary-filter")
+  (let* ((cmd-buf (process-get proc 'cmd-buffer))
+         (cmd-delim (process-get proc 'cmd-output-delimiter))
+         (early-exit t))
+    (unwind-protect
+        (progn
+          (with-current-buffer cmd-buf
+            (goto-char (point-max))
+            (insert string))
+          (when-let ((info (if cmd-delim
+                               (ess--command-delimited-output-info cmd-buf cmd-delim)
+                             (ess--command-output-info cmd-buf))))
+            (let ((new-output (ess--command-set-status proc cmd-buf info)))
+              (when (not (process-get proc 'busy))
+                ;; Store new output until restoration
+                (when new-output
+                  (process-put proc 'pending-output new-output))
+                ;; Restore the user's process filter as soon as process is
+                ;; available
+                (funcall (process-get proc 'cmd-restore-function))
+                ;; Run callback with command output
+                (when (process-get proc 'callbacks)
+                  (inferior-ess-run-callback proc (with-current-buffer cmd-buf
+                                                    (buffer-string)))))))
+          (setq early-exit nil))
+      ;; Be defensive when something goes wrong. Restore process to a
+      ;; usable state.
+      (when early-exit
+        (process-put proc 'busy nil)
+        (funcall (process-get proc 'cmd-restore-function))))))
 
 (defvar ess-presend-filter-functions nil
   "List of functions to call before sending the input string to the process.
@@ -1179,8 +1264,7 @@ type of the region."
     (if source-buffer
         (with-current-buffer source-buffer
           (when (buffer-modified-p) (save-buffer))
-          (ess-force-buffer-current "Process to load into: ")
-          (ess-check-modifications))
+          (ess-force-buffer-current "Process to load into: "))
       (ess-force-buffer-current "Process to load into: "))))
 
 ;;;###autoload
@@ -1226,15 +1310,17 @@ All elements are optional.
   argument is the background command to run. Must include a
   catch-all `&rest` parameter for extensibility.
 
-- `use-sentinel' : Whether to wait for an output sentinel. If
-  non-nil, `fun' should get the `output-sentinel' element of the
+- `use-delimiter' : Whether to wait for an output sentinel. If
+  non-nil, `fun' should get the `cmd-output-delimiter' element of the
   alist of parameters and ensure the sentinel is written to the
   process output at the end of the command.")
 
-(defvar inferior-ess--output-sentinel-count 0)
-(defun inferior-ess--output-sentinel ()
-  (setq inferior-ess--output-sentinel-count (1+ inferior-ess--output-sentinel-count))
-  (format "ess-output-sentinel%s" inferior-ess--output-sentinel-count))
+(defvar inferior-ess--output-delimiter-count 0)
+(defun inferior-ess--output-delimiter ()
+  (setq inferior-ess--output-delimiter-count (1+ inferior-ess--output-delimiter-count))
+  (format "ess-output-delimiter%s" inferior-ess--output-delimiter-count))
+
+(defvar ess--command-default-timeout most-positive-fixnum)
 
 ;; NOTE: We might want to switch to somethig like `cl-defun' with
 ;; keyword arguments given the length of the signature. Would also
@@ -1254,8 +1340,8 @@ seconds should generally be considered a bug.
 
 SLEEP is deprecated and no longer has any effect. WAIT,
 FORCE-REDISPLAY, and TIMEOUT are as in `ess-wait-for-process' and
-are passed to `ess-wait-for-process'. The default timeout is 1
-second. The process is interrupted with `interrupt-process' when
+are passed to `ess-wait-for-process'. The default timeout is 30
+seconds. The process is interrupted with `interrupt-process' when
 the timeout is reached or when an error occurs.
 
 PROC should be a process, if nil the process name is taken from
@@ -1272,23 +1358,16 @@ wrapping the code into:
  })"
   (let ((out-buffer (or out-buffer (get-buffer-create " *ess-command-output*")))
         (proc (ess-command--get-proc proc no-prompt-check))
-        ;; Set `inhibit-quit' to t to avoid dumping R output to the
-        ;; process buffer if `ess-command' gets interrupted for some
-        ;; reason. See bugs #794 and #842
-        (inhibit-quit t)
-        (sentinel (inferior-ess--output-sentinel))
-        (timeout (or timeout 1)))
+        (delim (inferior-ess--output-delimiter))
+        (timeout (or timeout ess--command-default-timeout)))
     (with-current-buffer (process-buffer proc)
-      (let ((proc-alist (ess--alist (ess-local-process-name
-                                     inferior-ess-primary-prompt)))
-            (oldpb (process-buffer proc))
-            (oldpf (process-filter proc))
-            (oldpm (marker-position (process-mark proc)))
-            (use-sentinel (alist-get 'use-sentinel ess-format-command-alist))
+      (let ((proc-forward-alist (ess--alist (ess-local-process-name
+                                             inferior-ess-primary-prompt)))
+            (use-delimiter (alist-get 'use-delimiter ess-format-command-alist))
             (rich-cmd (if-let ((cmd-fun (alist-get 'fun ess-format-command-alist)))
                           (funcall cmd-fun
                                    (ess--strip-final-newlines cmd)
-                                   (cons 'output-sentinel sentinel))
+                                   (cons 'output-delimiter delim))
                         cmd))
             (early-exit t))
         (ess-if-verbose-write (format "(ess-command %s ..)" cmd))
@@ -1296,47 +1375,66 @@ wrapping the code into:
         ;; sending the command
         (unwind-protect
             (progn
-              (when use-sentinel
-                (process-put proc 'ess-output-sentinel sentinel))
-              (set-process-buffer proc out-buffer)
+              ;; The process is restored from the filter once it's
+              ;; available again (i.e. a prompt or delimeter is
+              ;; detected). This handles the synchronous case when the
+              ;; command runs to completion, as well as the
+              ;; asynchronous case when an early exit occurs. The most
+              ;; common cause of early exits are interrupts sent by
+              ;; Emacs when the user types (see `when-no-input'). In
+              ;; these cases we forward the interrupt to the process
+              ;; and return to the caller right away. We can't restore
+              ;; synchronously after an interrupt because the output
+              ;; of the background command would spill into the
+              ;; process buffer of the user when the process doesn't
+              ;; interrupt in time.
+              (process-put proc 'cmd-restore-function
+                           (ess--command-make-restore-function proc))
+              (when use-delimiter
+                (process-put proc 'cmd-output-delimiter delim))
+              (process-put proc 'cmd-buffer out-buffer)
               (set-process-filter proc 'inferior-ess-ordinary-filter)
               (with-current-buffer out-buffer
-                (ess-setq-vars-local proc-alist)
+                (ess-setq-vars-local proc-forward-alist)
                 (setq buffer-read-only nil)
                 (erase-buffer)
-                (set-marker (process-mark proc) (point-min))
                 (inferior-ess-mark-as-busy proc)
                 (process-send-string proc rich-cmd)
                 ;; Need time for ess-create-object-name-db on PC
                 (if no-prompt-check
-                    (sleep-for 0.02)   ; 0.1 is noticeable!
+                    (sleep-for 0.02) ; 0.1 is noticeable!
                   (unless (ess-wait-for-process proc nil wait force-redisplay timeout)
-                    (error "Timeout during background ESS command '%s'"
-                           (ess--strip-final-newlines cmd)))
-                  ;; Remove prompt. If output is cat(..)ed without a
-                  ;; final newline, this deletes the last line of output.
-                  (goto-char (point-max))
-                  (delete-region (point-at-bol) (point-max))))
+                    (error "Timeout during background ESS command `%s'"
+                           (ess--strip-final-newlines cmd)))))
               (setq early-exit nil))
-          ;; Restore the process buffer in its previous state
           (when early-exit
-            (with-current-buffer out-buffer
-              (goto-char (point-min))
-              (when (and use-sentinel
-                         (not (re-search-forward
-                               (inferior-ess--sentinel-start-re sentinel)
-                               nil t)))
-                ;; CMD probably failed to parse if the start sentinel
-                ;; can't be found in the output. Disable the sentinel
-                ;; before interrupt to avoid a freeze.
-                (process-put proc 'ess-output-sentinel nil))
-              (goto-char (point-max))
-              (ess-interrupt)))
-          (process-put proc 'ess-output-sentinel nil)
-          (set-process-buffer proc oldpb)
-          (set-process-filter proc oldpf)
-          (set-marker (process-mark proc) oldpm))))
+            ;; Protect process interruption from further quits
+            (let ((inhibit-quit t))
+              ;; In case of early exit send an interrupt to the
+              ;; process to abort the command
+              (with-current-buffer out-buffer
+                (goto-char (point-min))
+                (when (and use-delimiter
+                           (not (re-search-forward (ess--delimiter-start-re delim) nil t)))
+                  ;; CMD probably failed to parse if the start delimiter
+                  ;; can't be found in the output. Disable the delimiter
+                  ;; before interrupt to avoid a freeze.
+                  (ess-write-to-dribble-buffer
+                   "Disabling output delimiter because CMD failed to parse")
+                  (process-put proc 'cmd-output-delimiter nil))
+                (goto-char (point-max))
+                (ess--interrupt proc)))))))
     out-buffer))
+
+(defun ess--command-make-restore-function (proc)
+  (let ((old-pf (process-filter proc)))
+    (lambda ()
+      (set-process-filter proc old-pf)
+      (process-put proc 'cmd-output-delimiter nil)
+      (process-put proc 'cmd-buffer nil)
+      (when-let ((pending (process-get proc 'pending-output)))
+        (process-put proc 'pending nil)
+        (funcall old-pf proc pending)))))
 
 ;; TODO: Needs some Julia tests as well
 (defun ess--foreground-command (cmd &optional out-buffer _sleep no-prompt-check wait proc)
@@ -1358,14 +1456,8 @@ Example (ess-boolean-command \"2>1\n\")"
 
 (defun ess-string-command (com &optional buf wait)
   "Returns the output of COM as a string."
-  (let ((prompt inferior-ess-prompt))
-    (with-current-buffer (ess-command com buf nil nil wait)
-      (goto-char (point-min))
-      ;; remove leading prompt
-      (when (and prompt (re-search-forward (concat "^" prompt) (point-at-eol) t))
-        (delete-region (point-min) (match-end 0)))
-      (ess-kill-last-line)
-      (buffer-substring (point-min) (point-max)))))
+  (with-current-buffer (ess-command com buf nil nil wait)
+    (buffer-substring (point-min) (point-max))))
 
 (defun ess-async-command (com &optional buf proc callback interrupt-callback)
   "Asynchronous version of `ess-command'.
@@ -2257,23 +2349,27 @@ method, see `ess-quit--override'."
   (ess-make-buffer-current)
   (ess-quit--override arg))
 
+(defvar ess--interrupt-timeout 5)
+
 (defun ess-interrupt ()
   "Interrupt the inferior process.
 This sends an interrupt and quits a debugging session."
   (interactive)
   (inferior-ess-force)
-  (let ((proc (ess-get-process))
-        (timeout 1))
-    ;; Interrupt current task before reloading. Useful if the process is
-    ;; prompting for input, for instance in R in case of a crash
-    (interrupt-process proc comint-ptyp)
-    ;; Workaround for Windows terminals
-    (unless (memq system-type '(gnu/linux darwin))
-      (process-send-string nil "\n"))
-    (unless (ess-wait-for-process proc nil nil nil timeout)
+  (let ((proc (ess-get-process)))
+    (ess--interrupt proc)
+    (unless (ess-wait-for-process proc nil nil nil
+                                  ess--interrupt-timeout)
       (error "Timeout while interrupting process"))
     (with-current-buffer (process-buffer proc)
       (goto-char (process-mark proc)))))
+
+(defun ess--interrupt (proc)
+  (interrupt-process proc comint-ptyp)
+  ;; Workaround for Windows terminals. NOTE: Is this really needed
+  ;; for background commands? Or just for interactive interrupts?
+  (unless (memq system-type '(gnu/linux darwin))
+    (process-send-string nil "\n")))
 
 (defun ess-abort ()
   "Kill the ESS process, without executing .Last or terminating devices.
@@ -2901,7 +2997,8 @@ To be used in `ess-idle-timer-functions'."
       (ess-if-verbose-write "\n(ess-synchronize-dirs)\n")
       (let ((lpath (car (ess-get-words-from-vector ess-getwd-command))))
         (setq default-directory
-              (ess--derive-connection-path default-directory lpath)))
+              (file-name-as-directory
+               (ess--derive-connection-path default-directory lpath))))
       default-directory)))
 
 (defun ess-dirs ()
@@ -2983,9 +3080,7 @@ bol) and load each chunk separately."
   "Check whether loading this file would overwrite some ESS objects
 which have been modified more recently than this file, and confirm
 if this is the case."
-  ;; FIXME: this should really cycle through all top-level assignments in
-  ;; the buffer
-  ;;VS[02-04-2012|ESS 12.03]: this is sooo ugly
+  (declare (obsolete "Do not use" "21.04"))
   (when (> (length ess-change-sp-regexp) 0)
     (and (buffer-file-name) ess-filenames-map
          (let ((sourcemod (nth 5 (file-attributes (buffer-file-name))))

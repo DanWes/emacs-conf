@@ -22,14 +22,17 @@
 from PyQt5 import QtCore
 from PyQt5.QtGui import QClipboard
 from PyQt5.QtWidgets import QApplication
+from epc.client import EPCClient
+from functools import wraps
+from ast import literal_eval
+import base64
 import functools
 import os
 import socket
-import sys
-import base64
-import threading
 import subprocess
-from functools import wraps
+import sys
+import threading
+import re
 
 class PostGui(QtCore.QObject):
 
@@ -52,11 +55,16 @@ class PostGui(QtCore.QObject):
         self.through_thread.emit(args, kwargs)
 
     def on_signal_received(self, args, kwargs):
-        if self.inclass:
-            obj, args = args[0], args[1:]
-            self._func(obj, *args, **kwargs)
-        else:
-            self._func(*args, **kwargs)
+        try:
+            if self.inclass:
+                obj, args = args[0], args[1:]
+                self._func(obj, *args, **kwargs)
+            else:
+                self._func(*args, **kwargs)
+        except Exception:
+            import traceback
+            traceback.print_exc()
+
 
 def touch(path):
     if not os.path.exists(path):
@@ -86,7 +94,7 @@ def is_port_in_use(port):
         return s.connect_ex(('localhost', port)) == 0
 
 def string_to_base64(text):
-    return str(base64.b64encode(text.encode("utf-8")), "utf-8")
+    return str(base64.b64encode(str(text).encode("utf-8")), "utf-8")
 
 def get_local_ip():
     try:
@@ -184,3 +192,170 @@ def abstract(f):
     def wrap(*args, **kwargs):
         return f(*args, **kwargs)
     return wrap
+
+epc_client = None
+
+def init_epc_client(emacs_server_port):
+    global epc_client
+
+    if epc_client == None:
+        try:
+            epc_client = EPCClient(("localhost", emacs_server_port), log_traceback=True)
+        except ConnectionRefusedError:
+            import traceback
+            traceback.print_exc()
+
+def close_epc_client():
+    global epc_client
+
+    if epc_client != None:
+        epc_client.close()
+
+def convert_arg_to_str(arg):
+    if type(arg) == str:
+        return arg
+    elif type(arg) == bool:
+        arg = str(arg).upper()
+    elif type(arg) == list:
+        new_arg = ""
+        for a in arg:
+            new_arg = new_arg + " " + convert_arg_to_str(a)
+        arg = "(" + new_arg[1:] + ")"
+    return arg
+
+def eval_in_emacs(method_name, args):
+    global epc_client
+
+    if epc_client == None:
+        print("Please call init_epc_client first before callling eval_in_emacs.")
+    else:
+        args = list(map(convert_arg_to_str, args))
+        # Make argument encode with Base64, avoid string quote problem pass to elisp side.
+        args = list(map(string_to_base64, args))
+
+        args.insert(0, method_name)
+
+        # Call eval-in-emacs elisp function.
+        epc_client.call("eval-in-emacs", args)
+
+def get_emacs_theme_mode():
+    return get_emacs_func_result("eaf-get-theme-mode", [])
+
+def get_emacs_theme_background():
+    return get_emacs_func_result("eaf-get-theme-background-color", [])
+
+def get_emacs_theme_foreground():
+    return get_emacs_func_result("eaf-get-theme-foreground-color", [])
+
+def get_emacs_func_result(method_name, args):
+    global epc_client
+
+    if epc_client == None:
+        print("Please call init_epc_client first before callling eval_in_emacs.")
+    else:
+        args = list(map(convert_arg_to_str, args))
+        # Make argument encode with Base64, avoid string quote problem pass to elisp side.
+        args = list(map(string_to_base64, args))
+
+        args.insert(0, method_name)
+
+        # Call eval-in-emacs elisp function synchronously and return the result
+        result = epc_client.call_sync("eval-in-emacs", args)
+        return result if result != [] else False
+
+def message_to_emacs(message, prefix=True, logging=True):
+    eval_in_emacs('eaf--show-message', [message, prefix, logging])
+
+def clear_emacs_message():
+    eval_in_emacs('eaf--clear-message', [])
+
+def set_emacs_var(var_name, var_value):
+    eval_in_emacs('eaf--set-emacs-var', [var_name, var_value])
+
+def open_url_in_background_tab(url):
+    eval_in_emacs('eaf-open-browser-in-background', [url])
+
+def duplicate_page_in_new_tab(url):
+    eval_in_emacs('eaf-browser--duplicate-page-in-new-tab', [url])
+
+def open_url_in_new_tab(url):
+    eval_in_emacs('eaf-open-browser', [url])
+
+def open_url_in_new_tab_other_window(url):
+    eval_in_emacs('eaf-open-browser-other-window', [url])
+
+def translate_text(text):
+    eval_in_emacs('eaf-translate-text', [text])
+
+def input_message(buffer_id, message, callback_tag, input_type, input_content):
+    eval_in_emacs('eaf--input-message', [buffer_id, message, callback_tag, input_type, input_content])
+
+def focus_emacs_buffer(buffer_id):
+    eval_in_emacs('eaf-focus-buffer', [buffer_id])
+
+def atomic_edit(buffer_id, focus_text):
+    eval_in_emacs('eaf--atomic-edit', [buffer_id, focus_text])
+
+def list_string_to_list(list_string):
+    '''Convert the list string from emacs var to list type.'''
+    list_var = list_string.removeprefix('(').removesuffix(')')
+    quote = 0
+    extra_char_num = 0
+    for x in range(len(list_var)):
+        x += extra_char_num
+        if list_var[x] == '"':
+            if quote == 1:
+                quote = 0
+            else:
+                quote = 1
+
+        if (list_var[x] == '(') and (quote == 0):
+            list_var = list_var[:x] + '[' + list_var[x + 1:]
+        elif (list_var[x] == ')') and (quote == 0):
+            list_var = list_var[:x] + ']' + list_var[x + 1:]
+        elif (list_var[x] == ' ') and (quote == 0):
+            list_var = list_var[:x] + '{split}' + list_var[x + 1:]
+            extra_char_num += 6
+        elif (list_var[x] == '.') and (quote == 0):
+            list_var = list_var[:x] + '' + list_var[x + 2:]
+            extra_char_num -= 2
+
+    list_var = str(list_var.split('{split}')).replace("', '[", "', ['").replace("]'", "']").replace("'[", "['").replace("'\"", "'").replace("\"'", "'")
+
+    if list_var[0] == "'" and list_var[1] == "[":
+        list_var = "['" + list_var[2:]
+
+    list_var = literal_eval(str(list_var))
+    return list_var
+
+def convert_emacs_bool(symbol_value, symbol_is_boolean):
+    if symbol_is_boolean == "t":
+        return symbol_value == True
+    else:
+        return symbol_value
+
+def get_emacs_vars(args):
+    global epc_client
+
+    return list(map(lambda result: convert_emacs_bool(result[0], result[1]) if result != [] else False, epc_client.call_sync("get-emacs-vars", args)))
+
+def get_emacs_var(var_name):
+    global epc_client
+
+    (symbol_value, symbol_is_boolean) = epc_client.call_sync("get-emacs-var", [var_name])
+
+    return convert_emacs_bool(symbol_value, symbol_is_boolean)
+
+emacs_config_dir = ""
+
+def get_emacs_config_dir():
+    global emacs_config_dir
+
+    if emacs_config_dir == "":
+        emacs_config_dir = os.path.join(os.path.expanduser(get_emacs_var("eaf-config-location")), '')
+
+    return emacs_config_dir
+
+def to_camel_case(string):
+    components = string.split('_')
+    return components[0] + ''.join(x.title() for x in components[1:])
