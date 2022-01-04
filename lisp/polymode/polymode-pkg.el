@@ -1,11 +1,11 @@
-(define-package "polymode" "20200606.1106" "Extensible framework for multiple major modes"
+(define-package "polymode" "20211124.913" "Extensible framework for multiple major modes"
   '((emacs "25"))
-  :commit "3284ff10017d280ba82f27dc20fe5223b0df709c" :keywords
-  '("languages" "multi-modes" "processes")
-  :authors
+  :commit "47a7b6541a1e1cea9c22052fa202b7fdb715f03b" :authors
   '(("Vitalie Spinu"))
   :maintainer
   '("Vitalie Spinu")
+  :keywords
+  '("languages" "multi-modes" "processes")
   :url "https://github.com/polymode/polymode")
 ;; Local Variables:
 ;; no-byte-compile: t

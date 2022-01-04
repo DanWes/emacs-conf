@@ -1,6 +1,6 @@
-(define-package "gnuplot" "20210104.1052" "Major-mode and interactive frontend for gnuplot"
+(define-package "gnuplot" "20220102.1637" "Major-mode and interactive frontend for gnuplot"
   '((emacs "24.3"))
-  :commit "116cad8e09024223f97e81b0a4503cef20de9bf5" :authors
+  :commit "d1a6a606dcb389a7c91a6b0d9fb995434df561be" :authors
   '(("Jon Oddie")
     ("Bruce Ravel")
     ("Phil Type"))

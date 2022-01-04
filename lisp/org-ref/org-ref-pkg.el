@@ -1,15 +1,14 @@
-(define-package "org-ref" "20210108.1415" "citations, cross-references and bibliographies in org-mode"
-  '((dash "2.11.0")
-    (htmlize "1.51")
-    (helm "1.5.5")
-    (helm-bibtex "2.0.0")
-    (ivy "0.8.0")
-    (hydra "0.13.2")
-    (key-chord "0")
-    (s "1.10.0")
-    (f "0.18.0")
-    (pdf-tools "0.7"))
-  :commit "cae67aa7fcaced2112152a343d35ff308a54c4c1" :authors
+(define-package "org-ref" "20220101.1941" "citations, cross-references and bibliographies in org-mode"
+  '((dash "0")
+    (s "0")
+    (f "0")
+    (htmlize "0")
+    (hydra "0")
+    (avy "0")
+    (parsebib "0")
+    (bibtex-completion "0")
+    (citeproc "0"))
+  :commit "429733150548a847966685680bca0a20ec3b1ad9" :authors
   '(("John Kitchin" . "jkitchin@andrew.cmu.edu"))
   :maintainer
   '("John Kitchin" . "jkitchin@andrew.cmu.edu")

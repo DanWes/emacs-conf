@@ -1,7 +1,6 @@
-(define-package "with-editor" "20201030.1232" "Use the Emacsclient as $EDITOR"
-  '((emacs "24.4")
-    (async "1.9"))
-  :commit "6735180e73e787b79535c245b162249b70dbf841" :authors
+(define-package "with-editor" "20220101.1316" "Use the Emacsclient as $EDITOR"
+  '((emacs "24.4"))
+  :commit "36d36957628621e8340f755b22082e1f4ed8e2d7" :authors
   '(("Jonas Bernoulli" . "jonas@bernoul.li"))
   :maintainer
   '("Jonas Bernoulli" . "jonas@bernoul.li")

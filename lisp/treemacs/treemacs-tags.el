@@ -16,18 +16,22 @@
 ;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ;;; Commentary:
-;;; Tags display functionality.
-;;; Need to be very careful here - many of the functions in this module need to be run inside the treemacs buffer, while
-;;; the `treemacs--execute-button-action' macro that runs them will switch windows before doing so.  Heavy use of
-;;; `treemacs-safe-button-get' or `treemacs-with-button-buffer' is necessary.
-;;; NOTE: This module is lazy-loaded.
+
+;; Tags display functionality.
+
+;; Need to be very careful here - many of the functions in this module
+;; need to be run inside the treemacs buffer, while the
+;; `treemacs--execute-button-action' macro that runs them will switch
+;; windows before doing so.  Heavy use of `treemacs-safe-button-get'
+;; or `treemacs-with-button-buffer' is necessary.
+
+;; NOTE: This module is lazy-loaded.
 
 ;;; Code:
 
 (require 'xref)
 (require 'imenu)
 (require 'dash)
-(require 'f)
 (require 'treemacs-core-utils)
 (require 'treemacs-rendering)
 (require 'treemacs-customization)
@@ -244,7 +248,7 @@ function is also called from the top level vist-node functions like
 `treemacs--execute-button-action' macro which includes the determination of
 the display window."
   (let* ((path (treemacs--nearest-path btn))
-         (extension (f-ext path)))
+         (extension (file-name-extension path)))
     (pcase extension
       ("py"
        (let* ((first-child (car (treemacs-button-get btn :index)))
@@ -370,7 +374,10 @@ The position can be stored in the following ways:
   element's 'org-imenu-marker text property.
 * ITEM is a cons: special case for imenu elements of an `pdfview-mode' buffer.
   In this case no position is stored directly, navigation to the tag must happen
-  via callback"
+  via callback
+
+FILE is the path the tag is in, so far it is only relevant for `pdfview-mode'
+tags."
   (declare (side-effect-free t))
   (pcase (type-of item)
     ('marker
@@ -499,7 +506,7 @@ headline with sub-elements is saved in an 'org-imenu-marker' text property."
     (nreverse result)))
 
 (define-inline treemacs--imenu-goto-node-wrapper (_name _pos key)
-  "Thin wrapeer around `treemacs-goto-node'.
+  "Thin wrapper around `treemacs-goto-node'.
 Used by imenu to move to the node with the given KEY."
   (inline-letevals (key)
     (inline-quote

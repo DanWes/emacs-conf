@@ -1,12 +1,13 @@
-(define-package "magit" "20210105.1030" "A Git porcelain inside Emacs."
+(define-package "magit" "20220102.1825" "A Git porcelain inside Emacs."
   '((emacs "25.1")
-    (async "20200113")
-    (dash "20200524")
-    (git-commit "20200516")
-    (transient "20200601")
-    (with-editor "20200522"))
-  :commit "25f432551347468ce97b8b03987e59092e91f8f0" :authors
-  '(("Marius Vollmer" . "marius.vollmer@gmail.com"))
+    (dash "20210826")
+    (git-commit "20211004")
+    (magit-section "20211004")
+    (transient "20210920")
+    (with-editor "20211001"))
+  :commit "2e73b66c2980abb9211d9881a8710c8ac5a33184" :authors
+  '(("Marius Vollmer" . "marius.vollmer@gmail.com")
+    ("Jonas Bernoulli" . "jonas@bernoul.li"))
   :maintainer
   '("Jonas Bernoulli" . "jonas@bernoul.li")
   :keywords
