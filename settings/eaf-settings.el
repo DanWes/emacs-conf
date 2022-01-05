@@ -18,7 +18,7 @@
              eaf-open-browser
              eaf-open-browser-with-history
              eaf-open-camera
-             eaf-open-demo
+             ;;eaf-open-demo
              eaf-open-in-file-manager
              eaf-open-jupyter
              eaf-open-mail-as-html
@@ -39,7 +39,7 @@
   (require 'eaf-netease-cloud-music)
   (require 'eaf-browser)
   (require 'eaf-airshare)
-  (require 'eaf-vue-demo)
+  ;;(require 'eaf-vue-demo)
   (require 'eaf-image-viewer)
   (require 'eaf-pdf-viewer)
   (require 'eaf-file-manager)
@@ -52,7 +52,7 @@
   (require 'eaf-jupyter)
   (require 'eaf-system-monitor)
   (require 'eaf-terminal)
-  (require 'eaf-demo)
+  ;;(require 'eaf-demo)
   (require 'eaf-mindmap)
   (require 'eaf-markdown-previewer)
   (eaf-setq eaf-browser-enable-adblocker "true")
