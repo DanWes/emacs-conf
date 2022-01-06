@@ -707,6 +707,8 @@ Version 2016-07-13"
        :style toggle :selected rainbow-mode :help "rainbow-mode"]
       ["Scroll-All" scroll-all-mode
        :style toggle :selected scroll-all-mode :help "scroll-all-mode"]
+      ["Semantic" semantic-mode
+       :style toggle :selected semantic-mode :help "semantic-mode"]
       ["Sphinx Doc [Ⓢ]" sphinx-doc-mode
        :style toggle :selected sphinx-doc-mode :help "sphinx-doc-mode"]
       ["YASnippet [Ⓨ]" yas-minor-mode
