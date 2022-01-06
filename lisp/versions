@@ -50,6 +50,7 @@
 | iscroll.el                  | [[https://melpa.org/#/iscroll][melpa]]     |           1.0.0 |   20210128.1938 |                  |                 |                                                                                    |
 | ivy                         | [[https://melpa.org/#/ivy][melpa]]     |          0.13.4 |   20211231.1730 |           0.13.0 |   20210105.2002 |                                                                                    |
 | ivy-bibtex                  | [[https://melpa.org/#/ivy-bibtex][melpa]]     |           1.0.1 |   20210927.1205 |            1.0.1 |    20201014.803 |                                                                                    |
+| ivy-rich                    | [[https://melpa.org/#/ivy-rich][melpa]]     |           0.1.6 |    20210409.931 |                  |                 |                                                                                    |
 | js2-mode                    | [[https://melpa.org/#/js2-mode][melpa]]     |        20211229 |    20211229.135 |         20201220 |   20201220.1718 |                                                                                    |
 | key-chord.el                | [[https://melpa.org/#/key-chord][melpa]]     |             0.6 |   20201222.2030 |                  |                 | required by org-ref                                                                |
 | langtool                    | [[https://melpa.org/#/langtool][melpa]]     |           2.2.1 |    20200529.230 |                  |                 |                                                                                    |
@@ -179,7 +180,7 @@ https://github.com/Malabarba/beacon
 biblio.el
 button-lock
 company-box
-company-jedi
+company-jedi [not needed bc/ of company-anaconda?]
 company-quickhelp-terminal
 counsel-notmuch
 emojify-logos
@@ -187,12 +188,10 @@ expand-region
 flycheck-indicator
 flycheck-plantuml
 flycheck-popup-tip
-focus
 ivy-avy
 ivy-emoji  (not needed bc emojify?)
 ivy-pass
 ivy-prescient  (instead of amx?)
-ivy-rich
 ivy-yasnippet
 lsp-mode company-lsp lsp-ivy lsp-treemacs lsp-ui
 magic-latex-buffer

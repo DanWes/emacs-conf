@@ -96,6 +96,7 @@ process."
         (my-python-shell-send-buffer-w-main))))
   )
 
+;; needs system package python-jedi
 (use-package anaconda-mode  ;; works with company-mode via company-anaconda
   :load-path (lambda() (concat config-dir "lisp/anaconda-mode"))
   :after python
