@@ -756,7 +756,9 @@ Version 2016-07-13"
         ))
     (easy-menu-add my-org-export-menu nil)
     (easy-menu-add-item nil '("My") my-org-export-menu)
-    (easy-menu-add-item nil '("My") '["Org Link Description Update" my-org-link-description-update :visible (eq major-mode 'org-mode)])
+    (easy-menu-add-item nil '("My") '["org-toggle-pretty-entities" org-toggle-pretty-entities :visible (eq major-mode 'org-mode)])
+    (easy-menu-add-item nil '("My") '["org-toggle-link-display" org-toggle-link-display :visible (eq major-mode 'org-mode)])
+    (easy-menu-add-item nil '("My") '["Org Link Description Update" my-org-link-description-update :visible (eq major-mode 'org-mode) :help "my-org-link-description-update"])
     )
 
   (with-eval-after-load 'notmuch
