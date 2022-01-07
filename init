@@ -26,7 +26,7 @@
 (require 'treemacs-settings)                       ;; requires treemacs treemacs-magit s f ht ace-window avy pfuture hydra
 (require 'org-settings)                            ;; requires htmlize ox-tufte ox-extra gnuplot (src block) ob-async org-superstar org-sticky-header org-drill
 (require 'multiple-cursors-settings)
-(require 'eaf-settings)
+;;(require 'eaf-settings)
 (require 'mail-settings)
 
 ;; languages / filetypes
