@@ -36,143 +36,26 @@ installed linux packages as requirements inside `sripts/install.sh`.
 
 # Packages
 
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-<caption class="t-above"><span class="table-number">Table 1:</span> General key bindings and functions</caption>
+General key bindings and functions
 
-<colgroup>
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
-<tbody>
-<tr>
-<td class="org-left">M-&gt;</td>
-<td class="org-left">end-of-buffer</td>
-<td class="org-left">&#xa0;</td>
-</tr>
-
-
-<tr>
-<td class="org-left">M-&lt;</td>
-<td class="org-left">beginning-of-buffer</td>
-<td class="org-left">&#xa0;</td>
-</tr>
-
-
-<tr>
-<td class="org-left">C-x h</td>
-<td class="org-left">mark-whole-buffer</td>
-<td class="org-left">mark the whole buffer</td>
-</tr>
-
-
-<tr>
-<td class="org-left">C-x TAB</td>
-<td class="org-left">indent-rigidly</td>
-<td class="org-left">indent selected region</td>
-</tr>
-
-
-<tr>
-<td class="org-left">C-x RET f</td>
-<td class="org-left">set-buffer-file-coding-system</td>
-<td class="org-left">e. g. set to utf-8</td>
-</tr>
-
-
-<tr>
-<td class="org-left">&#xa0;</td>
-<td class="org-left">decode-coding-region</td>
-<td class="org-left">e. g. decode to utf-8 (郭富城Aaron Kwok)</td>
-</tr>
-
-
-<tr>
-<td class="org-left">&#xa0;</td>
-<td class="org-left">diff-buffer-with-file</td>
-<td class="org-left">show a diff between buffer and file</td>
-</tr>
-
-
-<tr>
-<td class="org-left">C-h v</td>
-<td class="org-left">counsel-describe-variable</td>
-<td class="org-left">help text of variable</td>
-</tr>
-
-
-<tr>
-<td class="org-left">C-h f</td>
-<td class="org-left">counsel-describe-funtion</td>
-<td class="org-left">help text of function</td>
-</tr>
-
-
-<tr>
-<td class="org-left">C-r</td>
-<td class="org-left">query-replace-regexp</td>
-<td class="org-left">replace text. (former isearch-backward)</td>
-</tr>
-
-
-<tr>
-<td class="org-left">C-x C-b</td>
-<td class="org-left">ibuffer</td>
-<td class="org-left">list buffers (former list-buffers)</td>
-</tr>
-
-
-<tr>
-<td class="org-left">C-x &vert;</td>
-<td class="org-left">toggle-window-split</td>
-<td class="org-left">toggle horizontal/vertical 2 window split</td>
-</tr>
-
-
-<tr>
-<td class="org-left">M-up</td>
-<td class="org-left">move-line-up</td>
-<td class="org-left">move current line up</td>
-</tr>
-
-
-<tr>
-<td class="org-left">M-down</td>
-<td class="org-left">move-line-down</td>
-<td class="org-left">move current line down</td>
-</tr>
-
-
-<tr>
-<td class="org-left">mouse-6</td>
-<td class="org-left">&#xa0;</td>
-<td class="org-left">scroll right</td>
-</tr>
-
-
-<tr>
-<td class="org-left">mouse-7</td>
-<td class="org-left">&#xa0;</td>
-<td class="org-left">scroll left</td>
-</tr>
-
-
-<tr>
-<td class="org-left">mouse-8</td>
-<td class="org-left">previous-buffer</td>
-<td class="org-left">&#xa0;</td>
-</tr>
-
-
-<tr>
-<td class="org-left">mouse-9</td>
-<td class="org-left">next-buffer</td>
-<td class="org-left">&#xa0;</td>
-</tr>
-</tbody>
-</table>
+-   `M->` (`end-of-buffer`)
+-   `M-<` (`begin-of-buffer`)
+-   `C-x b` (`counsel-switch-buffer`)
+-   `C-x |` (`toggle-window-split`) toggle horizontal/vertical of 2 window split
+-   `C-x h` (`mark-whole-buffer`)
+-   `C-x TAB` (`indent-rigidly`) indent lines in the region
+-   `C-r` (`query-replace-regexp`) replace text
+-   `M-<up>` (`move-line-up`)
+-   `M-<down>` (`move-line-down`)
+-   `C-x RET f` (`set-buffer-file-coding-system`) e.g. set to =utf-8
+-   (`decode-coding-region`) e.g. decode to `utf-8` (郭富城Aaron Kwok)
+-   (`diff-buffer-with-file`) show a diff between buffer (current state) and file (saved state)
+-   `C-h f` (`helpful-callable`)
+-   `C-h v` (`helpful-variable`)
+-   `mouse-6` scroll right
+-   `mouse-7` scroll left
+-   `mouse-8` (`previous-buffer`)
+-   `mouse-9` (`next-buffer`)
 
 
 <a id="org"></a>
@@ -180,7 +63,7 @@ installed linux packages as requirements inside `sripts/install.sh`.
 ## Org
 
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-<caption class="t-above"><span class="table-number">Table 2:</span> Org key bindings and functions</caption>
+<caption class="t-above"><span class="table-number">Table 1:</span> Org key bindings and functions</caption>
 
 <colgroup>
 <col  class="org-left" />
@@ -517,7 +400,7 @@ Examples for an article
 ## Multiple cursors
 
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-<caption class="t-above"><span class="table-number">Table 3:</span> Multiple cursors key bindings and functions</caption>
+<caption class="t-above"><span class="table-number">Table 2:</span> Multiple cursors key bindings and functions</caption>
 
 <colgroup>
 <col  class="org-left" />
@@ -601,7 +484,7 @@ file. See [Interlocking](https://www.emacswiki.org/info-ref?find=Interlocking) i
     -   Page formatting
         -   Modify HTML styling
             -   Printed page layout, white styled figures
-    -   Custom export function for HTML and \(\LaTeX\), with;
+    -   Custom export function for HTML and $\LaTeX$, with;
         -   `Shift` - `<f5>`, `Shift` - `<f6>` with open file
     -   delete temp. generated export files
 -   Figures
@@ -612,7 +495,7 @@ file. See [Interlocking](https://www.emacswiki.org/info-ref?find=Interlocking) i
 -   Tables
     -   Wrap Table in div element. For smartphone scrolling.
 -   Table of contents
-    -   \(\LaTeX\); currently headers with no-number property means not included in TOC
+    -   $\LaTeX$; currently headers with no-number property means not included in TOC
     -   HTML; currently generated list, like lot and lol, are not included in toc
         but own headers without numbers are.
 -   Equation cancel/strike out with color line
