@@ -55,6 +55,7 @@
 (use-package orgit
   :after (magit org))
 
+;; show diffs in fringes
 (use-package diff-hl
   :load-path (lambda() (concat config-dir "lisp/diff-hl"))
   :hook (((prog-mode vc-dir-mode org-mode) . turn-on-diff-hl-mode)
@@ -62,6 +63,17 @@
          (magit-post-refresh . diff-hl-magit-post-refresh))
   ;;:config
   ;;(global-diff-hl-mode)
+  )
+
+;; There's no fringe when Emacs is running in the console, but the
+;; navigation and revert commands still work. Consider turning
+;; diff-hl-margin-mode on, to show the indicators in the margin
+;; instead.
+(use-package diff-hl-margin
+  :after diff-hl
+  :unless (display-graphic-p)
+  :hook ((diff-hl-mode . diff-hl-margin-mode))
+  ;;:config
   )
 
 (provide 'version-control-settings)
