@@ -59,7 +59,8 @@
 | langtool                   | [[https://melpa.org/#/langtool][melpa]]     |           2.2.1 |    20200529.230 |                  |                 |                                                                                    |
 | ledger-mode                | [[https://melpa.org/#/ledger-mode][melpa]]     |           4.0.0 |   20211214.1449 |            4.0.0 |    20210106.227 |                                                                                    |
 | lv                         | [[https://melpa.org/#/lv][melpa]]     |               - |   20200507.1518 |                  |                 | required by hydra                                                                  |
-| magit                      | [[https://melpa.org/#/magit][melpa]]     |           3.3.0 |   20220102.1825 |            3.0.0 |   20210105.1030 | IMPORTANT do not delete and change in magit-version.el the version, see also below |
+| magit                      | [[https://melpa.org/#/magit][melpa]]     |           3.3.0 |   20220126.1645 |            3.0.0 |   20210105.1030 | IMPORTANT do not delete and change in magit-version.el the version, see also below |
+| magit-section              | [[https://melpa.org/#/magit-section][melpa]]     |           3.3.0 |    20220101.841 |                  |                 | required by magit                                                                  |
 | markdown-mode.el           | [[https://melpa.org/#/markdown-mode][melpa]]     |         2.5-dev |     20211022.55 |          2.5-dev |    20210107.101 |                                                                                    |
 | memoize.el                 | [[https://melpa.org/#/memoize][melpa]]     |             1.1 |   20200103.2036 |                  |                 | required by all-the-icons                                                          |
 | mu4e-maildirs-extension.el | [[https://melpa.org/#/mu4e-maildirs-extension][melpa]]     |             0.1 |    20201028.921 |              0.1 |    20200508.712 |                                                                                    |
@@ -173,6 +174,21 @@ du -h -s ~/repos/emacs-conf/lisp/emacs-application-framework/app/*
   version:
   git describe --tags --abbrev=0 --always \| cut -c2-
   magit-version.el template in git repo lisp/Makefile
+  #+begin_src elisp
+;;; magit-version.el --- the Magit version you are using
+
+(setq magit-version "3.3.0")
+
+(provide 'migit-version)
+
+;; Local Variables:
+;; version-control: never
+;; no-byte-compile: t
+;; no-update-autoloads: t
+;; coding: utf-8
+;; End:
+;;; magit-version.el ends here
+  #+end_src
 - yasnippet-snippets
   cd yasnippet-snippets/snippets/
   rm -r antlr-mode applescript-mode apples-mode bazel-mode chef-mode cider-repl-mode clojure-mode coq-mode cpp-omnet-mode crystal-modedart-mode dix-mode d-mode elixir-mode enh-ruby-mode ensime-mode erc-mode erlang-mode faust-mode fish-mode go-mode groovy-mode haskell-mode hy-mode java-mode julia-mode kotlin-mode lua-mode m4-mode makefile-automake-mode makefile-bsdmake-mode makefile-gmake-mode makefile-mode malabar-mode nasm-mode ned-mode nesc-mode nix-mode nsis-mode protobuf-mode racket-mode raku-mode reason-mode rjsx-mode ruby-mode rustic-mode rust-mode scala-mode swift-mode terraform-mode tuareg-mode typerex-mode typescript-mode udev-mode vhdl-mode
