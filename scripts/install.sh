@@ -70,7 +70,7 @@ case $distro in
          hunspell-en-us hunspell-de-de snapd \
          biber bibtex2html texlive-bibtex-extra texlive-base \
          texlive-fonts-extra texlive-formats-extra texlive-lang-greek \
-         texlive-lang-japanese texlive-latex-extra \
+         texlive-lang-japanese texlive-latex-extra texlive-luatex \
          texlive-pictures texlive-pstricks \
          texlive-publishers texlive-science \
          ledger \

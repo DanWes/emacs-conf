@@ -10,10 +10,14 @@
 ;;   dash
 
 ;;; Code:
-(use-package gnuplot-mode
+(use-package gnuplot
   :load-path (lambda() (concat config-dir "lisp/gnuplot"))
   :commands gnuplot-mode
   :mode "\\.gp\\'")
+
+(use-package gnuplot-context
+  :after gnuplot
+  :commands gnuplot-context-sensitive-mode)
 
 (use-package plantuml-mode
   :commands (plantuml-mode org-mode)
