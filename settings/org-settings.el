@@ -247,7 +247,7 @@ Example defines
 ;; conflict.
 (use-package org
   :load-path (lambda () (list (concat config-dir "lisp/org")))
-  :delight (org-mode "🅞")  ;; "Org "
+  :delight (org-mode "Org")  ;; "Org " "\u01F15E"
   :defer t
   :init
   (setq org-export-backends '(ascii html icalendar latex md odt reveal tufte))
@@ -469,7 +469,7 @@ Suggest the URL title as a description for resource."
 
 (use-package org-fancy-priorities
   :after (org)
-  :delight (org-fancy-priorities-mode "Ⓟ")  ;; FancyPriorities
+  :delight (org-fancy-priorities-mode "Fp")  ;; FancyPriorities  "\u24C5"
   :hook (org-mode . org-fancy-priorities-mode)
   :config
   ;; 🅐🅑🅒🅓 🅰🅱🅲🅳 ❗⬆⬇☕ ⚡⮬⮮☕
@@ -525,7 +525,7 @@ Suggest the URL title as a description for resource."
 
 (use-package org-num    ;; numbering of headings
   :after (org)
-  :delight (org-num-mode "＃")  ;; o#
+  :delight (org-num-mode "#")  ;; o# "\uFF03"
   :config
   (setq org-num-skip-tags '("ignore"))
   (setq org-num-skip-unnumbered t))
@@ -566,7 +566,7 @@ Suggest the URL title as a description for resource."
 
 (use-package org-table-sticky-header
   :after (org)
-  :delight (org-table-sticky-header-mode "Ⓣ")  ;; Ⓞt OTSH
+  :delight (org-table-sticky-header-mode "Tsh")  ;; \u24C4t OTSH "\u24C9"
   :hook (org-mode . org-table-sticky-header-mode)) ;; must be set before org-sticky-header-mode, maybe orgtbl-show-header can also be used
 
 (use-package org-tempo  ;; expand <s to a src block, ...
