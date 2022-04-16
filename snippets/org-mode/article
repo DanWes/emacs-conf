@@ -23,20 +23,20 @@
 :CLEARPAGE: t
 :END:
 # Table of Contents
-#+LATEX: \clearpage\pdfbookmark[1]{Contents}{toc}
+#+LATEX: \clearpage\pdfbookmark[1]{\contentsname}{toc}
 #+TOC: headlines
 #+LATEX: \thispagestyle{plain}
 
 # List of Figures  (# `#+TOC: figures' is not working)
-#+LATEX: \phantomsection\addcontentsline{toc}{section}{List of Figures}\listoffigures
+#+LATEX: \phantomsection\addcontentsline{toc}{section}{\listfigurename}\listoffigures
 
 # List of Tables
-#+LATEX: \phantomsection\addcontentsline{toc}{section}{List of Tables}
+#+LATEX: \phantomsection\addcontentsline{toc}{section}{\listtablename}
 #+TOC: tables
 #+LATEX: \thispagestyle{plain}
 
 # List of Listings
-#+LATEX: \phantomsection\addcontentsline{toc}{section}{List of Listings}
+#+LATEX: \phantomsection\addcontentsline{toc}{section}{\lstlistlistingname}
 #+TOC: listings
 #+LATEX: \thispagestyle{plain}
 
@@ -46,12 +46,12 @@
 :UNNUMBERED: t
 :END:
 #+ATTR_LATEX: :center nil 
-| \(A\)           | mm^{2} | Area                               |
-| \(L\)           | mm  | Length                             |
-| \(f\)           | Hz  | Eigen frequency                    |
-| \(J\)           |     | {{{textsc(Jacobi)}}}an determinant |
-| \(m\ti{ges}\)   | kg  | Total mass                         |
-| \(m_{ik}\ho{eff}\) | kg  | Effective mass                     |
+| \(A\)              | mm^{2} | Area                               |
+| \(L\)              | mm     | Length                             |
+| \(f\)              | Hz     | Eigen frequency                    |
+| \(J\)              |        | {{{textsc(Jacobi)}}}an determinant |
+| \(m\ti{ges}\)      | kg     | Total mass                         |
+| \(m_{ik}\ho{eff}\) | kg     | Effective mass                     |
 
 * Glossary and Acronyms                                              :ignore:
 :PROPERTIES:
