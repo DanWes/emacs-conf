@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: Article Table
+# group: Article Templates
+# key: ?article-tbl
+# --
+#+NAME: tbl-name
+#+CAPTION[Caption in ToC]: Caption at place
+#+ATTR_LATEX: :booktabs t :align rcl :placement [H]
+|--------+--------+--------|
+| right  | center | left   |
+|--------+--------+--------|
+| A1     | A2     | A2     |
+| B1.1   | B2.1   | B3.1   |
+| C1.1.1 | C2.1.1 | C3.1.1 |
+|--------+--------+--------|

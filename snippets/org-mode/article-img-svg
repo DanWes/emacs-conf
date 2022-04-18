@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: Article Image svg
+# group: Article Templates
+# key: ?article-img-svg
+# --
+#+NAME: fig-svg
+#+CAPTION[Caption in ToC]: Caption at place
+#+ATTR_ORG: :width 100
+#+ATTR_LATEX: :width 0.1\textwidth
+[[./path.svg]]

@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: Article List of Symbols
+# group: Article Templates
+# key: ?article-los-old
+# --
+* List of Symbols
+:PROPERTIES:
+:CUSTOM_ID: sec-list-of-symbols
+:UNNUMBERED: t
+:TITLE: Symbols
+:END:
+#+ATTR_LATEX: :center nil :align @{}lll@{}
+| \(A\)              | mm^{2} | Area                               |
+| \(L\)              | mm     | Length                             |
+| \(f\)              | Hz     | Eigen frequency                    |
+| \(J\)              |        | {{{textsc(Jacobi)}}}an determinant |
+| \(m\ti{ges}\)      | kg     | Total mass                         |
+| \(m_{ik}\ho{eff}\) | kg     | Effective mass                     |
