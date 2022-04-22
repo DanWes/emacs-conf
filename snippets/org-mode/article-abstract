@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: Article Abstract
+# group: Article Templates
+# key: ?article-abstract
+# --
+* Abstract                                                           :ignore:
+:PROPERTIES:
+:VISIBILITY: folded
+:END:
+#+LATEX: \clearpage\thispagestyle{empty}
+# uses keyword document_type
+#+BEGIN_abstract
+*{{{author}}}*
+
+*{{{title-name}}}*\\\\
+{{{title}}}
+
+*{{{keyword-name}}}*\\\\
+{{{keyword(keywords)}}}
+
+*{{{description-name}}}*\\\\
+{{{keyword(description)}}}
+#+END_abstract

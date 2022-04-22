@@ -28,13 +28,13 @@
 #+BEGIN_abstract
 *{{{author}}}*
 
-*{{{title-name}}}*\\
+*{{{title-name}}}*\\\\
 {{{title}}}
 
-*{{{keyword-name}}}*\\
+*{{{keyword-name}}}*\\\\
 {{{keyword(keywords)}}}
 
-*{{{description-name}}}*\\
+*{{{description-name}}}*\\\\
 {{{keyword(description)}}}
 #+END_abstract
 
@@ -60,39 +60,30 @@
 #+TOC: listings
 #+LATEX: \thispagestyle{plain}
 
-* List of Symbols
-:PROPERTIES:
-:CUSTOM_ID: list-of-symbols
-:UNNUMBERED: t
-:END:
-#+ATTR_LATEX: :center nil 
-| \(A\)              | mm^{2} | Area                               |
-| \(L\)              | mm     | Length                             |
-| \(f\)              | Hz     | Eigen frequency                    |
-| \(J\)              |        | {{{textsc(Jacobi)}}}an determinant |
-| \(m\ti{ges}\)      | kg     | Total mass                         |
-| \(m_{ik}\ho{eff}\) | kg     | Effective mass                     |
-
-* Glossary and Acronyms                                              :ignore:
-:PROPERTIES:
-:UNNUMBERED: t
-:END:
+* Glossary, Acronym and List of Symbols                              :ignore:
 #+name: glossary
-| label | name  | description   |
-|-------+-------+---------------|
-| tree  | Tree  | A woody plant |
-| shrub | Shrub | A woody bush  |
+| label | name  | description                                         | unit   |
+|-------+-------+-----------------------------------------------------+--------|
+| tree  | Tree  | A woody plant                                       |        |
+| shrub | Shrub | A woody bush                                        |        |
+| api-g | API   | An Application Programming Interface (API) is a ... |        |
+| w     | \\(w\\) | Width                                               | mm     |
+| A     | \\(A\\) | Area                                                | mm^{2} |
+| L     | \\(L\\) | Length                                              | mm     |
+| f     | \\(f\\) | Eigen frequency                                     | Hz     |
 
 #+name: acronyms
-| key  | abbreviation | full form                      |
-|------+--------------+--------------------------------|
-| mimo |              | multiple-input multiple output |
-| qos  | QoS          | quality-of-service             |
-| bb   | BB           | branch and bound               |
+| label | abbreviation | full form                         |
+|-------+--------------+-----------------------------------|
+| mimo  |              | multiple-input multiple output    |
+| qos   | QoS          | quality-of-service                |
+| bb    | BB           | branch and bound                  |
+| api   | API          | Application Programming Interface |
 
-[[printglossaries:]]
-# \printglossary[type=\acronymtype]
-# \printglossary
+#+LATEX: \printglossary\thispagestyle{plain}
+#+LATEX: \printglossary[type=\acronymtype,title=Abkürzungsverzeichnis]\thispagestyle{plain}
+#+LATEX: \printglossary[type=symbols,style=mysymbols,title=Symbolverzeichnis]\thispagestyle{plain}
+#+LATEX: \glsaddallunused
 
 * EOP                                                                :ignore:
 #+LATEX: \newpage\pagenumbering{arabic}\setcounter{page}{1}
