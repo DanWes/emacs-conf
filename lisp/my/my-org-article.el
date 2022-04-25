@@ -2311,5 +2311,13 @@ a:link::selection, a:link::-moz-selection {
     (org-export-to-file 'article-html file async subtreep
                         visible-only body-only ext-plist)))
 
+(defun my-org-article-help ()
+  "Open the `org-ref' manual."
+  (interactive)
+  (find-file (expand-file-name
+              "my-org-article.org"
+              (file-name-directory
+               (find-library-name "my-org-article")))))
+
 (provide 'my-org-article)
 ;;; my-org-article.el ends here
