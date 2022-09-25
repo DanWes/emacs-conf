@@ -1625,6 +1625,16 @@ Uses also `my-org-article-latex-template-value' with
    <style type=\"text/css\">
     /*<![CDATA[*/
 /*
+/* HTML-STYLE modify org css
+ */
+#content {
+  max-width:        unset;
+}
+pre {
+  background-color: unset;
+}
+
+/*
 /* HTML-STYLE
  */
 /* use calc with spaces! */
