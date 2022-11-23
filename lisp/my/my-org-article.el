@@ -2324,7 +2324,7 @@ a:link::selection, a:link::-moz-selection {
                         visible-only body-only ext-plist)))
 
 (defun my-org-article-help ()
-  "Open the `org-ref' manual."
+  "Open the `my-org-article' manual."
   (interactive)
   (find-file (expand-file-name
               "my-org-article.org"
