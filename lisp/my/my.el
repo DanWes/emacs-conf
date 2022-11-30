@@ -65,6 +65,7 @@
 *Org*
 
   [[org-toggle-pretty-entities][Pretty entities]] (\\xyz to UTF8 char) ................ =[C-c]= =[C-x]= =[\\]=
+  [[org-redisplay-images][Redisplay inline images]] ........................ =[C-c]= =[C-x]= =[C-M-v]=
 
   /TABLE/
   [[org-shiftleft][Move cell left]] ........ =[S-left]=   [[org-shiftright][Move cell right]] ....... =[S-right]=

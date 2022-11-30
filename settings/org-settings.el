@@ -575,6 +575,7 @@ Suggest the URL title as a description for resource."
 
 (use-package ob-core
   :defer t
+  :hook (org-babel-after-execute . org-redisplay-inline-images)
   :config
   (setq org-babel-inline-result-wrap "%s")     ;; default "=%s="
   (setq org-confirm-babel-evaluate nil)        ;; no "Evaluate this gnuplot code block on your system? (y or n)"
