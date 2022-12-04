@@ -457,7 +457,7 @@ print(fname, end='')
 
 **** using my-tex.mplstyle
 #+HEADER: :prologue (mpl-prologue "my-tex")
-#+HEADER: :var fname=(mpl-var "img-matplotlib-tex")
+#+HEADER: :var fname=(mpl-var "img/figure-matplotlib-tex")
 #+begin_src python :results output file
 import math as m
 import matplotlib as mpl
@@ -484,7 +484,7 @@ print(fname, end='')
 
 #+ATTR_ORG: :width 500
 #+RESULTS:
-[[file:img-matplotlib-tex.svg]]
+[[file:img/figure-matplotlib-tex.svg]]
 
 ** Example / Verbatim
 #+BEGIN_EXAMPLE

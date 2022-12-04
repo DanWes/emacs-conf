@@ -926,7 +926,7 @@ except:
 "
                            (concat config-dir "scripts/fonts")
                            (concat config-dir "scripts/matplotlib-stylelib")
-                           (or mplstyle "my")))))
+                           (or mplstyle "my"))))))
 
 (use-package ol-notmuch
   :after (org))
