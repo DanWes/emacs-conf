@@ -763,6 +763,8 @@ Version 2016-07-13"
       '("Org Minor Mode / Toggles" :visible (eq major-mode 'org-mode)
         ["Org Fancy Priorities [Ⓟ]" org-fancy-priorities-mode
          :style toggle :selected org-sticky-header-mode :help "org-sticky-header-mode"]
+        ["Org Latex Remove Logfiles" (setq org-latex-remove-logfiles (not org-latex-remove-logfiles))
+         :style toggle :selected org-latex-remove-logfiles :help "org-latex-remove-logfiles"]
         ["Org Link Descriptive" org-toggle-link-display
          :style toggle :selected org-link-descriptive :help "org-toggle-link-display"]
         ["Org Num [＃]" org-num-mode
@@ -777,11 +779,11 @@ Version 2016-07-13"
          :style toggle :selected org-table-sticky-header-mode :help "org-table-sticky-header-mode"]
         ))
     (easy-menu-add my-org-export-menu nil)
-    (easy-menu-add-item nil '("My") '["---" t :visible (eq major-mode 'org-mode)])
+    (easy-menu-add-item nil '("My") ["---" 'ignore :visible (eq major-mode 'org-mode)])
     (easy-menu-add-item nil '("My") my-org-export-menu)
     (easy-menu-add-item nil '("My") my-org-minor-mode-menu)
     (easy-menu-add-item nil '("My") '["Org Link Description Update" my-org-link-description-update :visible (eq major-mode 'org-mode) :help "my-org-link-description-update"])
-    (easy-menu-add-item nil '("My") '["Org Article Help" my-org-article-help :visible (eq major-mode 'org-mode)])
+    (easy-menu-add-item nil '("My") '["Org Article Help" my-org-article-help :visible (eq major-mode 'org-mode) :help "my-org-article-help"])
     )
 
   (with-eval-after-load 'notmuch
