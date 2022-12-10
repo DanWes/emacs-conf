@@ -173,6 +173,7 @@ DISPLAY-START: `integer', e.g. 3820"
   :delight (page-break-lines-mode "Pb")  ;; "\u24C5\uFF42"
   :config
   (add-to-list 'page-break-lines-modes 'ledger-mode)
+  (add-to-list 'page-break-lines-modes 'dashboard-mode)
   (global-page-break-lines-mode))
 
 (use-package memoize
