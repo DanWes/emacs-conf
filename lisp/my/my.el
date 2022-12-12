@@ -92,8 +92,9 @@
   - =\\%= and =\\%%= can also be used for HTML SVG export
 
   *Export*              [[elisp:(my-org-article-help)][Article help]]
-  [[help:org-html-export-to-html][HTML]] ............... C-c C-e h h    [[help:org-latex-export-to-pdf][PDF (LaTeX)]] ........ C-c C-e l l
-  [[help:my-org-article-html-export-to-html][HTML article]] ....... C-c C-e h a    [[help:my-org-article-latex-export-to-pdf][PDF article (LaTeX)]]  C-c C-e l a
+  [[help:org-html-export-to-html][HTML]] ............... =C-c= =C-e= =h= =h=    [[help:org-latex-export-to-pdf][PDF (LaTeX)]] ........ =C-c= =C-e= =l= =l=
+  [[help:my-org-article-html-export-to-html][HTML article]] ....... =C-c= =C-e= =h= =a=    [[help:my-org-article-latex-export-to-pdf][PDF article (LaTeX)]]  =C-c= =C-e= =l= =a=
+  [[help:my-org-article-html-export-to-html][HTML article (async)]] ........ =F5=    [[help:my-org-article-latex-export-to-pdf][PDF article (LaTeX, async)]] .. =F6=
 
   *Export LaTeX* [[help:org-latex-remove-logfiles][Logfiles are removed]] (Deactivate for debugging)
 
