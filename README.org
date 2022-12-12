@@ -44,11 +44,6 @@ Spelling (flyspell ispell) bindings and functions
 :PROPERTIES:
 :CUSTOM_ID: org
 :END:
-Org export
-- =<f5>= (=my-org-export-html=)
-- =<f6>= (=my-org-export-pdf=)
-- =C-<f5>= (=my-org-export-html-async=)
-- =C-<f6>= (=my-org-export-pdf-async=)
 
 *** Template for an article export (HTML and LaTeX)
 :PROPERTIES:
@@ -251,13 +246,9 @@ file. See [[https://www.emacswiki.org/info-ref?find=Interlocking][Interlocking]]
   - Page formatting
     - Modify HTML styling
       - Printed page layout, white styled figures
-  - Custom export function for HTML and \(\LaTeX\), with;
-    - =Shift= - =<f5>=, =Shift= - =<f6>= with open file
 - Figures
   - Gnuplot
     - plot transposed files/tables
-    - preamble in function and call this function for every gnuplot block either
-      manually or automatically with a hook?!
 - Tables
   - Wrap Table in div element. For smartphone scrolling.
 - Table of contents
