@@ -3,14 +3,15 @@
 # group: Article Templates
 # key: ?article
 # --
+# -*- ispell-local-dictionary: "english" -*-
 #+TITLE: ${1:Title}
 #+SUBTITLE: ${2:Subtitle}
 #+DATE: ${3:13. April 2022}
-#+AUTHOR: ${4:Daniel Weschke}
-#+EMAIL: ${5:daniel.weschke@gmail.com}
+#+AUTHOR: ${4:My Name}
+#+EMAIL: ${5:my.name@example.com}
 #+KEYWORDS:
 #+DESCRIPTION:
-#+LANGUAGE:
+#+LANGUAGE: en
 #+OPTIONS: draft:t
 
 * BOP                                                                :ignore:
@@ -24,7 +25,7 @@
 :VISIBILITY: folded
 :END:
 #+LATEX: \clearpage\thispagestyle{empty}
-# uses keyword document_type
+# macro 'title-name' uses keyword document_type
 #+BEGIN_abstract
 *{{{author}}}*
 

@@ -1,0 +1,39 @@
+# -*- mode: snippet -*-
+# name: Letter
+# group: Letter Templates
+# key: ?letter
+# --
+# -*- ispell-local-dictionary: "greman" -*-
+:FORM:
+#+LANGUAGE: de
+#+FROM_ASSOCIATION: XYZ AG
+#+FROM_NAME: Max Mustermann
+#+FROM_STREET: Regenbogenstrasse 7
+#+FROM_PLACE: 12345 Hamburg
+#+FROM_PHONE: 0123456789
+#+FROM_URL: www.example.com
+#+FROM_EMAIL: mail@example.com
+
+#+TO_ASSOCIATION: Firma AG
+#+TO_NAME: Karl Marx
+#+TO_STREET: Firmstrasse 13
+#+TO_PLACE: Berlin
+
+#+PLACE: Hamburg
+#+DATE: \today
+# #+DATE: 3. Januar 2020
+:END:
+
+#+SUBJECT: Abrechnung
+#+SUBJECT: 2020
+#+SUBJECT_EXTRA: Kontonummer
+#+SUBJECT_EXTRA: März
+
+#+OPENING: Sehr geehte Frau \toname,
+
+hiermit sende ich Ihnen die angeforderten Unterlagen zu und ...
+
+#+CLOSING: MfG,
+
+#+ATTACHMENT: Anlage 1
+#+ATTACHMENT: Anlage 2
