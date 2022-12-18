@@ -63,125 +63,850 @@ General key bindings and functions
 -   (`decode-coding-region`) e.g. decode to `utf-8` (郭富城Aaron Kwok)
 -   (`diff-buffer-with-file`) show a diff between buffer (current state) and file (saved state)
 
-    PACKAGE_____________________  VERSION______  REPO_______
-    ace-window                    20200606.1259  melpa
-    adaptive-wrap                 0.8            elpa-gnu
-    all-the-icons                 20211225.506   melpa
-    amx                           20210305.118   melpa
-    anaconda-mode                 20211122.817   melpa
-    async                         20210823.528   melpa
-    avy                           20220102.805   melpa
-    awesome-tray                  4.2            custom
-    biblio                        20210418.406   melpa
-    biblio-core                   20210418.406   melpa
-    bibtex-completion             20211019.1306  melpa
-    bind-key                      20210210.1609  melpa
-    citeproc                      20220101.1527  melpa
-    cl-libify                     20181130.230   melpa
-    company                       20220103.351   melpa
-    company-anaconda              20200404.1859  melpa
-    company-ledger                20210910.250   melpa
-    company-quickhelp             20211115.1335  melpa
-    company-web                   20180402.1155  melpa
-    counsel                       20211230.1909  melpa
-    crdt                          0.2.7          elpa-gnu
-    ctable                        20210128.629   melpa
-    dash                          20210826.1149  melpa
-    dashboard                     20211221.2005  melpa
-    deft                          20210707.1633  melpa
-    delight                       1.7            elpa-gnu
-    dialog                        0.2            custom
-    diff-hl                       20211106.2353  melpa
-    dim                           20160818.949   melpa
-    elisp-refs                    20211009.1531  melpa
-    emojify                       20210108.1111  melpa
-    ess                           20211231.1746  melpa
-    ess-R-data-view               20130509.1158  melpa
-    f                             20210624.1103  melpa
-    flycheck                      20210825.1804  melpa
-    flycheck-ledger               20200304.2204  melpa
-    flycheck-pos-tip              20200516.1600  melpa
-    flyspell-correct              20210724.1042  melpa
-    flyspell-correct-ivy          20210124.1143  melpa
-    focus                         20191209.2210  melpa
-    git-commit                    20220101.841   melpa
-    git-messenger                 20201202.1637  melpa
-    gnuplot                       20220102.1637  melpa
-    helpful                       20211226.1843  melpa
-    ht                            20210119.741   melpa
-    htmlize                       20210825.2150  melpa
-    hydra                         20220102.803   melpa
-    indent-guide                  20210115.400   melpa
-    iscroll                       20210128.1938  melpa
-    ivy                           20211231.1730  melpa
-    ivy-bibtex                    20210927.1205  melpa
-    ivy-rich                      20210409.931   melpa
-    js2-mode                      20211229.135   melpa
-    key-chord                     20201222.2030  melpa
-    langtool                      20200529.230   melpa
-    ledger-mode                   20211214.1449  melpa
-    lv                            20200507.1518  melpa
-    magit                         20220126.1645  melpa
-    magit-section                 20220101.841   melpa
-    markdown-mode                 20211022.55    melpa
-    memoize                       20200103.2036  melpa
-    mu4e-maildirs-extension       20201028.921   melpa
-    multiple-cursors              20211112.2223  melpa
-    ob-async                      20210428.2052  melpa
-    org                           9.5.2          elpa-gnu
-    org-appear                    20211202.604   melpa
-    org-brain                     20210706.1519  melpa
-    org-cliplink                  20201126.1020  melpa
-    org-contrib                   0.3            elpa-nongnu
-    org-drill                     20210427.2003  melpa
-    org-fancy-priorities          20210830.1657  melpa
-    org-fragtog                   20220106.758   melpa
-    orgit                         20210620.1943  melpa
-    org-ref                       20220101.1941  melpa
-    org-sticky-header             20201223.143   melpa
-    org-superstar                 20210915.1934  melpa
-    org-table-sticky-header       20190924.506   melpa
-    ov                            20200326.1042  melpa
-    ox-reveal                     20220410.1533  melpa
-    ox-tufte                      20160926.1607  melpa
-    page-break-lines              20210104.2224  melpa
-    parsebib                      20211208.2335  melpa
-    pdf-tools                     20220103.308   melpa
-    persist                       0.4            elpa-gnu
-    pfuture                       20211229.1513  melpa
-    php-mode                      20210808.1745  melpa
-    plantuml-mode                 20191102.2056  melpa
-    polymode                      20211124.913   melpa
-    popup                         20211231.1823  melpa
-    popwin                        20210215.1849  melpa
-    pos-tip                       20191227.1356  melpa
-    powershell                    20220103.925   melpa
-    pythonic                      20210122.1247  melpa
-    queue                         0.2            elpa-gnu
-    rainbow-mode                  1.0.5          elpa-gnu
-    restart-emacs                 20201127.1425  melpa
-    s                             20210616.619   melpa
-    spacemacs-theme               20210924.1220  melpa
-    sphinx-doc                    20210213.1250  melpa
-    sql-indent                    1.6            elpa-gnu
-    srefactor                     20180703.1810  melpa
-    stickyfunc-enhance            20150429.1814  melpa
-    string-inflection             20210918.419   melpa
-    swiper                        20210919.1221  melpa
-    systemd                       20210209.2052  melpa
-    transient                     20220104.1601  melpa
-    treemacs                      20220104.1302  melpa
-    treemacs-magit                20211010.1005  melpa
-    use-package                   20210207.1926  melpa
-    virtual-auto-fill             20200906.2038  melpa
-    visual-fill-column            20211118.33    melpa
-    vterm                         20211226.817   melpa
-    web-completion-data           20160318.848   melpa
-    web-mode                      20220104.1504  melpa
-    which-key                     20220102.1433  melpa
-    with-editor                   20220101.1316  melpa
-    yasnippet                     20200604.246   melpa
-    yasnippet-snippets            20210910.1959  melpa
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">PACKAGE_____________________</td>
+<td class="org-right">VERSION______</td>
+<td class="org-left">REPO_______</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ace-window</td>
+<td class="org-right">20200606.1259</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">adaptive-wrap</td>
+<td class="org-right">0.8</td>
+<td class="org-left">elpa-gnu</td>
+</tr>
+
+
+<tr>
+<td class="org-left">all-the-icons</td>
+<td class="org-right">20211225.506</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">amx</td>
+<td class="org-right">20210305.118</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">anaconda-mode</td>
+<td class="org-right">20211122.817</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">async</td>
+<td class="org-right">20210823.528</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">avy</td>
+<td class="org-right">20220102.805</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">awesome-tray</td>
+<td class="org-right">4.2</td>
+<td class="org-left">custom</td>
+</tr>
+
+
+<tr>
+<td class="org-left">biblio</td>
+<td class="org-right">20210418.406</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">biblio-core</td>
+<td class="org-right">20210418.406</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">bibtex-completion</td>
+<td class="org-right">20211019.1306</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">bind-key</td>
+<td class="org-right">20210210.1609</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">citeproc</td>
+<td class="org-right">20220101.1527</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">cl-libify</td>
+<td class="org-right">20181130.23</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">company</td>
+<td class="org-right">20220103.351</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">company-anaconda</td>
+<td class="org-right">20200404.1859</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">company-ledger</td>
+<td class="org-right">20210910.25</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">company-quickhelp</td>
+<td class="org-right">20211115.1335</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">company-web</td>
+<td class="org-right">20180402.1155</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">counsel</td>
+<td class="org-right">20211230.1909</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">crdt</td>
+<td class="org-right">0.2.7</td>
+<td class="org-left">elpa-gnu</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ctable</td>
+<td class="org-right">20210128.629</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">dash</td>
+<td class="org-right">20210826.1149</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">dashboard</td>
+<td class="org-right">20211221.2005</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">deft</td>
+<td class="org-right">20210707.1633</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">delight</td>
+<td class="org-right">1.7</td>
+<td class="org-left">elpa-gnu</td>
+</tr>
+
+
+<tr>
+<td class="org-left">dialog</td>
+<td class="org-right">0.2</td>
+<td class="org-left">custom</td>
+</tr>
+
+
+<tr>
+<td class="org-left">diff-hl</td>
+<td class="org-right">20211106.2353</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">dim</td>
+<td class="org-right">20160818.949</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">elisp-refs</td>
+<td class="org-right">20211009.1531</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">emojify</td>
+<td class="org-right">20210108.1111</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ess</td>
+<td class="org-right">20211231.1746</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ess-R-data-view</td>
+<td class="org-right">20130509.1158</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">f</td>
+<td class="org-right">20210624.1103</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">flycheck</td>
+<td class="org-right">20210825.1804</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">flycheck-ledger</td>
+<td class="org-right">20200304.2204</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">flycheck-pos-tip</td>
+<td class="org-right">20200516.16</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">flyspell-correct</td>
+<td class="org-right">20210724.1042</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">flyspell-correct-ivy</td>
+<td class="org-right">20210124.1143</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">focus</td>
+<td class="org-right">20191209.221</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">git-commit</td>
+<td class="org-right">20220101.841</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">git-messenger</td>
+<td class="org-right">20201202.1637</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">gnuplot</td>
+<td class="org-right">20220102.1637</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">helpful</td>
+<td class="org-right">20211226.1843</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ht</td>
+<td class="org-right">20210119.741</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">htmlize</td>
+<td class="org-right">20210825.215</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">hydra</td>
+<td class="org-right">20220102.803</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">indent-guide</td>
+<td class="org-right">20210115.4</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">iscroll</td>
+<td class="org-right">20210128.1938</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ivy</td>
+<td class="org-right">20211231.173</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ivy-bibtex</td>
+<td class="org-right">20210927.1205</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ivy-rich</td>
+<td class="org-right">20210409.931</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">js2-mode</td>
+<td class="org-right">20211229.135</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">key-chord</td>
+<td class="org-right">20201222.203</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">langtool</td>
+<td class="org-right">20200529.23</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ledger-mode</td>
+<td class="org-right">20211214.1449</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">lv</td>
+<td class="org-right">20200507.1518</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">magit</td>
+<td class="org-right">20220126.1645</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">magit-section</td>
+<td class="org-right">20220101.841</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">markdown-mode</td>
+<td class="org-right">20211022.55</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">memoize</td>
+<td class="org-right">20200103.2036</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">mu4e-maildirs-extension</td>
+<td class="org-right">20201028.921</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">multiple-cursors</td>
+<td class="org-right">20211112.2223</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ob-async</td>
+<td class="org-right">20210428.2052</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org</td>
+<td class="org-right">9.5.2</td>
+<td class="org-left">elpa-gnu</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-appear</td>
+<td class="org-right">20211202.604</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-brain</td>
+<td class="org-right">20210706.1519</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-cliplink</td>
+<td class="org-right">20201126.102</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-contrib</td>
+<td class="org-right">0.3</td>
+<td class="org-left">elpa-nongnu</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-drill</td>
+<td class="org-right">20210427.2003</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-fancy-priorities</td>
+<td class="org-right">20210830.1657</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-fragtog</td>
+<td class="org-right">20220106.758</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">orgit</td>
+<td class="org-right">20210620.1943</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-ref</td>
+<td class="org-right">20220101.1941</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-sticky-header</td>
+<td class="org-right">20201223.143</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-superstar</td>
+<td class="org-right">20210915.1934</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-table-sticky-header</td>
+<td class="org-right">20190924.506</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ov</td>
+<td class="org-right">20200326.1042</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ox-reveal</td>
+<td class="org-right">20220410.1533</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ox-tufte</td>
+<td class="org-right">20160926.1607</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">page-break-lines</td>
+<td class="org-right">20210104.2224</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">parsebib</td>
+<td class="org-right">20211208.2335</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">pdf-tools</td>
+<td class="org-right">20220103.308</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">persist</td>
+<td class="org-right">0.4</td>
+<td class="org-left">elpa-gnu</td>
+</tr>
+
+
+<tr>
+<td class="org-left">pfuture</td>
+<td class="org-right">20211229.1513</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">php-mode</td>
+<td class="org-right">20210808.1745</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">plantuml-mode</td>
+<td class="org-right">20191102.2056</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">polymode</td>
+<td class="org-right">20211124.913</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">popup</td>
+<td class="org-right">20211231.1823</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">popwin</td>
+<td class="org-right">20210215.1849</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">pos-tip</td>
+<td class="org-right">20191227.1356</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">powershell</td>
+<td class="org-right">20220103.925</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">pythonic</td>
+<td class="org-right">20210122.1247</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">queue</td>
+<td class="org-right">0.2</td>
+<td class="org-left">elpa-gnu</td>
+</tr>
+
+
+<tr>
+<td class="org-left">rainbow-mode</td>
+<td class="org-right">1.0.5</td>
+<td class="org-left">elpa-gnu</td>
+</tr>
+
+
+<tr>
+<td class="org-left">restart-emacs</td>
+<td class="org-right">20201127.1425</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">s</td>
+<td class="org-right">20210616.619</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">spacemacs-theme</td>
+<td class="org-right">20210924.122</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">sphinx-doc</td>
+<td class="org-right">20210213.125</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">sql-indent</td>
+<td class="org-right">1.6</td>
+<td class="org-left">elpa-gnu</td>
+</tr>
+
+
+<tr>
+<td class="org-left">srefactor</td>
+<td class="org-right">20180703.181</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">stickyfunc-enhance</td>
+<td class="org-right">20150429.1814</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">string-inflection</td>
+<td class="org-right">20210918.419</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">swiper</td>
+<td class="org-right">20210919.1221</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">systemd</td>
+<td class="org-right">20210209.2052</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">transient</td>
+<td class="org-right">20220104.1601</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">treemacs</td>
+<td class="org-right">20220104.1302</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">treemacs-magit</td>
+<td class="org-right">20211010.1005</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">use-package</td>
+<td class="org-right">20210207.1926</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">virtual-auto-fill</td>
+<td class="org-right">20200906.2038</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">visual-fill-column</td>
+<td class="org-right">20211118.33</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">vterm</td>
+<td class="org-right">20211226.817</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">web-completion-data</td>
+<td class="org-right">20160318.848</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">web-mode</td>
+<td class="org-right">20220104.1504</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">which-key</td>
+<td class="org-right">20220102.1433</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">with-editor</td>
+<td class="org-right">20220101.1316</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">yasnippet</td>
+<td class="org-right">20200604.246</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">yasnippet-snippets</td>
+<td class="org-right">20210910.1959</td>
+<td class="org-left">melpa</td>
+</tr>
+</tbody>
+</table>
 
 
 <a id="information"></a>
