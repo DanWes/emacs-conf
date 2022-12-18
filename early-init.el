@@ -26,7 +26,8 @@
 ;; path where settings files are kept
 (add-to-list 'load-path (concat config-dir "settings"))
 ;; personal elisp lib dir, for manually installed packages
-;; add all directories from config-dir into load-path
+(add-to-list 'load-path (concat config-dir "lisp"))
+;; add all directories from config-dir/lisp into load-path
 (let ((default-directory (concat config-dir "lisp")))
   (normal-top-level-add-subdirs-to-load-path))
 

@@ -18,23 +18,19 @@
   (setq css-indent-offset 2))
 
 (use-package js2-mode
-  :load-path (lambda() (concat config-dir "lisp/js2-mode"))
   :commands js2-mode)
 
 (use-package php-mode
-  :load-path (lambda() (concat config-dir "lisp/php-mode"))
   :commands php-mode)
 
 (use-package web-mode
   :commands (web-mode))
 
 (use-package web-completion-data
-  :load-path (lambda() (concat config-dir "lisp/web-completion-data"))
   :defer t)
 
 (use-package company-web-html
   :after (web-mode company)
-  :load-path (lambda() (concat config-dir "lisp/company-web"))
   :bind (([remap complete-symbol] . company-complete))  ;; M-C-i and <M-tab>
   :config
   ;;(add-to-list 'company-backends 'company-web-html)

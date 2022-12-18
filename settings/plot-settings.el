@@ -10,7 +10,6 @@
 
 ;;; Code:
 (use-package gnuplot
-  :load-path (lambda() (concat config-dir "lisp/gnuplot"))
   :commands gnuplot-mode
   :mode "\\.gp\\'")
 

@@ -12,7 +12,6 @@
 
 ;;; Code:
 (use-package flyspell-correct
-  :load-path (lambda() (concat config-dir "lisp/flyspell-correct"))
   :after flyspell
   :bind (:map flyspell-mode-map ("C-;" . flyspell-correct-wrapper)))
 

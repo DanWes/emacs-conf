@@ -6,7 +6,6 @@
 
 ;;; Code:
 (use-package eaf
-  :load-path (lambda() (concat config-dir "lisp/emacs-application-framework"))
   ;;:after (org)  ;; eaf requires eaf-interleave requires org
   ;;:defer 2
   :commands (eaf-create-minmap
