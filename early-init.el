@@ -23,18 +23,12 @@
 ;; create the `user-cache-directory' if not exists
 (make-directory user-cache-directory t)
 
-(mapc (lambda (item) (add-to-list 'load-path item))
-      (list
-        (concat config-dir "settings")             ;; path where settings files are kept
-        (concat config-dir "lisp")                 ;; personal elisp lib dir, for manually installed packages
-        (concat config-dir "lisp/adaptive-wrap")   ;; https://elpa.gnu.org/packages/adaptive-wrap.html
-        (concat config-dir "lisp/dash")
-        (concat config-dir "lisp/with-editor")
-        (concat config-dir "lisp/hydra")           ;; required by treemacs org-ref
-        (concat config-dir "lisp/async")           ;; https://melpa.org/#/async required by ob-async
-        (concat config-dir "lisp/persist")         ;; https://elpa.gnu.org/packages/persist.html required by org-drill
-        (concat config-dir "lisp/use-package")     ;; https://melpa.org/#/use-package
-        ))
+;; path where settings files are kept
+(add-to-list 'load-path (concat config-dir "settings"))
+;; personal elisp lib dir, for manually installed packages
+;; add all directories from config-dir into load-path
+(let ((default-directory (concat config-dir "lisp")))
+  (normal-top-level-add-subdirs-to-load-path))
 
 ;;
 ;; FRAME
