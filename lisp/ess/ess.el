@@ -1,6 +1,6 @@
 ;;; ess.el --- Emacs Speaks Statistics  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 1997-2020 Free Software Foundation, Inc.
+;; Copyright (C) 1997-2022 Free Software Foundation, Inc.
 
 ;; Author: David Smith <dsmith@stats.adelaide.edu.au>
 ;;         A.J. Rossini <blindglobe@gmail.com>
@@ -20,7 +20,7 @@
 ;; Version: 18.10.3snapshot
 ;; URL: https://ess.r-project.org/
 ;; Package-Requires: ((emacs "25.1"))
-;; ESSR-Version: 1.7
+;; ESSR-Version: 1.8
 
 ;; This file is part of GNU Emacs.
 
@@ -51,20 +51,24 @@
 
 (require 'ess-utils)
 (require 'cl-generic)
-
+(require 'lisp-mnt)
 (defvar reporter-prompt-for-summary-p)
 
 
 ;; Versions
 
 (defconst ess-version (eval-when-compile
-                        (require 'lisp-mnt)
-                        (lm-version (or load-file-name buffer-file-name)))
+                        (lm-version (or (and (boundp 'load-true-file-name)
+                                             load-true-file-name)
+                                        load-file-name
+                                        buffer-file-name)))
   "Version of ESS currently loaded.")
 
 (defconst essr-version (eval-when-compile
-                         (require 'lisp-mnt)
-                         (lm-with-file (or load-file-name buffer-file-name)
+                         (lm-with-file (or (and (boundp 'load-true-file-name)
+                                                load-true-file-name)
+                                           load-file-name
+                                           buffer-file-name)
                            (lm-header "ESSR-Version")))
   "Version of ESSR package.")
 

@@ -3,7 +3,7 @@
 ;;
 ;; Author: Carsten Dominik <carsten.dominik@gmail.com>
 ;; Keywords: outlines, hypermedia, calendar, wp
-;; Homepage: https://orgmode.org
+;; Homepage: https://git.sr.ht/~bzg/org-contrib
 ;; Version: 0.08
 ;;
 ;; This file is not part of GNU Emacs.
@@ -281,13 +281,13 @@ This does two different kinds of triggers:
 			      (from-bottom items)
 			      ((or from-current no-wrap)
 			       (let* ((items (nreverse items))
-				      (pos (position this-item items :key #'first))
-				      (items-before (subseq items 0 pos))
-				      (items-after (subseq items pos)))
+				      (pos (cl-position this-item items :key #'cl-first))
+				      (items-before (cl-subseq items 0 pos))
+				      (items-after (cl-subseq items pos)))
 				 (if no-wrap items-after
 				   (append items-after items-before))))
 			      (t (nreverse items))))
-		  (setq items (remove-if
+		  (setq items (cl-remove-if
 			       (lambda (item)
 				 (or (equal (first item) this-item)
 				     (and (not todo-and-done-only)

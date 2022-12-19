@@ -1,6 +1,6 @@
-(define-package "dashboard" "20211221.2005" "A startup screen extracted from Spacemacs"
+(define-package "dashboard" "20221206.1228" "A startup screen extracted from Spacemacs"
   '((emacs "26.1"))
-  :commit "1bb5c43b6be65f72c2ff3ab948697c902458a32f" :authors
+  :commit "f4efda4d169cc2eb43c409a3669df5d78dd17ec6" :authors
   '(("Rakan Al-Hneiti" . "rakan.alhneiti@gmail.com"))
   :maintainer
   '("Jesús Martínez" . "jesusmartinez93@gmail.com")

@@ -1,6 +1,6 @@
-(define-package "ess" "20211231.1746" "Emacs Speaks Statistics"
+(define-package "ess" "20221204.1348" "Emacs Speaks Statistics"
   '((emacs "25.1"))
-  :commit "5ec55b95940ac63ef6209c76035a13d02a3248cd" :authors
+  :commit "b6aefb9ca231c3cbb1a6532b8afa4022c2678f81" :authors
   '(("David Smith" . "dsmith@stats.adelaide.edu.au")
     ("A.J. Rossini" . "blindglobe@gmail.com")
     ("Richard M. Heiberger" . "rmh@temple.edu")

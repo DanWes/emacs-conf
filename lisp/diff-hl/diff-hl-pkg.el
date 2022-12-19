@@ -1,7 +1,7 @@
-(define-package "diff-hl" "20211106.2353" "Highlight uncommitted changes using VC"
+(define-package "diff-hl" "20221007.2147" "Highlight uncommitted changes using VC"
   '((cl-lib "0.2")
     (emacs "25.1"))
-  :commit "6fa3af0843093f44e028584a93eef091ec7e79d2" :authors
+  :commit "68fb280b300c5d8460cc7b9183e29fb3ec604136" :authors
   '(("Dmitry Gutov" . "dgutov@yandex.ru"))
   :maintainer
   '("Dmitry Gutov" . "dgutov@yandex.ru")

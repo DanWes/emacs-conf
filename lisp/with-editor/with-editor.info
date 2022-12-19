@@ -1,4 +1,4 @@
-This is with-editor.info, produced by makeinfo version 6.7 from
+This is with-editor.info, produced by makeinfo version 7.0.1 from
 with-editor.texi.
 
      Copyright (C) 2015-2022 Jonas Bernoulli <jonas@bernoul.li>
@@ -39,7 +39,7 @@ library is made available as a separate package.  It also defines some
 additional functionality which makes it useful even for end-users, who
 don’t use Magit or another package which uses it internally.
 
-This manual is for With-Editor version v3.1.0.
+This manual is for With-Editor version 3.2.0.50-git.
 
      Copyright (C) 2015-2022 Jonas Bernoulli <jonas@bernoul.li>
 
@@ -365,14 +365,14 @@ Appendix B Variable Index
 
 
 Tag Table:
-Node: Top773
-Node: Using the With-Editor package2564
-Node: Configuring With-Editor3150
-Node: Using With-Editor commands7696
-Node: Using With-Editor as a library10981
-Node: Debugging13006
-Node: Function and Command Index13898
-Node: Variable Index15396
+Node: Top775
+Node: Using the With-Editor package2572
+Node: Configuring With-Editor3158
+Node: Using With-Editor commands7704
+Node: Using With-Editor as a library10989
+Node: Debugging13014
+Node: Function and Command Index13906
+Node: Variable Index15404
 
 End Tag Table
 

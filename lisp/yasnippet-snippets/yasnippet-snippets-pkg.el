@@ -1,6 +1,6 @@
-(define-package "yasnippet-snippets" "20210910.1959" "Collection of yasnippet snippets"
+(define-package "yasnippet-snippets" "20220713.1234" "Collection of yasnippet snippets"
   '((yasnippet "0.8.0"))
-  :commit "f50b4c16ca2a73fd04ebd301f0bf2f5ab6107d88" :authors
+  :commit "cd665c9cba4bab646f6d50ac098bee63573a4ca5" :authors
   '(("Andrea Crotti" . "andrea.crotti.0@gmail.com"))
   :maintainer
   '("Andrea Crotti" . "andrea.crotti.0@gmail.com")

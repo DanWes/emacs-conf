@@ -1,6 +1,6 @@
-(define-package "flyspell-correct" "20210724.1042" "Correcting words with flyspell via custom interface"
+(define-package "flyspell-correct" "20220520.630" "Correcting words with flyspell via custom interface"
   '((emacs "24"))
-  :commit "2e098db03cba74149257e31213097d043780e80a" :authors
+  :commit "7d7b6b01188bd28e20a13736ac9f36c3367bd16e" :authors
   '(("Boris Buliga" . "boris@d12frosted.io"))
   :maintainer
   '("Boris Buliga" . "boris@d12frosted.io")

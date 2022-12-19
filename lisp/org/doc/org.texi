@@ -13,9 +13,9 @@
 @c %**end of header
 
 @copying
-This manual is for Org version 9.5.
+This manual is for Org version 9.6.
 
-Copyright @copyright{} 2004--2021 Free Software Foundation, Inc.
+Copyright @copyright{} 2004--2022 Free Software Foundation, Inc.
 
 @quotation
 Permission is granted to copy, distribute and/or modify this document
@@ -39,7 +39,7 @@ modify this GNU manual.''
 @finalout
 @titlepage
 @title The Org Manual
-@subtitle Release 9.5
+@subtitle Release 9.6
 @author The Org Mode Developers
 @page
 @vskip 0pt plus 1filll
@@ -402,6 +402,7 @@ Texinfo Export
 * Tables in Texinfo export::     Table attributes.
 * Images in Texinfo export::     Image attributes.
 * Quotations in Texinfo export:: Quote block attributes.
+* Key bindings in Texinfo export:: @@kbd Texinfo command.
 * Special blocks in Texinfo export:: Special block attributes.
 * A Texinfo example::            Processing Org to Texinfo.
 
@@ -436,6 +437,11 @@ Citation handling
 
 * Citations::
 * Citation export processors::
+* Bibliography printing::
+
+Bibliography printing
+
+* Bibliography options in the ``biblatex'' and ``csl'' export processors::
 
 Working with Source Code
 
@@ -538,24 +544,30 @@ Tables in Arbitrary Syntax
 
 @cindex summary
 
-Org is a mode for keeping notes, maintaining TODO lists, and project
-planning with a fast and effective plain-text markup language.  It
-also is an authoring system with unique support for literate
-programming and reproducible research.
+Org Mode is an authoring tool and a TODO lists manager for GNU Emacs.
+It relies on a lightweight plain-text markup language used in files
+with the @samp{.org} extension.
 
-Org is implemented on top of Outline mode, which makes it possible to
-keep the content of large files well structured.  Visibility cycling
-and structure editing help to work with the tree.  Tables are easily
-created with a built-in table editor.  Plain text URL-like links
-connect to websites, emails, Usenet messages, BBDB entries, and any
-files related to the projects.
+As an authoring tool, Org helps you write structured documents and
+provides exporting facilities. Org files can also be used for literate
+programming and reproducible research.  As a TODO lists manager, Org
+helps you organize your tasks in a flexible way, from daily needs to
+detailed project-planning, allowing logging, multiple views on your
+tasks, exporting your agendas, etc.
+
+Org mode is implemented on top of Outline mode, which makes it
+possible to keep the content of large files well structured.
+Visibility cycling and structure editing help to work with the tree.
+Tables are easily created with a built-in table editor.  Plain text
+URL-like links connect to websites, emails, Usenet messages, BBDB
+entries, and any files related to the projects.
 
 Org develops organizational tasks around notes files that contain
 lists or information about projects as plain text.  Project planning
 and task management make use of metadata which is part of an outline
 node.  Based on this data, specific entries can be extracted in
-queries and create dynamic @emph{agenda views} that also integrate the
-Emacs calendar and diary.  Org can be used to implement many different
+queries and create dynamic @emph{agenda views} that also integrate the Emacs
+calendar and diary.  Org can be used to implement many different
 project planning schemes, such as David Allen's GTD system.
 
 Org files can serve as a single source authoring system with export to
@@ -588,23 +600,26 @@ of Org, as well as additional information, frequently asked questions
 @uref{https://orgmode.org}.
 
 @cindex print edition
-An earlier version (7.3) of this manual is available as a @uref{http://www.network-theory.co.uk/org/manual/, paperback
-book from Network Theory Ltd.}.
+An earlier version (7.3) of this manual was available as a paperback
+book from the Network Theory Ltd. publishing company, closed in 2009.
 
 @node Installation
 @section Installation
 
 @cindex installation
 
-Org is included in all recent distributions of GNU Emacs, so you
-probably do not need to install it.  Most users will simply activate
-Org and begin exploring its many features.
+Org is included in distributions of GNU Emacs, you probably do not
+need to install it.  Most users will simply activate Org and begin
+exploring its features.
 
 If, for one reason or another, you want to install Org on top of this
 pre-packaged version, you can use the Emacs package system or clone
-Org's git repository.
+Org's git repository.  We @strong{strongly recommend} sticking to a single
+installation method.
 
-We @strong{strongly recommend} sticking to a single installation method.
+When installing Org on top of the pre-packaged version, please note
+that Org stable versions are meant to be fully compatible with the
+last three stable versions of Emacs but not with older Emacsen.
 
 @anchor{Using Emacs packaging system}
 @subheading Using Emacs packaging system
@@ -636,8 +651,11 @@ Note that in this case, @samp{make autoloads} is mandatory: it defines
 Org's version in @samp{org-version.el} and Org's autoloads in
 @samp{org-loaddefs.el}.
 
-Remember to add the correct load path as described in the method
-above.
+Make sure you set the load path correctly in your Emacs init file:
+
+@lisp
+(add-to-list 'load-path "~/src/org-mode/lisp")
+@end lisp
 
 You can also compile with @samp{make}, generate the documentation with
 @samp{make doc}, create a local configuration with @samp{make config} and
@@ -651,9 +669,13 @@ Org Build System page on @uref{https://orgmode.org/worg/dev/org-build-system.htm
 @subheading Installing Org's contributed packages
 
 Org's repository used to contain @samp{contrib/} directory for add-ons
-contributed by others.  As of Org 9.5, the directory has bee moved to
-this new dedicated @uref{https://git.sr.ht/~bzg/org-contrib, org-contrib} repository, which you can install
-separately.
+contributed by others.  As of Org 9.5, the directory has been moved to
+the dedicated org-contrib @uref{https://git.sr.ht/~bzg/org-contrib, repository}, which you can install
+separately as a @uref{https://elpa.nongnu.org/nongnu/org-contrib.html, package} from NonGNU ELPA@.
+
+There are enough valuable packages maintained outside of the Org repository.
+Worg has a list of @uref{https://orgmode.org/worg/org-contrib/index.html, org-contrib and external packages}, certainly it is not
+exhaustive.
 
 @node Activation
 @section Activation
@@ -665,8 +687,8 @@ separately.
 @cindex key bindings, global
 
 Org mode buffers need Font Lock to be turned on: this is the default
-in Emacs@footnote{If you do not use Font Lock globally turn it on in Org buffer
-with @samp{(add-hook 'org-mode-hook #'turn-on-font-lock)}.}.
+in Emacs@footnote{ If you do not use Font Lock globally turn it on in Org
+buffer with @samp{(add-hook 'org-mode-hook #'turn-on-font-lock)}.}.
 
 There are compatibility issues between Org mode and some other Elisp
 packages (see @ref{Conflicts}).  Please take the
@@ -720,12 +742,17 @@ region by using the mouse to select a region, or pressing
 
 If you find problems with Org, or if you have questions, remarks, or
 ideas about it, please send an email to the Org mailing list
-@email{emacs-orgmode@@gnu.org}.  You can subscribe to the list @uref{https://lists.gnu.org/mailman/listinfo/emacs-orgmode, from this
-web page}.  If you are not a member of the mailing list, your mail will
-be passed to the list after a moderator has approved it@footnote{Please consider subscribing to the mailing list in order to
-minimize the work the mailing list moderators have to do.}.  We ask
-you to read and respect the @uref{https://www.gnu.org/philosophy/kind-communication.html, GNU Kind Communications Guidelines} when
-sending messages on this mailing list.
+@email{emacs-orgmode@@gnu.org}.  You can subscribe to the list
+@uref{https://lists.gnu.org/mailman/listinfo/emacs-orgmode, from this web
+page}.  If you are not a member of the mailing list, your mail will
+be passed to the list after a moderator has approved it@footnote{ Please
+consider subscribing to the mailing list in order to minimize the work
+the mailing list moderators have to do.}.  We ask you to read and
+respect the
+@uref{https://www.gnu.org/philosophy/kind-communication.html, GNU Kind
+Communications Guidelines} when sending messages on this mailing
+list.  Please allow up to one month for the response and followup if
+no response is received on the bug report.
 
 @findex org-version
 @findex org-submit-bug-report
@@ -776,6 +803,17 @@ shown below.
 ;; Add latest Org mode to load path.
 (add-to-list 'load-path (expand-file-name "/path/to/org-mode/lisp"))
 @end lisp
+
+If you are using Org mode version from Git repository, you can start
+minimal session using make.
+
+@example
+# Bare Emacs
+make repro
+# or pass extra arguments
+make repro REPRO_ARGS="-l /path/to/minimal/config.el /tmp/bug.org"
+@end example
+
 
 If an error occurs, a ``backtrace'' can be very useful---see below on
 how to create one.  Often a small example file helps, along with clear
@@ -994,7 +1032,8 @@ Org uses just two commands, bound to @kbd{@key{TAB}} and
 @end example
 
 @vindex org-cycle-emulate-tab
-Point must be on a headline for this to work@footnote{See, however, the option @code{org-cycle-emulate-tab}.}.
+Point must be on a headline for this to work@footnote{ See, however, the
+option @code{org-cycle-emulate-tab}.}.
 
 @item @kbd{S-@key{TAB}} (@code{org-global-cycle})
 @itemx @kbd{C-u @key{TAB}}
@@ -1031,10 +1070,10 @@ the very beginning of the buffer, but not on a headline, and
 @findex org-set-startup-visibility
 Switch back to the startup visibility of the buffer (see @ref{Initial visibility}).
 
-@item @kbd{C-u C-u C-u @key{TAB}} (@code{outline-show-all})
+@item @kbd{C-u C-u C-u @key{TAB}} (@code{org-show-all})
 @cindex show all, command
 @kindex C-u C-u C-u TAB
-@findex outline-show-all
+@findex org-show-all
 Show all, including drawers.
 
 @item @kbd{C-c C-r} (@code{org-reveal})
@@ -1048,16 +1087,16 @@ near a location that has been exposed by a sparse tree command (see
 headings.  With a double prefix argument, also show the entire
 subtree of the parent.
 
-@item @kbd{C-c C-k} (@code{outline-show-branches})
+@item @kbd{C-c C-k} (@code{org-show-branches})
 @cindex show branches, command
 @kindex C-c C-k
-@findex outline-show-branches
+@findex org-show-branches
 Expose all the headings of the subtree, but not their bodies.
 
-@item @kbd{C-c @key{TAB}} (@code{outline-show-children})
+@item @kbd{C-c @key{TAB}} (@code{org-show-children})
 @cindex show children, command
 @kindex C-c TAB
-@findex outline-show-children
+@findex org-show-children
 Expose all direct children of the subtree.  With a numeric prefix
 argument @var{N}, expose all children down to level
 @var{N}.
@@ -1085,12 +1124,12 @@ Copy the @emph{visible} text in the region into the kill ring.
 
 @vindex org-startup-folded
 When Emacs first visits an Org file, the global state is set to
-@code{showeverything}, i.e., all file content is visible@footnote{When @code{org-agenda-inhibit-startup} is non-@code{nil}, Org does not
-honor the default visibility state when first opening a file for the
-agenda (see @ref{Speeding Up Your Agendas}).}.  This can
-be configured through the variable @code{org-startup-folded}, or on
-a per-file basis by adding one of the following lines anywhere in the
-buffer:
+@code{showeverything}, i.e., all file content is visible@footnote{ When
+@code{org-agenda-inhibit-startup} is non-@code{nil}, Org does not honor the
+default visibility state when first opening a file for the agenda (see
+@ref{Speeding Up Your Agendas}).}.  This can be configured through the
+variable @code{org-startup-folded}, or on a per-file basis by adding one of
+the following lines anywhere in the buffer:
 
 @cindex @samp{STARTUP}, keyword
 @example
@@ -1122,10 +1161,10 @@ individual entries.
 
 @cindex edits, catching invisible
 
-@vindex org-catch-invisible-edits
+@vindex org-fold-catch-invisible-edits
 Sometimes you may inadvertently edit an invisible part of the buffer
 and be confused on what has been edited and how to undo the mistake.
-Setting @code{org-catch-invisible-edits} to non-@code{nil} helps preventing
+Setting @code{org-fold-catch-invisible-edits} to non-@code{nil} helps preventing
 this.  See the docstring of this option on how Org should catch
 invisible edits and process them.
 
@@ -1418,9 +1457,10 @@ keys have different functionality.
 An important feature of Org mode is the ability to construct @emph{sparse
 trees} for selected information in an outline tree, so that the entire
 document is folded as much as possible, but the selected information
-is made visible along with the headline structure above it@footnote{See also the variable @code{org-show-context-detail} to decide how
-much context is shown around each match.}.
-Just try it out and you will see immediately how it works.
+is made visible along with the headline structure above it@footnote{ See
+also the variable @code{org-show-context-detail} to decide how much context
+is shown around each match.}.  Just try it out and you will see
+immediately how it works.
 
 Org mode contains several commands creating such trees, all these
 commands can be accessed through a dispatcher:
@@ -1437,16 +1477,17 @@ command.
 @kindex C-c / /
 @findex org-occur
 @vindex org-remove-highlights-with-change
-Prompts for a regexp (see @ref{Regular Expressions}) and shows a sparse
-tree with all matches.  If the match is in a headline, the headline
-is made visible.  If the match is in the body of an entry, headline
-and body are made visible.  In order to provide minimal context,
-also the full hierarchy of headlines above the match is shown, as
-well as the headline following the match.  Each match is also
-highlighted; the highlights disappear when the buffer is changed by
-an editing command, or by pressing @kbd{C-c C-c}@footnote{This depends on the option @code{org-remove-highlights-with-change}.}.  When
-called with a @kbd{C-u} prefix argument, previous highlights
-are kept, so several calls to this command can be stacked.
+Prompts for a regexp (see @ref{Regular Expressions}) and shows a
+sparse tree with all matches.  If the match is in a headline, the
+headline is made visible.  If the match is in the body of an entry,
+headline and body are made visible.  In order to provide minimal
+context, also the full hierarchy of headlines above the match is
+shown, as well as the headline following the match.  Each match is
+also highlighted; the highlights disappear when the buffer is
+changed by an editing command, or by pressing @kbd{C-c C-c}@footnote{ This depends on the option
+@code{org-remove-highlights-with-change}.}.  When called with a
+@kbd{C-u} prefix argument, previous highlights are kept, so
+several calls to this command can be stacked.
 
 @item @kbd{M-g n} or @kbd{M-g M-n} (@code{next-error})
 @kindex M-g n
@@ -1516,18 +1557,18 @@ items.} as bullets.
 @item
 @vindex org-plain-list-ordered-item-terminator
 @vindex org-alphabetical-lists
-@emph{Ordered} list items start with a numeral followed by either
-a period or a right parenthesis@footnote{You can filter out any of them by configuring
-@code{org-plain-list-ordered-item-terminator}.}, such as @samp{1.} or @samp{1)}@footnote{You can also get @samp{a.}, @samp{A.}, @samp{a)} and @samp{A)} by configuring
+@emph{Ordered} list items start with a numeral followed by either a
+period or a right parenthesis@footnote{ You can filter out any of them by
+configuring @code{org-plain-list-ordered-item-terminator}.}, such as @samp{1.}
+or @samp{1)}@footnote{You can also get @samp{a.}, @samp{A.}, @samp{a)} and @samp{A)} by configuring
 @code{org-list-allow-alphabetical}.  To minimize confusion with normal
 text, those are limited to one character only.  Beyond that limit,
-bullets automatically become numbers.}
-If you want a list to start with a different value---e.g.,
-20---start the text of the item with @samp{[@@20]}@footnote{If there's a checkbox in the item, the cookie must be put
+bullets automatically become numbers.} If you want a list to start with a different
+value---e.g., 20---start the text of the item with @samp{[@@20]}@footnote{If there's a checkbox in the item, the cookie must be put
 @emph{before} the checkbox.  If you have activated alphabetical lists, you
-can also use counters like @samp{[@@b]}.}.  Those
-constructs can be used in any item of the list in order to enforce
-a particular numbering.
+can also use counters like @samp{[@@b]}.}.
+Those constructs can be used in any item of the list in order to
+enforce a particular numbering.
 
 @item
 @emph{Description} list items are unordered list items, and contain the
@@ -1606,13 +1647,13 @@ to its initial position.
 @kindex M-RET
 @findex org-insert-heading
 @vindex org-M-RET-may-split-line
-Insert new item at current level.  With a prefix argument, force
-a new heading (see @ref{Structure Editing}).  If this command is used in
-the middle of an item, that item is @emph{split} in two, and the second
-part becomes the new item@footnote{If you do not want the item to be split, customize the
-variable @code{org-M-RET-may-split-line}.}.  If this command is executed
-@emph{before item's body}, the new item is created @emph{before} the current
-one.
+Insert new item at current level.  With a prefix argument, force a
+new heading (see @ref{Structure Editing}).  If this command is used
+in the middle of an item, that item is @emph{split} in two, and the
+second part becomes the new item@footnote{ If you do not want the item to
+be split, customize the variable @code{org-M-RET-may-split-line}.}.  If
+this command is executed @emph{before item's body}, the new item is
+created @emph{before} the current one.
 
 @item @kbd{M-S-@key{RET}}
 @kindex M-S-RET
@@ -1626,18 +1667,19 @@ Insert a new item with a checkbox (see @ref{Checkboxes}).
 @vindex org-support-shift-select
 @vindex org-list-use-circular-motion
 Jump to the previous/next item in the current list, but only if
-@code{org-support-shift-select} is off@footnote{If you want to cycle around items that way, you may customize
-@code{org-list-use-circular-motion}.}.  If not, you can still use
-paragraph jumping commands like @kbd{C-@key{UP}} and
-@kbd{C-@key{DOWN}} to quite similar effect.
+@code{org-support-shift-select} is off@footnote{ If you want to cycle around
+items that way, you may customize @code{org-list-use-circular-motion}.}.
+If not, you can still use paragraph jumping commands like
+@kbd{C-@key{UP}} and @kbd{C-@key{DOWN}} to quite similar effect.
 
 @item @kbd{M-@key{UP}}
 @itemx @kbd{M-@key{DOWN}}
 @kindex M-UP
 @kindex M-DOWN
-Move the item including subitems up/down@footnote{See @code{org-list-use-circular-motion} for a cyclic behavior.}, i.e., swap with
-previous/next item of same indentation.  If the list is ordered,
-renumbering is automatic.
+Move the item including subitems up/down@footnote{ See
+@code{org-list-use-circular-motion} for a cyclic behavior.}, i.e., swap
+with previous/next item of same indentation.  If the list is
+ordered, renumbering is automatic.
 
 @item @kbd{M-@key{LEFT}}
 @itemx @kbd{M-@key{RIGHT}}
@@ -1808,11 +1850,11 @@ Calculator Manual,,calc,}).
 @cindex table syntax
 Org makes it easy to format tables in plain ASCII@.  Any line with @samp{|}
 as the first non-whitespace character is considered part of a table.
-@samp{|} is also the column separator@footnote{To insert a vertical bar into a table field, use @samp{\vert} or,
-inside a word @samp{abc\vert@{@}def}.}.  Moreover, a line starting
-with @samp{|-} is a horizontal rule.  It separates rows explicitly.  Rows
-before the first horizontal rule are header lines.  A table might look
-like this:
+@samp{|} is also the column separator@footnote{ To insert a vertical bar into a
+table field, use @samp{\vert} or, inside a word @samp{abc\vert@{@}def}.}.
+Moreover, a line starting with @samp{|-} is a horizontal rule.  It
+separates rows explicitly.  Rows before the first horizontal rule are
+header lines.  A table might look like this:
 
 @example
 | Name  | Phone | Age |
@@ -1840,7 +1882,7 @@ and then press @kbd{@key{TAB}} to align the table and start filling in
 fields.  Even faster would be to type @samp{|Name|Phone|Age} followed by
 @kbd{C-c @key{RET}}.
 
-When typing text into a field, Org treats @kbd{DEL},
+When typing text into a field, Org treats @kbd{@key{DEL}},
 @kbd{Backspace}, and all character keys in a special way, so that
 inserting and deleting avoids shifting other fields.  Also, when
 typing @emph{immediately} after point was moved into a new field with
@@ -2466,8 +2508,9 @@ named @var{FOO} into row 3 of the current table.
 @noindent
 For the second and third examples, table @var{FOO} must have at
 least as many rows or columns as the current table.  Note that this is
-inefficient@footnote{The computation time scales as O(N^2) because table
-@var{FOO} is parsed for each field to be copied.} for large number of rows.
+inefficient@footnote{ The computation time scales as O(N^2) because table
+@var{FOO} is parsed for each field to be copied.} for large
+number of rows.
 
 @anchor{Named references}
 @subsubheading Named references
@@ -2659,7 +2702,7 @@ is empty the Org table result field is set to empty.  @samp{E} is
 required to not convert empty fields to 0.  @samp{f-1} is an optional
 Calc format string similar to @samp{%.1f} but leaves empty results empty.
 
-@item @samp{if(typeof(vmean($1..$7)) =​= 12, string(""), vmean($1..$7); E}
+@item @samp{if(typeof(vmean($1..$7)) =​= 12, string(""), vmean($1..$7)); E}
 Mean value of a range unless there is any empty field.  Every field
 in the range that is empty is replaced by @samp{nan} which lets @samp{vmean}
 result in @samp{nan}.  Then @samp{typeof =} 12= detects the @samp{nan} from @code{vmean}
@@ -3144,11 +3187,11 @@ keyword.
 @cindex debugging, of table formulas
 
 When the evaluation of a formula leads to an error, the field content
-becomes the string @samp{#ERROR}.  If you would like to see what is going
-on during variable substitution and calculation in order to find
-a bug, turn on formula debugging in the Tbl menu and repeat the
-calculation, for example by pressing @kbd{C-u C-u C-c = @key{RET}} in
-a field.  Detailed information are displayed.
+becomes the string @samp{#ERROR}.  If you want to see what is going on
+during variable substitution and calculation in order to find a bug,
+turn on formula debugging in the Tbl menu and repeat the calculation,
+for example by pressing @kbd{C-u C-u C-c = @key{RET}} in a field.
+Detailed information are displayed.
 
 @node Updating the table
 @subsection Updating the table
@@ -3200,10 +3243,10 @@ table-to-table dependencies.
 @subsection Advanced features
 
 If you want the recalculation of fields to happen automatically, or if
-you want to be able to assign @emph{names}@footnote{Such names must start with an alphabetic character and use
-only alphanumeric/underscore characters.} to fields and columns,
-you need to reserve the first column of the table for special marking
-characters.
+you want to be able to assign @emph{names}@footnote{ Such names must start with
+an alphabetic character and use only alphanumeric/underscore
+characters.} to fields and columns, you need to reserve the first
+column of the table for special marking characters.
 
 @table @asis
 @item @kbd{C-#} (@code{org-table-rotate-recalc-marks})
@@ -3371,11 +3414,11 @@ columns aside from the @samp{ind} column.
 
 @item transpose
 When @samp{y}, @samp{yes}, or @samp{t} attempt to transpose the table data before
-plotting.  Also recognises the shorthand option @samp{trans}.
+plotting.  Also recognizes the shorthand option @samp{trans}.
 
 @item @samp{type}
 Specify the type of the plot, by default one of  @samp{2d}, @samp{3d}, @samp{radar}, or @samp{grid}.
-Available types can be customised with @code{org-plot/preset-plot-types}.
+Available types can be customized with @code{org-plot/preset-plot-types}.
 
 @item @samp{with}
 Specify a @samp{with} option to be inserted for every column being
@@ -3550,12 +3593,13 @@ the @var{LINK} part, if there is no description, or the
 
 If you place point at the beginning or just behind the end of the
 displayed text and press @kbd{@key{BS}}, you remove
-the---invisible---bracket at that location@footnote{More accurately, the precise behavior depends on how point
-arrived there---see @ref{Invisible Text,Invisible Text,,elisp,}.}.  This makes the link
+the---invisible---bracket at that location@footnote{ More accurately, the
+precise behavior depends on how point arrived there---see
+@ref{Invisible Text,Invisible Text,,elisp,}.}.  This makes the link
 incomplete and the internals are again displayed as plain text.
 Inserting the missing bracket hides the link internals again.  To show
-the internal structure of all links, use the menu: Org @arrow{} Hyperlinks @arrow{}
-Literal links.
+the internal structure of all links, use the menu: Org @arrow{}
+Hyperlinks @arrow{} Literal links.
 
 @node Internal Links
 @section Internal Links
@@ -3609,9 +3653,9 @@ you in the process, if needed.  See @ref{Org Syntax}.
 During export, internal links are used to mark objects and assign them
 a number.  Marked objects are then referenced by links pointing to
 them.  In particular, links without a description appear as the number
-assigned to the marked object@footnote{When targeting a @samp{NAME} keyword, the @samp{CAPTION} keyword is
-mandatory in order to get proper numbering (see @ref{Captions}).}.  In the following excerpt from
-an Org buffer
+assigned to the marked object@footnote{ When targeting a @samp{NAME} keyword,
+the @samp{CAPTION} keyword is mandatory in order to get proper numbering
+(see @ref{Captions}).}.  In the following excerpt from an Org buffer
 
 @example
 1. one item
@@ -3880,9 +3924,7 @@ current buffer:
 @item @emph{Org mode buffers}
 For Org files, if there is a @samp{<<target>>} at point, the link points
 to the target.  Otherwise it points to the current headline, which
-is also the description@footnote{If the headline contains a timestamp, it is removed from the
-link, which results in a wrong link---you should avoid putting
-a timestamp in the headline.}.
+is also the description.
 
 @vindex org-id-link-to-org-use-id
 @cindex @samp{CUSTOM_ID}, property
@@ -3890,14 +3932,15 @@ a timestamp in the headline.}.
 If the headline has a @samp{CUSTOM_ID} property, store a link to this
 custom ID@.  In addition or alternatively, depending on the value of
 @code{org-id-link-to-org-use-id}, create and/or use a globally unique
-@samp{ID} property for the link@footnote{The Org Id library must first be loaded, either through
-@code{org-customize}, by enabling @code{id} in @code{org-modules}, or by adding
-@samp{(require 'org-id)} in your Emacs init file.}.  So using this command in Org
-buffers potentially creates two links: a human-readable link from
-the custom ID, and one that is globally unique and works even if the
-entry is moved from file to file.  The @samp{ID} property can be either a
-UUID (default) or a timestamp, depending on @code{org-id-method}.  Later,
-when inserting the link, you need to decide which one to use.
+@samp{ID} property for the link@footnote{ The Org Id library must first be
+loaded, either through @code{org-customize}, by enabling @code{id} in
+@code{org-modules}, or by adding @samp{(require 'org-id)} in your Emacs init
+file.}.  So using this command in Org buffers potentially creates
+two links: a human-readable link from the custom ID, and one that is
+globally unique and works even if the entry is moved from file to
+file.  The @samp{ID} property can be either a UUID (default) or a
+timestamp, depending on @code{org-id-method}.  Later, when inserting the
+link, you need to decide which one to use.
 
 @item @emph{Email/News clients: VM, Rmail, Wanderlust, MH-E, Gnus}
 @vindex org-link-email-description-format
@@ -3907,7 +3950,7 @@ description is constructed according to the variable
 @code{org-link-email-description-format}.  By default, it refers to the
 addressee and the subject.
 
-@item @emph{Web browsers: W3, W3M and EWW}
+@item @emph{Web browsers: W3M and EWW}
 Here the link is the current URL, with the page title as the
 description.
 
@@ -3972,12 +4015,10 @@ Completion with @kbd{@key{TAB}} helps you to insert valid link
 prefixes like @samp{http} or @samp{ftp}, including the prefixes defined
 through link abbreviations (see @ref{Link Abbreviations}).  If you
 press @kbd{@key{RET}} after inserting only the prefix, Org offers
-specific completion support for some link types@footnote{This works if a function has been defined in the @code{:complete}
-property of a link in @code{org-link-parameters}.}.  For
-example, if you type @kbd{f i l e @key{RET}}---alternative access:
-@kbd{C-u C-c C-l}, see below---Org offers file name
-completion, and after @kbd{b b d b @key{RET}} you can complete
-contact names.
+specific completion support for some link types@footnote{ This works if
+a function has been defined in the @code{:complete} property of a link
+in @code{org-link-parameters}.}.  For example, if you type @kbd{f i l e @key{RET}}---alternative access: @kbd{C-u C-c C-l}, see
+below---Org offers file name completion, and after @kbd{b b d b @key{RET}} you can complete contact names.
 @end table
 
 @item @kbd{C-u C-c C-l}
@@ -4038,7 +4079,8 @@ just as @kbd{C-c C-o} does.
 @vindex org-link-use-indirect-buffer-for-internals
 @kindex mouse-3
 Like @kbd{mouse-2}, but force file links to be opened with
-Emacs, and internal links to be displayed in another window@footnote{See the variable @code{org-link-use-indirect-buffer-for-internals}.}.
+Emacs, and internal links to be displayed in another window@footnote{ See
+the variable @code{org-link-use-indirect-buffer-for-internals}.}.
 
 @item @kbd{C-c %} (@code{org-mark-ring-push})
 @kindex C-c %
@@ -4116,7 +4158,7 @@ replacement text.  Here is an example:
       '(("bugzilla"        . "http://10.1.2.9/bugzilla/show_bug.cgi?id=")
         ("Nu Html Checker" . "https://validator.w3.org/nu/?doc=%h")
         ("duckduckgo"      . "https://duckduckgo.com/?q=%s")
-        ("omap"            . "http://nominatim.openstreetmap.org/search?q=%s&polygon=1")
+        ("omap"            . "https://nominatim.openstreetmap.org/search?q=%s&polygon=1")
         ("ads"             . "https://ui.adsabs.harvard.edu/search/q=%20author%3A\"%s\"")))
 @end lisp
 
@@ -4145,9 +4187,12 @@ can define them in the file with
 
 @cindex @samp{LINK}, keyword
 @example
-#+LINK: bugzilla  http://10.1.2.9/bugzilla/show_bug.cgi?id=
+#+LINK: bugzilla  https://10.1.2.9/bugzilla/show_bug.cgi?id=
 #+LINK: duckduckgo https://duckduckgo.com/?q=%s
+#+LINK: "Nu Html Checker" https://validator.w3.org/nu/?doc=%h
 @end example
+
+The abbreviations containing spaces must be quoted.
 
 In-buffer completion (see @ref{Completion}) can be used after @samp{[} to
 complete link abbreviations.  You may also define a Lisp function that
@@ -4169,12 +4214,12 @@ the link completion function like this:
 
 File links can contain additional information to make Emacs jump to a
 particular location in the file when following a link.  This can be a
-line number or a search option after a double colon@footnote{For backward compatibility, line numbers can also follow a
-single colon.}.  For
+line number or a search option after a double colon@footnote{ For backward
+compatibility, line numbers can also follow a single colon.}.  For
 example, when the command @code{org-store-link} creates a link (see
-@ref{Handling Links}) to a file, it encodes the words in the current line
-as a search string that can be used to find this line back later when
-following the link with @kbd{C-c C-o}.
+@ref{Handling Links}) to a file, it encodes the words in the current
+line as a search string that can be used to find this line back later
+when following the link with @kbd{C-c C-o}.
 
 Note that all search options apply for Attachment links in the same
 way that they apply for File links.
@@ -4247,13 +4292,13 @@ implementation example.  See the file @samp{ol-bibtex.el}.
 
 @cindex TODO items
 
-Org mode does not maintain TODO lists as separate documents@footnote{Of course, you can make a document that contains only long
-lists of TODO items, but this is not required.}.
-Instead, TODO items are an integral part of the notes file, because
-TODO items usually come up while taking notes!  With Org mode, simply
-mark any entry in a tree as being a TODO item.  In this way,
-information is not duplicated, and the entire context from which the
-TODO item emerged is always present.
+Org mode does not maintain TODO lists as separate documents@footnote{ Of
+course, you can make a document that contains only long lists of TODO
+items, but this is not required.}.  Instead, TODO items are an
+integral part of the notes file, because TODO items usually come up
+while taking notes!  With Org mode, simply mark any entry in a tree as
+being a TODO item.  In this way, information is not duplicated, and
+the entire context from which the TODO item emerged is always present.
 
 Of course, this technique for managing TODO items scatters them
 throughout your notes file.  Org mode compensates for this by
@@ -4375,8 +4420,9 @@ TODO items in particular (see @ref{Tags}).
 @cindex workflow states as TODO keywords
 
 You can use TODO keywords to indicate different, possibly @emph{sequential}
-states in the process of working on an item, for example@footnote{Changing the variable @code{org-todo-keywords} only becomes
-effective after restarting Org mode in a buffer.}:
+states in the process of working on an item, for example@footnote{ Changing
+the variable @code{org-todo-keywords} only becomes effective after
+restarting Org mode in a buffer.}:
 
 @lisp
 (setq org-todo-keywords
@@ -4421,21 +4467,22 @@ Using TODO types, it would be set up like this:
 (setq org-todo-keywords '((type "Fred" "Sara" "Lucy" "|" "DONE")))
 @end lisp
 
-In this case, different keywords do not indicate states, but
-rather different types.  So the normal work flow would be to assign
-a task to a person, and later to mark it DONE@.  Org mode supports this
-style by adapting the workings of the command @kbd{C-c C-t}@footnote{This is also true for the @kbd{t} command in the agenda
-buffer.}.  When used several times in succession, it still
-cycles through all names, in order to first select the right type for
-a task.  But when you return to the item after some time and execute
-@kbd{C-c C-t} again, it will switch from any name directly to
-@samp{DONE}.  Use prefix arguments or completion to quickly select
-a specific name.  You can also review the items of a specific TODO
-type in a sparse tree by using a numeric prefix to @kbd{C-c / t}.
-For example, to see all things Lucy has to do, you would use
-@kbd{C-3 C-c / t}.  To collect Lucy's items from all agenda files
-into a single buffer, you would use the numeric prefix argument as
-well when creating the global TODO list: @kbd{C-3 M-x org-agenda t}.
+In this case, different keywords do not indicate states, but rather
+different types.  So the normal work flow would be to assign a task to
+a person, and later to mark it DONE@.  Org mode supports this style by
+adapting the workings of the command @kbd{C-c C-t}@footnote{ This is
+also true for the @kbd{t} command in the agenda buffer.}.  When
+used several times in succession, it still cycles through all names,
+in order to first select the right type for a task.  But when you
+return to the item after some time and execute @kbd{C-c C-t}
+again, it will switch from any name directly to @samp{DONE}.  Use prefix
+arguments or completion to quickly select a specific name.  You can
+also review the items of a specific TODO type in a sparse tree by
+using a numeric prefix to @kbd{C-c / t}.  For example, to see all
+things Lucy has to do, you would use @kbd{C-3 C-c / t}.  To
+collect Lucy's items from all agenda files into a single buffer, you
+would use the numeric prefix argument as well when creating the global
+TODO list: @kbd{C-3 M-x org-agenda t}.
 
 @node Multiple sets in one file
 @subsection Multiple keyword sets in one file
@@ -4492,9 +4539,9 @@ a discussion of the interaction with shift-selection, see @ref{Conflicts}.
 If you would like to quickly change an entry to an arbitrary TODO
 state instead of cycling through the states, you can set up keys for
 single-letter access to the states.  This is done by adding the
-selection character after each keyword, in parentheses@footnote{All characters are allowed except @samp{@@}, @samp{^} and @samp{!}, which have
-a special meaning here.}.  For
-example:
+selection character after each keyword, in parentheses@footnote{ All
+characters are allowed except @samp{@@}, @samp{^} and @samp{!}, which have a special
+meaning here.}.  For example:
 
 @lisp
 (setq org-todo-keywords
@@ -4559,10 +4606,10 @@ Remember that the keywords after the vertical bar---or the last
 keyword if no bar is there---must always mean that the item is DONE,
 although you may use a different word.  After changing one of these
 lines, use @kbd{C-c C-c} with point still in the line to make the
-changes known to Org mode@footnote{Org mode parses these lines only when Org mode is activated
-after visiting a file.  @kbd{C-c C-c} with point in a line
-starting with @samp{#+} is simply restarting Org mode for the current
-buffer.}.
+changes known to Org mode@footnote{ Org mode parses these lines only when
+Org mode is activated after visiting a file. @kbd{C-c C-c} with
+point in a line starting with @samp{#+} is simply restarting Org mode for
+the current buffer.}.
 
 @node Faces for TODO keywords
 @subsection Faces for TODO keywords
@@ -4706,7 +4753,8 @@ clock working time for a task, see @ref{Clocking Work Time}.
 @subsection Closing items
 
 The most basic automatic logging is to keep track of @emph{when} a certain
-TODO item was marked as done.  This can be achieved with@footnote{The corresponding in-buffer setting is: @samp{#+STARTUP: logdone}.}
+TODO item was marked as done.  This can be achieved with@footnote{ The
+corresponding in-buffer setting is: @samp{#+STARTUP: logdone}.}
 
 @lisp
 (setq org-log-done 'time)
@@ -4719,9 +4767,9 @@ of the DONE states, a line @samp{CLOSED: [timestamp]} is inserted just
 after the headline.  If you turn the entry back into a TODO item
 through further state cycling, that line is removed again.  If you
 turn the entry back to a non-TODO state (by pressing @kbd{C-c C-t @key{SPC}} for example), that line is also removed, unless you set
-@code{org-closed-keep-when-no-todo} to non-@code{nil}.  If you want to record
-a note along with the timestamp, use@footnote{The corresponding in-buffer setting is: @samp{#+STARTUP:
-lognotedone}.}
+@code{org-closed-keep-when-no-todo} to non-@code{nil}.  If you want to record a
+note along with the timestamp, use@footnote{ The corresponding in-buffer
+setting is: @samp{#+STARTUP: lognotedone}.}
 
 @lisp
 (setq org-log-done 'note)
@@ -4742,14 +4790,16 @@ entry with a @samp{Closing Note} heading.
 You might want to automatically keep track of when a state change
 occurred and maybe take a note about this change.  You can either
 record just a timestamp, or a time-stamped note.  These records are
-inserted after the headline as an itemized list, newest first@footnote{See the variable @code{org-log-states-order-reversed}.}.
-When taking a lot of notes, you might want to get the notes out of the
-way into a drawer (see @ref{Drawers}).  Customize the variable
-@code{org-log-into-drawer} to get this behavior---the recommended drawer
-for this is called @samp{LOGBOOK}@footnote{Note that the @samp{LOGBOOK} drawer is unfolded when pressing
-@kbd{@key{SPC}} in the agenda to show an entry---use @kbd{C-u @key{SPC}} to keep it folded here.}.  You can also overrule the
-setting of this variable for a subtree by setting a @samp{LOG_INTO_DRAWER}
-property.
+inserted after the headline as an itemized list, newest first@footnote{ See
+the variable @code{org-log-states-order-reversed}.}.  When taking a lot of
+notes, you might want to get the notes out of the way into a drawer
+(see @ref{Drawers}).  Customize the variable @code{org-log-into-drawer} to
+get this behavior---the recommended drawer for this is called
+@samp{LOGBOOK}@footnote{ Note that the @samp{LOGBOOK} drawer is unfolded when
+pressing @kbd{@key{SPC}} in the agenda to show an entry---use
+@kbd{C-u @key{SPC}} to keep it folded here.}.  You can also overrule
+the setting of this variable for a subtree by setting a
+@samp{LOG_INTO_DRAWER} property.
 
 Since it is normally too much to record a note for every state, Org
 mode expects configuration on a per-keyword basis for this.  This is
@@ -4820,7 +4870,7 @@ specific settings like @samp{TODO(!)}.  For example:
 @cindex @samp{STYLE}, property
 
 Org has the ability to track the consistency of a special category of
-TODO, called ``habits.''  To use habits, you have to enable the @code{habits}
+TODO, called ``habits.''  To use habits, you have to enable the @code{habit}
 module by customizing the variable @code{org-modules}.
 
 A habit has the following properties:
@@ -4988,9 +5038,10 @@ agenda buffer with the @kbd{,} command (see @ref{Agenda Commands}).
 @findex org-priority-up
 @findex org-priority-down
 @vindex org-priority-start-cycle-with-default
-Increase/decrease the priority of the current headline@footnote{See also the option @code{org-priority-start-cycle-with-default}.}.  Note
-that these keys are also used to modify timestamps (see @ref{Creating Timestamps}).  See also @ref{Conflicts}, for
-a discussion of the interaction with shift-selection.
+Increase/decrease the priority of the current headline@footnote{ See also
+the option @code{org-priority-start-cycle-with-default}.}.  Note that
+these keys are also used to modify timestamps (see @ref{Creating Timestamps}).  See also @ref{Conflicts},
+for a discussion of the interaction with shift-selection.
 @end table
 
 @vindex org-priority-highest
@@ -5023,12 +5074,13 @@ Or, using numeric values:
 @vindex org-agenda-todo-list-sublevels
 It is often advisable to break down large tasks into smaller,
 manageable subtasks.  You can do this by creating an outline tree
-below a TODO item, with detailed subtasks on the tree@footnote{To keep subtasks out of the global TODO list, see the option
-@code{org-agenda-todo-list-sublevels}.}.  To keep
-an overview of the fraction of subtasks that have already been marked
-as done, insert either @samp{[/]} or @samp{[%]} anywhere in the headline.  These
-cookies are updated each time the TODO status of a child changes, or
-when pressing @kbd{C-c C-c} on the cookie.  For example:
+below a TODO item, with detailed subtasks on the tree@footnote{ To keep
+subtasks out of the global TODO list, see the option
+@code{org-agenda-todo-list-sublevels}.}.  To keep an overview of the
+fraction of subtasks that have already been marked as done, insert
+either @samp{[/]} or @samp{[%]} anywhere in the headline.  These cookies are
+updated each time the TODO status of a child changes, or when pressing
+@kbd{C-c C-c} on the cookie.  For example:
 
 @example
 * Organize Party [33%]
@@ -5116,16 +5168,17 @@ idea on how many checkboxes remain, even without opening a folded
 entry.  The cookies can be placed into a headline or into (the first
 line of) a plain list item.  Each cookie covers checkboxes of direct
 children structurally below the headline/item on which the cookie
-appears@footnote{Set the variable @code{org-hierarchical-checkbox-statistics} if you
-want such cookies to count all checkboxes below the cookie, not just
-those belonging to direct children.}.  You have to insert the cookie yourself by typing
-either @samp{[/]} or @samp{[%]}.  With @samp{[/]} you get an @samp{n out of m} result, as
-in the examples above.  With @samp{[%]} you get information about the
-percentage of checkboxes checked (in the above example, this would be
-@samp{[50%]} and @samp{[33%]}, respectively).  In a headline, a cookie can count
-either checkboxes below the heading or TODO states of children, and it
-displays whatever was changed last.  Set the property @samp{COOKIE_DATA} to
-either @samp{checkbox} or @samp{todo} to resolve this issue.
+appears@footnote{ Set the variable @code{org-hierarchical-checkbox-statistics}
+if you want such cookies to count all checkboxes below the cookie, not
+just those belonging to direct children.}.  You have to insert the
+cookie yourself by typing either @samp{[/]} or @samp{[%]}.  With @samp{[/]} you get
+an @samp{n out of m} result, as in the examples above.  With @samp{[%]} you get
+information about the percentage of checkboxes checked (in the above
+example, this would be @samp{[50%]} and @samp{[33%]}, respectively).  In a
+headline, a cookie can count either checkboxes below the heading or
+TODO states of children, and it displays whatever was changed last.
+Set the property @samp{COOKIE_DATA} to either @samp{checkbox} or @samp{todo} to
+resolve this issue.
 
 @cindex blocking, of checkboxes
 @cindex checkbox blocking
@@ -5142,9 +5195,10 @@ The following commands work with checkboxes:
 @findex org-toggle-checkbox
 Toggle checkbox status or---with prefix argument---checkbox presence
 at point.  With a single prefix argument, add an empty checkbox or
-remove the current one@footnote{@kbd{C-u C-c C-c} on the @emph{first} item of a list with no
-checkbox adds checkboxes to the rest of the list.}.  With a double prefix argument, set
-it to @samp{[-]}, which is considered to be an intermediate state.
+remove the current one@footnote{ @kbd{C-u C-c C-c} on the @emph{first}
+item of a list with no checkbox adds checkboxes to the rest of the
+list.}.  With a double prefix argument, set it to @samp{[-]}, which is
+considered to be an intermediate state.
 
 @item @kbd{C-c C-x C-b} (@code{org-toggle-checkbox})
 @kindex C-c C-x C-b
@@ -5262,7 +5316,9 @@ the final heading has the tags @samp{work}, @samp{boss}, @samp{notes}, and @samp
 even though the final heading is not explicitly marked with those
 tags.  You can also set tags that all entries in a file should inherit
 just as if these tags were defined in a hypothetical level zero that
-surrounds the entire file.  Use a line like this@footnote{As with all these in-buffer settings, pressing @kbd{C-c C-c} activates any changes in the line.}
+surrounds the entire file.  Use a line like this@footnote{ As with all
+these in-buffer settings, pressing @kbd{C-c C-c} activates any
+changes in the line.}
 
 @cindex @samp{FILETAGS}, keyword
 @example
@@ -5279,11 +5335,10 @@ use the variables @code{org-use-tag-inheritance} and
 @vindex org-tags-match-list-sublevels
 When a headline matches during a tags search while tag inheritance is
 turned on, all the sublevels in the same tree---for a simple match
-form---match as well@footnote{This is only true if the search does not involve more complex
-tests including properties (see @ref{Property Searches}).}.  The list of matches may then become
-very long.  If you only want to see the first tags match in a subtree,
-configure the variable @code{org-tags-match-list-sublevels} (not
-recommended).
+form---match as well@footnote{ This is only true if the search does not
+involve more complex tests including properties (see @ref{Property Searches}).}.  The list of matches may then become very long.  If you
+only want to see the first tags match in a subtree, configure the
+variable @code{org-tags-match-list-sublevels} (not recommended).
 
 @vindex org-agenda-use-tag-inheritance
 Tag inheritance is relevant when the agenda search tries to match
@@ -5330,11 +5385,12 @@ When point is in a headline, this does the same as @kbd{C-c C-q}.
 @cindex @samp{TAGS}, keyword
 Org supports tag insertion based on a @emph{list of tags}.  By default this
 list is constructed dynamically, containing all tags currently used in
-the buffer@footnote{To extend this default list to all tags used in all agenda
-files (see @ref{Agenda Views}), customize the variable
-@code{org-complete-tags-always-offer-all-agenda-tags}.}.  You may also globally specify a hard list of tags
-with the variable @code{org-tag-alist}.  Finally you can set the default
-tags for a given file using the @samp{TAGS} keyword, like
+the buffer@footnote{ To extend this default list to all tags used in all
+agenda files (see @ref{Agenda Views}), customize the variable
+@code{org-complete-tags-always-offer-all-agenda-tags}.}.  You may also
+globally specify a hard list of tags with the variable
+@code{org-tag-alist}.  Finally you can set the default tags for a given
+file using the @samp{TAGS} keyword, like
 
 @example
 #+TAGS: @@work @@home @@tennisclub
@@ -5432,8 +5488,8 @@ by the following configuration:
 
 If at least one tag has a selection key then pressing @kbd{C-c C-c} automatically presents you with a special interface, listing
 inherited tags, the tags of the current headline, and a list of all
-valid tags with corresponding keys@footnote{Keys are automatically assigned to tags that have no
-configured keys.}.
+valid tags with corresponding keys@footnote{ Keys are automatically
+assigned to tags that have no configured keys.}.
 
 Pressing keys assigned to tags adds or removes them from the list of
 tags in the current line.  Selecting a tag in a group of mutually
@@ -5724,7 +5780,7 @@ value after it.  Keys are case-insensitive.  Here is an example:
 
 Depending on the value of @code{org-use-property-inheritance}, a property
 set this way is associated either with a single entry, or with the
-sub-tree defined by the entry, see @ref{Property Inheritance}.
+subtree defined by the entry, see @ref{Property Inheritance}.
 
 You may define the allowed values for a particular property @samp{Xyz} by
 setting a property @samp{Xyz_ALL}.  This special property is @emph{inherited},
@@ -6108,8 +6164,9 @@ used.
 
 @item @var{SUMMARY-TYPE}
 The summary type.  If specified, the column values for parent nodes
-are computed from the children@footnote{If more than one summary type applies to the same property,
-the parent values are computed according to the first of them.}.
+are computed from the children@footnote{ If more than one summary type
+applies to the same property, the parent values are computed
+according to the first of them.}.
 
 Supported summary types are:
 
@@ -6176,8 +6233,9 @@ contrast, @samp{est+} estimates the full job more realistically, at 10--15
 days.
 
 Here is an example for a complete columns definition, along with
-allowed values@footnote{Please note that the @samp{COLUMNS} definition must be on a single
-line; it is wrapped here only because of formatting constraints.}.
+allowed values@footnote{ Please note that the @samp{COLUMNS} definition must be
+on a single line; it is wrapped here only because of formatting
+constraints.}.
 
 @example
 :COLUMNS:  %25ITEM %9Approved(Approved?)@{X@} %Owner %11Status \
@@ -6427,8 +6485,8 @@ recalculated automatically after an update.
 
 An alternative way to capture and process property values into a table
 is provided by Eric Schulte's @samp{org-collector.el}, which is a package
-in @samp{org-contrib}@footnote{Contributed packages are not part of Emacs, but are
-distributed with the main distribution of Org---visit
+in @samp{org-contrib}@footnote{ Contributed packages are not part of Emacs, but
+are distributed with the main distribution of Org---visit
 @uref{https://orgmode.org}.}.  It provides a general API to collect
 properties from entries in a certain scope, and arbitrary Lisp
 expressions to process these values before inserting them into a table
@@ -6497,8 +6555,8 @@ a plain timestamp is shown exactly on that date.
 @cindex timestamp, with repeater interval
 A timestamp may contain a @emph{repeater interval}, indicating that it
 applies not only on the given date, but again and again after
-a certain interval of N days (d), weeks (w), months (m), or years
-(y).  The following shows up in the agenda every Wednesday:
+a certain interval of N hours (h), days (d), weeks (w), months (m),
+or years (y).  The following shows up in the agenda every Wednesday:
 
 @example
 * Pick up Sam at school
@@ -6508,19 +6566,26 @@ a certain interval of N days (d), weeks (w), months (m), or years
 @item Diary-style expression entries
 @cindex diary style timestamps
 @cindex sexp timestamps
+
+@findex org-date
+@findex org-anniversary
+@findex org-cyclic
+@findex org-block
+
 For more complex date specifications, Org mode supports using the
 special expression diary entries implemented in the Emacs Calendar
 package@footnote{When working with the standard diary expression functions, you
 need to be very careful with the order of the arguments.  That order
 depends evilly on the variable @code{calendar-date-style}.  For example, to
-specify a date December 12, 2005, the call might look like
+specify a date December 1, 2005, the call might look like
 @samp{(diary-date 12 1 2005)} or @samp{(diary-date 1 12 2005)} or @samp{(diary-date
 2005 12 1)}, depending on the settings.  This has been the source of
 much confusion.  Org mode users can resort to special versions of
-these functions like @code{org-date} or @code{org-anniversary}.  These work just
-like the corresponding @code{diary-} functions, but with stable ISO order
-of arguments (year, month, day) wherever applicable, independent of
-the value of @code{calendar-date-style}.}.  For example, with optional time:
+these functions, namely @code{org-date}, @code{org-anniversary}, @code{org-cyclic, and
+~org-block}.  These work just like the corresponding @code{diary-}
+functions, but with stable ISO order of arguments (year, month, day)
+wherever applicable, independent of the value of
+@code{calendar-date-style}.}.  For example, with optional time:
 
 @example
 * 22:00-23:00 The nerd meeting on every 2nd Thursday of the month
@@ -6764,12 +6829,13 @@ separator in the latter case, e.g.:
 
 @cindex calendar, for selecting date
 @vindex org-popup-calendar-for-date-prompt
-Parallel to the minibuffer prompt, a calendar is popped up@footnote{If you do not need/want the calendar, configure the variable
-@code{org-popup-calendar-for-date-prompt}.}.
-When you exit the date prompt, either by clicking on a date in the
-calendar, or by pressing @kbd{@key{RET}}, the date selected in the
-calendar is combined with the information entered at the prompt.  You
-can control the calendar fully from the minibuffer:
+Parallel to the minibuffer prompt, a calendar is popped up@footnote{ If you
+do not need/want the calendar, configure the variable
+@code{org-popup-calendar-for-date-prompt}.}.  When you exit the date
+prompt, either by clicking on a date in the calendar, or by pressing
+@kbd{@key{RET}}, the date selected in the calendar is combined with the
+information entered at the prompt.  You can control the calendar fully
+from the minibuffer:
 
 @kindex <
 @kindex >
@@ -6822,8 +6888,8 @@ The actions of the date/time prompt may seem complex, but I assure you
 they will grow on you, and you will start getting annoyed by pretty
 much any other way of entering a date/time out there.  To help you
 understand what is going on, the current interpretation of your input
-is displayed live in the minibuffer@footnote{If you find this distracting, turn off the display with
-@code{org-read-date-display-live}.}.
+is displayed live in the minibuffer@footnote{ If you find this distracting,
+turn off the display with @code{org-read-date-display-live}.}.
 
 @node Custom time format
 @subsection Custom time format
@@ -6993,8 +7059,8 @@ in the line directly following the headline.  Remove any @samp{CLOSED}
 timestamp .  When called with a prefix argument, also remove any
 existing deadline from the entry.  Depending on the variable
 @code{org-log-redeadline}, take a note when changing an existing
-deadline@footnote{Note the corresponding @samp{STARTUP} options @samp{logredeadline},
-@samp{lognoteredeadline}, and @samp{nologredeadline}.}.
+deadline@footnote{ Note the corresponding @samp{STARTUP} options
+@samp{logredeadline}, @samp{lognoteredeadline}, and @samp{nologredeadline}.}.
 
 @item @kbd{C-c C-s} (@code{org-schedule})
 @kindex C-c C-s
@@ -7005,8 +7071,8 @@ happens in the line directly following the headline.  Remove any
 @samp{CLOSED} timestamp.  When called with a prefix argument, also remove
 the scheduling date from the entry.  Depending on the variable
 @code{org-log-reschedule}, take a note when changing an existing
-scheduling time@footnote{Note the corresponding @samp{STARTUP} options @samp{logreschedule},
-@samp{lognotereschedule}, and @samp{nologreschedule}.}.
+scheduling time@footnote{ Note the corresponding @samp{STARTUP} options
+@samp{logreschedule}, @samp{lognotereschedule}, and @samp{nologreschedule}.}.
 
 @item @kbd{C-c / d} (@code{org-check-deadlines})
 @kindex C-c / d
@@ -7067,19 +7133,19 @@ DEADLINE: <2005-10-01 Sat +1m -3d>
 @vindex org-todo-repeat-to-state
 Deadlines and scheduled items produce entries in the agenda when they
 are over-due, so it is important to be able to mark such an entry as
-done once you have done so.  When you mark a @samp{DEADLINE} or
-a @samp{SCHEDULED} with the TODO keyword @samp{DONE}, it no longer produces
+done once you have done so.  When you mark a @samp{DEADLINE} or a
+@samp{SCHEDULED} with the TODO keyword @samp{DONE}, it no longer produces
 entries in the agenda.  The problem with this is, however, is that
 then also the @emph{next} instance of the repeated entry will not be
 active.  Org mode deals with this in the following way: when you try
 to mark such an entry as done, using @kbd{C-c C-t}, it shifts the
 base date of the repeating timestamp by the repeater interval, and
-immediately sets the entry state back to TODO@footnote{In fact, the target state is taken from, in this sequence, the
-@samp{REPEAT_TO_STATE} property, the variable @code{org-todo-repeat-to-state} if
-it is a string, the previous TODO state if @code{org-todo-repeat-to-state}
-is @code{t}, or the first state of the TODO state sequence.}.  In the example
-above, setting the state to @samp{DONE} would actually switch the date like
-this:
+immediately sets the entry state back to TODO@footnote{ In fact, the target
+state is taken from, in this sequence, the @samp{REPEAT_TO_STATE} property,
+the variable @code{org-todo-repeat-to-state} if it is a string, the
+previous TODO state if @code{org-todo-repeat-to-state} is @code{t}, or the first
+state of the TODO state sequence.}.  In the example above, setting the
+state to @samp{DONE} would actually switch the date like this:
 
 @example
 ** TODO Pay the rent
@@ -7130,7 +7196,7 @@ special repeaters @samp{++} and @samp{.+}.  For example:
    Marking this DONE shifts the date to one month after today.
 
 ** TODO Wash my hands
-   DEADLINE: <2019-04-05 08:00 Sun .+1h>
+   DEADLINE: <2019-04-05 08:00 Fri .+1h>
    Marking this DONE shifts the date to exactly one hour from now.
 @end example
 
@@ -7176,9 +7242,10 @@ To save the clock history across Emacs sessions, use:
 
 @vindex org-clock-persist
 When you clock into a new task after resuming Emacs, the incomplete
-clock@footnote{To resume the clock under the assumption that you have worked
-on this task while outside Emacs, use @samp{(setq org-clock-persist t)}.} is retrieved (see @ref{Resolving idle time (1)}) and you are
-prompted about what to do with it.
+clock@footnote{ To resume the clock under the assumption that you have
+worked on this task while outside Emacs, use @samp{(setq org-clock-persist
+t)}.} is retrieved (see @ref{Resolving idle time (1)}) and you are prompted
+about what to do with it.
 
 @menu
 * Clocking commands::            Starting and stopping a clock.
@@ -7216,19 +7283,20 @@ clock when the last clock stopped.
 While the clock is running, Org shows the current clocking time in
 the mode line, along with the title of the task.  The clock time
 shown is all time ever clocked for this task and its children.  If
-the task has an effort estimate (see @ref{Effort Estimates}), the mode
-line displays the current clocking time against it@footnote{To add an effort estimate ``on the fly'', hook a function doing
-this to @code{org-clock-in-prepare-hook}.}.  If the
-task is a repeating one (see @ref{Repeated tasks}), show only the time
-since the last reset of the task@footnote{The last reset of the task is recorded by the @samp{LAST_REPEAT}
-property.}.  You can exercise more
-control over show time with the @samp{CLOCK_MODELINE_TOTAL} property.  It
-may have the values @samp{current} to show only the current clocking
-instance, @samp{today} to show all time clocked on this tasks today---see
-also the variable @code{org-extend-today-until}, @code{all} to include all
-time, or @code{auto} which is the default@footnote{See also the variable @code{org-clock-mode-line-total}.}.  Clicking with
-@kbd{mouse-1} onto the mode line entry pops up a menu with
-clocking options.
+the task has an effort estimate (see @ref{Effort Estimates}), the
+mode line displays the current clocking time against it@footnote{ To add
+an effort estimate ``on the fly'', hook a function doing this to
+@code{org-clock-in-prepare-hook}.}.  If the task is a repeating one (see
+@ref{Repeated tasks}), show only the time since the last reset of the
+task@footnote{ The last reset of the task is recorded by the
+@samp{LAST_REPEAT} property.}.  You can exercise more control over show
+time with the @samp{CLOCK_MODELINE_TOTAL} property.  It may have the
+values @samp{current} to show only the current clocking instance, @samp{today}
+to show all time clocked on this tasks today---see also the variable
+@code{org-extend-today-until}, @code{all} to include all time, or @code{auto} which
+is the default@footnote{ See also the variable
+@code{org-clock-mode-line-total}.}.  Clicking with @kbd{mouse-1}
+onto the mode line entry pops up a menu with clocking options.
 
 @item @kbd{C-c C-x C-o} (@code{org-clock-out})
 @kindex C-c C-x C-o
@@ -7239,8 +7307,8 @@ same location where the clock was last started.  It also directly
 computes the resulting time in inserts it after the time range as
 @samp{=>HH:MM}.  See the variable @code{org-log-note-clock-out} for the
 possibility to record an additional note together with the clock-out
-timestamp@footnote{The corresponding in-buffer setting is: @samp{#+STARTUP:
-lognoteclock-out}.}.
+timestamp@footnote{ The corresponding in-buffer setting is: @samp{#+STARTUP:
+  lognoteclock-out}.}.
 
 @item @kbd{C-c C-x C-x} (@code{org-clock-in-last})
 @kindex C-c C-x C-x
@@ -7373,7 +7441,7 @@ into the buffer by @code{org-clock-report}:
 @cindex @samp{BEGIN clocktable}
 @example
 #+BEGIN: clocktable :maxlevel 2 :emphasize nil :scope file
-#+END: clocktable
+#+END:
 @end example
 
 @vindex org-clocktable-defaults
@@ -7420,7 +7488,7 @@ The time block to consider.  This block is specified either
 absolutely, or relative to the current time and may be any of these
 formats:
 
-@multitable {aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} {aaaaaaaaaaaaaaaaaaaaa}
+@multitable {aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa} {aaaaaaaaaaaaaaaaaaaaa}
 @item @samp{2007-12-31}
 @tab New year eve 2007
 @item @samp{2007-12}
@@ -7439,8 +7507,7 @@ formats:
 @tab a relative month
 @item @samp{thisyear}, @samp{lastyear}, @samp{thisyear-N}
 @tab a relative year
-@item @samp{untilnow}@footnote{When using @code{:step}, @code{untilnow} starts from the beginning of
-2003, not the beginning of time.}
+@item @samp{untilnow}@footnote{ When using @code{:step}, @code{untilnow} starts from the beginning of 2003, not the beginning of time.}
 @tab all clocked time ever
 @end multitable
 
@@ -7467,7 +7534,7 @@ The starting day of the week.  The default is 1 for Monday.
 The starting day of the month.  The default is 1 for the first.
 
 @item @samp{:step}
-Set to @samp{day}, @samp{week}, @samp{semimonth}, @samp{month}, or @samp{year} to split the
+Set to @samp{day}, @samp{week}, @samp{semimonth}, @samp{month}, @samp{quarter}, or @samp{year} to split the
 table into chunks.  To use this, either @samp{:block}, or @samp{:tstart} and
 @samp{:tend} are required.
 
@@ -7494,8 +7561,9 @@ using the @samp{:formatter} parameter.
 When non-@code{nil}, emphasize level one and level two items.
 
 @item @samp{:lang}
-Language@footnote{Language terms can be set through the variable
-@code{org-clock-clocktable-language-setup}.} to use for descriptive cells like ``Task''.
+Language@footnote{ Language terms can be set through the variable
+@code{org-clock-clocktable-language-setup}.} to use for descriptive cells
+like ``Task''.
 
 @item @samp{:link}
 Link the item headlines in the table to their origins.
@@ -7507,6 +7575,9 @@ shortened in export.
 
 @item @samp{:indent}
 Indent each headline field according to its level.
+
+@item @samp{:filetitle}
+Show title in the file column if the file has a @samp{#+title}.
 
 @item @samp{:hidefiles}
 Hide the file column when multiple files are used to produce the
@@ -7558,17 +7629,18 @@ day, you could write:
 
 @example
 #+BEGIN: clocktable :maxlevel 2 :block today :scope tree1 :link t
-#+END: clocktable
+#+END:
 @end example
 
 @noindent
-To use a specific time range you could write@footnote{Note that all parameters must be specified in a single
-line---the line is broken here only to fit it into the manual.}
+To use a specific time range you could write@footnote{ Note that all
+parameters must be specified in a single line---the line is broken
+here only to fit it into the manual.}
 
 @example
 #+BEGIN: clocktable :tstart "<2006-08-10 Thu 10:00>"
                     :tend "<2006-08-10 Thu 12:00>"
-#+END: clocktable
+#+END:
 @end example
 
 @noindent
@@ -7576,7 +7648,7 @@ A range starting a week ago and ending right now could be written as
 
 @example
 #+BEGIN: clocktable :tstart "<-1w>" :tend "<now>"
-#+END: clocktable
+#+END:
 @end example
 
 @noindent
@@ -7584,7 +7656,7 @@ A summary of the current subtree with % times would be
 
 @example
 #+BEGIN: clocktable :scope subtree :link t :formula %
-#+END: clocktable
+#+END:
 @end example
 
 @noindent
@@ -7593,7 +7665,7 @@ last week would be
 
 @example
 #+BEGIN: clocktable :scope agenda :block lastweek :compact t
-#+END: clocktable
+#+END:
 @end example
 
 @node Resolving idle time
@@ -7784,13 +7856,14 @@ displayed.
 
 @vindex org-agenda-columns-add-appointments-to-effort-sum
 If you switch to column view in the daily/weekly agenda, the effort
-column summarizes the estimated work effort for each day@footnote{Please note the pitfalls of summing hierarchical data in
-a flat list (see @ref{Agenda Column View}).}, and
-you can use this to find space in your schedule.  To get an overview
-of the entire part of the day that is committed, you can set the
-option @code{org-agenda-columns-add-appointments-to-effort-sum}.  The
-appointments on a day that take place over a specified time interval
-are then also added to the load estimate of the day.
+column summarizes the estimated work effort for each day@footnote{ Please
+note the pitfalls of summing hierarchical data in a flat list (see
+@ref{Agenda Column View}).}, and you can use this to find
+space in your schedule.  To get an overview of the entire part of the
+day that is committed, you can set the option
+@code{org-agenda-columns-add-appointments-to-effort-sum}.  The appointments
+on a day that take place over a specified time interval are then also
+added to the load estimate of the day.
 
 Effort estimates can be used in secondary agenda filtering that is
 triggered with the @kbd{/} key in the agenda (see @ref{Agenda Commands}).  If you have these estimates defined consistently,
@@ -7815,12 +7888,12 @@ The relative and countdown are started with separate commands.
 @findex org-timer-start
 Start or reset the relative timer.  By default, the timer is set
 to 0.  When called with a @kbd{C-u} prefix, prompt the user for
-a starting offset.  If there is a timer string at point, this is
-taken as the default, providing a convenient way to restart taking
-notes after a break in the process.  When called with a double
-prefix argument @kbd{C-u C-u}, change all timer strings in the
-active region by a certain amount.  This can be used to fix timer
-strings if the timer was not started at exactly the right moment.
+a starting offset.  The prompt will default to a timer string at
+point (if any), providing a convenient way to restart taking notes
+after a break in the process.  When called with a double prefix
+argument @kbd{C-u C-u}, change all timer strings in the active
+region by a certain amount.  This can be used to fix timer strings
+if the timer was not started at exactly the right moment.
 
 @item @kbd{C-c C-x ;} (@code{org-timer-set-timer})
 @kindex C-c C-x ;
@@ -7915,15 +7988,15 @@ the target heading as a subitem.  Depending on
 By default, all level 1 headlines in the current buffer are
 considered to be targets, but you can have more complex definitions
 across a number of files.  See the variable @code{org-refile-targets} for
-details.  If you would like to select a location via
-a file-path-like completion along the outline path, see the
-variables @code{org-refile-use-outline-path} and
+details.  If you would like to select a location via a
+file-path-like completion along the outline path, see the variables
+@code{org-refile-use-outline-path} and
 @code{org-outline-path-complete-in-steps}.  If you would like to be able
 to create new nodes as new parents for refiling on the fly, check
 the variable @code{org-refile-allow-creating-parent-nodes}.  When the
-variable @code{org-log-refile}@footnote{Note the corresponding @samp{STARTUP} options @samp{logrefile},
-@samp{lognoterefile}, and @samp{nologrefile}.} is set, a timestamp or a note is
-recorded whenever an entry is refiled.
+variable @code{org-log-refile}@footnote{ Note the corresponding @samp{STARTUP}
+options @samp{logrefile}, @samp{lognoterefile}, and @samp{nologrefile}.} is set, a
+timestamp or a note is recorded whenever an entry is refiled.
 
 @item @kbd{C-u C-c C-w}
 @kindex C-u C-c C-w
@@ -8076,9 +8149,9 @@ its location in the outline tree, but behaves in the following way:
 @vindex org-cycle-open-archived-trees
 It does not open when you attempt to do so with a visibility cycling
 command (see @ref{Visibility Cycling}).  You can force cycling archived
-subtrees with @kbd{C-@key{TAB}}, or by setting the option
+subtrees with @kbd{C-c C-@key{TAB}}, or by setting the option
 @code{org-cycle-open-archived-trees}.  Also normal outline commands, like
-@code{outline-show-all}, open archived subtrees.
+@code{org-show-all}, open archived subtrees.
 
 @item
 @vindex org-sparse-tree-open-archived-trees
@@ -8124,8 +8197,8 @@ none is found, the command offers to set the @samp{ARCHIVE} tag for the
 child.  If point is @emph{not} on a headline when this command is
 invoked, check the level 1 trees.
 
-@item @kbd{C-c C-@key{TAB}} (@code{org-force-cycle-archived})
-@kindex C-TAB
+@item @kbd{C-c C-@key{TAB}} (@code{org-cycle-force-archived})
+@kindex C-c C-TAB
 Cycle a tree even if it is tagged with @samp{ARCHIVE}.
 
 @item @kbd{C-c C-x A} (@code{org-archive-to-archive-sibling})
@@ -8195,7 +8268,6 @@ You may also define a global key for capturing new material (see
 @table @asis
 @item @kbd{M-x org-capture} (@code{org-capture})
 @findex org-capture
-@cindex date tree
 Display the capture templates menu.  If you have templates defined
 (see @ref{Capture templates}), it offers these templates for selection or
 use a new Org outline node as the default template.  It inserts the
@@ -8370,6 +8442,7 @@ Text to be inserted as it is.
 @item target
 @vindex org-default-notes-file
 @vindex org-directory
+@cindex date tree
 Specification of where the captured item should be placed.  In Org
 files, targets usually define a node.  Entries will become children
 of this node.  Other types will be added to the table or list in the
@@ -8404,7 +8477,16 @@ capture.  Now, Org automatically translates these to use
 properties.  Please rewrite your date/week-tree targets using
 @code{file+olp+datetree} since the older targets are now deprecated.} creates a heading in a date tree@footnote{A date tree is an outline structure with years on the highest
 level, months or ISO weeks as sublevels and then dates on the lowest
-level.  Tags are allowed in the tree structure.} for
+level.
+
+@example
+* 2022
+** 2022-10 October
+*** 2022-10-07 Friday
+*** 2022-10-08 Saturday
+@end example
+
+Tags are allowed in the tree structure.} for
 today's date.  If the optional outline path is given, the tree
 will be built under the node it is pointing to, instead of at top
 level.  Check out the @code{:time-prompt} and @code{:tree-type} properties
@@ -8426,9 +8508,9 @@ The template for creating the capture item.  If you leave this
 empty, an appropriate default template will be used.  Otherwise this
 is a string with escape codes, which will be replaced depending on
 time and context of the capture call.  You may also get this
-template string from a file@footnote{When the file name is not absolute, Org assumes it is relative
-to @code{org-directory}.}, or dynamically, from a function
-using either syntax:
+template string from a file@footnote{ When the file name is not absolute,
+Org assumes it is relative to @code{org-directory}.}, or dynamically,
+from a function using either syntax:
 
 @example
 (file "/path/to/template-file")
@@ -8510,19 +8592,36 @@ kill the buffer again after capture is completed.
 @item @code{:no-save}
 Do not save the target file after finishing the capture.
 
-@item ~:refile-targets
+@item @code{:refile-targets}
 Temporarily set @code{org-refile-targets} to the
 value of this property.
+
+@item @code{:hook}
+A nullary function or list of nullary functions run before
+@code{org-capture-mode-hook} when the template is selected.
+@end table
+@table @asis
+@item @code{:prepare-finalize}
+A nullary function or list of nullary functions run before
+@code{org-capture-prepare-finalize-hook} when the template is selected.
+
+@item @code{:before-finalize}
+A nullary function or list of nullary functions run before
+@code{org-capture-before-finalize-hook} when the template is selected.
+
+@item @code{:after-finalize}
+A nullary function or list of nullary functions run before
+@code{org-capture-after-finalize-hook} when the template is selected.
 @end table
 @end table
 
 @node Template expansion
 @subsubsection Template expansion
 
-In the template itself, special ``%-escapes''@footnote{If you need one of these sequences literally, escape the @samp{%}
-with a backslash.} allow dynamic
-insertion of content.  The templates are expanded in the order given
-here:
+In the template itself, special ``%-escapes''@footnote{ If you need one of
+these sequences literally, escape the @samp{%} with a backslash.} allow
+dynamic insertion of content.  The templates are expanded in the order
+given here:
 
 @table @asis
 @item @samp{%[FILE]}
@@ -8626,8 +8725,10 @@ After completing the template, position point here.
 @end table
 
 @vindex org-store-link-props
-For specific link types, the following keywords are defined@footnote{If you define your own link types (see @ref{Adding Hyperlink Types}), any property you store with @code{org-store-link-props} can be
-accessed in capture templates in a similar way.}:
+For specific link types, the following keywords are defined@footnote{ If
+you define your own link types (see @ref{Adding Hyperlink Types}), any
+property you store with @code{org-store-link-props} can be accessed in
+capture templates in a similar way.}:
 
 @vindex org-link-from-user-regexp
 @multitable {aaaaaaaaaaaa} {aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
@@ -8719,9 +8820,9 @@ By default, Org attach uses ID properties when adding attachments to
 outline nodes.  This makes working with attachments fully automated.
 There is no decision needed for folder-name or location.  ID-based
 directories are by default located in the @samp{data/} directory, which
-lives in the same directory where your Org file lives@footnote{If you move entries or Org files from one directory to
-another, you may want to configure @code{org-attach-id-dir} to contain
-an absolute path.}.
+lives in the same directory where your Org file lives@footnote{ If you move
+entries or Org files from one directory to another, you may want to
+configure @code{org-attach-id-dir} to contain an absolute path.}.
 
 When attachments are made using @code{org-attach} a default tag @samp{ATTACH} is
 added to the node that gets the attachments.
@@ -9117,17 +9218,18 @@ the window configuration is restored when the agenda exits:
 
 @vindex org-agenda-files
 The information to be shown is normally collected from all @emph{agenda
-files}, the files listed in the variable @code{org-agenda-files}@footnote{If the value of that variable is not a list, but a single file
-name, then the list of agenda files in maintained in that external
-file.}.
-If a directory is part of this list, all files with the extension
-@samp{.org} in this directory are part of the list.
+files}, the files listed in the variable @code{org-agenda-files}@footnote{ If
+the value of that variable is not a list, but a single file name, then
+the list of agenda files in maintained in that external file.}.  If a
+directory is part of this list, all files with the extension @samp{.org} in
+this directory are part of the list.
 
 Thus, even if you only work with a single Org file, that file should
-be put into the list@footnote{When using the dispatcher, pressing @kbd{<} before
-selecting a command actually limits the command to the current file,
-and ignores @code{org-agenda-files} until the next dispatcher command.}.  You can customize @code{org-agenda-files},
-but the easiest way to maintain it is through the following commands
+be put into the list@footnote{ When using the dispatcher, pressing
+@kbd{<} before selecting a command actually limits the command to
+the current file, and ignores @code{org-agenda-files} until the next
+dispatcher command.}.  You can customize @code{org-agenda-files}, but the
+easiest way to maintain it is through the following commands
 
 @table @asis
 @item @kbd{C-c [} (@code{org-agenda-file-to-front})
@@ -9241,10 +9343,8 @@ the entry.
 Search for a regular expression in all agenda files and additionally
 in the files listed in @code{org-agenda-text-search-extra-files}.  This
 uses the Emacs command @code{multi-occur}.  A prefix argument can be used
-to specify the number of context lines for each match, default is
-@enumerate
-@item
-@end enumerate
+to specify the number of context lines for each match, the default
+is 1.
 
 @item @kbd{#}
 Create a list of stuck projects (see @ref{Stuck projects}).
@@ -9254,19 +9354,18 @@ Configure the list of stuck projects (see @ref{Stuck projects}).
 
 @item @kbd{<}
 @kindex < @r{(Agenda dispatcher)}
-Restrict an agenda command to the current buffer@footnote{For backward compatibility, you can also press @kbd{1} to
-restrict to the current buffer.}.  If
-narrowing is in effect restrict to the narrowed part of the buffer.
-After pressing @kbd{<}, you still need to press the character
-selecting the command.
+Restrict an agenda command to the current buffer@footnote{ For backward
+compatibility, you can also press @kbd{1} to restrict to the
+current buffer.}.  If narrowing is in effect restrict to the
+narrowed part of the buffer.  After pressing @kbd{<}, you still
+need to press the character selecting the command.
 
 @item @kbd{< <}
 @kindex < < @r{(Agenda dispatcher)}
 If there is an active region, restrict the following agenda command
-to the region.  Otherwise, restrict it to the current
-subtree@footnote{For backward compatibility, you can also press @kbd{0} to
-restrict to the current region/subtree.}.  After pressing @kbd{< <}, you still need to
-press the character selecting the command.
+to the region.  Otherwise, restrict it to the current subtree@footnote{
+For backward compatibility, you can also press @kbd{0} to
+restrict to the current region/subtree.}.  After pressing @kbd{< <}, you still need to press the character selecting the command.
 
 @item @kbd{*}
 @kindex * @r{(Agenda dispatcher)}
@@ -9380,10 +9479,10 @@ move the entries into an Org file.  Org mode evaluates diary-style
 expression entries, and does it faster because there is no overhead
 for first creating the diary display.  Note that the expression
 entries must start at the left margin, no whitespace is allowed before
-them, as seen in the following segment of an Org file:@footnote{The variable @code{org-anniversary} used in the example is just
-like @code{diary-anniversary}, but the argument order is always according
-to ISO and therefore independent of the value of
-@code{calendar-date-style}.}
+them, as seen in the following segment of an Org file:@footnote{ The
+variable @code{org-anniversary} used in the example is just like
+@code{diary-anniversary}, but the argument order is always according to ISO
+and therefore independent of the value of @code{calendar-date-style}.}
 
 @example
 * Holidays
@@ -9491,7 +9590,7 @@ collected into a single place.
 @findex org-todo-list
 Show the global TODO list.  This collects the TODO items from all
 agenda files (see @ref{Agenda Views}) into a single buffer.  By default,
-this lists items with a state the is not a DONE state.  The buffer
+this lists items with a state that is not a DONE state.  The buffer
 is in Agenda mode, so there are commands to examine and manipulate
 the TODO entries directly from that buffer (see @ref{Agenda Commands}).
 
@@ -9899,9 +9998,10 @@ Time ranges can be specified with two timestamps:
 
 
 @vindex org-agenda-search-headline-for-time
-In the headline of the entry itself, a time(range)---like @samp{12:45} or
-a @samp{8:30-1pm}---may also appear as plain text@footnote{You can, however, disable this by setting
-@code{org-agenda-search-headline-for-time} variable to a @code{nil} value.}.
+In the headline of the entry itself, a time(range)---like @samp{12:45} or a
+@samp{8:30-1pm}---may also appear as plain text@footnote{ You can, however,
+disable this by setting @code{org-agenda-search-headline-for-time} variable
+to a @code{nil} value.}.
 
 If the agenda integrates the Emacs diary (see @ref{Weekly/daily agenda}),
 time specifications in diary entries are recognized as well.
@@ -10427,12 +10527,13 @@ Toggle Clockreport mode.  In Clockreport mode, the daily/weekly
 agenda always shows a table with the clocked times for the time span
 and file scope covered by the current agenda view.  The initial
 setting for this mode in new agenda buffers can be set with the
-variable @code{org-agenda-start-with-clockreport-mode}.  By using
-a prefix argument when toggling this mode (i.e., @kbd{C-u R}),
+variable @code{org-agenda-start-with-clockreport-mode}.  By using a
+prefix argument when toggling this mode (i.e., @kbd{C-u R}),
 the clock table does not show contributions from entries that are
-hidden by agenda filtering@footnote{Only tags filtering is respected here, effort filtering is
-ignored.}.  See also the variable
-@code{org-clock-report-include-clocking-task}.
+hidden by agenda filtering@footnote{ Only tags filtering is respected
+here, effort filtering is ignored.}.  See also the variables
+@code{org-clock-report-include-clocking-task} and
+@code{org-agenda-clock-report-header}.
 
 @item @kbd{v c}
 @kindex v c
@@ -10826,10 +10927,10 @@ weekdays.
 
 @item @kbd{f}
 @vindex org-agenda-bulk-custom-functions
-Apply a function@footnote{You can also create persistent custom functions through
-@code{org-agenda-bulk-custom-functions}.} to marked entries.  For example, the
-function below sets the @samp{CATEGORY} property of the entries to
-@samp{web}.
+Apply a function@footnote{ You can also create persistent custom
+functions through @code{org-agenda-bulk-custom-functions}.} to marked
+entries.  For example, the function below sets the @samp{CATEGORY}
+property of the entries to @samp{web}.
 
 @lisp
 (defun set-category ()
@@ -10867,10 +10968,10 @@ at point.
 @cindex diary entries, creating from agenda
 Insert a new entry into the diary, using the date at point and (for
 block entries) the date at the mark.  This adds to the Emacs diary
-file@footnote{This file is parsed for the agenda when
-@code{org-agenda-include-diary} is set.}, in a way similar to the @kbd{i} command in the
-calendar.  The diary file pops up in another window, where you can
-add the entry.
+file@footnote{ This file is parsed for the agenda when
+@code{org-agenda-include-diary} is set.}, in a way similar to the
+@kbd{i} command in the calendar.  The diary file pops up in
+another window, where you can add the entry.
 
 @vindex org-agenda-diary-file
 If you configure @code{org-agenda-diary-file} to point to an Org file,
@@ -10993,10 +11094,10 @@ after the dispatcher command in order to access the command.  Usually
 this is just a single character, but if you have many similar
 commands, you can also define two-letter combinations where the first
 character is the same in several combinations and serves as a prefix
-key@footnote{You can provide a description for a prefix key by inserting
-a cons cell with the prefix and the description.}.  The second parameter is the search type, followed by the
-string or regular expression to be used for the matching.  The example
-above will therefore define:
+key@footnote{ You can provide a description for a prefix key by inserting a
+cons cell with the prefix and the description.}.  The second parameter
+is the search type, followed by the string or regular expression to be
+used for the matching.  The example above will therefore define:
 
 @table @asis
 @item @kbd{x}
@@ -11171,14 +11272,16 @@ See the docstring of the variable for more information.
 
 @cindex agenda views, exporting
 
-If you are away from your computer, it can be very useful to have
-a printed version of some agenda views to carry around.  Org mode can
-export custom agenda views as plain text, HTML@footnote{For HTML you need to install Hrvoje Nikšić's @samp{htmlize.el}
-as an Emacs package from MELPA or from @uref{https://github.com/hniksic/emacs-htmlize, Hrvoje Nikšić's repository}.}, Postscript,
-PDF@footnote{To create PDF output, the Ghostscript ps2pdf utility must be
+If you are away from your computer, it can be very useful to have a
+printed version of some agenda views to carry around.  Org mode can
+export custom agenda views as plain text, HTML@footnote{ For HTML you need
+to install Hrvoje Nikšić's @samp{htmlize.el} as an Emacs package from
+@uref{https://elpa.nongnu.org/, NonGNU ELPA} or from
+@uref{https://github.com/hniksic/emacs-htmlize, Hrvoje Nikšić's repository}.},
+Postscript, PDF@footnote{To create PDF output, the Ghostscript ps2pdf utility must be
 installed on the system.  Selecting a PDF file also creates the
-postscript file.}, and iCalendar files.  If you want to do this only
-occasionally, use the following command:
+postscript file.}, and iCalendar files.  If you
+want to do this only occasionally, use the following command:
 
 @table @asis
 @item @kbd{C-x C-w} (@code{org-agenda-write})
@@ -11193,13 +11296,14 @@ Write the agenda view to a file.
 
 If you need to export certain agenda views frequently, you can
 associate any custom agenda command with a list of output file
-names@footnote{If you want to store standard views like the weekly agenda or
-the global TODO list as well, you need to define custom commands for
-them in order to be able to specify file names.}.  Here is an example that first defines custom commands
-for the agenda and the global TODO list, together with a number of
-files to which to export them.  Then we define two block agenda
-commands and specify file names for them as well.  File names can be
-relative to the current working directory, or absolute.
+names@footnote{ If you want to store standard views like the weekly agenda
+or the global TODO list as well, you need to define custom commands
+for them in order to be able to specify file names.}.  Here is an
+example that first defines custom commands for the agenda and the
+global TODO list, together with a number of files to which to export
+them.  Then we define two block agenda commands and specify file names
+for them as well.  File names can be relative to the current working
+directory, or absolute.
 
 @lisp
 (setq org-agenda-custom-commands
@@ -11284,8 +11388,8 @@ emacs -eval (org-batch-store-agenda-views) -kill
 @end example
 
 @noindent
-or, if you need to modify some parameters@footnote{Quoting depends on the system you use, please check the FAQ
-for examples.}
+or, if you need to modify some parameters@footnote{ Quoting depends on the
+system you use, please check the FAQ for examples.}
 
 @example
 emacs -eval '(org-batch-store-agenda-views                      \
@@ -11563,9 +11667,9 @@ becomes @samp{&nbsp;} in HTML and @samp{~} in @LaTeX{}.
 
 @cindex special symbols, in-buffer display
 If you would like to see entities displayed as UTF-8 characters, use
-the following command@footnote{You can turn this on by default by setting the variable
-@code{org-pretty-entities}, or on a per-file base with the @samp{STARTUP} option
-@samp{entitiespretty}.}:
+the following command@footnote{ You can turn this on by default by setting
+the variable @code{org-pretty-entities}, or on a per-file base with the
+@samp{STARTUP} option @samp{entitiespretty}.}:
 
 @table @asis
 @item @kbd{C-c C-x \} (@code{org-toggle-pretty-entities})
@@ -11580,9 +11684,9 @@ the UTF-8 character for display purposes only.
 @cindex shy hyphen, special symbol
 @cindex dash, special symbol
 @cindex ellipsis, special symbol
-In addition to regular entities defined above, Org exports in
-a special way@footnote{This behavior can be disabled with @samp{-} export setting (see
-@ref{Export Settings}).} the following commonly used character
+In addition to regular entities defined above, Org exports in a
+special way@footnote{ This behavior can be disabled with @samp{-} export setting
+(see @ref{Export Settings}).} the following commonly used character
 combinations: @samp{\-} is treated as a shy hyphen, @samp{--} and @samp{---} are
 converted into dashes, and @samp{...} becomes a compact set of dots.
 
@@ -11678,7 +11782,7 @@ lines:
 @vindex org-preview-latex-default-process
 If you have a working @LaTeX{} installation and @samp{dvipng}, @samp{dvisvgm} or
 @samp{convert} installed@footnote{These are respectively available at
-@uref{http://sourceforge.net/projects/dvipng/}, @uref{http://dvisvgm.bplaced.net/}
+@uref{https://sourceforge.net/projects/dvipng/}, @uref{http://dvisvgm.bplaced.net/}
 and from the ImageMagick suite.  Choose the converter by setting the
 variable @code{org-preview-latex-default-process} accordingly.}, @LaTeX{} fragments can be processed to
 produce images of the typeset expressions to be used for inclusion
@@ -11732,7 +11836,7 @@ a major @LaTeX{} mode like AUC@TeX{} in order to speed-up insertion of
 environments and math templates.  Inside Org mode, you can make use of
 some of the features of CD@LaTeX{} mode.  You need to install
 @samp{cdlatex.el} and @samp{texmathp.el} (the latter comes also with AUC@TeX{})
-using @uref{https://melpa.org/, MELPA} with the @uref{https://www.gnu.org/software/emacs/manual/html_node/emacs/Package-Installation.html, Emacs packaging system} or alternatively from
+from @uref{https://elpa.nongnu.org/, NonGNU ELPA} with the @uref{https://www.gnu.org/software/emacs/manual/html_node/emacs/Package-Installation.html, Emacs packaging system} or alternatively from
 @uref{https://staff.fnwi.uva.nl/c.dominik/Tools/cdlatex/}.  Do not use
 CD@LaTeX{} mode itself under Org mode, but use the special version Org
 CD@LaTeX{} minor mode that comes as part of Org.  Turn it on for the
@@ -11755,12 +11859,12 @@ Insert an environment template.
 @item @kbd{@key{TAB}}
 @kindex TAB
 
-The @kbd{@key{TAB}} key expands the template if point is inside
-a @LaTeX{} fragment@footnote{Org mode has a method to test if point is inside such
-a fragment, see the documentation of the function
-@code{org-inside-LaTeX-fragment-p}.}.  For example, @kbd{@key{TAB}} expands @samp{fr}
-to @samp{\frac@{@}@{@}} and position point correctly inside the first brace.
-Another @kbd{@key{TAB}} gets you into the second brace.
+The @kbd{@key{TAB}} key expands the template if point is inside a
+@LaTeX{} fragment@footnote{ Org mode has a method to test if point is inside
+such a fragment, see the documentation of the function
+@code{org-inside-LaTeX-fragment-p}.}.  For example, @kbd{@key{TAB}}
+expands @samp{fr} to @samp{\frac@{@}@{@}} and position point correctly inside the
+first brace.  Another @kbd{@key{TAB}} gets you into the second brace.
 
 Even outside fragments, @kbd{@key{TAB}} expands environment
 abbreviations at the beginning of a line.  For example, if you write
@@ -11791,8 +11895,8 @@ after the backquote, a help window pops up.
 @kindex '
 
 Pressing the single-quote followed by another character modifies the
-symbol before point with an accent or a font.  If you wait more than
-1.5 seconds after the single-quote, a help window pops up.
+@LaTeX{} symbol before point with an accent or a font.  If you wait
+more than 1.5 seconds after the single-quote, a help window pops up.
 Character modification works only inside @LaTeX{} fragments; outside
 the quote is normal.
 @end table
@@ -11838,14 +11942,14 @@ Here is an example
 @end example
 
 @cindex formatting source code, markup rules
-@vindex org-latex-listings
+@vindex org-latex-src-block-backend
 If the example is source code from a programming language, or any
 other text that can be marked up by Font Lock in Emacs, you can ask
 for the example to look like the fontified Emacs buffer@footnote{This works automatically for the HTML backend (it requires
 version 1.34 of the @samp{htmlize.el} package, which you need to install).
 Fontified code chunks in @LaTeX{} can be achieved using either the
-@uref{https://www.ctan.org/pkg/listings, listings} package or the @uref{https://www.ctan.org/pkg/minted, minted} package.  Refer to
-@code{org-latex-listings} for details.}.  This
+@uref{https://www.ctan.org/pkg/listings, listings} @LaTeX{} package, @uref{https://www.ctan.org/pkg/minted, minted} @LaTeX{} package, or by using
+@uref{https://elpa.gnu.org/packages/engrave-faces.html, engrave-faces} .  Refer to @code{org-latex-src-block-backend} for details.}.  This
 is done with the code block, where you also need to specify the name
 of the major mode that should be used to fontify the example@footnote{Source code in code blocks may also be evaluated either
 interactively or on export.  See @ref{Working with Source Code} for more
@@ -11890,11 +11994,12 @@ In HTML, hovering the mouse over such a link remote-highlights the
 corresponding code line, which is kind of cool.
 
 You can also add a @samp{-r} switch which @emph{removes} the labels from the
-source code@footnote{Adding @samp{-k} to @samp{-n -r} @emph{keeps} the labels in the source code
-while using line numbers for the links, which might be useful to
-explain those in an Org mode example code.}.  With the @samp{-n} switch, links to these references
-are labeled by the line numbers from the code listing.  Otherwise
-links use the labels with no parentheses.  Here is an example:
+source code@footnote{ Adding @samp{-k} to @samp{-n -r} @emph{keeps} the labels in the
+source code while using line numbers for the links, which might be
+useful to explain those in an Org mode example code.}.  With the @samp{-n}
+switch, links to these references are labeled by the line numbers from
+the code listing.  Otherwise links use the labels with no parentheses.
+Here is an example:
 
 @example
 #+BEGIN_SRC emacs-lisp -n -r
@@ -11939,11 +12044,11 @@ Edit the source code example at point in its native mode.  This
 works by switching to a temporary buffer with the source code.  You
 need to exit by pressing @kbd{C-c '} again.  The edited version
 then replaces the old version in the Org buffer.  Fixed-width
-regions---where each line starts with a colon followed by
-a space---are edited using Artist mode@footnote{You may select a different mode with the variable
-@code{org-edit-fixed-width-region-mode}.} to allow creating
-ASCII drawings easily.  Using this command in an empty line creates
-a new fixed-width region.
+regions---where each line starts with a colon followed by a
+space---are edited using Artist mode@footnote{ You may select a different
+mode with the variable @code{org-edit-fixed-width-region-mode}.} to allow
+creating ASCII drawings easily.  Using this command in an empty line
+creates a new fixed-width region.
 @end table
 
 @cindex storing link, in a source code buffer
@@ -11959,9 +12064,10 @@ the end of the current line.  Then the label is stored as a link
 
 @cindex inlining images
 @cindex images, markup rules
-An image is a link to an image file@footnote{What Emacs considers to be an image depends on
-@code{image-file-name-extensions} and @code{image-file-name-regexps}.} that does not have
-a description part, for example
+An image is a link to an image file@footnote{ What Emacs considers to be an
+image depends on @code{image-file-name-extensions} and
+@code{image-file-name-regexps}.} that does not have a description part, for
+example
 
 @example
 ./img/cat.jpg
@@ -11987,14 +12093,47 @@ command:
 @kindex C-c C-x C-v
 @findex org-toggle-inline-images
 @vindex org-startup-with-inline-images
-Toggle the inline display of linked images.  When called with
-a prefix argument, also display images that do have a link
+Toggle the inline display of linked images.  When called with a
+prefix argument, also display images that do have a link
 description.  You can ask for inline images to be displayed at
 startup by configuring the variable
-@code{org-startup-with-inline-images}@footnote{The variable @code{org-startup-with-inline-images} can be set
-within a buffer with the @samp{STARTUP} options @samp{inlineimages} and
-@samp{noinlineimages}.}.
+@code{org-startup-with-inline-images}@footnote{ The variable
+@code{org-startup-with-inline-images} can be set within a buffer with the
+@samp{STARTUP} options @samp{inlineimages} and @samp{noinlineimages}.}.
 @end table
+
+
+@vindex org-image-actual-width
+@cindex @samp{ORG-IMAGE-ACTUAL-WIDTH}, property
+By default, Org mode displays inline images according to their
+actual width.  You can customize the displayed image width using
+@code{org-image-actual-width} variable (globally) or
+@samp{ORG-IMAGE-ACTUAL-WIDTH} property (subtree-level)@footnote{ The width can
+be customized in Emacs >= 24.1, built with imagemagick support.}.
+Their value can be the following:
+@itemize
+@item
+(default) Non-nil, use the actual width of images when inlining them.
+@item
+When set to a number, use imagemagick (when available) to set the
+image's width to this value.
+@item
+When set to a number in a list, try to get the width from any
+@samp{#+ATTR.*} keyword if it matches a width specification like:
+@example
+#+ATTR_HTML: :width 300px
+@end example
+and fall back on that number if none is found.
+@item
+When set to nil, try to get the width from an @samp{#+ATTR.*} keyword
+and fall back on the original width if none is found.
+@end itemize
+
+
+@vindex org-cycle-inline-images-display
+Inline images can also be displayed when cycling the folding state.
+When custom option @code{org-cycle-inline-images-display} is set, the
+visible inline images under subtree will be displayed automatically.
 
 @node Captions
 @section Captions
@@ -12042,9 +12181,9 @@ footnote reference is simply the marker in square brackets, inside
 text.  Markers always start with @samp{fn:}.  For example:
 
 @example
-The Org homepage[fn:1] now looks a lot better than it used to.
+The Org website[fn:1] now looks a lot better than it used to.
 ...
-[fn:1] The link is: https://orgmode.org
+[fn:55] The link is: https://orgmode.org
 @end example
 
 Org mode extends the number-based syntax to @emph{named} footnotes and
@@ -12084,10 +12223,11 @@ it is at a definition, jump to the---first---reference.
 @vindex org-footnote-define-inline
 @vindex org-footnote-section
 Otherwise, create a new footnote.  Depending on the variable
-@code{org-footnote-define-inline}@footnote{The corresponding in-buffer setting is: @samp{#+STARTUP: fninline}
-or @samp{#+STARTUP: nofninline}.}, the definition is placed right
-into the text as part of the reference, or separately into the
-location determined by the variable @code{org-footnote-section}.
+@code{org-footnote-define-inline}@footnote{ The corresponding in-buffer
+setting is: @samp{#+STARTUP: fninline} or @samp{#+STARTUP: nofninline}.}, the
+definition is placed right into the text as part of the reference,
+or separately into the location determined by the variable
+@code{org-footnote-section}.
 
 When this command is called with a prefix argument, a menu of
 additional options is offered:
@@ -12106,10 +12246,10 @@ additional options is offered:
 @end multitable
 
 @vindex org-footnote-auto-adjust
-Depending on the variable @code{org-footnote-auto-adjust}@footnote{The corresponding in-buffer options are @samp{#+STARTUP: fnadjust}
-and @samp{#+STARTUP: nofnadjust}.},
-renumbering and sorting footnotes can be automatic after each
-insertion or deletion.
+Depending on the variable @code{org-footnote-auto-adjust}@footnote{ The
+corresponding in-buffer options are @samp{#+STARTUP: fnadjust} and
+@samp{#+STARTUP: nofnadjust}.}, renumbering and sorting footnotes can be
+automatic after each insertion or deletion.
 
 @item @kbd{C-c C-c}
 @kindex C-c C-c
@@ -12225,7 +12365,7 @@ the hierarchical menu, press @kbd{?}.
 
 Invokes the export dispatcher interface.  The options show default
 settings.  The @kbd{C-u} prefix argument preserves options from
-the previous export, including any sub-tree selections.
+the previous export, including any subtree selections.
 @end table
 
 Org exports the entire buffer by default.  If the Org buffer has an
@@ -12266,15 +12406,15 @@ sections like @samp{<head>...</head>} in HTML@.
 @item @kbd{C-s}
 @kindex C-c C-e C-s
 
-Toggle sub-tree export.  When turned on, Org exports only the
-sub-tree starting from point position at the time the export
-dispatcher was invoked.  Org uses the top heading of this sub-tree
+Toggle subtree export.  When turned on, Org exports only the
+subtree starting from point position at the time the export
+dispatcher was invoked.  Org uses the top heading of this subtree
 as the document's title.  If point is not on a heading, Org uses the
 nearest enclosing header.  If point is in the document preamble, Org
 signals an error and aborts export.
 
 @vindex org-export-initial-scope
-To make sub-tree export the default, customize the variable
+To make subtree export the default, customize the variable
 @code{org-export-initial-scope}.
 
 @item @kbd{C-v}
@@ -12327,8 +12467,9 @@ Entity responsible for output generation
 @item @samp{DATE}
 @cindex @samp{DATE}, keyword
 @vindex org-export-date-timestamp-format
-A date or a time-stamp@footnote{The variable @code{org-export-date-timestamp-format} defines how
-this timestamp are exported.}.
+A date or a time-stamp@footnote{ The variable
+@code{org-export-date-timestamp-format} defines how this timestamp are
+exported.}.
 
 @item @samp{EMAIL}
 @cindex @samp{EMAIL}, keyword
@@ -12350,7 +12491,7 @@ configuration.  See @ref{@LaTeX{} specific export settings}.}.
 @vindex org-export-select-tags
 The default value is @samp{("export")}.  When a tree is tagged with
 @samp{export} (@code{org-export-select-tags}), Org selects that tree and its
-sub-trees for export.  Org excludes trees with @samp{noexport} tags, see
+subtrees for export.  Org excludes trees with @samp{noexport} tags, see
 below.  When selectively exporting files with @samp{export} tags set, Org
 does not export any text that appears before the first headline.
 
@@ -12359,9 +12500,9 @@ does not export any text that appears before the first headline.
 @vindex org-export-exclude-tags
 The default value is @samp{("noexport")}.  When a tree is tagged with
 @samp{noexport} (@code{org-export-exclude-tags}), Org excludes that tree and
-its sub-trees from export.  Entries tagged with @samp{noexport} are
+its subtrees from export.  Entries tagged with @samp{noexport} are
 unconditionally excluded from the export, even if they have an
-@samp{export} tag.  Even if a sub-tree is not exported, Org executes any
+@samp{export} tag.  Even if a subtree is not exported, Org executes any
 code blocks contained there.
 
 @item @samp{TITLE}
@@ -12549,10 +12690,10 @@ Toggle inclusion of TODO keywords into exported text
 Toggle inclusion of tables (@code{org-export-with-tables}).
 @end table
 
-When exporting sub-trees, special node properties can override the
+When exporting subtrees, special node properties can override the
 above keywords.  These properties have an @samp{EXPORT_} prefix.  For
 example, @samp{DATE} becomes, @samp{EXPORT_DATE} when used for a specific
-sub-tree.  Except for @samp{SETUPFILE}, all other keywords listed above
+subtree.  Except for @samp{SETUPFILE}, all other keywords listed above
 have an @samp{EXPORT_} equivalent.
 
 @cindex @samp{BIND}, keyword
@@ -12898,9 +13039,9 @@ are not exported.
 Finally, a @samp{COMMENT} keyword at the beginning of an entry, but after
 any other keyword or priority cookie, comments out the entire subtree.
 In this case, the subtree is not exported and no code block within it
-is executed either@footnote{For a less drastic behavior, consider using a select tag (see
-@ref{Export Settings}) instead.}.  The command below helps changing the
-comment status of a headline.
+is executed either@footnote{ For a less drastic behavior, consider using a
+select tag (see @ref{Export Settings}) instead.}.  The command below
+helps changing the comment status of a headline.
 
 @table @asis
 @item @kbd{C-c ;} (@code{org-toggle-comment})
@@ -13191,7 +13332,7 @@ property mandatory because @samp{\againframe} needs frame to resume.
 When @samp{ignoreheading} is set, Org export ignores the entry's headline
 but not its content.  This is useful for inserting content between
 frames.  It is also useful for properly closing a @samp{column}
-environment.  @@end itemize
+environment.
 
 @cindex @samp{BEAMER_ACT}, property
 @cindex @samp{BEAMER_OPT}, property
@@ -13242,7 +13383,7 @@ Insert Beamer-specific code using the following constructs:
 
 #+BEGIN_EXPORT beamer
   Only Beamer export back-end exports this.
-#+END_BEAMER
+#+END_EXPORT
 
 Text @@@@beamer:some code@@@@ within a paragraph.
 @end example
@@ -13574,17 +13715,16 @@ exporter insert the preamble.  See the variable
 @code{org-html-preamble-format} for the format string.
 
 Set @code{org-html-preamble} to a string to override the default format
-string.  If the string is a function, the HTML exporter expects the
-function to return a string upon execution.  The HTML exporter inserts
-this string in the preamble.  The HTML exporter does not insert
-a preamble if @code{org-html-preamble} is set @code{nil}.
+string.  If set to a function, the HTML exporter expects the function
+to return a string upon execution.  The HTML exporter inserts this
+string in the preamble.  The HTML exporter does not insert a preamble
+if @code{org-html-preamble} is set @code{nil}.
 
-The default value for @code{org-html-postamble} is @code{auto}, which makes the
-HTML exporter build a postamble from looking up author's name, email
-address, creator's name, and date.  Set @code{org-html-postamble} to @code{t} to
-insert the postamble in the format specified in the
-@code{org-html-postamble-format} variable.  The HTML exporter does not
-insert a postamble if @code{org-html-postamble} is set to @code{nil}.
+The above also applies to @code{org-html-postamble} and
+@code{org-html-postamble-format}.  In addition, @code{org-html-postamble} can be
+set to @code{auto} (its default value), which makes the HTML exporter build
+a postamble from looking up author's name, email address, creator's
+name, and date.
 
 @node Quoting HTML tags
 @subsection Quoting HTML tags
@@ -13656,7 +13796,7 @@ changing the link's title and style:
 
 @cindex @samp{ATTR_HTML}, keyword
 @example
-#+ATTR_HTML: :title The Org mode homepage :style color:red;
+#+ATTR_HTML: :title The Org mode website :style color:red;
 [[https://orgmode.org]]
 @end example
 
@@ -13767,24 +13907,24 @@ as-is.
 
 @vindex org-html-mathjax-options~
 @LaTeX{} math snippets (see @ref{@LaTeX{} fragments}) can be displayed in two
-different ways on HTML pages.  The default is to use the @uref{https://www.mathjax.org, MathJax},
-which should work out of the box with Org@footnote{By default Org loads MathJax from @uref{https://cdnjs.com, cdnjs.com} as recommended by
-@uref{https://www.mathjax.org, MathJax}.}@footnote{Please note that exported formulas are part of an HTML
+different ways on HTML pages.  The default is to use the
+@uref{https://www.mathjax.org, MathJax}, which should work out of the box
+with Org@footnote{ By default, Org loads MathJax from
+@uref{https://www.jsdelivr.com/, jsDelivr}, as recommended in
+@uref{https://docs.mathjax.org/en/latest/web/start.html, Getting Started
+with MathJax Components}.}@footnote{Please note that exported formulas are part of an HTML
 document, and that signs such as @samp{<}, @samp{>}, or @samp{&} have special
-meanings.  See @uref{http://docs.mathjax.org/en/latest/tex.html#tex-and-latex-in-html-documents, MathJax @TeX{} and @LaTeX{} support}.}.  Some MathJax
-display options can be configured via @code{org-html-mathjax-options}, or
-in the buffer.  For example, with the following settings,
+meanings.  See @uref{https://docs.mathjax.org/en/latest/input/tex/html.html#tex-and-latex-in-html-documents, MathJax @TeX{} and @LaTeX{} in HTML documents}.}.  Some MathJax display options can
+be configured via @code{org-html-mathjax-options}, or in the buffer.  For
+example, with the following settings,
 
 @example
-#+HTML_MATHJAX: align: left indent: 5em tagside: left font: Neo-Euler
-#+HTML_MATHJAX: cancel.js noErrors.js
+#+HTML_MATHJAX: align: left indent: 5em tagside: left
 @end example
 
 @noindent
 equation labels are displayed on the left margin and equations are
-five em from the left margin.  In addition, it loads the two MathJax
-extensions @samp{cancel.js} and @samp{noErrors.js}@footnote{See @uref{http://docs.mathjax.org/en/latest/tex.html#tex-extensions, @TeX{} and @LaTeX{} extensions} in the @uref{http://docs.mathjax.org, MathJax manual} to learn
-about extensions.}.
+five em from the left margin.
 
 @vindex org-html-mathjax-template
 See the docstring of @code{org-html-mathjax-options} for all supported
@@ -13852,12 +13992,12 @@ line.
 @vindex org-export-html-todo-kwd-class-prefix
 @vindex org-export-html-tag-class-prefix
 You can modify the CSS style definitions for the exported file.  The
-HTML exporter assigns the following special CSS classes@footnote{If the classes on TODO keywords and tags lead to conflicts,
-use the variables @code{org-html-todo-kwd-class-prefix} and
-@code{org-html-tag-class-prefix} to make them unique.} to
-appropriate parts of the document---your style specifications may
-change these, in addition to any of the standard classes like for
-headlines, tables, etc.
+HTML exporter assigns the following special CSS classes@footnote{ If the
+classes on TODO keywords and tags lead to conflicts, use the variables
+@code{org-html-todo-kwd-class-prefix} and @code{org-html-tag-class-prefix} to
+make them unique.} to appropriate parts of the document---your style
+specifications may change these, in addition to any of the standard
+classes like for headlines, tables, etc.
 
 @multitable {aaaaaaaaaaaaaaaaaaaa} {aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
 @item @code{p.author}
@@ -13958,7 +14098,7 @@ external file.
 
 @cindex @samp{HTML_CONTAINER_CLASS}, property
 @cindex @samp{HTML_HEADLINE_CLASS}, property
-In order to add styles to a sub-tree, use the @samp{HTML_CONTAINER_CLASS}
+In order to add styles to a subtree, use the @samp{HTML_CONTAINER_CLASS}
 property to assign a class to the tree.  In order to specify CSS
 styles for a particular headline, you can use the ID specified in
 a @samp{CUSTOM_ID} property.  You can also assign a specific class to
@@ -14162,15 +14302,23 @@ multiple @samp{DESCRIPTION} keywords for long descriptions.
 @item @samp{LANGUAGE}
 @cindex @samp{LANGUAGE}, keyword
 @vindex org-latex-packages-alist
+@vindex org-latex-language-alist
+
+Language code of the primary document language.
+
+The list of language codes supported by Org is stored in the
+variable @code{org-latex-language-alist}.
+
 In order to be effective, the @samp{babel} or @samp{polyglossia}
 packages---according to the @LaTeX{} compiler used---must be loaded
 with the appropriate language as argument.  This can be accomplished
 by modifying the @code{org-latex-packages-alist} variable, e.g., with the
-following snippet:
+following snippet (note that @samp{polyglossia} does not work with
+pdf@LaTeX{}):
 
 @lisp
 (add-to-list 'org-latex-packages-alist
-             '("AUTO" "babel" t ("pdflatex")))
+             '("AUTO" "babel" t ("pdflatex" "xelatex" "lualatex")))
 (add-to-list 'org-latex-packages-alist
              '("AUTO" "polyglossia" t ("xelatex" "lualatex")))
 @end lisp
@@ -14254,7 +14402,7 @@ By default, the @LaTeX{} export back-end uses the @emph{article} class.
 To change the default class globally, edit @code{org-latex-default-class}.
 To change the default class locally in an Org file, add option lines
 @samp{#+LATEX_CLASS: myclass}.  To change the default class for just a part
-of the Org file, set a sub-tree property, @samp{EXPORT_LATEX_CLASS}.  The
+of the Org file, set a subtree property, @samp{EXPORT_LATEX_CLASS}.  The
 class name entered here must be valid member of @code{org-latex-classes}.
 This variable defines a header template for each class into which the
 exporter splices the values of @code{org-latex-default-packages-alist} and
@@ -14295,6 +14443,54 @@ A sample Org file with the above headers:
   some text
 * Headline 2
   some more text
+@end example
+
+@cindex @samp{LANGUAGE}, keyword
+@vindex org-export-default-language
+@LaTeX{} packages @samp{babel} or @samp{polyglossia} can also be loaded in a
+document.  The ``AUTO'' string will be replaced in both cases by the
+appropiate value for the @samp{LANGUAGE} keyword, if present in the
+document, or by the value of @code{org-export-default-language}.  Let's see
+some examples in one or another case.
+
+@samp{Babel} accepts the classic syntax and (in addition) the new syntax
+with the @samp{\babelprovide} command to load the languages using the new
+@samp{INI} files procedure.  Keep in mind that there are a number of
+languages that are only served in babel using @samp{INI} files, so they
+cannot be declared using the classic syntax, but only using the
+@samp{\babelprovide} command (see
+@uref{https://mirrors.ctan.org/macros/latex/required/babel/base/babel.pdf}).
+Valid usage examples could be:
+
+@example
+#+LATEX_HEADER: \usepackage[french,italian,AUTO]@{babel@}
+@end example
+
+where ``AUTO'' is the main language.  But it can also be loaded using
+the @samp{\babelprovide} command:
+
+@example
+#+LATEX_HEADER: \usepackage[french,italian]@{babel@}
+#+LATEX_HEADER: \babelprovide[import, main]@{AUTO@}
+@end example
+
+@samp{Polyglossia}, for this procedure to be effective, must be loaded
+using the same @samp{babel} classic syntax (but note that @emph{this is not}
+the actual polyglossia syntax).  For example, suppose a document
+declares Polytonic Greek as the primary language, and French as the
+secondary language.  In this case, it would be expressed as:
+
+@example
+#+LANGUAGE: el-polyton
+#+LATEX_HEADER: \usepackage[french,AUTO]@{polyglossia@}
+@end example
+
+This would produce in @LaTeX{} (with the actual @samp{polyglossia} syntax):
+
+@example
+\usepackage@{polyglossia@}
+\setmainlanguage[variant=polytonic]@{greek@}
+\setotherlanguage@{french@}
 @end example
 
 @node Quoting @LaTeX{} code
@@ -14345,10 +14541,12 @@ include:
 @vindex org-latex-default-table-mode
 The @LaTeX{} export back-end wraps the table differently depending on
 the mode for accurate rendering of math symbols.  Mode is either
-@samp{table}, @samp{math}, @samp{inline-math} or @samp{verbatim}.
+@samp{table}, @samp{math}, @samp{inline-math}, @samp{verbatim} or @samp{tabbing}.
 
 For @samp{math} or @samp{inline-math} mode, @LaTeX{} export back-end wraps the
 table in a math environment, but every cell in it is exported as-is.
+For @samp{tabbing} the @LaTeX{} tabbing environment is used and the correct
+tabbing delimiters @samp{\>} are used.
 The @LaTeX{} export back-end determines the default mode from
 @code{org-latex-default-table-mode}.  The @LaTeX{} export back-end merges
 contiguous tables in the same mode into a single environment.
@@ -14375,7 +14573,12 @@ accepts raw @LaTeX{} code.  @samp{:caption} value overrides @samp{CAPTION} value
 @itemx @samp{:placement}
 The table environments by default are not floats in @LaTeX{}.  To make
 them floating objects use @samp{:float} with one of the following
-options: @samp{sideways}, @samp{multicolumn}, @samp{t}, and @samp{nil}.
+options: @samp{t} (for a default @samp{table} environment), @samp{sideways} (for a
+@samp{sidewaystable} environment), @samp{multicolumn} (to span the table
+across multiple columns of a page in a @samp{table*} environment) and
+@samp{nil}.  In addition to these three values, @samp{:float} can pass through
+any arbitrary value, for example a user-defined float type with the
+@samp{float} @LaTeX{} package.
 
 @LaTeX{} floats can also have additional layout @samp{:placement}
 attributes.  These are the usual @samp{[h t b p ! H]} permissions
@@ -14387,6 +14590,13 @@ tables, the @LaTeX{} export back-end ignores @samp{:placement} attributes.
 @itemx @samp{:width}
 The @LaTeX{} export back-end uses these attributes for regular tables
 to set their alignments, fonts, and widths.
+
+@item @samp{:options}
+The @samp{:options} attribute allows adding an optional argument with
+a list of various table options (between brackets in @LaTeX{} export),
+since certain tabular environments, such as longtblr of the
+tabularray @LaTeX{} package, provides this structure.  For example:
+@samp{:options remark@{Note@}=@{note@},remark@{Source@}=@{source@}}.
 
 @item @samp{:spread}
 When @samp{:spread} is non-@code{nil}, the @LaTeX{} export back-end spreads or
@@ -14454,7 +14664,7 @@ not have descriptions, such as these links @samp{[[file:img.jpg]]} or
 @samp{[[./img.jpg]]}, as direct image insertions in the final PDF output.  In
 the PDF, they are no longer links but actual images embedded on the
 page.  The @LaTeX{} export back-end uses @samp{\includegraphics} macro to
-insert the image.  But for TikZ (@uref{http://sourceforge.net/projects/pgf/})
+insert the image.  But for TikZ (@uref{https://sourceforge.net/projects/pgf/})
 images, the back-end uses an @code{\input} macro wrapped within
 a @code{tikzpicture} environment.
 
@@ -14483,8 +14693,7 @@ attribute to one of the following:
 
 @table @asis
 @item @samp{t}
-For a standard @samp{figure} environment; used by default whenever an
-image has a caption.
+For a default @samp{figure} environment.
 
 @item @samp{multicolumn}
 To span the image across multiple columns of a page; the back-end
@@ -14500,7 +14709,12 @@ a @samp{sidewaysfigure} environment; overrides @samp{:placement} setting.
 
 @item @samp{nil}
 To avoid a @samp{:float} even if using a caption.
+
+@item Any arbitrary value
+For example, a user-defined float type with the @samp{float} @LaTeX{}
+package.
 @end table
+
 
 Use the @samp{placement} attribute to modify a floating environment's
 placement.
@@ -14585,24 +14799,29 @@ blocks that may not fit on a page.
 
 @vindex org-latex-listings-options
 @vindex org-latex-minted-options
+@vindex org-latex-engraved-options
 The @LaTeX{} export back-end passes string values in @samp{:options} to @LaTeX{}
 packages for customization of that specific source block.  In the
-example below, the @samp{:options} are set for Minted.  Minted is a source
-code highlighting @LaTeX{} package with many configurable options@footnote{Minted uses an external Python package for code highlighting,
-which requires the flag @samp{-shell-escape} to be added to
-@code{org-latex-pdf-process}.}.
+example below, the @samp{:options} are set for Engraved or Minted.  Minted
+is a source code highlighting @LaTeX{} package with many configurable
+options@footnote{ Minted uses an external Python package for code
+highlighting, which requires the flag @samp{-shell-escape} to be added to
+@code{org-latex-pdf-process}.}.  Both Minted and Engraved are built on
+@uref{https://www.ctan.org/pkg/fvextra, fvextra}, and so support many of
+the same options.
 
 @example
-#+ATTR_LATEX: :options commentstyle=\bfseries
+#+ATTR_LATEX: :options mathescape
 #+BEGIN_SRC emacs-lisp
-  (defun Fib (n)
+  (defun Fib (n) ; $n_i = n_@{i-2@} + n_@{i-1@}$
     (if (< n 2) n (+ (Fib (- n 1)) (Fib (- n 2)))))
 #+END_SRC
 @end example
 
-To apply similar configuration options for all source blocks in
-a file, use the @code{org-latex-listings-options} and
-@code{org-latex-minted-options} variables.
+To apply similar configuration options for all source blocks in a
+file, use the @code{org-latex-listings-options},
+@code{org-latex-engraved-options}, and @code{org-latex-minted-options}
+variables.
 
 @node Example blocks in @LaTeX{} export
 @subsection Example blocks in @LaTeX{} export
@@ -14786,7 +15005,7 @@ some text in German...
 @cindex Markdown export
 
 The Markdown export back-end, ``md'', converts an Org file to Markdown
-format, as defined at @uref{http://daringfireball.net/projects/markdown/}.
+format, as defined at @uref{https://daringfireball.net/projects/markdown/}.
 
 Since it is built on top of the HTML back-end (see @ref{HTML Export}), it
 converts every Org construct not defined in Markdown syntax, such as
@@ -14832,9 +15051,10 @@ a limit to a level before the absolute limit (see @ref{Export Settings}).
 
 The ODT export back-end handles creating of OpenDocument Text (ODT)
 format.  Documents created by this exporter use the
-@cite{OpenDocument-v1.2 specification}@footnote{See @uref{http://docs.oasis-open.org/office/v1.2/OpenDocument-v1.2.html, Open Document Format for Office Applications
-(OpenDocument) Version 1.2}.} and are compatible
-with LibreOffice 3.4.
+@cite{OpenDocument-v1.2 specification}@footnote{ See
+@uref{https://docs.oasis-open.org/office/v1.2/OpenDocument-v1.2.html, Open
+Document Format for Office Applications (OpenDocument) Version 1.2}.}
+and are compatible with LibreOffice 3.4.
 
 @menu
 * Pre-requisites for ODT export:: Required packages.
@@ -14880,7 +15100,7 @@ warning.  The ODT export back-end exports a region only if a region
 was active.
 
 If the selected region is a single tree, the ODT export back-end
-makes the tree head the document title.  Incidentally, @kbd{C-c @@} selects the current sub-tree.  If the tree head entry has, or
+makes the tree head the document title.  Incidentally, @kbd{C-c @@} selects the current subtree.  If the tree head entry has, or
 inherits, an @samp{EXPORT_FILE_NAME} property, the ODT export back-end
 uses that for file name.
 
@@ -15025,7 +15245,7 @@ or
 
 The ODT export back-end relies on many templates and style names.
 Using third-party styles and templates can lead to mismatches.
-Templates derived from built in ODT templates and styles seem to have
+Templates derived from built-in ODT templates and styles seem to have
 fewer problems.
 
 @node Links in ODT export
@@ -15236,8 +15456,10 @@ You can specify the @LaTeX{}-to-MathML converter by customizing the
 variables @code{org-latex-to-mathml-convert-command} and
 @code{org-latex-to-mathml-jar-file}.
 
-If you prefer to use MathToWeb@footnote{See @uref{http://www.mathtoweb.com/cgi-bin/mathtoweb_home.pl, MathToWeb}.} as your converter, you can
-configure the above variables as shown below.
+If you prefer to use MathToWeb@footnote{ See
+@uref{http://www.mathtoweb.com/cgi-bin/mathtoweb_home.pl, MathToWeb}.}
+as your converter, you can configure the above variables as shown
+below.
 
 @lisp
 (setq org-latex-to-mathml-convert-command
@@ -15247,7 +15469,8 @@ configure the above variables as shown below.
 @end lisp
 
 @noindent
-or, to use @LaTeX{}​ML@footnote{See @uref{http://dlmf.nist.gov/LaTeXML/}.} instead,
+or, to use @LaTeX{}​ML@footnote{ See @uref{https://dlmf.nist.gov/LaTeXML/}.}
+instead,
 
 @lisp
 (setq org-latex-to-mathml-convert-command
@@ -15571,7 +15794,9 @@ with the @samp{#+ATTR_ODT} line.  For a discussion on default formatting of
 tables, see @ref{Tables in ODT export}.
 
 This feature closely mimics the way table templates are defined in the
-OpenDocument-v1.2 specification@footnote{@uref{http://docs.oasis-open.org/office/v1.2/OpenDocument-v1.2.html, OpenDocument-v1.2 Specification}}.
+OpenDocument-v1.2 specification@footnote{
+@uref{https://docs.oasis-open.org/office/v1.2/OpenDocument-v1.2.html, OpenDocument-v1.2
+Specification}}.
 
 @vindex org-odt-table-styles
 For quick preview of this feature, install the settings below and export the
@@ -15607,8 +15832,8 @@ To use this feature proceed as follows:
 
 @enumerate
 @item
-Create a table template@footnote{See the @samp{<table:table-template>} element of the
-OpenDocument-v1.2 specification.}.
+Create a table template@footnote{ See the @samp{<table:table-template>}
+element of the OpenDocument-v1.2 specification.}.
 
 A table template is set of @samp{table-cell} and @samp{paragraph} styles for
 each of the following table cell categories:
@@ -15680,11 +15905,12 @@ styles in the @samp{<office:automatic-styles>} @dots{}
 (see @ref{x-orgodtcontenttemplate-xml, , Factory styles}).
 
 @item
-Define a table style@footnote{See the attributes @samp{table:template-name},
+Define a table style@footnote{ See the attributes @samp{table:template-name},
 @samp{table:use-first-row-styles}, @samp{table:use-last-row-styles},
 @samp{table:use-first-column-styles}, @samp{table:use-last-column-styles},
-@samp{table:use-banding-rows-styles}, and @samp{table:use-banding-column-styles}
-of the @samp{<table:table>} element in the OpenDocument-v1.2 specification.}.
+@samp{table:use-banding-rows-styles}, and
+@samp{table:use-banding-column-styles} of the @samp{<table:table>} element in
+the OpenDocument-v1.2 specification.}.
 
 @vindex org-odt-table-styles
 To define a table style, create an entry for the style in the
@@ -15783,6 +16009,7 @@ Export to an Org file, then open it.
 * Tables in Texinfo export::     Table attributes.
 * Images in Texinfo export::     Image attributes.
 * Quotations in Texinfo export:: Quote block attributes.
+* Key bindings in Texinfo export:: @@kbd Texinfo command.
 * Special blocks in Texinfo export:: Special block attributes.
 * A Texinfo example::            Processing Org to Texinfo.
 @end menu
@@ -16059,6 +16286,23 @@ This paragraph is preceded by...
 @node Plain lists in Texinfo export
 @subsection Plain lists in Texinfo export
 
+@cindex lettered lists, in Texinfo export
+@cindex enum, Texinfo attribute
+The Texinfo export back-end converts unordered and ordered lists in
+the Org file using the default command @samp{@@itemize}.
+
+Ordered lists are numbered when exported to Texinfo format.  Such
+numbering obeys any counter (see @ref{Plain Lists}) in the first item of
+the list.  The @samp{:enum} attribute also let you start the list at a
+specific number, or switch to a lettered list, as illustrated here:
+
+@example
+#+ATTR_TEXINFO: :enum A
+1. Alpha
+2. Bravo
+3. Charlie
+@end example
+
 @cindex @samp{ATTR_TEXINFO}, keyword
 @cindex two-column tables, in Texinfo export
 @cindex table-type, Texinfo attribute
@@ -16100,19 +16344,88 @@ This is the common text for variables foo and bar.
 @@end table
 @end example
 
-@cindex lettered lists, in Texinfo export
-@cindex enum, Texinfo attribute
-Ordered lists are numbered when exported to Texinfo format.  Such
-numbering obeys any counter (see @ref{Plain Lists}) in the first item of
-the list.  The @samp{:enum} attribute also let you start the list at
-a specific number, or switch to a lettered list, as illustrated here
+The @samp{:compact} attribute is an alternative to the @samp{:sep} attribute,
+which allows writing each entry on its own line.  If this attribute is
+non-nil and an item in a description list has no body but is followed
+by another item, then the second item is transcoded to @samp{@@itemx}.  This
+example is transcoded to the same output as above.
 
 @example
-#+ATTR_TEXINFO: :enum A
-1. Alpha
-2. Bravo
-3. Charlie
+#+ATTR_TEXINFO: :table-type vtable :indic asis :compact t
+- foo ::
+- bar ::
+  This is the common text for variables foo and bar.
 @end example
+
+Support for this compact syntax can also be enabled for all lists in
+a file using the @samp{compact-itemx} export option, or globally using the
+variable @code{org-texinfo-compact-itemx}.
+
+The Texinfo export back-end also supports two approaches to writing
+Texinfo definition commands (see @ref{Definition Commands,,,texinfo,}).
+One of them uses description lists and is described below, the other
+relies on special blocks (see @ref{Special blocks in Texinfo export}).
+
+Items in a description list in a Org file that begin with @samp{Function:}
+or certain other prefixes are converted using Texinfo definition
+commands.  This works even if other items in the same list do not have
+such a prefix; if necessary a single description list is converted
+using multiple tables (such as @samp{@@vtable}) and definition commands
+(such as @samp{@@defun}).
+
+@example
+- Function: org-texinfo-drawer drawer contents info ::
+  Transcode a DRAWER element from Org to Texinfo.
+@end example
+
+@noindent
+becomes
+
+@example
+@@defun org-texinfo-drawer drawer contents info ::
+  Transcode a DRAWER element from Org to Texinfo.
+@@end defun
+@end example
+
+The recognized prefixes are @samp{Command:}, @samp{Function:}, @samp{Macro:},
+@samp{Special Form:}, @samp{Variable:} and @samp{User Option:}.  These are the same
+prefixes that appear in the Info file for the respective definition
+commands.  For example a @samp{Function:} item in the Org file is converted
+to a @samp{@@defun} command in the Texinfo file, which in turn is converted
+to a definition prefixed with @samp{-- Function:} in the Info file.
+
+As a special case the prefix @samp{Key:} is also recognized.  No Texinfo
+definition command exists for key bindings and the output in Info
+files also lacks the @samp{Key:} prefix.  Even so this special case is
+supported because it provides a convenient shorthand, as illustrated
+here:
+
+@example
+- Key: C-c C-c (do-something) ::
+  This command does something.
+
+- User Option: do-something-somehow ::
+  This option controls how exactly ~do-something~ does its thing.
+@end example
+
+@noindent
+becomes
+
+@example
+@@table @@asis
+@@item @@kbd@{C-c C-c@} (@@code@{do-something@})
+@@kindex C-c C-c
+@@findex do-something
+This command does something.
+@@end table
+
+@@defopt do-something-somehow
+This option controls how exactly @@code@{do-something@} does its thing.
+@@end defopt
+@end example
+
+@noindent
+Command in parenthesis, as done above, is optional.
 
 @node Tables in Texinfo export
 @subsection Tables in Texinfo export
@@ -16170,8 +16483,37 @@ your king.
 #+END_QUOTE
 @end example
 
+@node Key bindings in Texinfo export
+@subsection Key bindings in Texinfo export
+
+Org does not provide any markup for key bindings that corresponds to
+Texinfo's @code{@@kbd} and @code{@@key} commands.  One way to deal with this is to
+fall back to code syntax.  @samp{~C-x SPC~}, for example, is transcoded to
+@code{@@code@{C-x SPC@}}.
+
+A better approach is to define and use an Org macro named @code{kbd}.  To
+make that easier the function @code{org-texinfo-kbd-macro} is provided,
+which is intended to be used like this:
+
+@example
+#+macro: kbd (eval (org-texinfo-kbd-macro $1))
+
+Type @{@{@{kbd(C-c SPC)@}@}@}.
+@end example
+
+@noindent
+which becomes
+
+@example
+Type @@kbd@{C-c @@key@{SPC@}@}.
+@end example
+
 @node Special blocks in Texinfo export
 @subsection Special blocks in Texinfo export
+
+The Texinfo export back-end supports two approaches to writing Texinfo
+definition commands.  One of them is described here, the other in
+@ref{Plain lists in Texinfo export}.
 
 @cindex @samp{ATTR_TEXINFO}, keyword
 
@@ -16500,7 +16842,7 @@ is the type targeted by the filter.  Valid types are:
 @tab verse-block
 @end multitable
 
-Here is an example filter that replaces non-breaking spaces @code{ } in the
+Here is an example filter that replaces non-breaking spaces ~ ~ in the
 Org buffer with @samp{~} for the @LaTeX{} back-end.
 
 @lisp
@@ -16815,9 +17157,9 @@ If you want to publish the Org file as an @samp{.org} file but with
 @code{org-org-publish-to-org}.  This produces @samp{file.org} and puts it in the
 publishing directory.  If you want a htmlized version of this file,
 set the parameter @code{:htmlized-source} to @code{t}.  It produces
-@samp{file.org.html} in the publishing directory@footnote{If the publishing directory is the same as the source
-directory, @samp{file.org} is exported as @samp{file.org.org}, so you probably
-do not want to do this.}.
+@samp{file.org.html} in the publishing directory@footnote{ If the publishing
+directory is the same as the source directory, @samp{file.org} is exported
+as @samp{file.org.org}, so you probably do not want to do this.}.
 
 Other files like images only need to be copied to the publishing
 destination; for this you can use @code{org-publish-attachment}.  For
@@ -17065,7 +17407,7 @@ any, during publishing.  Options set within a file (see @ref{Export Settings}), 
 @item @code{:html-self-link-headlines}
 @tab @code{org-html-self-link-headlines}
 @item @code{:html-table-align-individual-field}
-@tab @code{de@{org-html-table-align-individual-fields}
+@tab @code{org-html-table-align-individual-fields}
 @item @code{:html-table-attributes}
 @tab @code{org-html-table-default-attributes}
 @item @code{:html-table-caption-above}
@@ -17120,6 +17462,12 @@ any, during publishing.  Options set within a file (see @ref{Export Settings}), 
 @tab @code{org-latex-default-table-mode}
 @item @code{:latex-diary-timestamp-format}
 @tab @code{org-latex-diary-timestamp-format}
+@item @code{:latex-engraved-options}
+@tab @code{org-latex-engraved-options}
+@item @code{:latex-engraved-preamble}
+@tab @code{org-latex-engraved-preamble}
+@item @code{:latex-engraved-theme}
+@tab @code{org-latex-engraved-theme}
 @item @code{:latex-footnote-defined-format}
 @tab @code{org-latex-footnote-defined-format}
 @item @code{:latex-footnote-separator}
@@ -17150,8 +17498,6 @@ any, during publishing.  Options set within a file (see @ref{Export Settings}), 
 @tab @code{org-latex-listings-langs}
 @item @code{:latex-listings-options}
 @tab @code{org-latex-listings-options}
-@item @code{:latex-listings}
-@tab @code{org-latex-listings}
 @item @code{:latex-minted-langs}
 @tab @code{org-latex-minted-langs}
 @item @code{:latex-minted-options}
@@ -17162,6 +17508,8 @@ any, during publishing.  Options set within a file (see @ref{Export Settings}), 
 @tab @code{org-latex-subtitle-format}
 @item @code{:latex-subtitle-separate}
 @tab @code{org-latex-subtitle-separate}
+@item @code{:latex-src-block-backend}
+@tab @code{org-latex-src-block-backend}
 @item @code{:latex-table-scientific-notation}
 @tab @code{org-latex-table-scientific-notation}
 @item @code{:latex-tables-booktabs}
@@ -17186,6 +17534,8 @@ any, during publishing.  Options set within a file (see @ref{Export Settings}), 
 @tab @code{org-md-footnotes-section}
 @item @code{:md-headline-style}
 @tab @code{org-md-headline-style}
+@item @code{:md-toplevel-hlevel}
+@tab @code{org-md-toplevel-hlevel}
 @end multitable
 
 @anchor{ODT specific properties}
@@ -17228,6 +17578,8 @@ any, during publishing.  Options set within a file (see @ref{Export Settings}), 
 @tab @code{org-texinfo-classes}
 @item @code{:texinfo-class}
 @tab @code{org-texinfo-default-class}
+@item ~:texinfo-compact-itemx
+@tab @code{org-texinfo-compact-itemx}
 @item @code{:texinfo-table-default-markup}
 @tab @code{org-texinfo-table-default-markup}
 @item @code{:texinfo-diary-timestamp-format}
@@ -17260,13 +17612,16 @@ any, during publishing.  Options set within a file (see @ref{Export Settings}), 
 @cindex links, publishing
 
 To create a link from one Org file to another, you would use something
-like @samp{[[file:foo.org][The foo]]} or simply @samp{[[file:foo.org]]} (see @ref{External Links}).  When
-published, this link becomes a link to @samp{foo.html}.  You can thus
-interlink the pages of your ``Org web'' project and the links will work
-as expected when you publish them to HTML@.  If you also publish the
-Org source file and want to link to it, use an @samp{http} link instead of
-a @samp{file:} link, because @samp{file} links are converted to link to the
-corresponding @samp{.html} file.
+like @samp{[[file:foo.org][The foo]]} or simply @samp{[[file:foo.org]]} (see
+@ref{External Links}).  When published, this link becomes a link to
+@samp{foo.html}.  You can thus interlink the pages of your ``Org web''
+project and the links will work as expected when you publish them to
+HTML@.  If you also publish the Org source file and want to link to it,
+use an @samp{http} link instead of a @samp{file:} link, because @samp{file} links are
+converted to link to the corresponding @samp{.html} file.
+
+Links to encrypted Org files, like @samp{[[file:foo.org.gpg]]} are also
+supported.
 
 You may also link to related files, such as images.  Provided you are
 careful with relative file names, and provided you have also
@@ -17274,11 +17629,11 @@ configured Org to upload the related files, these links will work too.
 See @ref{Complex example}, for an example of this
 usage.
 
-Eventually, links between published documents can contain some search
-options (see @ref{Search Options}), which will be resolved to
-the appropriate location in the linked file.  For example, once
-published to HTML, the following links all point to a dedicated anchor
-in @samp{foo.html}.
+Links between published documents can contain some search options (see
+@ref{Search Options}), which will be resolved to the
+appropriate location in the linked file.  For example, once published
+to HTML, the following links all point to a dedicated anchor in
+@samp{foo.html}.
 
 @example
 [[file:foo.org::*heading]]
@@ -17563,7 +17918,13 @@ Add and edit citations via @code{org-cite-insert}.
 Via different libraries for different target formats.
 @end table
 
-The user can configure these with @code{org-cite-activate-processor},
+To use a ``citation processor'', the user must load them; for example;
+
+@lisp
+(require 'oc-bibtex)
+@end lisp
+
+They can then configure them with @code{org-cite-activate-processor},
 @code{org-cite-follow-processor}, @code{org-cite-insert-processor}, and
 @code{org-cite-export-processors} respectively.
 
@@ -17572,6 +17933,7 @@ The included ``basic'' processor provides all four capabilities.
 @menu
 * Citations::
 * Citation export processors::
+* Bibliography printing::
 @end menu
 
 @node Citations
@@ -17605,7 +17967,7 @@ Each key starts with the character @samp{@@}.
 @item
 Each key can be qualified by a @emph{prefix} (e.g.@tie{}``see '') and/or
 a @emph{suffix} (e.g.@tie{}``p.@tie{}123''), giving information useful or necessary
-fo the comprehension of the citation but not included in the
+for the comprehension of the citation but not included in the
 reference.
 
 @item
@@ -17657,17 +18019,21 @@ Style Language} via @uref{https://github.com/andras-simonyi/citeproc-el, citepro
 @end table
 
 @item
-In contrast, two other processors target @LaTeX{} and @LaTeX{}-derived
+In contrast, three other processors target @LaTeX{} and @LaTeX{}-derived
 formats exclusively:
 
 @table @asis
-@item natbib
+@item bibtex
 this export processor uses Bib@TeX{}, the historical
 bibliographic processor used with @LaTeX{}, thus allowing the use of
-data and style files compatible with this processor (including
-a large number of publishers' styles).  It uses citation commands
-implemented in the @LaTeX{} package @samp{natbib}, allowing more stylistic
-variants that @LaTeX{}'s @samp{\cite} command.
+data and style files compatible with this processor (including a
+large number of publishers' styles). It only supports @LaTeX{}'s
+@samp{\cite} and @samp{\nocite} commands.
+
+@item natbib
+as with the bibtex processor, but using the @LaTeX{}
+package @samp{natbib}, allowing more stylistic variants that @LaTeX{}'s
+@samp{\cite} command.
 
 @item biblatex
 this backend allows the use of data and formats
@@ -17711,6 +18077,96 @@ specifies the @samp{natbib} export processor with a label citation style
 conformant to the Harvard style and the specification of the
 Wolkers-Kluwer publisher; since it relies on the @code{bibtex} processor of
 your @LaTeX{} installation, it won't export to anything but PDF@.
+
+@node Bibliography printing
+@section Bibliography printing
+
+The @samp{PRINT_BIBLIOGRAPHY} keyword specifies where the bibliography
+should be printed (note the colon):
+
+@example
+#+print_bibliography:
+@end example
+
+
+The bibliography printed by the @LaTeX{}-based export processors
+``bibtex'', ``natbib'' and ``biblatex'' has a chapter or section heading by
+default, while the ``basic'' and ``csl'' processors print the list of
+bibliography entries without a heading.
+
+A document may contain more than one @samp{PRINT_BIBLIOGRAPHY} keywords.
+Each of the keywords will trigger printing the bibliography.
+
+The keywords can be used with or without additional options.  Options
+can be used, for example, to print only entries that belong to a
+certain category or to control formatting.  The set of supported
+@samp{PRINT_BIBLIOGRAPHY} options and their interpretation varies between
+the different citation export processors.  Some export processors do
+not support passing options.
+
+@menu
+* Bibliography options in the ``biblatex'' and ``csl'' export processors::
+@end menu
+
+@node Bibliography options in the ``biblatex'' and ``csl'' export processors
+@subsection Bibliography options in the ``biblatex'' and ``csl'' export processors
+
+The ``biblatex'' and ``csl'' export processors support bibliography
+options through a property list attached to the @samp{PRINT_BIBLIOGRAPHY}
+keyword.  For example,
+
+@example
+#print_bibliography: :keyword algebra :type book
+@end example
+
+
+Values including spaces must be surrounded with double quotes.  If you
+need to use a key multiple times, you can separate its values with
+commas, but without any space in-between:
+
+@example
+#print_bibliography: :keyword "algebraic logic" :nottype article,book
+@end example
+
+
+The ``biblatex'' export processor accepts all options supported by
+Bib@LaTeX{}'s @code{\printbibliography} command, while the ``csl'' processor
+accepts the following ones:
+
+@table @asis
+@item @samp{:keyword <keyword(,keyword2...)>}
+Print only entries whose
+keyword field contains all given keywords.
+
+@item @samp{:notkeyword <keyword(,keyword2...)>}
+Print only entries whose
+keyword field does not contain any of the given keywords.
+
+@item @samp{:type <entrytype>}
+Print only entries whose type is
+@samp{<entrytype>}.  Entry type is the Bib@TeX{}/Bib@LaTeX{} entry type if this
+information is available (the entry was read from a Bib@TeX{}/Bib@LaTeX{}
+bibliography) and the CSL entry type otherwise.
+
+@item @samp{:nottype <entrytype(,entrytype2...)>}
+Print only entries whose
+type is not among the given entry types.  Entry type is determined
+as in the case of @samp{:type}.
+
+@item @samp{:csltype <entrytype>}
+Print only entries whose CSL entry type
+(possibly based on a conversion from Bib@TeX{}/Bib@LaTeX{} to CSL) is
+@samp{<entrytype>}.
+
+@item @samp{:notcsltype <entrytype(,entrytype2...)>}
+Print only entries whose
+CSL entry type (possibly based on a conversion from Bib@TeX{}/Bib@LaTeX{}
+to CSL) is not among the listed entry types.
+
+@item @samp{:filter <predicate>}
+Print only entries for which the given
+Emacs Lisp predicate returns a non-@code{nil} value.
+@end table
 
 @node Working with Source Code
 @chapter Working with Source Code
@@ -17885,7 +18341,7 @@ export, and format (see the discussion of switches in @ref{Literal Examples}).
 Optional.  Heading arguments control many aspects of evaluation,
 export and tangling of code blocks (see @ref{Using Header Arguments}).
 Using Org's properties feature, header arguments can be selectively
-applied to the entire buffer or specific sub-trees of the Org
+applied to the entire buffer or specific subtrees of the Org
 document.
 
 @item @samp{<body>}
@@ -17922,7 +18378,30 @@ following values:
 :exports    => "code"
 :cache      => "no"
 :noweb      => "no"
+:hlines     => "no"
+:tangle     => "no"
 @end example
+
+@vindex org-babel-default-inline-header-args
+Inline source blocks (see @ref{Structure of Code Blocks}) use slightly
+different default header arguments defined in
+@code{org-babel-default-inline-header-args}:
+
+@example
+:session    => "none"
+:results    => "replace"
+:exports    => "results"
+:hlines     => "yes"
+@end example
+
+The most notable difference between default header arguments for
+inline and normal source blocks is @samp{:exports} argument.  For inline
+source blocks, results of evaluation are exported by default; not the
+code.
+
+Unlike the default values, header arguments set using Org mode
+properties (see @ref{Header arguments in Org mode properties}) do apply to
+both the normal source blocks and inline source blocks.
 
 The example below sets @samp{:noweb} header arguments to @samp{yes}, which makes
 Org expand @samp{:noweb} references by default.
@@ -17958,13 +18437,13 @@ for any block.
 @end example
 
 @vindex org-use-property-inheritance
-Header arguments set through Org's property drawers (see @ref{Property Syntax}) apply at the sub-tree level on down.  Since these property
+Header arguments set through Org's property drawers (see @ref{Property Syntax}) apply at the subtree level on down.  Since these property
 drawers can appear anywhere in the file hierarchy, Org uses outermost
 call or source block to resolve the values.  Org ignores
 @code{org-use-property-inheritance} setting.
 
 In this example, @samp{:cache} defaults to @samp{yes} for all code blocks in the
-sub-tree.
+subtree.
 
 @example
 * sample header
@@ -18260,8 +18739,9 @@ parentheses and optional arguments passed within the parentheses.
 : 4
 @end example
 
-@item literal example
-A literal example block named with a @samp{NAME} keyword.
+@item literal example, or code block contents
+A code block or literal example block named with a @samp{NAME} keyword,
+followed by brackets (optional for example blocks).
 
 @example
 #+NAME: literal-example
@@ -18271,7 +18751,7 @@ A literal example block named with a @samp{NAME} keyword.
 #+END_EXAMPLE
 
 #+NAME: read-literal-example
-#+BEGIN_SRC emacs-lisp :var x=literal-example
+#+BEGIN_SRC emacs-lisp :var x=literal-example[]
   (concatenate #'string x " for you.")
 #+END_SRC
 
@@ -18451,6 +18931,13 @@ directory with @kbd{M-x cd @key{RET} DIRECTORY}, and then not setting
 variable @code{default-directory}.  Setting @samp{mkdirp} header argument to
 a non-@code{nil} value creates the directory, if necessary.
 
+Setting @samp{dir} to the symbol @code{attach} or the string @code{"'attach"} will
+set @samp{dir} to the directory returned by @code{(org-attach-dir)}, set @samp{:mkdir
+yes}, and insert any file paths, as when using @samp{:results file}, which
+are under the node's attachment directory using @samp{attachment:} links
+instead of the usual @samp{file:} links.  Any returned path outside of the
+attachment directory will use @samp{file:} links as per usual.
+
 For example, to save the plot file in the @samp{Work/} folder of the home
 directory---notice tilde is expanded:
 
@@ -18527,7 +19014,7 @@ see @ref{Code Evaluation Security}.
 Org captures the results of the code block evaluation and inserts them
 in the Org file, right after the code block.  The insertion point is
 after a newline and the @samp{RESULTS} keyword.  Org creates the @samp{RESULTS}
-keyword if one is not already there.
+keyword if one is not already there.  More details in @ref{Results of Evaluation}.
 
 By default, Org enables only Emacs Lisp code blocks for execution.
 See @ref{Languages} to enable other languages.
@@ -18536,8 +19023,9 @@ See @ref{Languages} to enable other languages.
 @kindex C-c C-v e
 @findex org-babel-execute-src-block
 Org provides many ways to execute code blocks.  @kbd{C-c C-c} or
-@kbd{C-c C-v e} with the point on a code block@footnote{The option @code{org-babel-no-eval-on-ctrl-c-ctrl-c} can be used
-to remove code evaluation from the @kbd{C-c C-c} key binding.} calls the
+@kbd{C-c C-v e} with the point on a code block@footnote{ The option
+@code{org-babel-no-eval-on-ctrl-c-ctrl-c} can be used to remove code
+evaluation from the @kbd{C-c C-c} key binding.} calls the
 @code{org-babel-execute-src-block} function, which executes the code in the
 block, collects the results, and inserts them in the buffer.
 
@@ -18617,6 +19105,9 @@ blocks and @samp{CALL} keyword.  It is useful for protection against
 evaluating untrusted code blocks by prompting for a confirmation.
 
 @table @asis
+@item @samp{yes}
+Org always evaluates the source code without asking permission.
+
 @item @samp{never} or @samp{no}
 Org never evaluates the source code.
 
@@ -18687,7 +19178,7 @@ the result from @samp{random} has changed since the last run.
 @example
 #+NAME: random
 #+BEGIN_SRC R :cache yes
-  runif(1)
+  runif(+1)
 #+END_SRC
 
 #+RESULTS[a2a72cd647ad44515fab62e144796432793d68e1]: random
@@ -18766,8 +19257,12 @@ output from the interpreter and returns the collection as a result.
 @subheading Type
 
 Type tells what result types to expect from the execution of the code
-block.  Choose one of the options; they are mutually exclusive.  The
-default behavior is to automatically determine the result type.
+block.  Choose one of the options; they are mutually exclusive.
+
+The default behavior is to automatically determine the result type.
+The result type detection depends on the code block language, as
+described in the documentation for individual languages.  See
+@ref{Languages}.
 
 @table @asis
 @item @samp{table}
@@ -18910,13 +19405,17 @@ Results enclosed in a @samp{BEGIN_EXPORT latex} block.  Usage example:
 @itemx @samp{graphics}
 When used along with @samp{file} type, the result is a link to the file
 specified in @samp{:file} header argument.  However, unlike plain @samp{file}
-type, nothing is written to the disk.  The block is used for its
-side-effects only, as in the following example:
+type, code block output is not written to the disk.  The block is
+expected to generate the file by its side-effects only, as in the
+following example:
 
 @example
-#+begin_src shell :results file link :file "download.tar.gz"
-wget -c "https://example.com/download.tar.gz"
+#+begin_src shell :results file link :file "org-mode-unicorn.svg"
+  wget -c "https://orgmode.org/resources/img/org-mode-unicorn.svg"
 #+end_src
+
+#+RESULTS:
+[[file:org-mode-unicorn.svg]]
 @end example
 
 @item @samp{org}
@@ -18955,7 +19454,8 @@ value listed above.  E.g.,
 @anchor{Handling}
 @subheading Handling
 
-Handling options after collecting the results.
+Handling options after collecting the results.  Choose one of the
+options; they are mutually exclusive.
 
 @table @asis
 @item @samp{replace}
@@ -18967,8 +19467,17 @@ Do not insert results in the Org mode buffer, but echo them in the
 minibuffer.  Usage example: @samp{:results output silent}.
 
 @item @samp{none}
-Do not process results at all.  No inserting in the Org mode buffer
-nor echo them in the minibuffer.  Usage example: @samp{:results none}.
+Compute results, but do not do anything with them.  No inserting in
+the Org mode buffer nor echo them in the minibuffer.  The results
+can still be used when referenced from another code block.
+Usage example: @samp{:results none}.
+
+@item @samp{discard}
+Ignore the results completely.  This option is similar to @samp{none},
+but no processing is performed on the return value.  Calling the
+code block programatically (see @ref{How to evaluate source code}) or by
+reference (see @ref{Passing arguments} and @ref{Noweb Reference Syntax}) will
+always yield nil.
 
 @item @samp{append}
 Append results to the Org buffer.  Latest results are at the bottom.
@@ -19055,9 +19564,11 @@ to pass data between code blocks.
 It is possible to export the @emph{code} of code blocks, the @emph{results} of
 code block evaluation, @emph{both} the code and the results of code block
 evaluation, or @emph{none}.  Org defaults to exporting @emph{code} for most
-languages.  For some languages, such as ditaa, Org defaults to
-@emph{results}.  To export just the body of code blocks, see @ref{Literal Examples}.  To selectively export sub-trees of an Org document, see
-@ref{Exporting}.
+languages and @emph{results} for inline code blocks.  For some languages,
+such as ditaa, Org defaults to @emph{results} both in ordinary source
+blocks and in inline source blocks.  To export just the body of code
+blocks, see @ref{Literal Examples}.  To selectively export subtrees of an
+Org document, see @ref{Exporting}.
 
 @cindex @samp{exports}, header argument
 The @samp{exports} header argument is to specify if that part of the Org
@@ -19082,6 +19593,39 @@ exported file.  Whether the code is evaluated at all depends on
 other options.  Example: @samp{:exports none}.
 @end table
 
+If a source block is named using @samp{NAME} keyword, the same name will be
+assigned to the results of evaluation.  This way, fuzzy links pointing
+to the named source blocks exported using @samp{:exports results} will
+remain valid and point to the results of evaluation.
+
+Results of evaluation of a named block can also be explicitly named
+using a separate @samp{NAME} keyword.  The name value set via @samp{NAME}
+keyword will be preferred over the parent source block.
+
+@example
+#+NAME: code name
+#+BEGIN_SRC emacs-lisp :exports both value
+(+ 1 2)
+#+END_SRC
+
+#+NAME: results name
+#+RESULTS: code name
+3
+
+This [[code name][link]] will point to the code block.
+Another [[results name][link]] will point to the results.
+@end example
+
+
+Explicit setting of the result name may be necessary when a named code
+block is exported using @samp{:exports both}.  Links to such block may
+arbitrarily point either to the code block or to its results when
+results do not have a distinct name.
+
+Note that all the links pointing to a source block exported using
+@samp{:exports none} will be broken.  This will make export process fail,
+unless broken links are allowed during export (see @ref{Export Settings}).
+
 @vindex org-export-use-babel
 To stop Org from evaluating code blocks to speed exports, use the
 header argument @samp{:eval never-export} (see @ref{Evaluating Code Blocks}).
@@ -19097,9 +19641,9 @@ in some circumstances.  So during export, to allow evaluation of just
 the header arguments but not any code evaluation in the source block,
 set @samp{:eval never-export} (see @ref{Evaluating Code Blocks}).
 
-Org never evaluates code blocks in commented sub-trees when exporting
+Org never evaluates code blocks in commented subtrees when exporting
 (see @ref{Comment Lines}).  On the other hand, Org does evaluate code
-blocks in sub-trees excluded from export (see @ref{Export Settings}).
+blocks in subtrees excluded from export (see @ref{Export Settings}).
 
 @node Extracting Source Code
 @section Extracting Source Code
@@ -19204,13 +19748,23 @@ the tangled file's executable permission.
 
 @cindex @samp{tangle-mode}, header argument
 The @samp{tangle-mode} header argument specifies what permissions to set
-for tangled files by @code{set-file-modes}.  For example, to make
-a read-only tangled file, use @samp{:tangle-mode (identity #o444)}.  To
-make it executable, use @samp{:tangle-mode (identity #o755)}.  It also
-overrides executable permission granted by @samp{shebang}.  When multiple
-source code blocks tangle to a single file with different and
-conflicting @samp{tangle-mode} header arguments, Org's behavior is
-undefined.
+for tangled files by @code{set-file-modes}.  Permissions are given by an
+octal value, which can be provided calling the @code{identity} function on
+an elisp octal value. For instance, to create a read-only file one may
+use @samp{:tangle-mode (identity #o444)}. To reduce the verbosity required,
+a octal shorthand is defined, @samp{oXXX} (@samp{o} for octal). Using this, our
+read-only example is @samp{:tangle-mode o444}. Omitting the @samp{o} prefix will
+cause the argument to be interpreted as an integer, which can lead to
+unexpected results (@samp{444} is the same as @samp{o674}).
+Two other shorthands are recognised, ls-style strings like
+@samp{rw-r--r--}, and chmod-style permissions like @samp{g+w}.
+Note that chmod-style permissions are based on
+@code{org-babel-tangle-default-file-mode}, which is @samp{#o544} by default.
+
+When @samp{:tangle-mode} and @samp{:shebang} are both specified, the give
+@samp{:tangle-mode} will override the permissions from @samp{:shebang}. When
+multiple source code blocks tangle to a single file with conflicting
+@samp{:tangle-mode} header arguments, Org's behaviour is undefined.
 
 @cindex @samp{no-expand}, header argument
 By default Org expands code blocks during tangling.  The @samp{no-expand}
@@ -19244,11 +19798,27 @@ Choose a file to tangle.  Bound to @kbd{C-c C-v f}.
 @subheading Tangle hooks
 
 @table @asis
+@item @code{org-babel-pre-tangle-hook}
+@vindex org-babel-pre-tangle-hook
+This hook is run before the tangle process begins.  The active
+buffer is buffer to be tangled.
+
+@item @code{org-babel-tangle-body-hook}
+@vindex org-babel-tangle-body-hook
+This hook is run from a temporary buffer containing expanded code of
+every tangled code block.  The hook can modify the expanded code as
+needed.  The contents of the current buffer will be used as actual
+code block expansion.
+
 @item @code{org-babel-post-tangle-hook}
 @vindex org-babel-post-tangle-hook
 This hook is run from within code files tangled by
 @code{org-babel-tangle}, making it suitable for post-processing,
 compilation, and evaluation of code in the tangled files.
+
+@item @code{org-babel-tangle-finished-hook}
+@vindex org-babel-tangle-finished-hook
+This hook is run after post-tangle hooks, in the original buffer.
 @end table
 
 @anchor{Jumping between code and Org}
@@ -19276,8 +19846,8 @@ file.
 @cindex source code, languages
 @cindex code block, languages
 
-Code blocks in dozens of languages are supported.  See Worg for
-@uref{https://orgmode.org/worg/org-contrib/babel/languages/index.html, language specific documentation}.
+Code blocks in dozens of languages are supported.  See Worg website
+for @uref{https://orgmode.org/worg/org-contrib/babel/languages/index.html, language specific documentation}.
 
 @vindex org-babel-load-languages
 By default, only Emacs Lisp is enabled for evaluation.  To enable or
@@ -19387,8 +19957,8 @@ for Python and Emacs Lisp languages.
 
 @cindex @samp{noweb-ref}, header argument
 Source code blocks can include references to other source code blocks,
-using a noweb@footnote{For noweb literate programming details, see
-@uref{http://www.cs.tufts.edu/~nr/noweb/}.} style syntax:
+using a noweb@footnote{ For noweb literate programming details, see
+@uref{https://www.cs.tufts.edu/~nr/noweb/}.} style syntax:
 
 @example
 <<CODE-BLOCK-ID>>
@@ -19420,6 +19990,11 @@ when evaluating, tangling, or exporting.
 @item @samp{tangle}
 Expansion of noweb syntax references in the body of the code block
 when tangling.  No expansion when evaluating or exporting.
+
+@item @samp{strip-tangle}
+Expansion of noweb syntax references in the body of the code block
+when evaluating or exporting.  Removes noweb syntax references
+when exporting.
 
 @item @samp{no-export}
 Expansion of noweb syntax references in the body of the code block
@@ -19461,7 +20036,7 @@ the second code block is expanded as
 @end example
 
 You may also include the contents of multiple blocks sharing a common
-@samp{noweb-ref} header argument, which can be set at the file, sub-tree,
+@samp{noweb-ref} header argument, which can be set at the file, subtree,
 or code block level.  In the example Org file shown next, the body of
 the source code in each block is extracted for concatenation to a pure
 code file when tangled.
@@ -19626,6 +20201,23 @@ if true:
     print('do things when true')
 else:
     print('do things when false')
+@end example
+
+This prefix behavior can be turned off in a block by setting the
+@samp{noweb-prefix} header argument to @samp{no}, as in:
+
+@example
+#+BEGIN_SRC elisp :noweb-prefix no
+  (setq example-data "<<example>>")
+#+END_SRC
+@end example
+
+@noindent
+which expands to:
+
+@example
+(setq example-data "this is the
+multi-line body of example")
 @end example
 
 When in doubt about the outcome of a source code block expansion, you
@@ -19963,8 +20555,8 @@ Org Tempo expands snippets to structures defined in
 @code{org-structure-template-alist} and @code{org-tempo-keywords-alist}.  For
 example, @kbd{< s @key{TAB}} creates a code block.  Enable it by
 customizing @code{org-modules} or add @samp{(require 'org-tempo)} to your Emacs
-init file@footnote{For more information, please refer to the commentary section
-in @samp{org-tempo.el}.}.
+init file@footnote{ For more information, please refer to the commentary
+section in @samp{org-tempo.el}.}.
 
 @multitable @columnfractions 0.1 0.9
 @item @kbd{a}
@@ -20094,9 +20686,9 @@ It is possible to use hard spaces to achieve the indentation instead,
 if the bare ASCII file should have the indented look also outside
 Emacs@footnote{This works, but requires extra effort.  Org Indent mode is
 more convenient for most applications.}.  With Org's support, you have to indent all lines to
-line up with the outline headers.  You would use these
-settings@footnote{@code{org-adapt-indentation} can also be set to @samp{'headline-data},
-in which case only data lines below the headline will be indented.}:
+line up with the outline headers.  You would use these settings@footnote{
+@code{org-adapt-indentation} can also be set to @samp{'headline-data}, in which
+case only data lines below the headline will be indented.}:
 
 @lisp
 (setq org-adapt-indentation t
@@ -20266,9 +20858,10 @@ If point is at a timestamp, fix the day name in the timestamp.
 @cindex special keywords
 
 In-buffer settings start with @samp{#+}, followed by a keyword, a colon,
-and then a word for each setting.  Org accepts multiple settings on
-the same line.  Org also accepts multiple lines for a keyword.  This
-manual describes these settings throughout.  A summary follows here.
+one or more spaces, and then a word for each setting.  Org accepts
+multiple settings on the same line.  Org also accepts multiple lines
+for a keyword.  This manual describes these settings throughout.  A
+summary follows here.
 
 @cindex refresh set-up
 @kbd{C-c C-c} activates any changes to the in-buffer settings.
@@ -20374,9 +20967,10 @@ settings is @code{org-startup-folded} with a default value of
 
 @vindex org-startup-indented
 Dynamic virtual indentation is controlled by the variable
-@code{org-startup-indented}@footnote{Note that Org Indent mode also sets the @code{wrap-prefix}
-property, such that Visual Line mode (or purely setting @code{word-wrap})
-wraps long lines, including headlines, correctly indented.}.
+@code{org-startup-indented}@footnote{ Note that Org Indent mode also sets the
+@code{wrap-prefix} property, such that Visual Line mode (or purely
+setting @code{word-wrap}) wraps long lines, including headlines,
+correctly indented.}.
 
 @multitable {aaaaaaaaaa} {aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
 @item @samp{indent}
@@ -21317,8 +21911,9 @@ Here is a suggestion for Org Crypt settings in Emacs init file:
 (setq org-tags-exclude-from-inheritance '("crypt"))
 
 (setq org-crypt-key nil)
-;; GPG key to use for encryption
-;; Either the Key ID or set to nil to use symmetric encryption.
+;; GPG key to use for encryption.
+;; nil means  use symmetric encryption unconditionally.
+;; "" means use symmetric encryption unless heading sets CRYPTKEY property.
 
 (setq auto-save-default nil)
 ;; Auto-saving does not cooperate with org-crypt.el: so you need to
@@ -21339,6 +21934,10 @@ specifying the respective key as property @samp{CRYPTKEY}, e.g.:
   :CRYPTKEY: 0x0123456789012345678901234567890123456789
   :END:
 @end example
+
+Note that @samp{CRYPTKEY} property is only effective when @code{org-crypt-key}
+is set to non-nil.  @code{nil} value of @code{org-crypt-key} makes Org use
+symmetric encryption unconditionally.
 
 Excluding the @samp{crypt} tag from inheritance prevents already encrypted
 text from being encrypted again.
@@ -21398,12 +21997,12 @@ With a public server, consider encrypting the files.  Org also
 requires OpenSSL installed on the local computer.  To turn on
 encryption, set the same password in the mobile application and in
 Emacs.  Set the password in the variable
-@code{org-mobile-use-encryption}@footnote{If Emacs is configured for safe storing of passwords, then
-configure the variable @code{org-mobile-encryption-password}; please read
-the docstring of that variable.}.  Note that even after the mobile
-application encrypts the file contents, the file name remains visible
-on the file systems of the local computer, the server, and the mobile
-device.
+@code{org-mobile-use-encryption}@footnote{ If Emacs is configured for safe
+storing of passwords, then configure the variable
+@code{org-mobile-encryption-password}; please read the docstring of that
+variable.}.  Note that even after the mobile application encrypts the
+file contents, the file name remains visible on the file systems of
+the local computer, the server, and the mobile device.
 
 @node Pushing to the mobile application
 @subsection Pushing to the mobile application
@@ -21414,8 +22013,9 @@ The command @code{org-mobile-push} copies files listed in
 @code{org-mobile-files} into the staging area.  Files include agenda files
 (as listed in @code{org-agenda-files}).  Customize @code{org-mobile-files} to
 add other files.  File names are staged with paths relative to
-@code{org-directory}, so all files should be inside this directory@footnote{Symbolic links in @code{org-directory} need to have the same name
-as their targets.}.
+@code{org-directory}, so all files should be inside this directory@footnote{
+Symbolic links in @code{org-directory} need to have the same name as their
+targets.}.
 
 Push creates a special Org file @samp{agendas.org} with custom agenda views
 defined by the user@footnote{While creating the agendas, Org mode forces @samp{ID} properties
@@ -21428,9 +22028,9 @@ on outline paths, assuming they are unique.}.
 Finally, Org writes the file @samp{index.org}, containing links to other
 files.  The mobile application reads this file first from the server
 to determine what other files to download for agendas.  For faster
-downloads, it is expected to only read files whose checksums@footnote{Checksums are stored automatically in the file
-@samp{checksums.dat}.}
-have changed.
+downloads, it is expected to only read files whose checksums@footnote{
+Checksums are stored automatically in the file @samp{checksums.dat}.}  have
+changed.
 
 @node Pulling from the mobile application
 @subsection Pulling from the mobile application
@@ -21445,11 +22045,12 @@ data in an inbox file format, through the following steps:
 @enumerate
 @item
 @vindex org-mobile-inbox-for-pull
-Org moves all entries found in @samp{mobileorg.org}@footnote{The file will be empty after this operation.} and appends
-them to the file pointed to by the variable
-@code{org-mobile-inbox-for-pull}.  It should reside neither in the
-staging area nor on the server.  Each captured entry and each
-editing event is a top-level entry in the inbox file.
+Org moves all entries found in @samp{mobileorg.org}@footnote{ The file will
+be empty after this operation.} and appends them to the file
+pointed to by the variable @code{org-mobile-inbox-for-pull}.  It should
+reside neither in the staging area nor on the server.  Each
+captured entry and each editing event is a top-level entry in the
+inbox file.
 
 @item
 @cindex @samp{FLAGGED}, tag
@@ -21766,12 +22367,14 @@ Comment and un-comment each line of the table during edits.  The
 @cindex @LaTeX{}, and Orgtbl mode
 
 To wrap a source table in @LaTeX{}, use the @samp{comment} environment
-provided by @samp{comment.sty}@footnote{@uref{https://www.ctan.org/pkg/comment}}.  To activate it, put
-@code{\usepackage@{comment@}} in the document header.  Orgtbl mode inserts
-a radio table skeleton@footnote{By default this works only for @LaTeX{}, HTML, and Texinfo.
+provided by @samp{comment.sty}@footnote{ @uref{https://www.ctan.org/pkg/comment}}.  To
+activate it, put @code{\usepackage@{comment@}} in the document header.
+Orgtbl mode inserts a radio table skeleton@footnote{By default this works only for @LaTeX{}, HTML, and Texinfo.
 Configure the variable @code{orgtbl-radio-table-templates} to install
-templates for other modes.} with the command @kbd{M-x orgtbl-insert-radio-table}, which prompts for a table name.  For
-example, if @samp{salesfigures} is the name, the template inserts:
+templates for other modes.} with the command
+@kbd{M-x orgtbl-insert-radio-table}, which prompts for a table
+name.  For example, if @samp{salesfigures} is the name, the template
+inserts:
 
 @example
 % BEGIN RECEIVE ORGTBL salesfigures
@@ -22009,12 +22612,12 @@ Dynamic blocks, like any other block, can be narrowed with
 @vindex org-agenda-skip-function
 @vindex org-agenda-skip-function-global
 Org provides a special hook to further limit items in agenda views:
-@code{agenda}, @code{agenda*}@footnote{The @code{agenda*} view is the same as @code{agenda} except that it
-only considers @emph{appointments}, i.e., scheduled and deadline items that
-have a time specification @samp{[h]h:mm} in their time-stamps.}, @code{todo}, @code{alltodo}, @code{tags}, @code{tags-todo},
-@code{tags-tree}.  Specify a custom function that tests inclusion of every
-matched item in the view.  This function can also skip as much as is
-needed.
+@code{agenda}, @code{agenda*}@footnote{ The @code{agenda*} view is the same as @code{agenda}
+except that it only considers @emph{appointments}, i.e., scheduled and
+deadline items that have a time specification @samp{[h]h:mm} in their
+time-stamps.}, @code{todo}, @code{alltodo}, @code{tags}, @code{tags-todo}, @code{tags-tree}.
+Specify a custom function that tests inclusion of every matched item
+in the view.  This function can also skip as much as is needed.
 
 For a global condition applicable to agenda views, use the
 @code{org-agenda-skip-function-global} variable.  Org uses a global
@@ -22052,12 +22655,15 @@ meaningful string suitable for the agenda view.
 
 @vindex org-odd-levels-only
 @vindex org-agenda-skip-function
+@findex org-agenda-skip-entry-if
+@findex org-agenda-skip-subtree-if
 Search for entries with a limit set on levels for the custom search.
 This is a general approach to creating custom searches in Org.  To
-include all levels, use @samp{LEVEL>0}@footnote{Note that, for @code{org-odd-levels-only}, a level number
-corresponds to order in the hierarchy, not to the number of stars.}.  Then to selectively pick
-the matched entries, use @code{org-agenda-skip-function}, which also
-accepts Lisp forms, such as @code{org-agenda-skip-entry-if} and
+include all levels, use @samp{LEVEL>0}@footnote{ Note that, for
+@code{org-odd-levels-only}, a level number corresponds to order in the
+hierarchy, not to the number of stars.}.  Then to selectively pick the
+matched entries, use @code{org-agenda-skip-function}, which also accepts
+Lisp forms, such as @code{org-agenda-skip-entry-if} and
 @code{org-agenda-skip-subtree-if}.  For example:
 
 @table @asis
@@ -22146,6 +22752,18 @@ Disable tag inheritance for agendas:
 @lisp
 (setq org-agenda-use-tag-inheritance nil)
 @end lisp
+
+@vindex org-agenda-ignore-properties
+@item
+Disable parsing of some drawer properties:
+
+@lisp
+(setq org-agenda-ignore-properties '(effort appt stats category))
+@end lisp
+
+The drawer properties you can disable in the agenda are effort
+estimates (@code{effort}), appointments (@code{appt}), statistics (@code{stats})
+and subtree-local categories (@code{category}).
 @end itemize
 
 These options can be applied to selected agenda views.  For more
@@ -22392,13 +23010,13 @@ Call @var{FUNC} at each headline selected by @var{MATCH} in
 
 @var{FUNC} is a function or a Lisp form.  With point positioned
 at the beginning of the headline, call the function without arguments.
-Org returns an alist of return values of calls to the function.
+Org returns a list of return values of calls to the function.
 
 To avoid preserving point, Org wraps the call to @var{FUNC} in
 @code{save-excursion} form.  After evaluation, Org moves point to the end
 of the line that was just processed.  Search continues from that point
 forward.  This may not always work as expected under some conditions,
-such as if the current sub-tree was removed by a previous archiving
+such as if the current subtree was removed by a previous archiving
 operation.  In such rare circumstances, Org skips the next entry
 entirely when it should not.  To stop Org from such skips, make
 @var{FUNC} set the variable @code{org-map-continue-from} to a specific

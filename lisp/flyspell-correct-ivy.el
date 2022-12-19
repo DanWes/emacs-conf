@@ -1,11 +1,11 @@
 ;;; flyspell-correct-ivy.el --- Correcting words with flyspell via ivy interface -*- lexical-binding: t; -*-
 ;;
-;; Copyright (c) 2016-2021 Boris Buliga
+;; Copyright (c) 2016-2022 Boris Buliga
 ;;
 ;; Author: Boris Buliga <boris@d12frosted.io>
 ;; URL: https://github.com/d12frosted/flyspell-correct
-;; Package-Version: 20210124.1143
-;; Package-Commit: 2e098db03cba74149257e31213097d043780e80a
+;; Package-Version: 20220520.630
+;; Package-Commit: 7d7b6b01188bd28e20a13736ac9f36c3367bd16e
 ;; Version: 0.6.1
 ;; Package-Requires: ((flyspell-correct "0.6.1") (ivy "0.8.0") (emacs "24.4"))
 ;;

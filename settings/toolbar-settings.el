@@ -42,7 +42,7 @@
             ))))
 
 (use-package dialog
-  :defer 2
+  :defer t
   :config
   (defun my-org-export-dialog-html-fun ()
     "Ask."

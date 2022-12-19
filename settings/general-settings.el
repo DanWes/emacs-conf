@@ -580,7 +580,7 @@ Version 2016-07-13"
   (easy-menu-define my-menu nil "My Menu"
     '("My"))
   (easy-menu-define my-major-menu nil "My Major Menu"
-    '("Major Modes"
+    (list "Major Modes"
       ["Unknown"      (progn ()) :style radio :selected major-mode :active nil
        :label (concat "Current: " (prin1-to-string major-mode))]
       ["Deft"         (progn (deft)) :style radio :selected (eq major-mode 'deft-mode) :help "deft"]

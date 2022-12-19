@@ -5,74 +5,74 @@
 ;;;### (autoloads nil "ob-C" "ob-C.el" (0 0 0 0))
 ;;; Generated autoloads from ob-C.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-C" '("org-babel-")))
+(register-definition-prefixes "ob-C" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-R" "ob-R.el" (0 0 0 0))
 ;;; Generated autoloads from ob-R.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-R" '("ob-" "org-babel-")))
+(register-definition-prefixes "ob-R" '("ob-" "org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-awk" "ob-awk.el" (0 0 0 0))
 ;;; Generated autoloads from ob-awk.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-awk" '("org-babel-")))
+(register-definition-prefixes "ob-awk" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-calc" "ob-calc.el" (0 0 0 0))
 ;;; Generated autoloads from ob-calc.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-calc" '("org-babel-")))
+(register-definition-prefixes "ob-calc" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-clojure" "ob-clojure.el" (0 0 0 0))
 ;;; Generated autoloads from ob-clojure.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-clojure" '("ob-clojure-" "org-babel-")))
+(register-definition-prefixes "ob-clojure" '("ob-clojure-" "org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-comint" "ob-comint.el" (0 0 0 0))
 ;;; Generated autoloads from ob-comint.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-comint" '("org-babel-comint-")))
+(register-definition-prefixes "ob-comint" '("org-babel-comint-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-core" "ob-core.el" (0 0 0 0))
 ;;; Generated autoloads from ob-core.el
 
-(autoload 'org-babel-execute-safely-maybe "ob-core" nil nil nil)
+(autoload 'org-babel-execute-safely-maybe "ob-core")
 
-(autoload 'org-babel-execute-maybe "ob-core" nil t nil)
+(autoload 'org-babel-execute-maybe "ob-core" nil t)
 
 (autoload 'org-babel-view-src-block-info "ob-core" "\
 Display information on the current source block.
 This includes header arguments, language and name, and is largely
-a window into the `org-babel-get-src-block-info' function." t nil)
+a window into the `org-babel-get-src-block-info' function." t)
 
 (autoload 'org-babel-expand-src-block-maybe "ob-core" "\
 Conditionally expand a source block.
 Detect if this is context for an org-babel src-block and if so
-then run `org-babel-expand-src-block'." t nil)
+then run `org-babel-expand-src-block'." t)
 
 (autoload 'org-babel-load-in-session-maybe "ob-core" "\
 Conditionally load a source block in a session.
 Detect if this is context for an org-babel src-block and if so
-then run `org-babel-load-in-session'." t nil)
+then run `org-babel-load-in-session'." t)
 
 (autoload 'org-babel-pop-to-session-maybe "ob-core" "\
 Conditionally pop to a session.
 Detect if this is context for an org-babel src-block and if so
-then run `org-babel-switch-to-session'." t nil)
+then run `org-babel-switch-to-session'." t)
 
 (autoload 'org-babel-execute-src-block "ob-core" "\
-Execute the current source code block.
+Execute the current source code block and return the result.
 Insert the results of execution into the buffer.  Source code
 execution and the collection and formatting of results can be
 controlled through a variety of header arguments.
@@ -87,22 +87,26 @@ Optionally supply a value for PARAMS which will be merged with
 the header arguments specified at the front of the source code
 block.
 
-\(fn &optional ARG INFO PARAMS)" t nil)
+EXECUTOR-TYPE is the type of the org element responsible for the
+execution of the source block.  If not provided then informed
+guess will be made.
+
+\(fn &optional ARG INFO PARAMS EXECUTOR-TYPE)" t)
 
 (autoload 'org-babel-expand-src-block "ob-core" "\
 Expand the current source code block.
 Expand according to the source code block's header
 arguments and pop open the results in a preview buffer.
 
-\(fn &optional ARG INFO PARAMS)" t nil)
+\(fn &optional ARG INFO PARAMS)" t)
 
 (autoload 'org-babel-check-src-block "ob-core" "\
-Check for misspelled header arguments in the current code block." t nil)
+Check for misspelled header arguments in the current code block." t)
 
 (autoload 'org-babel-insert-header-arg "ob-core" "\
 Insert a header argument selecting from lists of common args and values.
 
-\(fn &optional HEADER-ARG VALUE)" t nil)
+\(fn &optional HEADER-ARG VALUE)" t)
 
 (autoload 'org-babel-load-in-session "ob-core" "\
 Load the body of the current source-code block.
@@ -110,7 +114,7 @@ Evaluate the header arguments for the source block before
 entering the session.  After loading the body this pops open the
 session.
 
-\(fn &optional ARG INFO)" t nil)
+\(fn &optional ARG INFO)" t)
 
 (autoload 'org-babel-initiate-session "ob-core" "\
 Initiate session for current code block.
@@ -118,7 +122,7 @@ If called with a prefix argument then resolve any variable
 references in the header arguments and assign these variables in
 the session.  Copy the body of the code block to the kill ring.
 
-\(fn &optional ARG INFO)" t nil)
+\(fn &optional ARG INFO)" t)
 
 (autoload 'org-babel-switch-to-session "ob-core" "\
 Switch to the session of the current code block.
@@ -126,12 +130,12 @@ Uses `org-babel-initiate-session' to start the session.  If called
 with a prefix argument then this is passed on to
 `org-babel-initiate-session'.
 
-\(fn &optional ARG INFO)" t nil)
+\(fn &optional ARG INFO)" t)
 
 (autoload 'org-babel-switch-to-session-with-code "ob-core" "\
 Switch to code buffer and display session.
 
-\(fn &optional ARG INFO)" t nil)
+\(fn &optional ARG INFO)" t)
 
 (autoload 'org-babel-do-in-edit-buffer "ob-core" "\
 Evaluate BODY in edit buffer if there is a code block at point.
@@ -147,7 +151,7 @@ code block, otherwise return nil.  With optional prefix argument
 RE-RUN the source-code block is evaluated even if results already
 exist.
 
-\(fn &optional RE-RUN)" t nil)
+\(fn &optional RE-RUN)" t)
 
 (autoload 'org-babel-map-src-blocks "ob-core" "\
 Evaluate BODY forms on each source-block in FILE.
@@ -173,7 +177,7 @@ end-body --------- point at the end of the body
 
 \(fn FILE &rest BODY)" nil t)
 
-(function-put 'org-babel-map-src-blocks 'lisp-indent-function '1)
+(function-put 'org-babel-map-src-blocks 'lisp-indent-function 1)
 
 (autoload 'org-babel-map-inline-src-blocks "ob-core" "\
 Evaluate BODY forms on each inline source block in FILE.
@@ -182,7 +186,7 @@ buffer.
 
 \(fn FILE &rest BODY)" nil t)
 
-(function-put 'org-babel-map-inline-src-blocks 'lisp-indent-function '1)
+(function-put 'org-babel-map-inline-src-blocks 'lisp-indent-function 1)
 
 (autoload 'org-babel-map-call-lines "ob-core" "\
 Evaluate BODY forms on each call line in FILE.
@@ -191,7 +195,7 @@ buffer.
 
 \(fn FILE &rest BODY)" nil t)
 
-(function-put 'org-babel-map-call-lines 'lisp-indent-function '1)
+(function-put 'org-babel-map-call-lines 'lisp-indent-function 1)
 
 (autoload 'org-babel-map-executables "ob-core" "\
 Evaluate BODY forms on each active Babel code in FILE.
@@ -200,187 +204,187 @@ buffer.
 
 \(fn FILE &rest BODY)" nil t)
 
-(function-put 'org-babel-map-executables 'lisp-indent-function '1)
+(function-put 'org-babel-map-executables 'lisp-indent-function 1)
 
 (autoload 'org-babel-execute-buffer "ob-core" "\
 Execute source code blocks in a buffer.
 Call `org-babel-execute-src-block' on every source block in
 the current buffer.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-babel-execute-subtree "ob-core" "\
 Execute source code blocks in a subtree.
 Call `org-babel-execute-src-block' on every source block in
 the current subtree.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-babel-sha1-hash "ob-core" "\
 Generate a sha1 hash based on the value of INFO.
 CONTEXT specifies the context of evaluation.  It can be `:eval',
 `:export', `:tangle'.  A nil value means `:eval'.
 
-\(fn &optional INFO CONTEXT)" t nil)
+\(fn &optional INFO CONTEXT)" t)
 
 (autoload 'org-babel-hide-result-toggle-maybe "ob-core" "\
-Toggle visibility of result at point." t nil)
+Toggle visibility of result at point." t)
 
 (autoload 'org-babel-goto-src-block-head "ob-core" "\
-Go to the beginning of the current code block." t nil)
+Go to the beginning of the current code block." t)
 
 (autoload 'org-babel-goto-named-src-block "ob-core" "\
 Go to a named source-code block.
 
-\(fn NAME)" t nil)
+\(fn NAME)" t)
 
 (autoload 'org-babel-goto-named-result "ob-core" "\
 Go to a named result.
 
-\(fn NAME)" t nil)
+\(fn NAME)" t)
 
 (autoload 'org-babel-next-src-block "ob-core" "\
 Jump to the next source block.
 With optional prefix argument ARG, jump forward ARG many source blocks.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-babel-previous-src-block "ob-core" "\
 Jump to the previous source block.
 With optional prefix argument ARG, jump backward ARG many source blocks.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-babel-mark-block "ob-core" "\
-Mark current source block." t nil)
+Mark current source block." t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-core" '("org-")))
+(register-definition-prefixes "ob-core" '("org-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-css" "ob-css.el" (0 0 0 0))
 ;;; Generated autoloads from ob-css.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-css" '("org-babel-")))
+(register-definition-prefixes "ob-css" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-ditaa" "ob-ditaa.el" (0 0 0 0))
 ;;; Generated autoloads from ob-ditaa.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-ditaa" '("org-")))
+(register-definition-prefixes "ob-ditaa" '("org-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-dot" "ob-dot.el" (0 0 0 0))
 ;;; Generated autoloads from ob-dot.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-dot" '("org-babel-")))
+(register-definition-prefixes "ob-dot" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-emacs-lisp" "ob-emacs-lisp.el" (0 0 0 0))
 ;;; Generated autoloads from ob-emacs-lisp.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-emacs-lisp" '("org-babel-")))
+(register-definition-prefixes "ob-emacs-lisp" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-eshell" "ob-eshell.el" (0 0 0 0))
 ;;; Generated autoloads from ob-eshell.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-eshell" '("ob-eshell-session-live-p" "org-babel-")))
+(register-definition-prefixes "ob-eshell" '("ob-eshell-session-live-p" "org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-eval" "ob-eval.el" (0 0 0 0))
 ;;; Generated autoloads from ob-eval.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-eval" '("org-babel-")))
+(register-definition-prefixes "ob-eval" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-exp" "ob-exp.el" (0 0 0 0))
 ;;; Generated autoloads from ob-exp.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-exp" '("org-")))
+(register-definition-prefixes "ob-exp" '("org-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-forth" "ob-forth.el" (0 0 0 0))
 ;;; Generated autoloads from ob-forth.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-forth" '("org-babel-")))
+(register-definition-prefixes "ob-forth" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-fortran" "ob-fortran.el" (0 0 0 0))
 ;;; Generated autoloads from ob-fortran.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-fortran" '("org-babel-")))
+(register-definition-prefixes "ob-fortran" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-gnuplot" "ob-gnuplot.el" (0 0 0 0))
 ;;; Generated autoloads from ob-gnuplot.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-gnuplot" '("*org-babel-gnuplot-" "org-babel-")))
+(register-definition-prefixes "ob-gnuplot" '("*org-babel-gnuplot-" "org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-groovy" "ob-groovy.el" (0 0 0 0))
 ;;; Generated autoloads from ob-groovy.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-groovy" '("org-babel-")))
+(register-definition-prefixes "ob-groovy" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-haskell" "ob-haskell.el" (0 0 0 0))
 ;;; Generated autoloads from ob-haskell.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-haskell" '("org-babel-")))
+(register-definition-prefixes "ob-haskell" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-java" "ob-java.el" (0 0 0 0))
 ;;; Generated autoloads from ob-java.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-java" '("org-babel-")))
+(register-definition-prefixes "ob-java" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-js" "ob-js.el" (0 0 0 0))
 ;;; Generated autoloads from ob-js.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-js" '("org-babel-")))
+(register-definition-prefixes "ob-js" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-julia" "ob-julia.el" (0 0 0 0))
 ;;; Generated autoloads from ob-julia.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-julia" '("org-babel-")))
+(register-definition-prefixes "ob-julia" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-latex" "ob-latex.el" (0 0 0 0))
 ;;; Generated autoloads from ob-latex.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-latex" '("org-babel-")))
+(register-definition-prefixes "ob-latex" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-lilypond" "ob-lilypond.el" (0 0 0 0))
 ;;; Generated autoloads from ob-lilypond.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-lilypond" '("lilypond-mode" "ob-lilypond-header-args" "org-babel-")))
+(register-definition-prefixes "ob-lilypond" '("lilypond-mode" "ob-lilypond-header-args" "org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-lisp" "ob-lisp.el" (0 0 0 0))
 ;;; Generated autoloads from ob-lisp.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-lisp" '("org-babel-")))
+(register-definition-prefixes "ob-lisp" '("org-babel-"))
 
 ;;;***
 
@@ -390,160 +394,165 @@ Mark current source block." t nil)
 (autoload 'org-babel-lob-execute-maybe "ob-lob" "\
 Execute a Library of Babel source block, if appropriate.
 Detect if this is context for a Library Of Babel source block and
-if so then run the appropriate source block from the Library." t nil)
+if so then run the appropriate source block from the Library." t)
 
 (autoload 'org-babel-lob-get-info "ob-lob" "\
 Return internal representation for Library of Babel function call.
 
 Consider DATUM, when provided, or element at point otherwise.
 
+When optional argument NO-EVAL is non-nil, Babel does not resolve
+remote variable references; a process which could likely result
+in the execution of other code blocks, and do not evaluate Lisp
+values in parameters.
+
 Return nil when not on an appropriate location.  Otherwise return
 a list compatible with `org-babel-get-src-block-info', which
 see.
 
-\(fn &optional DATUM)" nil nil)
+\(fn &optional DATUM NO-EVAL)")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-lob" '("org-babel-")))
+(register-definition-prefixes "ob-lob" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-lua" "ob-lua.el" (0 0 0 0))
 ;;; Generated autoloads from ob-lua.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-lua" '("org-babel-")))
+(register-definition-prefixes "ob-lua" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-makefile" "ob-makefile.el" (0 0 0 0))
 ;;; Generated autoloads from ob-makefile.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-makefile" '("org-babel-")))
+(register-definition-prefixes "ob-makefile" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-maxima" "ob-maxima.el" (0 0 0 0))
 ;;; Generated autoloads from ob-maxima.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-maxima" '("org-babel-")))
+(register-definition-prefixes "ob-maxima" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-ocaml" "ob-ocaml.el" (0 0 0 0))
 ;;; Generated autoloads from ob-ocaml.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-ocaml" '("org-babel-")))
+(register-definition-prefixes "ob-ocaml" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-octave" "ob-octave.el" (0 0 0 0))
 ;;; Generated autoloads from ob-octave.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-octave" '("org-babel-")))
+(register-definition-prefixes "ob-octave" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-org" "ob-org.el" (0 0 0 0))
 ;;; Generated autoloads from ob-org.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-org" '("org-babel-")))
+(register-definition-prefixes "ob-org" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-perl" "ob-perl.el" (0 0 0 0))
 ;;; Generated autoloads from ob-perl.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-perl" '("org-babel-")))
+(register-definition-prefixes "ob-perl" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-plantuml" "ob-plantuml.el" (0 0 0 0))
 ;;; Generated autoloads from ob-plantuml.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-plantuml" '("org-")))
+(register-definition-prefixes "ob-plantuml" '("org-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-processing" "ob-processing.el" (0 0 0 0))
 ;;; Generated autoloads from ob-processing.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-processing" '("org-babel-")))
+(register-definition-prefixes "ob-processing" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-python" "ob-python.el" (0 0 0 0))
 ;;; Generated autoloads from ob-python.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-python" '("org-babel-")))
+(register-definition-prefixes "ob-python" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-ref" "ob-ref.el" (0 0 0 0))
 ;;; Generated autoloads from ob-ref.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-ref" '("org-babel-")))
+(register-definition-prefixes "ob-ref" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-ruby" "ob-ruby.el" (0 0 0 0))
 ;;; Generated autoloads from ob-ruby.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-ruby" '("org-babel-")))
+(register-definition-prefixes "ob-ruby" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-sass" "ob-sass.el" (0 0 0 0))
 ;;; Generated autoloads from ob-sass.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-sass" '("org-babel-")))
+(register-definition-prefixes "ob-sass" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-scheme" "ob-scheme.el" (0 0 0 0))
 ;;; Generated autoloads from ob-scheme.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-scheme" '("org-babel-")))
+(register-definition-prefixes "ob-scheme" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-screen" "ob-screen.el" (0 0 0 0))
 ;;; Generated autoloads from ob-screen.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-screen" '("org-babel-")))
+(register-definition-prefixes "ob-screen" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-sed" "ob-sed.el" (0 0 0 0))
 ;;; Generated autoloads from ob-sed.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-sed" '("org-babel-")))
+(register-definition-prefixes "ob-sed" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-shell" "ob-shell.el" (0 0 0 0))
 ;;; Generated autoloads from ob-shell.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-shell" '("org-babel-")))
+(register-definition-prefixes "ob-shell" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-sql" "ob-sql.el" (0 0 0 0))
 ;;; Generated autoloads from ob-sql.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-sql" '("org-babel-")))
+(register-definition-prefixes "ob-sql" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-sqlite" "ob-sqlite.el" (0 0 0 0))
 ;;; Generated autoloads from ob-sqlite.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-sqlite" '("org-babel-")))
+(register-definition-prefixes "ob-sqlite" '("org-babel-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ob-table" "ob-table.el" (0 0 0 0))
 ;;; Generated autoloads from ob-table.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-table" '("org-")))
+(register-definition-prefixes "ob-table" '("org-"))
 
 ;;;***
 
@@ -560,14 +569,14 @@ export file for all source blocks.
 Optional argument LANG-RE can be used to limit the exported
 source code blocks by languages matching a regular expression.
 
-Return a list whose CAR is the tangled file name.
+Return list of the tangled file names.
 
-\(fn FILE &optional TARGET-FILE LANG-RE)" t nil)
+\(fn FILE &optional TARGET-FILE LANG-RE)" t)
 
 (autoload 'org-babel-tangle "ob-tangle" "\
 Write code blocks to source-specific files.
 Extract the bodies of all source code blocks from the current
-file into their own source-specific files.
+file into their own source-specific files.  Return the list of files.
 With one universal prefix argument, only tangle the block at point.
 When two universal prefix arguments, only tangle blocks for the
 tangle file of the block at point.
@@ -576,9 +585,58 @@ export file for all source blocks.  Optional argument LANG-RE can
 be used to limit the exported source code blocks by languages
 matching a regular expression.
 
-\(fn &optional ARG TARGET-FILE LANG-RE)" t nil)
+\(fn &optional ARG TARGET-FILE LANG-RE)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ob-tangle" '("org-")))
+(register-definition-prefixes "ob-tangle" '("org-babel-"))
+
+;;;***
+
+;;;### (autoloads nil "oc-basic" "oc-basic.el" (0 0 0 0))
+;;; Generated autoloads from oc-basic.el
+
+(register-definition-prefixes "oc-basic" '("org-cite-basic-"))
+
+;;;***
+
+;;;### (autoloads nil "oc-biblatex" "oc-biblatex.el" (0 0 0 0))
+;;; Generated autoloads from oc-biblatex.el
+
+(register-definition-prefixes "oc-biblatex" '("org-cite-biblatex-"))
+
+;;;***
+
+;;;### (autoloads nil "oc-bibtex" "oc-bibtex.el" (0 0 0 0))
+;;; Generated autoloads from oc-bibtex.el
+
+(register-definition-prefixes "oc-bibtex" '("org-cite-bibtex-export-"))
+
+;;;***
+
+;;;### (autoloads nil "oc-csl" "oc-csl.el" (0 0 0 0))
+;;; Generated autoloads from oc-csl.el
+
+(register-definition-prefixes "oc-csl" '("org-cite-csl-"))
+
+;;;***
+
+;;;### (autoloads nil "oc-natbib" "oc-natbib.el" (0 0 0 0))
+;;; Generated autoloads from oc-natbib.el
+
+(register-definition-prefixes "oc-natbib" '("org-cite-natbib-"))
+
+;;;***
+
+;;;### (autoloads nil "oc" "oc.el" (0 0 0 0))
+;;; Generated autoloads from oc.el
+
+(autoload 'org-cite-insert "oc" "\
+Insert a citation at point.
+Insertion is done according to the processor set in `org-cite-insert-processor'.
+ARG is the prefix argument received when calling interactively the function.
+
+\(fn ARG)" t)
+
+(register-definition-prefixes "oc" '("org-cite-"))
 
 ;;;***
 
@@ -588,58 +646,58 @@ matching a regular expression.
 (autoload 'org-bbdb-anniversaries "ol-bbdb" "\
 Extract anniversaries from BBDB for display in the agenda.
 When called programmatically, this function expects the `date'
-variable to be globally bound." nil nil)
+variable to be globally bound.")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-bbdb" '("org-bbdb-")))
+(register-definition-prefixes "ol-bbdb" '("org-bbdb-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ol-bibtex" "ol-bibtex.el" (0 0 0 0))
 ;;; Generated autoloads from ol-bibtex.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-bibtex" '("org-")))
+(register-definition-prefixes "ol-bibtex" '("org-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ol-docview" "ol-docview.el" (0 0 0 0))
 ;;; Generated autoloads from ol-docview.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-docview" '("org-docview-")))
+(register-definition-prefixes "ol-docview" '("org-docview-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ol-doi" "ol-doi.el" (0 0 0 0))
 ;;; Generated autoloads from ol-doi.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-doi" '("org-link-doi-")))
+(register-definition-prefixes "ol-doi" '("org-link-doi-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ol-eshell" "ol-eshell.el" (0 0 0 0))
 ;;; Generated autoloads from ol-eshell.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-eshell" '("org-eshell-")))
+(register-definition-prefixes "ol-eshell" '("org-eshell-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ol-eww" "ol-eww.el" (0 0 0 0))
 ;;; Generated autoloads from ol-eww.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-eww" '("org-eww-")))
+(register-definition-prefixes "ol-eww" '("org-eww-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ol-gnus" "ol-gnus.el" (0 0 0 0))
 ;;; Generated autoloads from ol-gnus.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-gnus" '("org-gnus-")))
+(register-definition-prefixes "ol-gnus" '("org-gnus-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ol-info" "ol-info.el" (0 0 0 0))
 ;;; Generated autoloads from ol-info.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-info" '("org-info-")))
+(register-definition-prefixes "ol-info" '("org-info-"))
 
 ;;;***
 
@@ -647,37 +705,37 @@ variable to be globally bound." nil nil)
 ;;; Generated autoloads from ol-irc.el
 
 (autoload 'org-irc-store-link "ol-irc" "\
-Dispatch to the appropriate function to store a link to an IRC session." nil nil)
+Dispatch to the appropriate function to store a link to an IRC session.")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-irc" '("org-irc-")))
+(register-definition-prefixes "ol-irc" '("org-irc-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ol-man" "ol-man.el" (0 0 0 0))
 ;;; Generated autoloads from ol-man.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-man" '("org-man-")))
+(register-definition-prefixes "ol-man" '("org-man-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ol-mhe" "ol-mhe.el" (0 0 0 0))
 ;;; Generated autoloads from ol-mhe.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-mhe" '("org-mhe-")))
+(register-definition-prefixes "ol-mhe" '("org-mhe-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ol-rmail" "ol-rmail.el" (0 0 0 0))
 ;;; Generated autoloads from ol-rmail.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-rmail" '("org-rmail-")))
+(register-definition-prefixes "ol-rmail" '("org-rmail-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ol-w3m" "ol-w3m.el" (0 0 0 0))
 ;;; Generated autoloads from ol-w3m.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol-w3m" '("org-w3m-")))
+(register-definition-prefixes "ol-w3m" '("org-w3m-"))
 
 ;;;***
 
@@ -689,14 +747,14 @@ Move forward to the next link.
 If the link is in hidden text, expose it.  When SEARCH-BACKWARD
 is non-nil, move backward.
 
-\(fn &optional SEARCH-BACKWARD)" t nil)
+\(fn &optional SEARCH-BACKWARD)" t)
 
 (autoload 'org-previous-link "ol" "\
 Move backward to the previous link.
-If the link is in hidden text, expose it." t nil)
+If the link is in hidden text, expose it." t)
 
 (autoload 'org-toggle-link-display "ol" "\
-Toggle the literal or descriptive display of links." t nil)
+Toggle the literal or descriptive display of links in current buffer." t)
 
 (autoload 'org-store-link "ol" "\
 Store a link to the current location.
@@ -717,7 +775,7 @@ active region.
 Assume the function is called interactively if INTERACTIVE? is
 non-nil.
 
-\(fn ARG &optional INTERACTIVE\\=\\?)" t nil)
+\(fn ARG &optional INTERACTIVE?)" t)
 
 (autoload 'org-insert-link "ol" "\
 Insert a link.  At the prompt, enter the link.
@@ -729,6 +787,9 @@ The history can be used to select a link previously stored with
 press `RET' at the prompt), the link defaults to the most recently
 stored link.  As `SPC' triggers completion in the minibuffer, you need to
 use `M-SPC' or `C-q SPC' to force the insertion of a space character.
+Completion candidates include link descriptions.
+
+If there is a link under cursor then edit it.
 
 You will also be prompted for a description, and if one is given, it will
 be displayed in the buffer instead of the link.
@@ -751,13 +812,16 @@ A `\\[universal-argument] \\[universal-argument] \\[universal-argument]' prefix 
 If the LINK-LOCATION parameter is non-nil, this value will be used as
 the link location instead of reading one interactively.
 
-If the DESCRIPTION parameter is non-nil, this value will be used as the
-default description.  Otherwise, if `org-link-make-description-function'
-is non-nil, this function will be called with the link target, and the
-result will be the default link description.  When called non-interactively,
-don't allow to edit the default description.
+If the DESCRIPTION parameter is non-nil, this value will be used
+as the default description.  If not, and the chosen link type has
+a non-nil `:insert-description' parameter, that is used to
+generate a description as described in `org-link-parameters'
+docstring.  Otherwise, if `org-link-make-description-function' is
+non-nil, this function will be called with the link target, and
+the result will be the default link description.  When called
+non-interactively, don't allow to edit the default description.
 
-\(fn &optional COMPLETE-FILE LINK-LOCATION DESCRIPTION)" t nil)
+\(fn &optional COMPLETE-FILE LINK-LOCATION DESCRIPTION)" t)
 
 (autoload 'org-insert-all-links "ol" "\
 Insert all links in `org-stored-links'.
@@ -766,22 +830,22 @@ When `ARG' is a number, insert the last N link(s).
 `PRE' and `POST' are optional arguments to define a string to
 prepend or to append.
 
-\(fn ARG &optional PRE POST)" t nil)
+\(fn ARG &optional PRE POST)" t)
 
 (autoload 'org-insert-last-stored-link "ol" "\
 Insert the last link stored in `org-stored-links'.
 
-\(fn ARG)" t nil)
+\(fn ARG)" t)
 
 (autoload 'org-insert-link-global "ol" "\
 Insert a link like Org mode does.
-This command can be called in any mode to insert a link in Org syntax." t nil)
+This command can be called in any mode to insert a link in Org syntax." t)
 
 (autoload 'org-update-radio-target-regexp "ol" "\
 Find all radio targets in this file and update the regular expression.
-Also refresh fontification if needed." t nil)
+Also refresh fontification if needed." t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ol" '("org-")))
+(register-definition-prefixes "ol" '("org-"))
 
 ;;;***
 
@@ -791,7 +855,7 @@ Also refresh fontification if needed." t nil)
 (autoload 'org-toggle-sticky-agenda "org-agenda" "\
 Toggle `org-agenda-sticky'.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-agenda "org-agenda" "\
 Dispatch agenda commands to collect entries to the agenda buffer.
@@ -827,7 +891,7 @@ first press `<' once to indicate that the agenda should be temporarily
 Pressing `<' twice means to restrict to the current subtree or region
 \(if active).
 
-\(fn &optional ARG KEYS RESTRICTION)" t nil)
+\(fn &optional ARG KEYS RESTRICTION)" t)
 
 (autoload 'org-batch-agenda "org-agenda" "\
 Run an agenda command in batch mode and send the result to STDOUT.
@@ -879,7 +943,7 @@ agenda-day   The day in the agenda where this is listed
 (autoload 'org-store-agenda-views "org-agenda" "\
 Store agenda views.
 
-\(fn &rest PARAMETERS)" t nil)
+\(fn &rest PARAMETERS)" t)
 
 (autoload 'org-batch-store-agenda-views "org-agenda" "\
 Run all custom agenda commands that have a file argument.
@@ -901,7 +965,7 @@ given in `org-agenda-start-on-weekday'.
 When WITH-HOUR is non-nil, only include scheduled and deadline
 items if they have an hour specification like [h]h:mm.
 
-\(fn &optional ARG START-DAY SPAN WITH-HOUR)" t nil)
+\(fn &optional ARG START-DAY SPAN WITH-HOUR)" t)
 
 (autoload 'org-search-view "org-agenda" "\
 Show all entries that contain a phrase or words or regular expressions.
@@ -948,22 +1012,22 @@ This command searches the agenda files, and in addition the files
 listed in `org-agenda-text-search-extra-files' unless a restriction lock
 is active.
 
-\(fn &optional TODO-ONLY STRING EDIT-AT)" t nil)
+\(fn &optional TODO-ONLY STRING EDIT-AT)" t)
 
 (autoload 'org-todo-list "org-agenda" "\
-Show all (not done) TODO entries from all agenda file in a single list.
+Show all (not done) TODO entries from all agenda files in a single list.
 The prefix arg can be used to select a specific TODO keyword and limit
 the list to these.  When using `\\[universal-argument]', you will be prompted
 for a keyword.  A numeric prefix directly selects the Nth keyword in
 `org-todo-keywords-1'.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-tags-view "org-agenda" "\
 Show all headlines for all `org-agenda-files' matching a TAGS criterion.
 The prefix arg TODO-ONLY limits the search to TODO entries.
 
-\(fn &optional TODO-ONLY MATCH)" t nil)
+\(fn &optional TODO-ONLY MATCH)" t)
 
 (autoload 'org-agenda-list-stuck-projects "org-agenda" "\
 Create agenda view for projects that are stuck.
@@ -971,7 +1035,7 @@ Stuck projects are project that have no next actions.  For the definitions
 of what a project is and how to check if it stuck, customize the variable
 `org-stuck-projects'.
 
-\(fn &rest IGNORE)" t nil)
+\(fn &rest IGNORE)" t)
 
 (autoload 'org-diary "org-agenda" "\
 Return diary information from org files.
@@ -1000,27 +1064,27 @@ The function expects the lisp variables `entry' and `date' to be provided
 by the caller, because this is how the calendar works.  Don't use this
 function from a program - use `org-agenda-get-day-entries' instead.
 
-\(fn &rest ARGS)" nil nil)
+\(fn &rest ARGS)")
 
 (autoload 'org-agenda-check-for-timestamp-as-reason-to-ignore-todo-item "org-agenda" "\
 Do we have a reason to ignore this TODO entry because it has a time stamp?
 
-\(fn &optional END)" nil nil)
+\(fn &optional END)")
 
 (autoload 'org-agenda-set-restriction-lock "org-agenda" "\
 Set restriction lock for agenda to current subtree or file.
 When in a restricted subtree, remove it.
 
 The restriction will span over the entire file if TYPE is `file',
-or if type is '(4), or if the cursor is before the first headline
+or if TYPE is (4), or if the cursor is before the first headline
 in the file.  Otherwise, only apply the restriction to the current
 subtree.
 
-\(fn &optional TYPE)" t nil)
+\(fn &optional TYPE)" t)
 
 (autoload 'org-calendar-goto-agenda "org-agenda" "\
 Compute the Org agenda for the calendar date displayed at the cursor.
-This is a command that has to be installed in `calendar-mode-map'." t nil)
+This is a command that has to be installed in `calendar-mode-map'." t)
 
 (autoload 'org-agenda-to-appt "org-agenda" "\
 Activate appointments found in `org-agenda-files'.
@@ -1040,7 +1104,7 @@ argument: an entry from `org-agenda-get-day-entries'.
 FILTER can also be an alist with the car of each cell being
 either `headline' or `category'.  For example:
 
-  \\='((headline \"IMPORTANT\")
+   ((headline \"IMPORTANT\")
     (category \"Work\"))
 
 will only add headlines containing IMPORTANT or headlines
@@ -1055,9 +1119,9 @@ details and examples.
 If an entry has a APPT_WARNTIME property, its value will be used
 to override `appt-message-warning-time'.
 
-\(fn &optional REFRESH FILTER &rest ARGS)" t nil)
+\(fn &optional REFRESH FILTER &rest ARGS)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-agenda" '("org-")))
+(register-definition-prefixes "org-agenda" '("org-"))
 
 ;;;***
 
@@ -1069,7 +1133,7 @@ Splice the archive files into the list of files.
 This implies visiting all these files and finding out what the
 archive file is.
 
-\(fn FILES)" nil nil)
+\(fn FILES)")
 
 (autoload 'org-archive-subtree "org-archive" "\
 Move the current subtree to the archive.
@@ -1087,7 +1151,7 @@ cursor is not at a headline when these commands are called, try
 all level 1 trees.  If the cursor is on a headline, only try the
 direct children of this heading.
 
-\(fn &optional FIND-DONE)" t nil)
+\(fn &optional FIND-DONE)" t)
 
 (autoload 'org-archive-to-archive-sibling "org-archive" "\
 Archive the current heading by moving it under the archive sibling.
@@ -1096,24 +1160,24 @@ The archive sibling is a sibling of the heading with the heading name
 `org-archive-sibling-heading' and an `org-archive-tag' tag.  If this
 sibling does not exist, it will be created at the end of the subtree.
 
-Archiving time is retained in the ARCHIVE_TIME node property." t nil)
+Archiving time is retained in the ARCHIVE_TIME node property." t)
 
 (autoload 'org-toggle-archive-tag "org-archive" "\
 Toggle the archive tag for the current headline.
 With prefix ARG, check all children of current headline and offer tagging
 the children that do not contain any open TODO items.
 
-\(fn &optional FIND-DONE)" t nil)
+\(fn &optional FIND-DONE)" t)
 
 (autoload 'org-archive-subtree-default "org-archive" "\
 Archive the current subtree with the default command.
-This command is set with the variable `org-archive-default-command'." t nil)
+This command is set with the variable `org-archive-default-command'." t)
 
 (autoload 'org-archive-subtree-default-with-confirmation "org-archive" "\
 Archive the current subtree with the default command.
-This command is set with the variable `org-archive-default-command'." t nil)
+This command is set with the variable `org-archive-default-command'." t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-archive" '("org-a")))
+(register-definition-prefixes "org-archive" '("org-a"))
 
 ;;;***
 
@@ -1121,7 +1185,7 @@ This command is set with the variable `org-archive-default-command'." t nil)
 ;;;;;;  0))
 ;;; Generated autoloads from org-attach-git.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-attach-git" '("org-attach-git-")))
+(register-definition-prefixes "org-attach-git" '("org-attach-git-"))
 
 ;;;***
 
@@ -1130,17 +1194,37 @@ This command is set with the variable `org-archive-default-command'." t nil)
 
 (autoload 'org-attach "org-attach" "\
 The dispatcher for attachment commands.
-Shows a list of commands and prompts for another key to execute a command." t nil)
+Shows a list of commands and prompts for another key to execute a command." t)
+
+(autoload 'org-attach-dir "org-attach" "\
+Return the directory associated with the current outline node.
+First check for DIR property, then ID property.
+`org-attach-use-inheritance' determines whether inherited
+properties also will be considered.
+
+If an ID property is found the default mechanism using that ID
+will be invoked to access the directory for the current entry.
+Note that this method returns the directory as declared by ID or
+DIR even if the directory doesn't exist in the filesystem.
+
+If CREATE-IF-NOT-EXISTS-P is non-nil, `org-attach-dir-get-create'
+is run.  If NO-FS-CHECK is non-nil, the function returns the path
+to the attachment even if it has not yet been initialized in the
+filesystem.
+
+If no attachment directory can be derived, return nil.
+
+\(fn &optional CREATE-IF-NOT-EXISTS-P NO-FS-CHECK)")
 
 (autoload 'org-attach-dired-to-subtree "org-attach" "\
-Attach FILES marked or current file in dired to subtree in other window.
+Attach FILES marked or current file in `dired' to subtree in other window.
 Takes the method given in `org-attach-method' for the attach action.
-Precondition: Point must be in a dired buffer.
+Precondition: Point must be in a `dired' buffer.
 Idea taken from `gnus-dired-attach'.
 
-\(fn FILES)" t nil)
+\(fn FILES)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-attach" '("org-attach-")))
+(register-definition-prefixes "org-attach" '("org-attach-"))
 
 ;;;***
 
@@ -1150,7 +1234,7 @@ Idea taken from `gnus-dired-attach'.
 (autoload 'org-capture-string "org-capture" "\
 Capture STRING with the template selected by KEYS.
 
-\(fn STRING &optional KEYS)" t nil)
+\(fn STRING &optional KEYS)" t)
 
 (autoload 'org-capture "org-capture" "\
 Capture something.
@@ -1181,12 +1265,12 @@ agenda will use the date at point as the default date.  Then, a
 `C-1' prefix will tell the capture process to use the HH:MM time
 of the day at point (if any) or the current HH:MM time.
 
-\(fn &optional GOTO KEYS)" t nil)
+\(fn &optional GOTO KEYS)" t)
 
 (autoload 'org-capture-import-remember-templates "org-capture" "\
-Set `org-capture-templates' to be similar to `org-remember-templates'." t nil)
+Set `org-capture-templates' to be similar to `org-remember-templates'." t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-capture" '("org-capture-")))
+(register-definition-prefixes "org-capture" '("org-capture-"))
 
 ;;;***
 
@@ -1198,7 +1282,7 @@ Resolve all currently open Org clocks.
 If `only-dangling-p' is non-nil, only ask to resolve dangling
 \(i.e., not currently open and valid) clocks.
 
-\(fn &optional ONLY-DANGLING-P PROMPT-FN LAST-VALID)" t nil)
+\(fn &optional ONLY-DANGLING-P PROMPT-FN LAST-VALID)" t)
 
 (autoload 'org-clock-in "org-clock" "\
 Start the clock on the current item.
@@ -1216,9 +1300,9 @@ When SELECT is `\\[universal-argument] \\[universal-argument] \\[universal-argum
 time as the start time.  See `org-clock-continuously' to make this
 the default behavior.
 
-\(fn &optional SELECT START-TIME)" t nil)
+\(fn &optional SELECT START-TIME)" t)
 
-(autoload 'org-clock-toggle-auto-clockout "org-clock" nil t nil)
+(autoload 'org-clock-toggle-auto-clockout "org-clock" nil t)
 
 (autoload 'org-clock-in-last "org-clock" "\
 Clock in the last closed clocked item.
@@ -1231,7 +1315,7 @@ With three universal prefix arguments, interactively prompt
 for a todo state to switch to, overriding the existing value
 `org-clock-in-switch-to-state'.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-clock-out "org-clock" "\
 Stop the currently running clock.
@@ -1239,21 +1323,21 @@ Throw an error if there is no running clock and FAIL-QUIETLY is nil.
 With a universal prefix, prompt for a state to switch the clocked out task
 to, overriding the existing value of `org-clock-out-switch-to-state'.
 
-\(fn &optional SWITCH-TO-STATE FAIL-QUIETLY AT-TIME)" t nil)
+\(fn &optional SWITCH-TO-STATE FAIL-QUIETLY AT-TIME)" t)
 
 (autoload 'org-clock-cancel "org-clock" "\
-Cancel the running clock by removing the start timestamp." t nil)
+Cancel the running clock by removing the start timestamp." t)
 
 (autoload 'org-clock-goto "org-clock" "\
 Go to the currently clocked-in entry, or to the most recently clocked one.
 With prefix arg SELECT, offer recently clocked tasks for selection.
 
-\(fn &optional SELECT)" t nil)
+\(fn &optional SELECT)" t)
 
 (autoload 'org-clock-sum-today "org-clock" "\
 Sum the times for each subtree for today.
 
-\(fn &optional HEADLINE-FILTER)" nil nil)
+\(fn &optional HEADLINE-FILTER)")
 
 (autoload 'org-clock-sum "org-clock" "\
 Sum the times for each subtree.
@@ -1264,7 +1348,7 @@ each headline in the time range with point at the headline.  Headlines for
 which HEADLINE-FILTER returns nil are excluded from the clock summation.
 PROPNAME lets you set a custom text property instead of :org-clock-minutes.
 
-\(fn &optional TSTART TEND HEADLINE-FILTER PROPNAME)" nil nil)
+\(fn &optional TSTART TEND HEADLINE-FILTER PROPNAME)")
 
 (autoload 'org-clock-display "org-clock" "\
 Show subtree times in the entire buffer.
@@ -1280,26 +1364,26 @@ echo area.
 
 Use `\\[org-clock-remove-overlays]' to remove the subtree times.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-clock-remove-overlays "org-clock" "\
 Remove the occur highlights from the buffer.
 If NOREMOVE is nil, remove this function from the
 `before-change-functions' in the current buffer.
 
-\(fn &optional BEG END NOREMOVE)" t nil)
+\(fn &optional BEG END NOREMOVE)" t)
 
 (autoload 'org-clock-out-if-current "org-clock" "\
 Clock out if the current entry contains the running clock.
 This is used to stop the clock after a TODO entry is marked DONE,
-and is only done if the variable `org-clock-out-when-done' is not nil." nil nil)
+and is only done if the variable `org-clock-out-when-done' is not nil.")
 
 (autoload 'org-clock-get-clocktable "org-clock" "\
 Get a formatted clocktable with parameters according to PROPS.
 The table is created in a temporary buffer, fully formatted and
 fontified, and then returned.
 
-\(fn &rest PROPS)" nil nil)
+\(fn &rest PROPS)")
 
 (autoload 'org-clock-report "org-clock" "\
 Update or create a table containing a report about clocked time.
@@ -1308,15 +1392,17 @@ If point is inside an existing clocktable block, update it.
 Otherwise, insert a new one.
 
 The new table inherits its properties from the variable
-`org-clock-clocktable-default-properties'.  The scope of the
-clocktable, when not specified in the previous variable, is
-`subtree' when the function is called from within a subtree, and
-`file' elsewhere.
+`org-clock-clocktable-default-properties'.
+
+The scope of the clocktable, when not specified in the previous
+variable, is `subtree' of the current heading when the function is
+called from inside heading, and `file' elsewhere (before the first
+heading).
 
 When called with a prefix argument, move to the first clock table
 in the buffer and update it.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (eval-after-load 'org '(progn (org-dynamic-block-define "clocktable" #'org-clock-report)))
 
@@ -1330,18 +1416,18 @@ push it toward the future.
 N is the number of shift steps to take.  The size of the step depends on
 the currently selected interval size.
 
-\(fn DIR N)" nil nil)
+\(fn DIR N)")
 
 (autoload 'org-dblock-write:clocktable "org-clock" "\
 Write the standard clocktable.
 
-\(fn PARAMS)" nil nil)
+\(fn PARAMS)")
 
 (autoload 'org-clock-update-time-maybe "org-clock" "\
 If this is a CLOCK line, update it and return t.
-Otherwise, return nil." t nil)
+Otherwise, return nil." t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-clock" '("org-")))
+(register-definition-prefixes "org-clock" '("org-"))
 
 ;;;***
 
@@ -1349,9 +1435,9 @@ Otherwise, return nil." t nil)
 ;;; Generated autoloads from org-colview.el
 
 (autoload 'org-columns-remove-overlays "org-colview" "\
-Remove all currently active column overlays." t nil)
+Remove all currently active column overlays." t)
 
-(autoload 'org-columns-get-format-and-top-level "org-colview" nil nil nil)
+(autoload 'org-columns-get-format-and-top-level "org-colview")
 
 (autoload 'org-columns "org-colview" "\
 Turn on column view on an Org mode file.
@@ -1364,14 +1450,14 @@ turn on column view for the whole buffer unconditionally.
 
 When COLUMNS-FMT-STRING is non-nil, use it as the column format.
 
-\(fn &optional GLOBAL COLUMNS-FMT-STRING)" t nil)
+\(fn &optional GLOBAL COLUMNS-FMT-STRING)" t)
 
 (autoload 'org-columns-compute "org-colview" "\
 Summarize the values of PROPERTY hierarchically.
 Also update existing values for PROPERTY according to the first
 column specification.
 
-\(fn PROPERTY)" t nil)
+\(fn PROPERTY)" t)
 
 (autoload 'org-dblock-write:columnview "org-colview" "\
 Write the column view table.
@@ -1424,17 +1510,17 @@ PARAMS is a property list of parameters:
     When non-nil, make each column a column group to enforce
     vertical lines.
 
-\(fn PARAMS)" nil nil)
+\(fn PARAMS)")
 
 (autoload 'org-columns-insert-dblock "org-colview" "\
-Create a dynamic block capturing a column view table." t nil)
+Create a dynamic block capturing a column view table." t)
 
 (eval-after-load 'org '(progn (org-dynamic-block-define "columnview" #'org-columns-insert-dblock)))
 
 (autoload 'org-agenda-columns "org-colview" "\
-Turn on or update column view in the agenda." t nil)
+Turn on or update column view in the agenda." t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-colview" '("org-")))
+(register-definition-prefixes "org-colview" '("org-"))
 
 ;;;***
 
@@ -1444,7 +1530,7 @@ Turn on or update column view in the agenda." t nil)
 (autoload 'org-check-version "org-compat" "\
 Try very hard to provide sensible version strings." nil t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-compat" '("org-")))
+(register-definition-prefixes "org-compat" '("org-" "outline-"))
 
 ;;;***
 
@@ -1452,28 +1538,94 @@ Try very hard to provide sensible version strings." nil t)
 ;;; Generated autoloads from org-crypt.el
 
 (autoload 'org-encrypt-entry "org-crypt" "\
-Encrypt the content of the current headline." t nil)
+Encrypt the content of the current headline." t)
 
 (autoload 'org-decrypt-entry "org-crypt" "\
-Decrypt the content of the current headline." t nil)
+Decrypt the content of the current headline." t)
 
 (autoload 'org-encrypt-entries "org-crypt" "\
-Encrypt all top-level entries in the current buffer." t nil)
+Encrypt all top-level entries in the current buffer." t)
 
 (autoload 'org-decrypt-entries "org-crypt" "\
-Decrypt all entries in the current buffer." t nil)
+Decrypt all entries in the current buffer." t)
 
 (autoload 'org-crypt-use-before-save-magic "org-crypt" "\
-Add a hook to automatically encrypt entries before a file is saved to disk." nil nil)
+Add a hook to automatically encrypt entries before a file is saved to disk.")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-crypt" '("org-")))
+(register-definition-prefixes "org-crypt" '("org-"))
 
 ;;;***
 
 ;;;### (autoloads nil "org-ctags" "org-ctags.el" (0 0 0 0))
 ;;; Generated autoloads from org-ctags.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-ctags" '("org-ctags-")))
+(register-definition-prefixes "org-ctags" '("org-"))
+
+;;;***
+
+;;;### (autoloads nil "org-cycle" "org-cycle.el" (0 0 0 0))
+;;; Generated autoloads from org-cycle.el
+
+(autoload 'org-cycle "org-cycle" "\
+TAB-action and visibility cycling for Org mode.
+
+This is the command invoked in Org mode by the `TAB' key.  Its main
+purpose is outline visibility cycling, but it also invokes other actions
+in special contexts.
+
+When this function is called with a `\\[universal-argument]' prefix, rotate the entire
+buffer through 3 states (global cycling)
+  1. OVERVIEW: Show only top-level headlines.
+  2. CONTENTS: Show all headlines of all levels, but no body text.
+  3. SHOW ALL: Show everything.
+
+With a `\\[universal-argument] \\[universal-argument]' prefix argument, switch to the startup visibility,
+determined by the variable `org-startup-folded', and by any VISIBILITY
+properties in the buffer.
+
+With a `\\[universal-argument] \\[universal-argument] \\[universal-argument]' prefix argument, show the entire buffer, including
+any drawers.
+
+When inside a table, re-align the table and move to the next field.
+
+When point is at the beginning of a headline, rotate the subtree started
+by this line through 3 different states (local cycling)
+  1. FOLDED:   Only the main headline is shown.
+  2. CHILDREN: The main headline and the direct children are shown.
+               From this state, you can move to one of the children
+               and zoom in further.
+  3. SUBTREE:  Show the entire subtree, including body text.
+If there is no subtree, switch directly from CHILDREN to FOLDED.
+
+When point is at the beginning of an empty headline and the variable
+`org-cycle-level-after-item/entry-creation' is set, cycle the level
+of the headline by demoting and promoting it to likely levels.  This
+speeds up creation document structure by pressing `TAB' once or several
+times right after creating a new headline.
+
+When there is a numeric prefix, go up to a heading with level ARG, do
+a `show-subtree' and return to the previous cursor position.  If ARG
+is negative, go up that many levels.
+
+When point is not at the beginning of a headline, execute the global
+binding for `TAB', which is re-indenting the line.  See the option
+`org-cycle-emulate-tab' for details.
+
+As a special case, if point is at the very beginning of the buffer, if
+there is no headline there, and if the variable `org-cycle-global-at-bob'
+is non-nil, this function acts as if called with prefix argument (`\\[universal-argument] TAB',
+same as `S-TAB') also when called without prefix argument.
+
+\(fn &optional ARG)" t)
+
+(autoload 'org-cycle-global "org-cycle" "\
+Cycle the global visibility.  For details see `org-cycle'.
+With `\\[universal-argument]' prefix ARG, switch to startup visibility.
+With a numeric prefix, show all headlines up to that level.
+
+\(fn &optional ARG)" t)
+
+(register-definition-prefixes "org-cycle" '("org-cycle-"))
 
 ;;;***
 
@@ -1487,7 +1639,7 @@ When it is nil, the buffer will be widened to make sure an existing date
 tree can be found.  If it is the symbol `subtree-at-point', then the tree
 will be built under the headline at point.
 
-\(fn D &optional KEEP-RESTRICTION)" nil nil)
+\(fn D &optional KEEP-RESTRICTION)")
 
 (autoload 'org-datetree-find-month-create "org-datetree" "\
 Find or create a month entry for date D.
@@ -1498,7 +1650,7 @@ When it is nil, the buffer will be widened to make sure an existing date
 tree can be found.  If it is the symbol `subtree-at-point', then the tree
 will be built under the headline at point.
 
-\(fn D &optional KEEP-RESTRICTION)" nil nil)
+\(fn D &optional KEEP-RESTRICTION)")
 
 (autoload 'org-datetree-find-iso-week-create "org-datetree" "\
 Find or create an ISO week entry for date D.
@@ -1508,9 +1660,9 @@ When it is nil, the buffer will be widened to make sure an existing date
 tree can be found.  If it is the symbol `subtree-at-point', then the tree
 will be built under the headline at point.
 
-\(fn D &optional KEEP-RESTRICTION)" nil nil)
+\(fn D &optional KEEP-RESTRICTION)")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-datetree" '("org-datetree-")))
+(register-definition-prefixes "org-datetree" '("org-datetree-"))
 
 ;;;***
 
@@ -1518,12 +1670,12 @@ will be built under the headline at point.
 ;;; Generated autoloads from org-duration.el
 
 (autoload 'org-duration-set-regexps "org-duration" "\
-Set duration related regexps." t nil)
+Set duration related regexps." t)
 
 (autoload 'org-duration-p "org-duration" "\
 Non-nil when string S is a time duration.
 
-\(fn S)" nil nil)
+\(fn S)")
 
 (autoload 'org-duration-to-minutes "org-duration" "\
 Return number of minutes of DURATION string.
@@ -1537,7 +1689,7 @@ translated into 0.0.
 Return value as a float.  Raise an error if duration format is
 not recognized.
 
-\(fn DURATION &optional CANONICAL)" nil nil)
+\(fn DURATION &optional CANONICAL)")
 
 (autoload 'org-duration-from-minutes "org-duration" "\
 Return duration string for a given number of MINUTES.
@@ -1550,7 +1702,7 @@ When optional argument CANONICAL is non-nil, ignore
 
 Raise an error if expected format is unknown.
 
-\(fn MINUTES &optional FMT CANONICAL)" nil nil)
+\(fn MINUTES &optional FMT CANONICAL)")
 
 (autoload 'org-duration-h:mm-only-p "org-duration" "\
 Non-nil when every duration in TIMES has \"H:MM\" or \"H:MM:SS\" format.
@@ -1562,9 +1714,9 @@ Return nil if any duration is expressed with units, as defined in
 with \"H:MM:SS\" format, return `h:mm:ss'.  Otherwise, return
 `h:mm'.
 
-\(fn TIMES)" nil nil)
+\(fn TIMES)")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-duration" '("org-duration-")))
+(register-definition-prefixes "org-duration" '("org-duration-"))
 
 ;;;***
 
@@ -1572,29 +1724,83 @@ with \"H:MM:SS\" format, return `h:mm:ss'.  Otherwise, return
 ;;; Generated autoloads from org-element.el
 
 (autoload 'org-element-update-syntax "org-element" "\
-Update parser internals." t nil)
+Update parser internals." t)
 
 (autoload 'org-element-interpret-data "org-element" "\
 Interpret DATA as Org syntax.
 DATA is a parse tree, an element, an object or a secondary string
 to interpret.  Return Org syntax as a string.
 
-\(fn DATA)" nil nil)
+\(fn DATA)")
 
 (autoload 'org-element-cache-reset "org-element" "\
 Reset cache in current buffer.
 When optional argument ALL is non-nil, reset cache in all Org
 buffers.
+When optional argument NO-PERSISTANCE is non-nil, do not try to update
+the cache persistence in the buffer.
 
-\(fn &optional ALL)" t nil)
+\(fn &optional ALL NO-PERSISTANCE)" t)
 
 (autoload 'org-element-cache-refresh "org-element" "\
 Refresh cache at position POS.
 
-\(fn POS)" nil nil)
+\(fn POS)")
+
+(autoload 'org-element-cache-map "org-element" "\
+Map all elements in current buffer with FUNC according to
+GRANULARITY.  Collect non-nil return values into result list.
+
+FUNC should accept a single argument - the element.
+
+FUNC can modify the buffer, but doing so may reduce performance.  If
+buffer is modified, the mapping will continue from an element starting
+after the last mapped element.  If the last mapped element is deleted,
+the subsequent element will be skipped as it cannot be distinguished
+deterministically from a changed element.  If FUNC is expected to
+delete the element, it should directly set the value of
+`org-element-cache-map-continue-from' to force `org-element-cache-map'
+continue from the right point in buffer.
+
+If some elements are not yet in cache, they will be added.
+
+GRANULARITY can be `headline', `headline+inlinetask'
+`greater-element', or `element'.  The default is
+`headline+inlinetask'.  `object' granularity is not supported.
+
+RESTRICT-ELEMENTS is a list of element types to be mapped over.
+
+NEXT-RE is a regexp used to search next candidate match when FUNC
+returns non-nil and to search the first candidate match.  FAIL-RE is a
+regexp used to search next candidate match when FUNC returns nil.  The
+mapping will continue starting from headline at the RE match.
+
+FROM-POS and TO-POS are buffer positions.  When non-nil, they bound the
+mapped elements to elements starting at of after FROM-POS but before
+TO-POS.
+
+AFTER-ELEMENT, when non-nil, bounds the mapping to all the elements
+after AFTER-ELEMENT (i.e. if AFTER-ELEMENT is a headline section, we
+map all the elements starting from first element inside section, but
+not including the section).
+
+LIMIT-COUNT limits mapping to that many first matches where FUNC
+returns non-nil.
+
+NARROW controls whether current buffer narrowing should be preserved.
+
+This function does a subset of what `org-element-map' does, but with
+much better performance.  Cached elements are supplied as the single
+argument of FUNC.  Changes to elements made in FUNC will also alter
+the cache.
+
+\(fn FUNC &key (GRANULARITY \\='headline+inlinetask) RESTRICT-ELEMENTS NEXT-RE FAIL-RE FROM-POS (TO-POS (point-max-marker)) AFTER-ELEMENT LIMIT-COUNT NARROW)")
 
 (autoload 'org-element-at-point "org-element" "\
-Determine closest element around point.
+Determine closest element around point or POM.
+
+Only check cached element when CACHED-ONLY is non-nil and return nil
+unconditionally when element at POM is not in cache.
 
 Return value is a list like (TYPE PROPS) where TYPE is the type
 of the element and PROPS a plist of properties associated to the
@@ -1611,7 +1817,16 @@ the first row of a table, returned element will be the table
 instead of the first row.
 
 When point is at the end of the buffer, return the innermost
-element ending there." nil nil)
+element ending there.
+
+\(fn &optional POM CACHED-ONLY)")
+
+(defsubst org-element-at-point-no-context (&optional pom) "\
+Quickly find element at point or POM.
+
+It is a faster version of `org-element-at-point' that is not
+guaranteed to return correct `:parent' properties even when cache is
+enabled." (or (org-element-at-point pom 'cached-only) (let (org-element-use-cache) (org-element-at-point pom))))
 
 (autoload 'org-element-context "org-element" "\
 Return smallest element or object around point.
@@ -1632,23 +1847,23 @@ Optional argument ELEMENT, when non-nil, is the closest element
 containing point, as returned by `org-element-at-point'.
 Providing it allows for quicker computation.
 
-\(fn &optional ELEMENT)" nil nil)
+\(fn &optional ELEMENT)")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-element" '("org-element-")))
+(register-definition-prefixes "org-element" '("org-element-"))
 
 ;;;***
 
 ;;;### (autoloads nil "org-entities" "org-entities.el" (0 0 0 0))
 ;;; Generated autoloads from org-entities.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-entities" '("org-entit")))
+(register-definition-prefixes "org-entities" '("org-entit"))
 
 ;;;***
 
 ;;;### (autoloads nil "org-faces" "org-faces.el" (0 0 0 0))
 ;;; Generated autoloads from org-faces.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-faces" '("org-")))
+(register-definition-prefixes "org-faces" '("org-"))
 
 ;;;***
 
@@ -1656,26 +1871,40 @@ Providing it allows for quicker computation.
 ;;; Generated autoloads from org-feed.el
 
 (autoload 'org-feed-update-all "org-feed" "\
-Get inbox items from all feeds in `org-feed-alist'." t nil)
+Get inbox items from all feeds in `org-feed-alist'." t)
 
 (autoload 'org-feed-update "org-feed" "\
 Get inbox items from FEED.
 FEED can be a string with an association in `org-feed-alist', or
 it can be a list structured like an entry in `org-feed-alist'.
 
-\(fn FEED &optional RETRIEVE-ONLY)" t nil)
+\(fn FEED &optional RETRIEVE-ONLY)" t)
 
 (autoload 'org-feed-goto-inbox "org-feed" "\
 Go to the inbox that captures the feed named FEED.
 
-\(fn FEED)" t nil)
+\(fn FEED)" t)
 
 (autoload 'org-feed-show-raw-feed "org-feed" "\
 Show the raw feed buffer of a feed.
 
-\(fn FEED)" t nil)
+\(fn FEED)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-feed" '("org-feed-")))
+(register-definition-prefixes "org-feed" '("org-feed-"))
+
+;;;***
+
+;;;### (autoloads nil "org-fold-core" "org-fold-core.el" (0 0 0 0))
+;;; Generated autoloads from org-fold-core.el
+
+(register-definition-prefixes "org-fold-core" '("org-fold-core-"))
+
+;;;***
+
+;;;### (autoloads nil "org-fold" "org-fold.el" (0 0 0 0))
+;;; Generated autoloads from org-fold.el
+
+(register-definition-prefixes "org-fold" '("org-fold-"))
 
 ;;;***
 
@@ -1696,9 +1925,9 @@ interactively if possible.
 With prefix arg SPECIAL, or when no footnote can be created,
 offer additional commands in a menu.
 
-\(fn &optional SPECIAL)" t nil)
+\(fn &optional SPECIAL)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-footnote" '("org-footnote-")))
+(register-definition-prefixes "org-footnote" '("org-footnote-"))
 
 ;;;***
 
@@ -1710,7 +1939,7 @@ Let the user select a location in current buffer.
 This function uses a recursive edit.  It returns the selected
 position or nil.
 
-\(fn &optional BUF HELP)" nil nil)
+\(fn &optional BUF HELP)")
 
 (autoload 'org-goto "org-goto" "\
 Look up a different location in the current file, keeping current visibility.
@@ -1732,16 +1961,16 @@ in the indirect buffer and expose the headline hierarchy above.
 With a prefix argument, use the alternative interface: e.g., if
 `org-goto-interface' is `outline' use `outline-path-completion'.
 
-\(fn &optional ALTERNATIVE-INTERFACE)" t nil)
+\(fn &optional ALTERNATIVE-INTERFACE)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-goto" '("org-goto-")))
+(register-definition-prefixes "org-goto" '("org-goto-"))
 
 ;;;***
 
 ;;;### (autoloads nil "org-habit" "org-habit.el" (0 0 0 0))
 ;;; Generated autoloads from org-habit.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-habit" '("org-")))
+(register-definition-prefixes "org-habit" '("org-"))
 
 ;;;***
 
@@ -1753,11 +1982,11 @@ Create an ID for the current entry and return it.
 If the entry already has an ID, just return it.
 With optional argument FORCE, force the creation of a new ID.
 
-\(fn &optional FORCE)" t nil)
+\(fn &optional FORCE)" t)
 
 (autoload 'org-id-copy "org-id" "\
 Copy the ID of the entry at point to the kill ring.
-Create an ID if necessary." t nil)
+Create an ID if necessary." t)
 
 (autoload 'org-id-get "org-id" "\
 Get the ID property of the entry at point-or-marker POM.
@@ -1767,7 +1996,7 @@ However, when CREATE is non-nil, create an ID if none is present already.
 PREFIX will be passed through to `org-id-new'.
 In any case, the ID of the entry is returned.
 
-\(fn &optional POM CREATE PREFIX)" nil nil)
+\(fn &optional POM CREATE PREFIX)")
 
 (autoload 'org-id-get-with-outline-path-completion "org-id" "\
 Use `outline-path-completion' to retrieve the ID of an entry.
@@ -1776,18 +2005,18 @@ eligible headlines.  When omitted, all headlines in the current
 file are eligible.  This function returns the ID of the entry.
 If necessary, the ID is created.
 
-\(fn &optional TARGETS)" nil nil)
+\(fn &optional TARGETS)")
 
 (autoload 'org-id-get-with-outline-drilling "org-id" "\
 Use an outline-cycling interface to retrieve the ID of an entry.
 This only finds entries in the current buffer, using `org-goto-location'.
-It returns the ID of the entry.  If necessary, the ID is created." nil nil)
+It returns the ID of the entry.  If necessary, the ID is created.")
 
 (autoload 'org-id-goto "org-id" "\
 Switch to the buffer containing the entry with id ID.
 Move the cursor to that entry in that buffer.
 
-\(fn ID)" t nil)
+\(fn ID)" t)
 
 (autoload 'org-id-find "org-id" "\
 Return the location of the entry with the id ID.
@@ -1795,7 +2024,7 @@ The return value is a cons cell (file-name . position), or nil
 if there is no entry with that ID.
 With optional argument MARKERP, return the position as a new marker.
 
-\(fn ID &optional MARKERP)" nil nil)
+\(fn ID &optional MARKERP)")
 
 (autoload 'org-id-new "org-id" "\
 Create a new globally unique ID.
@@ -1810,30 +2039,30 @@ prefix even if `org-id-prefix' specifies one.
 
 So a typical ID could look like \"Org:4nd91V40HI\".
 
-\(fn &optional PREFIX)" nil nil)
+\(fn &optional PREFIX)")
 
 (autoload 'org-id-update-id-locations "org-id" "\
 Scan relevant files for IDs.
 Store the relation between files and corresponding IDs.
-This will scan all agenda files, all associated archives, and all
-files currently mentioned in `org-id-locations'.
+This will scan all agenda files, all associated archives, all open Org
+files, and all files currently mentioned in `org-id-locations'.
 When FILES is given, scan also these files.
 If SILENT is non-nil, messages are suppressed.
 
-\(fn &optional FILES SILENT)" t nil)
+\(fn &optional FILES SILENT)" t)
 
 (autoload 'org-id-find-id-file "org-id" "\
 Query the id database for the file in which ID is located.
 
-\(fn ID)" nil nil)
+\(fn ID)")
 
 (autoload 'org-id-store-link "org-id" "\
 Store a link to the current entry, using its ID.
 
 If before first heading store first title-keyword as description
-or filename if no title." t nil)
+or filename if no title." t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-id" '("org-id-")))
+(register-definition-prefixes "org-id" '("org-id-"))
 
 ;;;***
 
@@ -1843,11 +2072,6 @@ or filename if no title." t nil)
 (autoload 'org-indent-mode "org-indent" "\
 When active, indent text according to outline structure.
 
-If called interactively, enable Org-Indent mode if ARG is positive,
-and disable it if ARG is zero or negative.  If called from Lisp, also
-enable the mode if ARG is omitted or nil, and toggle it if ARG is
-`toggle'; disable the mode otherwise.
-
 Internally this works by adding `line-prefix' and `wrap-prefix'
 properties, after each buffer modification, on the modified zone.
 
@@ -1855,9 +2079,23 @@ The process is synchronous.  Though, initial indentation of
 buffer, which can take a few seconds on large buffers, is done
 during idle time.
 
-\(fn &optional ARG)" t nil)
+This is a minor mode.  If called interactively, toggle the
+`Org-Indent mode' mode.  If the prefix argument is positive,
+enable the mode, and if it is zero or negative, disable the mode.
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-indent" '("org-indent-")))
+If called from Lisp, toggle the mode if ARG is `toggle'.  Enable
+the mode if ARG is nil, omitted, or is a positive number.
+Disable the mode if ARG is a negative number.
+
+To check whether the minor mode is enabled in the current buffer,
+evaluate `org-indent-mode'.
+
+The mode's hook is called both when the mode is enabled and when
+it is disabled.
+
+\(fn &optional ARG)" t)
+
+(register-definition-prefixes "org-indent" '("org-indent-"))
 
 ;;;***
 
@@ -1865,7 +2103,7 @@ during idle time.
 ;;;;;;  0))
 ;;; Generated autoloads from org-inlinetask.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-inlinetask" '("org-inlinetask-")))
+(register-definition-prefixes "org-inlinetask" '("org-inlinetask-"))
 
 ;;;***
 
@@ -1873,14 +2111,49 @@ during idle time.
 ;;; Generated autoloads from org-keys.el
 
 (autoload 'org-babel-describe-bindings "org-keys" "\
-Describe all keybindings behind `org-babel-key-prefix'." t nil)
+Describe all keybindings behind `org-babel-key-prefix'." t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-keys" '("org-")))
+(register-definition-prefixes "org-keys" '("org-"))
 
 ;;;***
 
 ;;;### (autoloads nil "org-lint" "org-lint.el" (0 0 0 0))
 ;;; Generated autoloads from org-lint.el
+
+(autoload 'org-lint-add-checker "org-lint" "\
+Add a new checker for linter.
+
+NAME is a unique check identifier, as a non-nil symbol.  SUMMARY
+is a short description of the check, as a string.
+
+The check is done calling the function FUN with one mandatory
+argument, the parse tree describing the current Org buffer.  Such
+function calls are wrapped within a `save-excursion' and point is
+always at `point-min'.  Its return value has to be an
+alist (POSITION MESSAGE) where POSITION refer to the buffer
+position of the error, as an integer, and MESSAGE is a one-line
+string describing the error.
+
+Optional argument PROPS provides additional information about the
+checker.  Currently, two properties are supported:
+
+  `:categories'
+
+     Categories relative to the check, as a list of symbol.  They
+     are used for filtering when calling `org-lint'.  Checkers
+     not explicitly associated to a category are collected in the
+     `default' one.
+
+  `:trust'
+
+    The trust level one can have in the check.  It is either
+    `low' or `high', depending on the heuristics implemented and
+    the nature of the check.  This has an indicative value only
+    and is displayed along reports.
+
+\(fn NAME SUMMARY FUN &rest PROPS)")
+
+(function-put 'org-lint-add-checker 'lisp-indent-function 1)
 
 (autoload 'org-lint "org-lint" "\
 Check current Org buffer for syntax mistakes.
@@ -1891,9 +2164,9 @@ checker by its name.
 
 ARG can also be a list of checker names, as symbols, to run.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-lint" '("org-lint-")))
+(register-definition-prefixes "org-lint" '("org-lint-"))
 
 ;;;***
 
@@ -1903,21 +2176,31 @@ ARG can also be a list of checker names, as symbols, to run.
 (autoload 'org-list-checkbox-radio-mode "org-list" "\
 When turned on, use list checkboxes as radio buttons.
 
-If called interactively, enable Org-List-Checkbox-Radio mode if ARG is
-positive, and disable it if ARG is zero or negative.  If called from
-Lisp, also enable the mode if ARG is omitted or nil, and toggle it if
-ARG is `toggle'; disable the mode otherwise.
+This is a minor mode.  If called interactively, toggle the
+`Org-List-Checkbox-Radio mode' mode.  If the prefix argument is
+positive, enable the mode, and if it is zero or negative, disable
+the mode.
 
-\(fn &optional ARG)" t nil)
+If called from Lisp, toggle the mode if ARG is `toggle'.  Enable
+the mode if ARG is nil, omitted, or is a positive number.
+Disable the mode if ARG is a negative number.
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-list" '("org-")))
+To check whether the minor mode is enabled in the current buffer,
+evaluate `org-list-checkbox-radio-mode'.
+
+The mode's hook is called both when the mode is enabled and when
+it is disabled.
+
+\(fn &optional ARG)" t)
+
+(register-definition-prefixes "org-list" '("org-"))
 
 ;;;***
 
 ;;;### (autoloads nil "org-macro" "org-macro.el" (0 0 0 0))
 ;;; Generated autoloads from org-macro.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-macro" '("org-macro-")))
+(register-definition-prefixes "org-macro" '("org-macro-"))
 
 ;;;***
 
@@ -1929,7 +2212,7 @@ Load FILE with optional arguments NOERROR and MUSTSUFFIX.
 
 \(fn FILE)" nil t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-macs" '("org-")))
+(register-definition-prefixes "org-macs" '("org-"))
 
 ;;;***
 
@@ -1939,21 +2222,21 @@ Load FILE with optional arguments NOERROR and MUSTSUFFIX.
 (autoload 'org-mobile-push "org-mobile" "\
 Push the current state of Org affairs to the target directory.
 This will create the index file, copy all agenda files there, and also
-create all custom agenda views, for upload to the mobile phone." t nil)
+create all custom agenda views, for upload to the mobile phone." t)
 
 (autoload 'org-mobile-pull "org-mobile" "\
 Pull the contents of `org-mobile-capture-file' and integrate them.
 Apply all flagged actions, flag entries to be flagged and then call an
-agenda view showing the flagged items." t nil)
+agenda view showing the flagged items." t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-mobile" '("org-mobile-")))
+(register-definition-prefixes "org-mobile" '("org-mobile-"))
 
 ;;;***
 
 ;;;### (autoloads nil "org-mouse" "org-mouse.el" (0 0 0 0))
 ;;; Generated autoloads from org-mouse.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-mouse" '("org-mouse-")))
+(register-definition-prefixes "org-mouse" '("org-"))
 
 ;;;***
 
@@ -1964,26 +2247,42 @@ agenda view showing the flagged items." t nil)
 Default numbering display function.
 NUMBERING is a list of numbers.
 
-\(fn NUMBERING)" nil nil)
+\(fn NUMBERING)")
 
 (autoload 'org-num-mode "org-num" "\
 Dynamic numbering of headlines in an Org buffer.
 
-If called interactively, enable Org-Num mode if ARG is positive, and
-disable it if ARG is zero or negative.  If called from Lisp, also
-enable the mode if ARG is omitted or nil, and toggle it if ARG is
-`toggle'; disable the mode otherwise.
+This is a minor mode.  If called interactively, toggle the
+`Org-Num mode' mode.  If the prefix argument is positive, enable
+the mode, and if it is zero or negative, disable the mode.
 
-\(fn &optional ARG)" t nil)
+If called from Lisp, toggle the mode if ARG is `toggle'.  Enable
+the mode if ARG is nil, omitted, or is a positive number.
+Disable the mode if ARG is a negative number.
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-num" '("org-num-")))
+To check whether the minor mode is enabled in the current buffer,
+evaluate `org-num-mode'.
+
+The mode's hook is called both when the mode is enabled and when
+it is disabled.
+
+\(fn &optional ARG)" t)
+
+(register-definition-prefixes "org-num" '("org-num-"))
 
 ;;;***
 
 ;;;### (autoloads nil "org-pcomplete" "org-pcomplete.el" (0 0 0 0))
 ;;; Generated autoloads from org-pcomplete.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-pcomplete" '("org-" "pcomplete/org-mode/")))
+(register-definition-prefixes "org-pcomplete" '("org-" "pcomplete/org-mode/"))
+
+;;;***
+
+;;;### (autoloads nil "org-persist" "org-persist.el" (0 0 0 0))
+;;; Generated autoloads from org-persist.el
+
+(register-definition-prefixes "org-persist" '("org-persist-"))
 
 ;;;***
 
@@ -1995,16 +2294,16 @@ Plot table using gnuplot.  Gnuplot options can be specified with PARAMS.
 If not given options will be taken from the +PLOT
 line directly before or after the table.
 
-\(fn &optional PARAMS)" t nil)
+\(fn &optional PARAMS)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-plot" '("org-")))
+(register-definition-prefixes "org-plot" '("org-"))
 
 ;;;***
 
 ;;;### (autoloads nil "org-protocol" "org-protocol.el" (0 0 0 0))
 ;;; Generated autoloads from org-protocol.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-protocol" '("org-protocol-")))
+(register-definition-prefixes "org-protocol" '("org-"))
 
 ;;;***
 
@@ -2012,7 +2311,7 @@ line directly before or after the table.
 ;;; Generated autoloads from org-refile.el
 
 (autoload 'org-refile-copy "org-refile" "\
-Like `org-refile', but preserve the refiled subtree." t nil)
+Like `org-refile', but preserve the refiled subtree." t)
 
 (autoload 'org-refile-reverse "org-refile" "\
 Refile while temporarily toggling `org-reverse-note-order'.
@@ -2020,7 +2319,7 @@ So if `org-refile' would append the entry as the last entry under
 the target heading, `org-refile-reverse' will prepend it as the
 first entry, and vice-versa.
 
-\(fn &optional ARG DEFAULT-BUFFER RFLOC MSG)" t nil)
+\(fn &optional ARG DEFAULT-BUFFER RFLOC MSG)" t)
 
 (autoload 'org-refile "org-refile" "\
 Move the entry or entries at point to another heading.
@@ -2070,16 +2369,16 @@ have to clear the target cache in order to find new targets.
 This can be done with a `0' prefix (`C-0 C-c C-w') or a triple
 prefix argument (`C-u C-u C-u C-c C-w').
 
-\(fn &optional ARG DEFAULT-BUFFER RFLOC MSG)" t nil)
+\(fn &optional ARG DEFAULT-BUFFER RFLOC MSG)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-refile" '("org-")))
+(register-definition-prefixes "org-refile" '("org-"))
 
 ;;;***
 
 ;;;### (autoloads nil "org-src" "org-src.el" (0 0 0 0))
 ;;; Generated autoloads from org-src.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-src" '("org-")))
+(register-definition-prefixes "org-src" '("org-"))
 
 ;;;***
 
@@ -2089,17 +2388,27 @@ prefix argument (`C-u C-u C-u C-c C-w').
 (autoload 'org-table-header-line-mode "org-table" "\
 Display the first row of the table at point in the header line.
 
-If called interactively, enable Org-Table-Header-Line mode if ARG is
-positive, and disable it if ARG is zero or negative.  If called from
-Lisp, also enable the mode if ARG is omitted or nil, and toggle it if
-ARG is `toggle'; disable the mode otherwise.
+This is a minor mode.  If called interactively, toggle the
+`Org-Table-Header-Line mode' mode.  If the prefix argument is
+positive, enable the mode, and if it is zero or negative, disable
+the mode.
 
-\(fn &optional ARG)" t nil)
+If called from Lisp, toggle the mode if ARG is `toggle'.  Enable
+the mode if ARG is nil, omitted, or is a positive number.
+Disable the mode if ARG is a negative number.
 
-(autoload 'org-table-create-with-table\.el "org-table" "\
+To check whether the minor mode is enabled in the current buffer,
+evaluate `org-table-header-line-mode'.
+
+The mode's hook is called both when the mode is enabled and when
+it is disabled.
+
+\(fn &optional ARG)" t)
+
+(autoload 'org-table-create-with-table.el "org-table" "\
 Use the table.el package to insert a new table.
 If there is already a table at point, convert between Org tables
-and table.el tables." t nil)
+and table.el tables." t)
 
 (autoload 'org-table-create-or-convert-from-region "org-table" "\
 Convert region to table, or create an empty table.
@@ -2109,19 +2418,23 @@ to learn how the prefix argument is interpreted to determine the field
 separator.
 If there is no such region, create an empty table with `org-table-create'.
 
-\(fn ARG)" t nil)
+\(fn ARG)" t)
 
 (autoload 'org-table-create "org-table" "\
 Query for a size and insert a table skeleton.
 SIZE is a string Columns x Rows like for example \"3x2\".
 
-\(fn &optional SIZE)" t nil)
+\(fn &optional SIZE)" t)
 
 (autoload 'org-table-convert-region "org-table" "\
 Convert region to a table.
 
 The region goes from BEG0 to END0, but these borders will be moved
-slightly, to make sure a beginning of line in the first line is included.
+slightly, to make sure a beginning of line in the first line is
+included.
+
+Throw an error when the region has more than
+`org-table-convert-region-max-lines' lines.
 
 SEPARATOR specifies the field separator in the lines.  It can have the
 following values:
@@ -2137,7 +2450,7 @@ nil      When nil, the command tries to be smart and figure out the
          - when each line contains a comma, assume CSV material
          - else, assume one or more SPACE characters as separator.
 
-\(fn BEG0 END0 &optional SEPARATOR)" t nil)
+\(fn BEG0 END0 &optional SEPARATOR)" t)
 
 (autoload 'org-table-import "org-table" "\
 Import FILE as a table.
@@ -2158,7 +2471,7 @@ lines.  It can have the following values:
 - integer When a number, use that many spaces, or a TAB, as field separator.
 - regexp  When a regular expression, use it to match the separator.
 
-\(fn FILE SEPARATOR)" t nil)
+\(fn FILE SEPARATOR)" t)
 
 (autoload 'org-table-begin "org-table" "\
 Find the beginning of the table and return its position.
@@ -2166,7 +2479,7 @@ With a non-nil optional argument TABLE-TYPE, return the beginning
 of a table.el-type table.  This function assumes point is on
 a table.
 
-\(fn &optional TABLE-TYPE)" nil nil)
+\(fn &optional TABLE-TYPE)")
 
 (autoload 'org-table-end "org-table" "\
 Find the end of the table and return its position.
@@ -2174,27 +2487,27 @@ With a non-nil optional argument TABLE-TYPE, return the end of
 a table.el-type table.  This function assumes point is on
 a table.
 
-\(fn &optional TABLE-TYPE)" nil nil)
+\(fn &optional TABLE-TYPE)")
 
 (autoload 'org-table-next-field "org-table" "\
 Go to the next field in the current table, creating new lines as needed.
-Before doing so, re-align the table if necessary." t nil)
+Before doing so, re-align the table if necessary." t)
 
 (autoload 'org-table-previous-field "org-table" "\
 Go to the previous field in the table.
-Before doing so, re-align the table if necessary." t nil)
+Before doing so, re-align the table if necessary." t)
 
 (autoload 'org-table-next-row "org-table" "\
 Go to the next row (same column) in the current table.
-Before doing so, re-align the table if necessary." t nil)
+Before doing so, re-align the table if necessary." t)
 
 (autoload 'org-table-blank-field "org-table" "\
-Blank the current table field or active region." t nil)
+Blank the current table field or active region." t)
 
 (autoload 'org-table-field-info "org-table" "\
 Show info about the current field, and highlight any reference at point.
 
-\(fn ARG)" t nil)
+\(fn ARG)" t)
 
 (autoload 'org-table-goto-column "org-table" "\
 Move the cursor to the Nth column in the current table line.
@@ -2203,77 +2516,77 @@ of the field.
 If there are less than N fields, just go to after the last delimiter.
 However, when FORCE is non-nil, create new columns if necessary.
 
-\(fn N &optional ON-DELIM FORCE)" t nil)
+\(fn N &optional ON-DELIM FORCE)" t)
 
 (autoload 'org-table-insert-column "org-table" "\
-Insert a new column into the table." t nil)
+Insert a new column into the table." t)
 
 (autoload 'org-table-move-cell-up "org-table" "\
 Move a single cell up in a table.
-Swap with anything in target cell." t nil)
+Swap with anything in target cell." t)
 
 (autoload 'org-table-move-cell-down "org-table" "\
 Move a single cell down in a table.
-Swap with anything in target cell." t nil)
+Swap with anything in target cell." t)
 
 (autoload 'org-table-move-cell-left "org-table" "\
 Move a single cell left in a table.
-Swap with anything in target cell." t nil)
+Swap with anything in target cell." t)
 
 (autoload 'org-table-move-cell-right "org-table" "\
 Move a single cell right in a table.
-Swap with anything in target cell." t nil)
+Swap with anything in target cell." t)
 
 (autoload 'org-table-delete-column "org-table" "\
-Delete a column from the table." t nil)
+Delete a column from the table." t)
 
 (autoload 'org-table-move-column-right "org-table" "\
-Move column to the right." t nil)
+Move column to the right." t)
 
 (autoload 'org-table-move-column-left "org-table" "\
-Move column to the left." t nil)
+Move column to the left." t)
 
 (autoload 'org-table-move-column "org-table" "\
 Move the current column to the right.  With arg LEFT, move to the left.
 
-\(fn &optional LEFT)" t nil)
+\(fn &optional LEFT)" t)
 
 (autoload 'org-table-move-row-down "org-table" "\
-Move table row down." t nil)
+Move table row down." t)
 
 (autoload 'org-table-move-row-up "org-table" "\
-Move table row up." t nil)
+Move table row up." t)
 
 (autoload 'org-table-move-row "org-table" "\
 Move the current table line down.  With arg UP, move it up.
 
-\(fn &optional UP)" t nil)
+\(fn &optional UP)" t)
 
 (autoload 'org-table-insert-row "org-table" "\
 Insert a new row above the current line into the table.
 With prefix ARG, insert below the current line.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-table-insert-hline "org-table" "\
 Insert a horizontal-line below the current line into the table.
 With prefix ABOVE, insert above the current line.
 
-\(fn &optional ABOVE)" t nil)
+\(fn &optional ABOVE)" t)
 
 (autoload 'org-table-hline-and-move "org-table" "\
 Insert a hline and move to the row below that line.
 
-\(fn &optional SAME-COLUMN)" t nil)
+\(fn &optional SAME-COLUMN)" t)
 
 (autoload 'org-table-kill-row "org-table" "\
-Delete the current row or horizontal line from the table." t nil)
+Delete the current row or horizontal line from the table." t)
 
 (autoload 'org-table-cut-region "org-table" "\
 Copy region in table to the clipboard and blank all relevant fields.
 If there is no active region, use just the field at point.
 
-\(fn BEG END)" t nil)
+\(fn BEG END)" t)
 
 (autoload 'org-table-copy-down "org-table" "\
 Copy the value of the current field one row below.
@@ -2296,7 +2609,7 @@ the case of a timestamp, increment by days.
 
 However, when N is 0, do not increment the field at all.
 
-\(fn N)" t nil)
+\(fn N)" t)
 
 (autoload 'org-table-copy-region "org-table" "\
 Copy rectangular region in table to clipboard.
@@ -2304,14 +2617,14 @@ A special clipboard is used which can only be accessed with
 `org-table-paste-rectangle'.  Return the region copied, as a list
 of lists of fields.
 
-\(fn BEG END &optional CUT)" t nil)
+\(fn BEG END &optional CUT)" t)
 
 (autoload 'org-table-paste-rectangle "org-table" "\
 Paste a rectangular region into a table.
 The upper right corner ends up in the current field.  All involved fields
 will be overwritten.  If the rectangle does not fit into the present table,
 the table is enlarged as needed.  The process ignores horizontal separator
-lines." t nil)
+lines." t)
 
 (autoload 'org-table-edit-field "org-table" "\
 Edit table field in a different window.
@@ -2322,7 +2635,7 @@ visible so that it can be edited in place.
 
 When called with a `\\[universal-argument] \\[universal-argument]' prefix, toggle `org-table-follow-field-mode'.
 
-\(fn ARG)" t nil)
+\(fn ARG)" t)
 
 (autoload 'org-table-get-stored-formulas "org-table" "\
 Return an alist with the stored formulas directly after current table.
@@ -2330,11 +2643,11 @@ By default, only return active formulas, i.e., formulas located
 on the first line after the table.  However, if optional argument
 LOCATION is a buffer position, consider the formulas there.
 
-\(fn &optional NOERROR LOCATION)" nil nil)
+\(fn &optional NOERROR LOCATION)")
 
 (autoload 'org-table-maybe-eval-formula "org-table" "\
 Check if the current field starts with \"=\" or \":=\".
-If yes, store the formula and apply it." nil nil)
+If yes, store the formula and apply it.")
 
 (autoload 'org-table-rotate-recalc-marks "org-table" "\
 Rotate the recalculation mark in the first column.
@@ -2345,10 +2658,10 @@ after prompting for the marking character.
 After each change, a message will be displayed indicating the meaning
 of the new mark.
 
-\(fn &optional NEWCHAR)" t nil)
+\(fn &optional NEWCHAR)" t)
 
 (autoload 'org-table-maybe-recalculate-line "org-table" "\
-Recompute the current line if marked for it, and if we haven't just done it." t nil)
+Recompute the current line if marked for it, and if we haven't just done it." t)
 
 (autoload 'org-table-eval-formula "org-table" "\
 Replace the table field value at the cursor by the result of a calculation.
@@ -2389,7 +2702,7 @@ equation that should not overwrite the stored one.
 SUPPRESS-ANALYSIS prevents analyzing the table and checking
 location of point.
 
-\(fn &optional ARG EQUATION SUPPRESS-ALIGN SUPPRESS-CONST SUPPRESS-STORE SUPPRESS-ANALYSIS)" t nil)
+\(fn &optional ARG EQUATION SUPPRESS-ALIGN SUPPRESS-CONST SUPPRESS-STORE SUPPRESS-ANALYSIS)" t)
 
 (autoload 'org-table-recalculate "org-table" "\
 Recalculate the current table line by applying all stored formulas.
@@ -2403,29 +2716,29 @@ If NOALIGN is not nil, do not re-align the table after the computations
 are done.  This is typically used internally to save time, if it is
 known that the table will be realigned a little later anyway.
 
-\(fn &optional ALL NOALIGN)" t nil)
+\(fn &optional ALL NOALIGN)" t)
 
 (autoload 'org-table-iterate "org-table" "\
 Recalculate the table until it does not change anymore.
 The maximum number of iterations is 10, but you can choose a different value
 with the prefix ARG.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-table-recalculate-buffer-tables "org-table" "\
-Recalculate all tables in the current buffer." t nil)
+Recalculate all tables in the current buffer." t)
 
 (autoload 'org-table-iterate-buffer-tables "org-table" "\
-Iterate all tables in the buffer, to converge inter-table dependencies." t nil)
+Iterate all tables in the buffer, to converge inter-table dependencies." t)
 
 (autoload 'org-table-edit-formulas "org-table" "\
-Edit the formulas of the current table in a separate buffer." t nil)
+Edit the formulas of the current table in a separate buffer." t)
 
 (autoload 'org-table-toggle-coordinate-overlays "org-table" "\
-Toggle the display of Row/Column numbers in tables." t nil)
+Toggle the display of Row/Column numbers in tables." t)
 
 (autoload 'org-table-toggle-formula-debugger "org-table" "\
-Toggle the formula debugger in tables." t nil)
+Toggle the formula debugger in tables." t)
 
 (autoload 'org-table-toggle-column-width "org-table" "\
 Shrink or expand current column in an Org table.
@@ -2452,7 +2765,7 @@ shrink columns with a width cookie and expand the others.
 
 When called with `\\[universal-argument] \\[universal-argument]' prefix, expand all columns.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-table-shrink "org-table" "\
 Shrink all columns with a width cookie in the table at point.
@@ -2462,19 +2775,19 @@ Columns without a width cookie are expanded.
 Optional arguments BEGIN and END, when non-nil, specify the
 beginning and end position of the current table.
 
-\(fn &optional BEGIN END)" t nil)
+\(fn &optional BEGIN END)" t)
 
 (autoload 'org-table-expand "org-table" "\
 Expand all columns in the table at point.
 Optional arguments BEGIN and END, when non-nil, specify the
 beginning and end position of the current table.
 
-\(fn &optional BEGIN END)" t nil)
+\(fn &optional BEGIN END)" t)
 
 (autoload 'org-table-map-tables "org-table" "\
 Apply function F to the start of all tables in the buffer.
 
-\(fn F &optional QUIETLY)" nil nil)
+\(fn F &optional QUIETLY)")
 
 (autoload 'org-table-export "org-table" "\
 Export table to a file, with configurable format.
@@ -2491,20 +2804,20 @@ whether it is set locally or up in the hierarchy, then on the
 extension of the given file name, and finally on the variable
 `org-table-export-default-format'.
 
-\(fn &optional FILE FORMAT)" t nil)
+\(fn &optional FILE FORMAT)" t)
 
 (autoload 'org-table--align-field "org-table" "\
 Format FIELD according to column WIDTH and alignment ALIGN.
 FIELD is a string.  WIDTH is a number.  ALIGN is either \"c\",
 \"l\" or\"r\".
 
-\(fn FIELD WIDTH ALIGN)" nil nil)
+\(fn FIELD WIDTH ALIGN)")
 
 (autoload 'org-table-justify-field-maybe "org-table" "\
 Justify the current field, text to left, number to right.
 Optional argument NEW may specify text to replace the current field content.
 
-\(fn &optional NEW)" nil nil)
+\(fn &optional NEW)")
 
 (autoload 'org-table-sort-lines "org-table" "\
 Sort table lines according to the column at point.
@@ -2538,7 +2851,7 @@ entries.
 A non-nil value for INTERACTIVE? is used to signal that this
 function is being called interactively.
 
-\(fn &optional WITH-CASE SORTING-TYPE GETKEY-FUNC COMPARE-FUNC INTERACTIVE\\=\\?)" t nil)
+\(fn &optional WITH-CASE SORTING-TYPE GETKEY-FUNC COMPARE-FUNC INTERACTIVE?)" t)
 
 (autoload 'org-table-wrap-region "org-table" "\
 Wrap several fields in a column like a paragraph.
@@ -2563,7 +2876,7 @@ line down.
 If there is no region, but you specify a prefix ARG, the current field gets
 blank, and the content is appended to the field above.
 
-\(fn ARG)" t nil)
+\(fn ARG)" t)
 
 (autoload 'org-table-sum "org-table" "\
 Sum numbers in region of current table column.
@@ -2581,7 +2894,7 @@ numbers are added as such.
 
 If NLAST is a number, only the NLAST fields will actually be summed.
 
-\(fn &optional BEG END NLAST)" t nil)
+\(fn &optional BEG END NLAST)" t)
 
 (autoload 'org-table-analyze "org-table" "\
 Analyze table at point and store results.
@@ -2596,20 +2909,29 @@ This function sets up the following dynamically scoped variables:
  `org-table-dlines',
  `org-table-hlines',
  `org-table-local-parameters',
- `org-table-named-field-locations'." nil nil)
+ `org-table-named-field-locations'.")
 
 (autoload 'turn-on-orgtbl "org-table" "\
-Unconditionally turn on `orgtbl-mode'." nil nil)
+Unconditionally turn on `orgtbl-mode'.")
 
 (autoload 'orgtbl-mode "org-table" "\
 The Org mode table editor as a minor mode for use in other modes.
 
-If called interactively, enable Orgtbl mode if ARG is positive, and
-disable it if ARG is zero or negative.  If called from Lisp, also
-enable the mode if ARG is omitted or nil, and toggle it if ARG is
-`toggle'; disable the mode otherwise.
+This is a minor mode.  If called interactively, toggle the
+`OrgTbl mode' mode.  If the prefix argument is positive, enable
+the mode, and if it is zero or negative, disable the mode.
 
-\(fn &optional ARG)" t nil)
+If called from Lisp, toggle the mode if ARG is `toggle'.  Enable
+the mode if ARG is nil, omitted, or is a positive number.
+Disable the mode if ARG is a negative number.
+
+To check whether the minor mode is enabled in the current buffer,
+evaluate `orgtbl-mode'.
+
+The mode's hook is called both when the mode is enabled and when
+it is disabled.
+
+\(fn &optional ARG)" t)
 
 (defvar orgtbl-exp-regexp "^\\([-+]?[0-9][0-9.]*\\)[eE]\\([-+]?[0-9]+\\)$" "\
 Regular expression matching exponentials as produced by calc.")
@@ -2621,7 +2943,7 @@ The structure will be a list.  Each item is either the symbol `hline'
 for a horizontal separator line, or a list of field values as strings.
 The table is taken from the parameter TXT, or from the buffer at point.
 
-\(fn &optional TXT)" nil nil)
+\(fn &optional TXT)")
 
 (autoload 'orgtbl-to-generic "org-table" "\
 Convert the `orgtbl-mode' TABLE to some other format.
@@ -2707,6 +3029,9 @@ strings, or the current cell) returning a string:
 
     (:fmt (2 \"$%s$\" 4 (lambda (c) (format \"$%s$\" c))))
 
+  The format is ignored for empty fields.  Use :raw t with non-nil
+  :backend option to force formatting empty fields.
+
 :hlstart :hllstart :hlend :hllend :hsep :hlfmt :hllfmt :hfmt
 
  Same as above, specific for the header lines in the table.
@@ -2723,18 +3048,18 @@ This may be either a string or a function of two arguments:
   list with column numbers and format strings or functions.
   :fmt will still be applied after :efmt.
 
-\(fn TABLE PARAMS)" nil nil)
+\(fn TABLE PARAMS)")
 
 (autoload 'orgtbl-to-tsv "org-table" "\
 Convert the `orgtbl-mode' TABLE to TAB separated material.
 
-\(fn TABLE PARAMS)" nil nil)
+\(fn TABLE PARAMS)")
 
 (autoload 'orgtbl-to-csv "org-table" "\
 Convert the `orgtbl-mode' TABLE to CSV material.
 This does take care of the proper quoting of fields with comma or quotes.
 
-\(fn TABLE PARAMS)" nil nil)
+\(fn TABLE PARAMS)")
 
 (autoload 'orgtbl-to-latex "org-table" "\
 Convert the `orgtbl-mode' TABLE to LaTeX.
@@ -2755,7 +3080,7 @@ supported.  It is also possible to use the following ones:
   \"longtable\", you may also want to specify :language property,
   as a string, to get proper continuation strings.
 
-\(fn TABLE PARAMS)" nil nil)
+\(fn TABLE PARAMS)")
 
 (autoload 'orgtbl-to-html "org-table" "\
 Convert the `orgtbl-mode' TABLE to HTML.
@@ -2771,7 +3096,7 @@ supported.  It is also possible to use the following one:
   Attributes and values, as a plist, which will be used in
   <table> tag.
 
-\(fn TABLE PARAMS)" nil nil)
+\(fn TABLE PARAMS)")
 
 (autoload 'orgtbl-to-texinfo "org-table" "\
 Convert the `orgtbl-mode' TABLE to Texinfo.
@@ -2787,7 +3112,7 @@ supported.  It is also possible to use the following one:
   Column widths, as a string.  When providing column fractions,
   \"@columnfractions\" command can be omitted.
 
-\(fn TABLE PARAMS)" nil nil)
+\(fn TABLE PARAMS)")
 
 (autoload 'orgtbl-to-orgtbl "org-table" "\
 Convert the `orgtbl-mode' TABLE into another orgtbl-mode table.
@@ -2802,7 +3127,7 @@ Useful when slicing one table into many.  The :hline, :sep,
 :lstart, and :lend provide orgtbl framing.  :tstart and :tend can
 be set to provide ORGTBL directives for the generated table.
 
-\(fn TABLE PARAMS)" nil nil)
+\(fn TABLE PARAMS)")
 
 (autoload 'orgtbl-ascii-plot "org-table" "\
 Draw an ASCII bar plot in a column.
@@ -2814,16 +3139,16 @@ ASK, if given, is a numeric prefix to override the default 12
 characters width of the plot.  ASK may also be the `\\[universal-argument]' prefix,
 which will prompt for the width.
 
-\(fn &optional ASK)" t nil)
+\(fn &optional ASK)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-table" '("org")))
+(register-definition-prefixes "org-table" '("org"))
 
 ;;;***
 
 ;;;### (autoloads nil "org-tempo" "org-tempo.el" (0 0 0 0))
 ;;; Generated autoloads from org-tempo.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-tempo" '("org-tempo-")))
+(register-definition-prefixes "org-tempo" '("org-tempo-"))
 
 ;;;***
 
@@ -2841,16 +3166,16 @@ region will be shifted by a specific amount.  You will be prompted for
 the amount, with the default to make the first timer string in
 the region 0:00:00.
 
-\(fn &optional OFFSET)" t nil)
+\(fn &optional OFFSET)" t)
 
 (autoload 'org-timer-pause-or-continue "org-timer" "\
 Pause or continue the relative or countdown timer.
 With prefix arg STOP, stop it entirely.
 
-\(fn &optional STOP)" t nil)
+\(fn &optional STOP)" t)
 
 (autoload 'org-timer-stop "org-timer" "\
-Stop the relative or countdown timer." t nil)
+Stop the relative or countdown timer." t)
 
 (autoload 'org-timer "org-timer" "\
 Insert a H:MM:SS string from the timer into the buffer.
@@ -2865,17 +3190,17 @@ a timer that was not started at the correct moment.
 If NO-INSERT is non-nil, return the string instead of inserting
 it in the buffer.
 
-\(fn &optional RESTART NO-INSERT)" t nil)
+\(fn &optional RESTART NO-INSERT)" t)
 
 (autoload 'org-timer-change-times-in-region "org-timer" "\
 Change all h:mm:ss time in region by a DELTA.
 
-\(fn BEG END DELTA)" t nil)
+\(fn BEG END DELTA)" t)
 
 (autoload 'org-timer-item "org-timer" "\
 Insert a description-type item with the current timer value.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-timer-set-timer "org-timer" "\
 Prompt for a duration in minutes or hh:mm:ss and set a timer.
@@ -2898,9 +3223,9 @@ By default, the timer duration will be set to the number of
 minutes in the Effort property, if any.  You can ignore this by
 using three \\[universal-argument] prefix arguments.
 
-\(fn &optional OPT)" t nil)
+\(fn &optional OPT)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org-timer" '("org-timer-")))
+(register-definition-prefixes "org-timer" '("org-timer-"))
 
 ;;;***
 
@@ -2909,11 +3234,11 @@ using three \\[universal-argument] prefix arguments.
 
 (autoload 'org-release "org-version" "\
 The release version of Org.
-Inserted by installing Org mode or when a release is made." nil nil)
+Inserted by installing Org mode or when a release is made.")
 
 (autoload 'org-git-version "org-version" "\
 The Git version of Org mode.
-Inserted by installing Org or when a release is made." nil nil)
+Inserted by installing Org or when a release is made.")
 
 ;;;***
 
@@ -2923,7 +3248,7 @@ Inserted by installing Org or when a release is made." nil nil)
 (autoload 'org-babel-do-load-languages "org" "\
 Load the languages defined in `org-babel-load-languages'.
 
-\(fn SYM VALUE)" nil nil)
+\(fn SYM VALUE)")
 
 (autoload 'org-babel-load-file "org" "\
 Load Emacs Lisp source code blocks in the Org FILE.
@@ -2932,7 +3257,7 @@ and then loads the resulting file using `load-file'.  With
 optional prefix argument COMPILE, the tangled Emacs Lisp file is
 byte-compiled before it is loaded.
 
-\(fn FILE &optional COMPILE)" t nil)
+\(fn FILE &optional COMPILE)" t)
 
 (autoload 'org-version "org" "\
 Show the Org version.
@@ -2941,15 +3266,15 @@ With prefix argument, or when HERE is non-nil, insert it at point.
 In non-interactive uses, a reduced version string is output unless
 FULL is given.
 
-\(fn &optional HERE FULL MESSAGE)" t nil)
+\(fn &optional HERE FULL MESSAGE)" t)
 
 (autoload 'org-load-modules-maybe "org" "\
 Load all extensions listed in `org-modules'.
 
-\(fn &optional FORCE)" nil nil)
+\(fn &optional FORCE)")
 
 (autoload 'org-clock-persistence-insinuate "org" "\
-Set up hooks for clock persistence." nil nil)
+Set up hooks for clock persistence.")
 
 (autoload 'org-mode "org" "\
 Outline-based notes management and organizer, alias
@@ -2970,66 +3295,7 @@ The following commands are available:
 
 \\{org-mode-map}
 
-\(fn)" t nil)
-
-(autoload 'org-cycle "org" "\
-TAB-action and visibility cycling for Org mode.
-
-This is the command invoked in Org mode by the `TAB' key.  Its main
-purpose is outline visibility cycling, but it also invokes other actions
-in special contexts.
-
-When this function is called with a `\\[universal-argument]' prefix, rotate the entire
-buffer through 3 states (global cycling)
-  1. OVERVIEW: Show only top-level headlines.
-  2. CONTENTS: Show all headlines of all levels, but no body text.
-  3. SHOW ALL: Show everything.
-
-With a `\\[universal-argument] \\[universal-argument]' prefix argument, switch to the startup visibility,
-determined by the variable `org-startup-folded', and by any VISIBILITY
-properties in the buffer.
-
-With a `\\[universal-argument] \\[universal-argument] \\[universal-argument]' prefix argument, show the entire buffer, including
-any drawers.
-
-When inside a table, re-align the table and move to the next field.
-
-When point is at the beginning of a headline, rotate the subtree started
-by this line through 3 different states (local cycling)
-  1. FOLDED:   Only the main headline is shown.
-  2. CHILDREN: The main headline and the direct children are shown.
-               From this state, you can move to one of the children
-               and zoom in further.
-  3. SUBTREE:  Show the entire subtree, including body text.
-If there is no subtree, switch directly from CHILDREN to FOLDED.
-
-When point is at the beginning of an empty headline and the variable
-`org-cycle-level-after-item/entry-creation' is set, cycle the level
-of the headline by demoting and promoting it to likely levels.  This
-speeds up creation document structure by pressing `TAB' once or several
-times right after creating a new headline.
-
-When there is a numeric prefix, go up to a heading with level ARG, do
-a `show-subtree' and return to the previous cursor position.  If ARG
-is negative, go up that many levels.
-
-When point is not at the beginning of a headline, execute the global
-binding for `TAB', which is re-indenting the line.  See the option
-`org-cycle-emulate-tab' for details.
-
-As a special case, if point is at the very beginning of the buffer, if
-there is no headline there, and if the variable `org-cycle-global-at-bob'
-is non-nil, this function acts as if called with prefix argument (`\\[universal-argument] TAB',
-same as `S-TAB') also when called without prefix argument.
-
-\(fn &optional ARG)" t nil)
-
-(autoload 'org-global-cycle "org" "\
-Cycle the global visibility.  For details see `org-cycle'.
-With `\\[universal-argument]' prefix ARG, switch to startup visibility.
-With a numeric prefix, show all headlines up to that level.
-
-\(fn &optional ARG)" t nil)
+\(fn)" t)
 
 (autoload 'org-run-like-in-org-mode "org" "\
 Run a command, pretending that the current buffer is in Org mode.
@@ -3037,7 +3303,7 @@ This will temporarily bind local variables that are typically bound in
 Org mode to the values they have in Org mode, and then interactively
 call CMD.
 
-\(fn CMD)" nil nil)
+\(fn CMD)")
 
 (autoload 'org-open-file "org" "\
 Open the file at PATH.
@@ -3061,7 +3327,7 @@ link, please customize `org-link-frame-setup'.
 
 If the file does not exist, throw an error.
 
-\(fn PATH &optional IN-EMACS LINE SEARCH)" nil nil)
+\(fn PATH &optional IN-EMACS LINE SEARCH)")
 
 (autoload 'org-open-at-point-global "org" "\
 Follow a link or a time-stamp like Org mode does.
@@ -3069,7 +3335,7 @@ Also follow links and emails as seen by `thing-at-point'.
 This command can be called in any mode to follow an external
 link or a time-stamp that has Org mode syntax.  Its behavior
 is undefined when called on internal links like fuzzy links.
-Raise a user error when there is nothing to follow." t nil)
+Raise a user error when there is nothing to follow." t)
 
 (autoload 'org-offer-links-in-entry "org" "\
 Offer links in the current entry and return the selected link.
@@ -3078,7 +3344,7 @@ If NTH is an integer, return the NTH link found.
 If ZERO is a string, check also this string for a link, and if
 there is one, return it.
 
-\(fn BUFFER MARKER &optional NTH ZERO)" nil nil)
+\(fn BUFFER MARKER &optional NTH ZERO)")
 
 (autoload 'org-switchb "org" "\
 Switch between Org buffers.
@@ -3087,12 +3353,12 @@ With `\\[universal-argument]' prefix, restrict available buffers to files.
 
 With `\\[universal-argument] \\[universal-argument]' prefix, restrict available buffers to agenda files.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
 (autoload 'org-cycle-agenda-files "org" "\
 Cycle through the files in `org-agenda-files'.
 If the current buffer visits an agenda file, find the next one in the list.
-If the current buffer does not, find the first agenda file." t nil)
+If the current buffer does not, find the first agenda file." t)
 
 (autoload 'org-submit-bug-report "org" "\
 Submit a bug report on Org via mail.
@@ -3101,18 +3367,18 @@ Don't hesitate to report any problems or inaccurate documentation.
 
 If you don't have setup sending mail from (X)Emacs, please copy the
 output buffer into your mail program, as it gives us important
-information about your Org version and configuration." t nil)
+information about your Org version and configuration." t)
 
 (autoload 'org-reload "org" "\
 Reload all Org Lisp files.
 With prefix arg UNCOMPILED, load the uncompiled versions.
 
-\(fn &optional UNCOMPILED)" t nil)
+\(fn &optional UNCOMPILED)" t)
 
 (autoload 'org-customize "org" "\
-Call the customize function with org as argument." t nil)
+Call the customize function with org as argument." t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "org" '("org-" "turn-on-org-cdlatex")))
+(register-definition-prefixes "org" '("org-" "turn-on-org-cdlatex"))
 
 ;;;***
 
@@ -3120,10 +3386,10 @@ Call the customize function with org as argument." t nil)
 ;;; Generated autoloads from ox-ascii.el
 
 (autoload 'org-ascii-convert-region-to-ascii "ox-ascii" "\
-Assume region has Org syntax, and convert it to plain ASCII." t nil)
+Assume region has Org syntax, and convert it to plain ASCII." t)
 
 (autoload 'org-ascii-convert-region-to-utf8 "ox-ascii" "\
-Assume region has Org syntax, and convert it to UTF-8." t nil)
+Assume region has Org syntax, and convert it to UTF-8." t)
 
 (autoload 'org-ascii-export-as-ascii "ox-ascii" "\
 Export current buffer to a text buffer.
@@ -3155,7 +3421,7 @@ Export is done in a buffer named \"*Org ASCII Export*\", which
 will be displayed when `org-export-show-temporary-export-buffer'
 is non-nil.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-ascii-export-to-ascii "ox-ascii" "\
 Export current buffer to a text file.
@@ -3185,7 +3451,7 @@ file-local settings.
 
 Return output file's name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-ascii-publish-to-ascii "ox-ascii" "\
 Publish an Org file to ASCII.
@@ -3196,7 +3462,7 @@ publishing directory.
 
 Return output file name.
 
-\(fn PLIST FILENAME PUB-DIR)" nil nil)
+\(fn PLIST FILENAME PUB-DIR)")
 
 (autoload 'org-ascii-publish-to-latin1 "ox-ascii" "\
 Publish an Org file to Latin-1.
@@ -3207,7 +3473,7 @@ publishing directory.
 
 Return output file name.
 
-\(fn PLIST FILENAME PUB-DIR)" nil nil)
+\(fn PLIST FILENAME PUB-DIR)")
 
 (autoload 'org-ascii-publish-to-utf8 "ox-ascii" "\
 Publish an org file to UTF-8.
@@ -3218,9 +3484,9 @@ publishing directory.
 
 Return output file name.
 
-\(fn PLIST FILENAME PUB-DIR)" nil nil)
+\(fn PLIST FILENAME PUB-DIR)")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-ascii" '("org-ascii-")))
+(register-definition-prefixes "ox-ascii" '("org-ascii-"))
 
 ;;;***
 
@@ -3230,12 +3496,21 @@ Return output file name.
 (autoload 'org-beamer-mode "ox-beamer" "\
 Support for editing Beamer oriented Org mode files.
 
-If called interactively, enable Org-Beamer mode if ARG is positive,
-and disable it if ARG is zero or negative.  If called from Lisp, also
-enable the mode if ARG is omitted or nil, and toggle it if ARG is
-`toggle'; disable the mode otherwise.
+This is a minor mode.  If called interactively, toggle the
+`Org-Beamer mode' mode.  If the prefix argument is positive,
+enable the mode, and if it is zero or negative, disable the mode.
 
-\(fn &optional ARG)" t nil)
+If called from Lisp, toggle the mode if ARG is `toggle'.  Enable
+the mode if ARG is nil, omitted, or is a positive number.
+Disable the mode if ARG is a negative number.
+
+To check whether the minor mode is enabled in the current buffer,
+evaluate `org-beamer-mode'.
+
+The mode's hook is called both when the mode is enabled and when
+it is disabled.
+
+\(fn &optional ARG)" t)
 
 (autoload 'org-beamer-export-as-latex "ox-beamer" "\
 Export current buffer as a Beamer buffer.
@@ -3267,7 +3542,7 @@ Export is done in a buffer named \"*Org BEAMER Export*\", which
 will be displayed when `org-export-show-temporary-export-buffer'
 is non-nil.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-beamer-export-to-latex "ox-beamer" "\
 Export current buffer as a Beamer presentation (tex).
@@ -3297,7 +3572,7 @@ file-local settings.
 
 Return output file's name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-beamer-export-to-pdf "ox-beamer" "\
 Export current buffer as a Beamer presentation (PDF).
@@ -3327,7 +3602,7 @@ file-local settings.
 
 Return PDF file's name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-beamer-select-environment "ox-beamer" "\
 Select the environment to be used by beamer for this entry.
@@ -3336,7 +3611,7 @@ result of this command will be that the BEAMER_env *property* of
 the entry is set.
 
 In addition to this, the command will also set a tag as a visual
-aid, but the tag does not have any semantic meaning." t nil)
+aid, but the tag does not have any semantic meaning." t)
 
 (autoload 'org-beamer-publish-to-latex "ox-beamer" "\
 Publish an Org file to a Beamer presentation (LaTeX).
@@ -3347,7 +3622,7 @@ publishing directory.
 
 Return output file name.
 
-\(fn PLIST FILENAME PUB-DIR)" nil nil)
+\(fn PLIST FILENAME PUB-DIR)")
 
 (autoload 'org-beamer-publish-to-pdf "ox-beamer" "\
 Publish an Org file to a Beamer presentation (PDF, via LaTeX).
@@ -3358,9 +3633,9 @@ publishing directory.
 
 Return output file name.
 
-\(fn PLIST FILENAME PUB-DIR)" nil nil)
+\(fn PLIST FILENAME PUB-DIR)")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-beamer" '("org-beamer-")))
+(register-definition-prefixes "ox-beamer" '("org-beamer-"))
 
 ;;;***
 
@@ -3383,7 +3658,7 @@ need into your CSS file.
 
 If you then set `org-html-htmlize-output-type' to `css', calls
 to the function `org-html-htmlize-region-for-paste' will
-produce code that uses these same face definitions." t nil)
+produce code that uses these same face definitions." t)
 
 (autoload 'org-html-export-as-html "ox-html" "\
 Export current buffer to an HTML buffer.
@@ -3415,13 +3690,13 @@ Export is done in a buffer named \"*Org HTML Export*\", which
 will be displayed when `org-export-show-temporary-export-buffer'
 is non-nil.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-html-convert-region-to-html "ox-html" "\
 Assume the current region has Org syntax, and convert it to HTML.
 This can be used in any buffer.  For example, you can write an
 itemized list in Org syntax in an HTML buffer and use this command
-to convert it." t nil)
+to convert it." t)
 
 (autoload 'org-html-export-to-html "ox-html" "\
 Export current buffer to a HTML file.
@@ -3451,7 +3726,7 @@ file-local settings.
 
 Return output file's name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-html-publish-to-html "ox-html" "\
 Publish an org file to HTML.
@@ -3462,9 +3737,9 @@ publishing directory.
 
 Return output file name.
 
-\(fn PLIST FILENAME PUB-DIR)" nil nil)
+\(fn PLIST FILENAME PUB-DIR)")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-html" '("org-html-")))
+(register-definition-prefixes "ox-html" '("org-html-"))
 
 ;;;***
 
@@ -3495,14 +3770,14 @@ between \"BEGIN:VCALENDAR\" and \"END:VCALENDAR\".
 
 Return ICS file name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY)" t)
 
 (autoload 'org-icalendar-export-agenda-files "ox-icalendar" "\
 Export all agenda files to iCalendar files.
 When optional argument ASYNC is non-nil, export happens in an
 external process.
 
-\(fn &optional ASYNC)" t nil)
+\(fn &optional ASYNC)" t)
 
 (autoload 'org-icalendar-combine-agenda-files "ox-icalendar" "\
 Combine all agenda files into a single iCalendar file.
@@ -3514,9 +3789,9 @@ the `org-export-stack' interface.
 The file is stored under the name chosen in
 `org-icalendar-combined-agenda-file'.
 
-\(fn &optional ASYNC)" t nil)
+\(fn &optional ASYNC)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-icalendar" '("org-icalendar-")))
+(register-definition-prefixes "ox-icalendar" '("org-icalendar-"))
 
 ;;;***
 
@@ -3554,7 +3829,7 @@ Export is done in a buffer named \"*Org KOMA-LETTER Export*\".  It
 will be displayed if `org-export-show-temporary-export-buffer' is
 non-nil.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-koma-letter-export-to-latex "ox-koma-letter" "\
 Export current buffer as a KOMA Scrlttr2 letter (tex).
@@ -3587,7 +3862,7 @@ directory.
 
 Return output file's name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-koma-letter-export-to-pdf "ox-koma-letter" "\
 Export current buffer as a KOMA Scrlttr2 letter (pdf).
@@ -3617,9 +3892,9 @@ file-local settings.
 
 Return PDF file's name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-koma-letter" '("org-koma-letter-")))
+(register-definition-prefixes "ox-koma-letter" '("org-koma-letter-"))
 
 ;;;***
 
@@ -3635,7 +3910,7 @@ non-nil, only includes packages relevant to image generation, as
 specified in `org-latex-default-packages-alist' or
 `org-latex-packages-alist'.
 
-\(fn INFO &optional TEMPLATE SNIPPET\\=\\?)" nil nil)
+\(fn INFO &optional TEMPLATE SNIPPET?)")
 
 (autoload 'org-latex-export-as-latex "ox-latex" "\
 Export current buffer as a LaTeX buffer.
@@ -3667,13 +3942,13 @@ Export is done in a buffer named \"*Org LATEX Export*\", which
 will be displayed when `org-export-show-temporary-export-buffer'
 is non-nil.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-latex-convert-region-to-latex "ox-latex" "\
 Assume the current region has Org syntax, and convert it to LaTeX.
 This can be used in any buffer.  For example, you can write an
 itemized list in Org syntax in an LaTeX buffer and use this
-command to convert it." t nil)
+command to convert it." t)
 
 (autoload 'org-latex-export-to-latex "ox-latex" "\
 Export current buffer to a LaTeX file.
@@ -3701,7 +3976,7 @@ EXT-PLIST, when provided, is a property list with external
 parameters overriding Org default settings, but still inferior to
 file-local settings.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-latex-export-to-pdf "ox-latex" "\
 Export current buffer to LaTeX then process through to PDF.
@@ -3731,7 +4006,7 @@ file-local settings.
 
 Return PDF file's name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-latex-publish-to-latex "ox-latex" "\
 Publish an Org file to LaTeX.
@@ -3742,7 +4017,7 @@ publishing directory.
 
 Return output file name.
 
-\(fn PLIST FILENAME PUB-DIR)" nil nil)
+\(fn PLIST FILENAME PUB-DIR)")
 
 (autoload 'org-latex-publish-to-pdf "ox-latex" "\
 Publish an Org file to PDF (via LaTeX).
@@ -3753,16 +4028,16 @@ publishing directory.
 
 Return output file name.
 
-\(fn PLIST FILENAME PUB-DIR)" nil nil)
+\(fn PLIST FILENAME PUB-DIR)")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-latex" '("org-latex-")))
+(register-definition-prefixes "ox-latex" '("org-"))
 
 ;;;***
 
 ;;;### (autoloads nil "ox-man" "ox-man.el" (0 0 0 0))
 ;;; Generated autoloads from ox-man.el
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-man" '("org-man-")))
+(register-definition-prefixes "ox-man" '("org-man-"))
 
 ;;;***
 
@@ -3792,13 +4067,13 @@ Export is done in a buffer named \"*Org MD Export*\", which will
 be displayed when `org-export-show-temporary-export-buffer' is
 non-nil.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY)" t)
 
 (autoload 'org-md-convert-region-to-md "ox-md" "\
 Assume the current region has Org syntax, and convert it to Markdown.
 This can be used in any buffer.  For example, you can write an
 itemized list in Org syntax in a Markdown buffer and use
-this command to convert it." t nil)
+this command to convert it." t)
 
 (autoload 'org-md-export-to-markdown "ox-md" "\
 Export current buffer to a Markdown file.
@@ -3821,7 +4096,7 @@ contents of hidden elements.
 
 Return output file's name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY)" t)
 
 (autoload 'org-md-publish-to-md "ox-md" "\
 Publish an org file to Markdown.
@@ -3832,9 +4107,9 @@ publishing directory.
 
 Return output file name.
 
-\(fn PLIST FILENAME PUB-DIR)" nil nil)
+\(fn PLIST FILENAME PUB-DIR)")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-md" '("org-md-")))
+(register-definition-prefixes "ox-md" '("org-md-"))
 
 ;;;***
 
@@ -3852,12 +4127,12 @@ region.  If no LaTeX fragments are found, prompt for it.  Push
 MathML source to kill ring depending on the value of
 `org-export-copy-to-kill-ring'.
 
-\(fn LATEX-FRAG &optional ODF-FILE)" t nil)
+\(fn LATEX-FRAG &optional ODF-FILE)" t)
 
 (autoload 'org-odt-export-as-odf-and-open "ox-odt" "\
 Export LaTeX fragment as OpenDocument formula and immediately open it.
 Use `org-odt-export-as-odf' to read LaTeX fragment and OpenDocument
-formula file." t nil)
+formula file." t)
 
 (autoload 'org-odt-export-to-odt "ox-odt" "\
 Export current buffer to a ODT file.
@@ -3884,7 +4159,7 @@ file-local settings.
 
 Return output file's name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY EXT-PLIST)" t)
 
 (autoload 'org-odt-convert "ox-odt" "\
 Convert IN-FILE to format OUT-FMT using a command line converter.
@@ -3894,9 +4169,9 @@ format.  Use `org-odt-convert-process' as the converter.  If OPEN
 is non-nil then the newly converted file is opened using
 `org-open-file'.
 
-\(fn &optional IN-FILE OUT-FMT OPEN)" t nil)
+\(fn &optional IN-FILE OUT-FMT OPEN)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-odt" '("org-odt-")))
+(register-definition-prefixes "ox-odt" '("org-odt-"))
 
 ;;;***
 
@@ -3933,7 +4208,7 @@ Export is done in a buffer named \"*Org ORG Export*\", which will
 be displayed when `org-export-show-temporary-export-buffer' is
 non-nil.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-org-export-to-org "ox-org" "\
 Export current buffer to an Org file.
@@ -3963,7 +4238,7 @@ file-local settings.
 
 Return output file name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-org-publish-to-org "ox-org" "\
 Publish an Org file to Org.
@@ -3974,9 +4249,9 @@ publishing directory.
 
 Return output file name.
 
-\(fn PLIST FILENAME PUB-DIR)" nil nil)
+\(fn PLIST FILENAME PUB-DIR)")
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-org" '("org-org-")))
+(register-definition-prefixes "ox-org" '("org-org-"))
 
 ;;;***
 
@@ -3995,7 +4270,7 @@ When optional argument FORCE is non-nil, force publishing all
 files in PROJECT.  With a non-nil optional argument ASYNC,
 publishing will be done asynchronously, in another process.
 
-\(fn PROJECT &optional FORCE ASYNC)" t nil)
+\(fn PROJECT &optional FORCE ASYNC)" t)
 
 (autoload 'org-publish-all "ox-publish" "\
 Publish all projects.
@@ -4004,7 +4279,7 @@ directory and force publishing all projects.  With a non-nil
 optional argument ASYNC, publishing will be done asynchronously,
 in another process.
 
-\(fn &optional FORCE ASYNC)" t nil)
+\(fn &optional FORCE ASYNC)" t)
 
 (autoload 'org-publish-current-file "ox-publish" "\
 Publish the current file.
@@ -4012,16 +4287,16 @@ With prefix argument FORCE, force publish the file.  When
 optional argument ASYNC is non-nil, publishing will be done
 asynchronously, in another process.
 
-\(fn &optional FORCE ASYNC)" t nil)
+\(fn &optional FORCE ASYNC)" t)
 
 (autoload 'org-publish-current-project "ox-publish" "\
 Publish the project associated with the current file.
 With a prefix argument, force publishing of all files in
 the project.
 
-\(fn &optional FORCE ASYNC)" t nil)
+\(fn &optional FORCE ASYNC)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-publish" '("org-publish-")))
+(register-definition-prefixes "ox-publish" '("org-publish-"))
 
 ;;;***
 
@@ -4056,7 +4331,7 @@ file-local settings.
 
 Return output file's name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-texinfo-export-to-info "ox-texinfo" "\
 Export current buffer to Texinfo then process through to INFO.
@@ -4089,7 +4364,7 @@ directory.
 
 Return INFO file's name.
 
-\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t nil)
+\(fn &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" t)
 
 (autoload 'org-texinfo-publish-to-texinfo "ox-texinfo" "\
 Publish an org file to Texinfo.
@@ -4100,15 +4375,15 @@ publishing directory.
 
 Return output file name.
 
-\(fn PLIST FILENAME PUB-DIR)" nil nil)
+\(fn PLIST FILENAME PUB-DIR)")
 
 (autoload 'org-texinfo-convert-region-to-texinfo "ox-texinfo" "\
 Assume the current region has Org syntax, and convert it to Texinfo.
 This can be used in any buffer.  For example, you can write an
 itemized list in Org syntax in an Texinfo buffer and use this
-command to convert it." t nil)
+command to convert it." t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox-texinfo" '("org-texinfo-")))
+(register-definition-prefixes "ox-texinfo" '("org-texinfo-"))
 
 ;;;***
 
@@ -4119,7 +4394,7 @@ command to convert it." t nil)
 Return export back-end named after NAME.
 NAME is a symbol.  Return nil if no such back-end is found.
 
-\(fn NAME)" nil nil)
+\(fn NAME)")
 
 (autoload 'org-export-derived-backend-p "ox" "\
 Non-nil if BACKEND is derived from one of BACKENDS.
@@ -4127,7 +4402,7 @@ BACKEND is an export back-end, as returned by, e.g.,
 `org-export-create-backend', or a symbol referring to
 a registered back-end.  BACKENDS is constituted of symbols.
 
-\(fn BACKEND &rest BACKENDS)" nil nil)
+\(fn BACKEND &rest BACKENDS)")
 
 (autoload 'org-export-get-environment "ox" "\
 Collect export options from the current buffer.
@@ -4142,7 +4417,7 @@ Third optional argument EXT-PLIST is a property list with
 external parameters overriding Org default settings, but still
 inferior to file-local settings.
 
-\(fn &optional BACKEND SUBTREEP EXT-PLIST)" nil nil)
+\(fn &optional BACKEND SUBTREEP EXT-PLIST)")
 
 (autoload 'org-export-data "ox" "\
 Convert DATA into current back-end format.
@@ -4152,7 +4427,7 @@ string.  INFO is a plist holding export options.
 
 Return a string.
 
-\(fn DATA INFO)" nil nil)
+\(fn DATA INFO)")
 
 (autoload 'org-export-as "ox" "\
 Transcode current Org buffer into BACKEND code.
@@ -4182,7 +4457,7 @@ still inferior to file-local settings.
 
 Return code as a string.
 
-\(fn BACKEND &optional SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)" nil nil)
+\(fn BACKEND &optional SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST)")
 
 (autoload 'org-export-string-as "ox" "\
 Transcode STRING into BACKEND code.
@@ -4200,7 +4475,7 @@ still inferior to file-local settings.
 
 Return code as a string.
 
-\(fn STRING BACKEND &optional BODY-ONLY EXT-PLIST)" nil nil)
+\(fn STRING BACKEND &optional BODY-ONLY EXT-PLIST)")
 
 (autoload 'org-export-replace-region-by "ox" "\
 Replace the active region by its export to BACKEND.
@@ -4208,7 +4483,7 @@ BACKEND is either an export back-end, as returned by, e.g.,
 `org-export-create-backend', or a symbol referring to
 a registered back-end.
 
-\(fn BACKEND)" nil nil)
+\(fn BACKEND)")
 
 (autoload 'org-export-insert-default-template "ox" "\
 Insert all export keywords with default values at beginning of line.
@@ -4221,14 +4496,14 @@ the user will be prompted for a category.
 If SUBTREEP is non-nil, export configuration will be set up
 locally for the subtree through node properties.
 
-\(fn &optional BACKEND SUBTREEP)" t nil)
+\(fn &optional BACKEND SUBTREEP)" t)
 
 (autoload 'org-export-raw-string "ox" "\
 Return a raw object containing string S.
 A raw string is exported as-is, with no additional processing
 from the export back-end.
 
-\(fn S)" nil nil)
+\(fn S)")
 
 (autoload 'org-export-to-buffer "ox" "\
 Call `org-export-as' with output to a specified buffer.
@@ -4267,9 +4542,9 @@ POST-PROCESS needs to be quoted.
 
 This function returns BUFFER.
 
-\(fn BACKEND BUFFER &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST POST-PROCESS)" nil nil)
+\(fn BACKEND BUFFER &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST POST-PROCESS)")
 
-(function-put 'org-export-to-buffer 'lisp-indent-function '2)
+(function-put 'org-export-to-buffer 'lisp-indent-function 2)
 
 (autoload 'org-export-to-file "ox" "\
 Call `org-export-as' with output to a specified file.
@@ -4298,7 +4573,7 @@ to send the output file through additional processing, e.g,
     (let ((outfile (org-export-output-file-name \".tex\" subtreep)))
       (org-export-to-file \\='latex outfile
         async subtreep visible-only body-only ext-plist
-        #'org-latex-compile)))
+        #\\='org-latex-compile)))
 
 When expressed as an anonymous function, using `lambda',
 POST-PROCESS needs to be quoted.
@@ -4306,9 +4581,9 @@ POST-PROCESS needs to be quoted.
 The function returns either a file name returned by POST-PROCESS,
 or FILE.
 
-\(fn BACKEND FILE &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST POST-PROCESS)" nil nil)
+\(fn BACKEND FILE &optional ASYNC SUBTREEP VISIBLE-ONLY BODY-ONLY EXT-PLIST POST-PROCESS)")
 
-(function-put 'org-export-to-file 'lisp-indent-function '2)
+(function-put 'org-export-to-file 'lisp-indent-function 2)
 
 (autoload 'org-export-dispatch "ox" "\
 Export dispatcher for Org mode.
@@ -4329,9 +4604,9 @@ set of options used back then, on the current buffer.
 
 When ARG is `\\[universal-argument] \\[universal-argument]', display the asynchronous export stack.
 
-\(fn &optional ARG)" t nil)
+\(fn &optional ARG)" t)
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "ox" '("org-export-")))
+(register-definition-prefixes "ox" '("org-"))
 
 ;;;***
 
