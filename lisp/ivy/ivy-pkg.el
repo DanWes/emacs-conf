@@ -1,6 +1,6 @@
-(define-package "ivy" "20211231.1730" "Incremental Vertical completYon"
+(define-package "ivy" "20220926.1250" "Incremental Vertical completYon"
   '((emacs "24.5"))
-  :commit "c97ea72285f2428ed61b519269274d27f2b695f9" :authors
+  :commit "29b61fe1f4d5268d750b666a7ffc1269e22c6477" :authors
   '(("Oleh Krehel" . "ohwoeowho@gmail.com"))
   :maintainer
   '("Oleh Krehel" . "ohwoeowho@gmail.com")

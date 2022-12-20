@@ -65,7 +65,9 @@
   :after ivy
   :bind (("M-x" . counsel-M-x)
          ("M-y" . counsel-yank-pop)
-         ("C-x b" . counsel-switch-buffer)
+         ;; ("C-x b" . counsel-switch-buffer)
+         ;; ("C-x b" . counsel-ibuffer)
+         ("C-x b" . counsel-buffer-or-recentf)
          ("C-x C-f" . counsel-find-file)
          ("C-x C-r" . counsel-recentf)
          ;; ("<f1> f" . describe-function)  ;; counsel-describe-function, not set bc of helpful.el

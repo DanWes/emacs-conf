@@ -83,7 +83,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">ace-window</td>
-<td class="org-right">20200606.1259</td>
+<td class="org-right">20220911.358</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -97,7 +97,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">all-the-icons</td>
-<td class="org-right">20211225.506</td>
+<td class="org-right">20220929.2303</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -111,21 +111,21 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">anaconda-mode</td>
-<td class="org-right">20211122.817</td>
+<td class="org-right">20220922.741</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">async</td>
-<td class="org-right">20210823.528</td>
+<td class="org-right">20221217.649</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">avy</td>
-<td class="org-right">20220102.805</td>
+<td class="org-right">20220910.1936</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -153,21 +153,21 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">bibtex-completion</td>
-<td class="org-right">20211019.1306</td>
+<td class="org-right">20221024.857</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">bind-key</td>
-<td class="org-right">20210210.1609</td>
+<td class="org-right">20221209.2013</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">citeproc</td>
-<td class="org-right">20220101.1527</td>
+<td class="org-right">20221216.1238</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -181,7 +181,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">company</td>
-<td class="org-right">20220103.351</td>
+<td class="org-right">20221206.2122</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -202,28 +202,28 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">company-quickhelp</td>
-<td class="org-right">20211115.1335</td>
+<td class="org-right">20221212.534</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">company-web</td>
-<td class="org-right">20180402.1155</td>
+<td class="org-right">20220115.2146</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">counsel</td>
-<td class="org-right">20211230.1909</td>
+<td class="org-right">20221015.936</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">crdt</td>
-<td class="org-right">0.2.7</td>
+<td class="org-right">0.3.5</td>
 <td class="org-left">elpa-gnu</td>
 </tr>
 
@@ -237,14 +237,14 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">dash</td>
-<td class="org-right">20210826.1149</td>
+<td class="org-right">20221013.836</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">dashboard</td>
-<td class="org-right">20211221.2005</td>
+<td class="org-right">20221206.1228</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -272,7 +272,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">diff-hl</td>
-<td class="org-right">20211106.2353</td>
+<td class="org-right">20221007.2147</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -286,7 +286,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">elisp-refs</td>
-<td class="org-right">20211009.1531</td>
+<td class="org-right">20220704.2141</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -300,7 +300,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">ess</td>
-<td class="org-right">20211231.1746</td>
+<td class="org-right">20221204.1348</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -314,14 +314,14 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">f</td>
-<td class="org-right">20210624.1103</td>
+<td class="org-right">20220911.711</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">flycheck</td>
-<td class="org-right">20210825.1804</td>
+<td class="org-right">20221213.107</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -342,28 +342,28 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">flyspell-correct</td>
-<td class="org-right">20210724.1042</td>
+<td class="org-right">20220520.63</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">flyspell-correct-ivy</td>
-<td class="org-right">20210124.1143</td>
+<td class="org-right">20220520.63</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">focus</td>
-<td class="org-right">20191209.221</td>
+<td class="org-right">20221016.1846</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">git-commit</td>
-<td class="org-right">20220101.841</td>
+<td class="org-right">20221127.2227</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -377,21 +377,21 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">gnuplot</td>
-<td class="org-right">20220102.1637</td>
+<td class="org-right">20221112.2049</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">helpful</td>
-<td class="org-right">20211226.1843</td>
+<td class="org-right">20221209.1743</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">ht</td>
-<td class="org-right">20210119.741</td>
+<td class="org-right">20221031.705</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -405,7 +405,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">hydra</td>
-<td class="org-right">20220102.803</td>
+<td class="org-right">20220910.1206</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -419,14 +419,14 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">iscroll</td>
-<td class="org-right">20210128.1938</td>
+<td class="org-right">20220612.31</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">ivy</td>
-<td class="org-right">20211231.173</td>
+<td class="org-right">20220926.125</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -447,7 +447,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">js2-mode</td>
-<td class="org-right">20211229.135</td>
+<td class="org-right">20221028.1819</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -468,7 +468,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">ledger-mode</td>
-<td class="org-right">20211214.1449</td>
+<td class="org-right">20220623.1125</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -482,21 +482,21 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">magit</td>
-<td class="org-right">20220126.1645</td>
+<td class="org-right">20221208.1848</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">magit-section</td>
-<td class="org-right">20220101.841</td>
+<td class="org-right">20221127.2227</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">markdown-mode</td>
-<td class="org-right">20211022.55</td>
+<td class="org-right">20221210.348</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -510,14 +510,14 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">mu4e-maildirs-extension</td>
-<td class="org-right">20201028.921</td>
+<td class="org-right">20220517.1852</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">multiple-cursors</td>
-<td class="org-right">20211112.2223</td>
+<td class="org-right">20221126.743</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -531,14 +531,14 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">org</td>
-<td class="org-right">9.5.2</td>
+<td class="org-right">9.6</td>
 <td class="org-left">elpa-gnu</td>
 </tr>
 
 
 <tr>
 <td class="org-left">org-appear</td>
-<td class="org-right">20211202.604</td>
+<td class="org-right">20220617.2355</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -559,7 +559,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">org-contrib</td>
-<td class="org-right">0.3</td>
+<td class="org-right">0.4.1</td>
 <td class="org-left">elpa-nongnu</td>
 </tr>
 
@@ -580,21 +580,21 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">org-fragtog</td>
-<td class="org-right">20220106.758</td>
+<td class="org-right">20220714.2146</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">orgit</td>
-<td class="org-right">20210620.1943</td>
+<td class="org-right">20221127.2228</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">org-ref</td>
-<td class="org-right">20220101.1941</td>
+<td class="org-right">20221129.1925</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -628,8 +628,15 @@ General key bindings and functions
 
 
 <tr>
+<td class="org-left">ox-pandoc</td>
+<td class="org-right">20220705.1036</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
 <td class="org-left">ox-reveal</td>
-<td class="org-right">20220410.1533</td>
+<td class="org-right">20221127.814</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -650,35 +657,35 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">parsebib</td>
-<td class="org-right">20211208.2335</td>
+<td class="org-right">20221007.1402</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">pdf-tools</td>
-<td class="org-right">20220103.308</td>
+<td class="org-right">20221202.1104</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">persist</td>
-<td class="org-right">0.4</td>
+<td class="org-right">0.5</td>
 <td class="org-left">elpa-gnu</td>
 </tr>
 
 
 <tr>
 <td class="org-left">pfuture</td>
-<td class="org-right">20211229.1513</td>
+<td class="org-right">20220913.1401</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">php-mode</td>
-<td class="org-right">20210808.1745</td>
+<td class="org-right">20221112.1616</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -692,14 +699,14 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">polymode</td>
-<td class="org-right">20211124.913</td>
+<td class="org-right">20220820.163</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">popup</td>
-<td class="org-right">20211231.1823</td>
+<td class="org-right">20220927.161</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -713,21 +720,21 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">pos-tip</td>
-<td class="org-right">20191227.1356</td>
+<td class="org-right">20220715.102</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">powershell</td>
-<td class="org-right">20220103.925</td>
+<td class="org-right">20220805.1712</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">pythonic</td>
-<td class="org-right">20210122.1247</td>
+<td class="org-right">20220723.1741</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -741,7 +748,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">rainbow-mode</td>
-<td class="org-right">1.0.5</td>
+<td class="org-right">1.0.6</td>
 <td class="org-left">elpa-gnu</td>
 </tr>
 
@@ -755,14 +762,14 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">s</td>
-<td class="org-right">20210616.619</td>
+<td class="org-right">20220902.1511</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">spacemacs-theme</td>
-<td class="org-right">20210924.122</td>
+<td class="org-right">20221103.1406</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -797,14 +804,14 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">string-inflection</td>
-<td class="org-right">20210918.419</td>
+<td class="org-right">20220910.1306</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">swiper</td>
-<td class="org-right">20210919.1221</td>
+<td class="org-right">20220430.2247</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -818,28 +825,28 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">transient</td>
-<td class="org-right">20220104.1601</td>
+<td class="org-right">20221202.1727</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">treemacs</td>
-<td class="org-right">20220104.1302</td>
+<td class="org-right">20221107.2105</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">treemacs-magit</td>
-<td class="org-right">20211010.1005</td>
+<td class="org-right">20220917.1026</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">use-package</td>
-<td class="org-right">20210207.1926</td>
+<td class="org-right">20221209.2013</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -853,14 +860,14 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">visual-fill-column</td>
-<td class="org-right">20211118.33</td>
+<td class="org-right">20220519.1959</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">vterm</td>
-<td class="org-right">20211226.817</td>
+<td class="org-right">20221118.1354</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -874,21 +881,21 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">web-mode</td>
-<td class="org-right">20220104.1504</td>
+<td class="org-right">20221012.8</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">which-key</td>
-<td class="org-right">20220102.1433</td>
+<td class="org-right">20220811.1616</td>
 <td class="org-left">melpa</td>
 </tr>
 
 
 <tr>
 <td class="org-left">with-editor</td>
-<td class="org-right">20220101.1316</td>
+<td class="org-right">20221127.2243</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -902,7 +909,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">yasnippet-snippets</td>
-<td class="org-right">20210910.1959</td>
+<td class="org-right">20220713.1234</td>
 <td class="org-left">melpa</td>
 </tr>
 </tbody>

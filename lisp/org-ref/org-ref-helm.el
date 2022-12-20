@@ -1,6 +1,6 @@
 ;;; org-ref-helm.el --- org-ref interface to helm-bibtex -*- lexical-binding: t; -*-
 
-;; Copyright(C) 2014-2016 John Kitchin
+;; Copyright(C) 2014-2022 John Kitchin
 
 ;; Author: John Kitchin <jkitchin@andrew.cmu.edu>
 ;; URL: https://github.com/jkitchin/org-ref
@@ -104,6 +104,9 @@ frequent searches (e.g. your own publications)."
           :candidate-number-limit (max 500 (1+ (or preselect 0)))
           :bibtex-candidates candidates
           :bibtex-local-bib local-bib)))
+
+
+(setq org-ref-insert-cite-function 'org-ref-cite-insert-helm)
 
 
 (provide 'org-ref-helm)
