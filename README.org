@@ -112,6 +112,7 @@ echo -e "$pkg_custom\n$pkg_elpagnu\n$pkg_elpanongnu\n$pkg_melpa" | sort | column
 | biblio-core                  |  20210418.406 | melpa       |
 | bibtex-completion            |  20221024.857 | melpa       |
 | bind-key                     | 20221209.2013 | melpa       |
+| cfrs                         | 20220129.1149 | melpa       |
 | citeproc                     | 20221216.1238 | melpa       |
 | cl-libify                    |   20181130.23 | melpa       |
 | company                      | 20221206.2122 | melpa       |
@@ -119,6 +120,7 @@ echo -e "$pkg_custom\n$pkg_elpagnu\n$pkg_elpanongnu\n$pkg_melpa" | sort | column
 | company-ledger               |   20210910.25 | melpa       |
 | company-quickhelp            |  20221212.534 | melpa       |
 | company-web                  | 20220115.2146 | melpa       |
+| compat                       |      28.1.2.2 | elpa-gnu    |
 | counsel                      |  20221015.936 | melpa       |
 | crdt                         |         0.3.5 | elpa-gnu    |
 | ctable                       |  20210128.629 | melpa       |
@@ -130,6 +132,8 @@ echo -e "$pkg_custom\n$pkg_elpagnu\n$pkg_elpanongnu\n$pkg_melpa" | sort | column
 | diff-hl                      | 20221007.2147 | melpa       |
 | dim                          |  20160818.949 | melpa       |
 | elisp-refs                   | 20220704.2141 | melpa       |
+| emacsql                      | 20221127.2146 | melpa       |
+| emacsql-sqlite               | 20221127.2146 | melpa       |
 | emojify                      | 20210108.1111 | melpa       |
 | ess                          | 20221204.1348 | melpa       |
 | ess-R-data-view              | 20130509.1158 | melpa       |
@@ -163,7 +167,9 @@ echo -e "$pkg_custom\n$pkg_elpagnu\n$pkg_elpanongnu\n$pkg_melpa" | sort | column
 | memoize                      | 20200103.2036 | melpa       |
 | mu4e-maildirs-extension      | 20220517.1852 | melpa       |
 | multiple-cursors             |  20221126.743 | melpa       |
+| notmuch                      | 20221115.1134 | melpa       |
 | ob-async                     | 20210428.2052 | melpa       |
+| ol-notmuch                   | 20220428.1337 | melpa       |
 | org                          |           9.6 | elpa-gnu    |
 | org-appear                   | 20220617.2355 | melpa       |
 | org-brain                    | 20210706.1519 | melpa       |
@@ -174,6 +180,10 @@ echo -e "$pkg_custom\n$pkg_elpagnu\n$pkg_elpanongnu\n$pkg_melpa" | sort | column
 | org-fragtog                  | 20220714.2146 | melpa       |
 | orgit                        | 20221127.2228 | melpa       |
 | org-ref                      | 20221129.1925 | melpa       |
+| org-roam                     |  20221205.355 | melpa       |
+| org-roam-bibtex              | 20221104.2139 | melpa       |
+| org-roam-timestamps          | 20221104.1544 | melpa       |
+| org-roam-ui                  |  20221105.104 | melpa       |
 | org-sticky-header            |  20201223.143 | melpa       |
 | org-superstar                | 20210915.1934 | melpa       |
 | org-table-sticky-header      |  20190924.506 | melpa       |
@@ -187,6 +197,7 @@ echo -e "$pkg_custom\n$pkg_elpagnu\n$pkg_elpanongnu\n$pkg_melpa" | sort | column
 | persist                      |           0.5 | elpa-gnu    |
 | pfuture                      | 20220913.1401 | melpa       |
 | php-mode                     | 20221112.1616 | melpa       |
+| pkg-info                     | 20150517.1143 | melpa       |
 | plantuml-mode                | 20191102.2056 | melpa       |
 | polymode                     |  20220820.163 | melpa       |
 | popup                        |  20220927.161 | melpa       |
@@ -198,6 +209,8 @@ echo -e "$pkg_custom\n$pkg_elpagnu\n$pkg_elpanongnu\n$pkg_melpa" | sort | column
 | rainbow-mode                 |         1.0.6 | elpa-gnu    |
 | restart-emacs                | 20201127.1425 | melpa       |
 | s                            | 20220902.1511 | melpa       |
+| seq                          |          2.23 | elpa-gnu    |
+| simple-httpd                 | 20191103.1446 | melpa       |
 | spacemacs-theme              | 20221103.1406 | melpa       |
 | sphinx-doc                   |  20210213.125 | melpa       |
 | sql-indent                   |           1.6 | elpa-gnu    |
@@ -206,6 +219,7 @@ echo -e "$pkg_custom\n$pkg_elpagnu\n$pkg_elpanongnu\n$pkg_melpa" | sort | column
 | string-inflection            | 20220910.1306 | melpa       |
 | swiper                       | 20220430.2247 | melpa       |
 | systemd                      | 20210209.2052 | melpa       |
+| tablist                      | 20200427.2205 | melpa       |
 | transient                    | 20221202.1727 | melpa       |
 | treemacs                     | 20221107.2105 | melpa       |
 | treemacs-magit               | 20220917.1026 | melpa       |
@@ -215,6 +229,7 @@ echo -e "$pkg_custom\n$pkg_elpagnu\n$pkg_elpanongnu\n$pkg_melpa" | sort | column
 | vterm                        | 20221118.1354 | melpa       |
 | web-completion-data          |  20160318.848 | melpa       |
 | web-mode                     |    20221012.8 | melpa       |
+| websocket                    |  20221218.115 | melpa       |
 | which-key                    | 20220811.1616 | melpa       |
 | with-editor                  | 20221127.2243 | melpa       |
 | yasnippet                    |  20200604.246 | melpa       |

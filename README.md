@@ -166,6 +166,13 @@ General key bindings and functions
 
 
 <tr>
+<td class="org-left">cfrs</td>
+<td class="org-right">20220129.1149</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
 <td class="org-left">citeproc</td>
 <td class="org-right">20221216.1238</td>
 <td class="org-left">melpa</td>
@@ -211,6 +218,13 @@ General key bindings and functions
 <td class="org-left">company-web</td>
 <td class="org-right">20220115.2146</td>
 <td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">compat</td>
+<td class="org-right">28.1.2.2</td>
+<td class="org-left">elpa-gnu</td>
 </tr>
 
 
@@ -287,6 +301,20 @@ General key bindings and functions
 <tr>
 <td class="org-left">elisp-refs</td>
 <td class="org-right">20220704.2141</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">emacsql</td>
+<td class="org-right">20221127.2146</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">emacsql-sqlite</td>
+<td class="org-right">20221127.2146</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -523,8 +551,22 @@ General key bindings and functions
 
 
 <tr>
+<td class="org-left">notmuch</td>
+<td class="org-right">20221115.1134</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
 <td class="org-left">ob-async</td>
 <td class="org-right">20210428.2052</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">ol-notmuch</td>
+<td class="org-right">20220428.1337</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -595,6 +637,34 @@ General key bindings and functions
 <tr>
 <td class="org-left">org-ref</td>
 <td class="org-right">20221129.1925</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-roam</td>
+<td class="org-right">20221205.355</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-roam-bibtex</td>
+<td class="org-right">20221104.2139</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-roam-timestamps</td>
+<td class="org-right">20221104.1544</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">org-roam-ui</td>
+<td class="org-right">20221105.104</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -691,6 +761,13 @@ General key bindings and functions
 
 
 <tr>
+<td class="org-left">pkg-info</td>
+<td class="org-right">20150517.1143</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
 <td class="org-left">plantuml-mode</td>
 <td class="org-right">20191102.2056</td>
 <td class="org-left">melpa</td>
@@ -768,6 +845,20 @@ General key bindings and functions
 
 
 <tr>
+<td class="org-left">seq</td>
+<td class="org-right">2.23</td>
+<td class="org-left">elpa-gnu</td>
+</tr>
+
+
+<tr>
+<td class="org-left">simple-httpd</td>
+<td class="org-right">20191103.1446</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
 <td class="org-left">spacemacs-theme</td>
 <td class="org-right">20221103.1406</td>
 <td class="org-left">melpa</td>
@@ -819,6 +910,13 @@ General key bindings and functions
 <tr>
 <td class="org-left">systemd</td>
 <td class="org-right">20210209.2052</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">tablist</td>
+<td class="org-right">20200427.2205</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -882,6 +980,13 @@ General key bindings and functions
 <tr>
 <td class="org-left">web-mode</td>
 <td class="org-right">20221012.8</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">websocket</td>
+<td class="org-right">20221218.115</td>
 <td class="org-left">melpa</td>
 </tr>
 
