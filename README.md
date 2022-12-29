@@ -2,11 +2,12 @@
 # Table of Contents
 
 1.  [Installation](#installation)
-2.  [Usage](#usage)
-3.  [Packages](#packages)
-4.  [Information](#information)
-5.  [Errors](#errors)
-6.  [TODOs](#todos)
+2.  [External programs](#programs)
+3.  [Usage](#usage)
+4.  [Packages](#packages)
+5.  [Information](#information)
+6.  [Errors](#errors)
+7.  [TODOs](#todos)
 
 This is an ongoing evolution of Emacs configuration files, inspired by
 a bunch of online resources.
@@ -27,6 +28,13 @@ Or run one of the following install script commands (using curl, wget or fetch).
 
 Installation path is `~/.config/emacs`. See details and other
 installed linux packages as requirements inside `sripts/install.sh`.
+
+
+<a id="programs"></a>
+
+# External programs
+
+-   `ripgrep` (optional) used by `counsel-rg` (package `counsel`)
 
 
 <a id="usage"></a>
@@ -98,6 +106,13 @@ General key bindings and functions
 <tr>
 <td class="org-left">all-the-icons</td>
 <td class="org-right">20220929.2303</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
+<td class="org-left">all-the-icons-ivy-rich</td>
+<td class="org-right">20221202.1336</td>
 <td class="org-left">melpa</td>
 </tr>
 
@@ -565,6 +580,13 @@ General key bindings and functions
 
 
 <tr>
+<td class="org-left">olivetti</td>
+<td class="org-right">20220330.635</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
 <td class="org-left">ol-notmuch</td>
 <td class="org-right">20220428.1337</td>
 <td class="org-left">melpa</td>
@@ -796,6 +818,13 @@ General key bindings and functions
 
 
 <tr>
+<td class="org-left">posframe</td>
+<td class="org-right">20221220.544</td>
+<td class="org-left">melpa</td>
+</tr>
+
+
+<tr>
 <td class="org-left">pos-tip</td>
 <td class="org-right">20220715.102</td>
 <td class="org-left">melpa</td>
@@ -930,7 +959,7 @@ General key bindings and functions
 
 <tr>
 <td class="org-left">treemacs</td>
-<td class="org-right">20221107.2105</td>
+<td class="org-right">20221221.1301</td>
 <td class="org-left">melpa</td>
 </tr>
 
