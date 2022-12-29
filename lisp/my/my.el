@@ -57,6 +57,12 @@
   [[help:kill-line][Cut rest of line]] ........... =C-k=    [[move-line-down][Move line down]] .......... =M-down=
   [[help:indent-rigidly][Indent lines]] ........... =C-x= =TAB=
 
+  *Help*
+  [[help:helpful-at-point][Symbol at point]] ........ =C-c= =C-d=    [[help:describe-variable][Variable]] ................. =C-h= =v=
+  [[help:helpful-command][Commands]] ................. =C-h= =C=    [[help:helpful-variable][Variable (extended)]] ...... =C-h= =V=
+  [[help:describe-function][Functions]] ................ =C-h= =f=    [[help:describe-key][Key]] ...................... =C-h= =k=
+  [[help:helpful-function][Functions (extended)]] ..... =C-h= =F=    [[help:helpful-key][Key (extended)]] ........... =C-h= =K=
+
   *Multiple cursors*                    [[help:mc/mark-all-dwim][Mark all at point]] .... =M-m= =s= =m= =a=
   , Jump to next cursor ...... =C-v=    , (un)hide other lines ..... =C-'=
   , Jump to previous cursor .. =M-v=
@@ -115,8 +121,14 @@
   - [[help:eval-print-last-sexp][last to buffer]]                    [[help:kill-sexp][Cut expression]] ........... =C-M-k=
   [[help:mark-sexp][Mark expression]] .......... =C-M-@=    [[help:backward-kill-sexp][Cut last expression]] . =C-M-backsp=
 
+
+IBuffer
+
+  [[help:ibuffer-filter-by-unsaved][Filter unsaved files]] ....... =/= =u=    [[help:ibuffer-filter-disable][Disable filter]] ............. =/= =/=
+
 ")
       (my-org-help-mode)
+      (when (featurep 'org-appear) (org-appear-mode -1))
       (goto-char (point-min))
       (local-set-key (kbd "q") 'kill-buffer-and-window)
       (local-set-key (kbd "C-g") 'kill-buffer-and-window)
