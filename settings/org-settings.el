@@ -526,6 +526,7 @@ Suggest the URL title as a description for resource."
 
 (use-package org-num    ;; numbering of headings
   :after (org)
+  :commands (org-num-mode)
   :delight (org-num-mode "#")  ;; o# "\uFF03"
   :config
   (setq org-num-skip-tags '("ignore"))
