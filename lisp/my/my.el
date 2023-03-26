@@ -43,6 +43,7 @@
   [[help:counsel-recentf][Open recent]] ............ =C-x= =C-r=    [[help:kill-buffer][Close buffer]] ............. =C-x= =k=
   [[help:dired][Browse directory]] ......... =C-x= =d=    [[help:counsel-switch-buffer][Switch buffer]] ............ =C-x= =b=
   [[help:previous-buffer][Previous buffer]] ....... =C-x= =left=    [[help:next-buffer][Next buffer]] .......... =C-x= =right=
+  [[help:winner-undo][Undo window layout]] .... =C-c= =left=    [[help:winner-redo][Redo window layout]] ... =C-c= =right=
   [[help:save-buffers-kill-terminal][Quit]] ................... =C-x= =C-c=    [[toggle-window-split][Toggle 2 window split]]  ... =C-x= =|=
 
   [[help:swiper][Search]] ..................... =C-s=    [[help:goto-line][Go to line]] ............. =M-g= =M-g=
@@ -122,7 +123,7 @@
   [[help:mark-sexp][Mark expression]] .......... =C-M-@=    [[help:backward-kill-sexp][Cut last expression]] . =C-M-backsp=
 
 
-IBuffer
+*IBuffer*
 
   [[help:ibuffer-filter-by-unsaved][Filter unsaved files]] ....... =/= =u=    [[help:ibuffer-filter-disable][Disable filter]] ............. =/= =/=
 

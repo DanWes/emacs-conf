@@ -18,7 +18,7 @@
 
 ;;; Code:
 (use-package ess-site  ;; all ESS features
-  :commands ess-r-mode)  ;; only R related features
+  :commands R-mode)  ;; only R related features
 
 (use-package ess-R-data-view
   :after (ess-r-mode))
