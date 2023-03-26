@@ -1093,7 +1093,7 @@ MathJax = {
     inlineMath: [['\\\\(', '\\\\)']],
     tags: \"%TAGS\",
     multlineWidth: \"%MULTLINEWIDTH\",
-    tagSide: \"$TAGSIDE\",
+    tagSide: \"%TAGSIDE\",
     tagIndent: \"%TAGINDENT\",
     macros: {
       ti: [\"{_\\\\text{#1}}\",1],
