@@ -1,7 +1,11 @@
-(define-package "js2-mode" "20221028.1819" "Improved JavaScript editing mode"
+(define-package "js2-mode" "20230628.238" "Improved JavaScript editing mode"
   '((emacs "24.1")
     (cl-lib "0.5"))
-  :commit "a297ec2c2d9aa50ddc6c06959bb5a054e17b692a" :authors
+  :commit "79bc78d77db0d2e8e43dc0f9e0504ad90bcbc26d" :authors
+  '(("Steve Yegge" . "steve.yegge@gmail.com")
+    ("mooz" . "stillpedant@gmail.com")
+    ("Dmitry Gutov" . "dgutov@yandex.ru"))
+  :maintainers
   '(("Steve Yegge" . "steve.yegge@gmail.com")
     ("mooz" . "stillpedant@gmail.com")
     ("Dmitry Gutov" . "dgutov@yandex.ru"))

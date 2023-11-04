@@ -1,6 +1,6 @@
 ;;; magit-push.el --- Update remote objects and refs  -*- lexical-binding:t -*-
 
-;; Copyright (C) 2008-2022 The Magit Project Contributors
+;; Copyright (C) 2008-2023 The Magit Project Contributors
 
 ;; Author: Jonas Bernoulli <jonas@bernoul.li>
 ;; Maintainer: Jonas Bernoulli <jonas@bernoul.li>
@@ -130,9 +130,10 @@ the upstream."
               (not (or (magit-get-upstream-branch branch)
                        (magit--unnamed-upstream-p remote merge)
                        (magit--valid-upstream-p remote merge))))
-      (let* ((branches (-union (--map (concat it "/" branch)
-                                      (magit-list-remotes))
-                               (magit-list-remote-branch-names)))
+      (let* ((branches (cl-union (--map (concat it "/" branch)
+                                        (magit-list-remotes))
+                                 (magit-list-remote-branch-names)
+                                 :test #'equal))
              (upstream (magit-completing-read
                         (format "Set upstream of %s and push there" branch)
                         branches nil nil nil 'magit-revision-history
@@ -181,9 +182,9 @@ the upstream."
 (defun magit-push-current (target args)
   "Push the current branch to a branch read in the minibuffer."
   (interactive
-   (--if-let (magit-get-current-branch)
-       (list (magit-read-remote-branch (format "Push %s to" it)
-                                       nil nil it 'confirm)
+   (if-let ((current (magit-get-current-branch)))
+       (list (magit-read-remote-branch (format "Push %s to" current)
+                                       nil nil current 'confirm)
              (magit-push-arguments))
      (user-error "No branch is checked out")))
   (magit-git-push (magit-get-current-branch) target args))
@@ -218,7 +219,7 @@ only available for the part before the colon, or when no colon
 is used."
   (interactive
    (list (magit-read-remote "Push to remote")
-         (magit-completing-read-multiple*
+         (magit-completing-read-multiple
           "Push refspec,s: "
           (cons "HEAD" (magit-list-local-branch-names))
           nil nil nil 'magit-push-refspecs-history)

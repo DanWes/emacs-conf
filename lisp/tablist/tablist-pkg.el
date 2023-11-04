@@ -1,6 +1,8 @@
-(define-package "tablist" "20200427.2205" "Extended tabulated-list-mode"
+(define-package "tablist" "20231019.1126" "Extended tabulated-list-mode"
   '((emacs "24.3"))
-  :commit "faab7a035ef2258cc4ea2182f67e3aedab7e2af9" :authors
+  :commit "fcd37147121fabdf003a70279cf86fbe08cfac6f" :authors
+  '(("Andreas Politz" . "politza@fh-trier.de"))
+  :maintainers
   '(("Andreas Politz" . "politza@fh-trier.de"))
   :maintainer
   '("Andreas Politz" . "politza@fh-trier.de")

@@ -4,6 +4,8 @@
     (emacs "24.3"))
   :commit "cfa00865388809363df3f884b4dd554a5d44f835" :authors
   '(("Iqbal Ansari" . "iqbalansari02@yahoo.com"))
+  :maintainers
+  '(("Iqbal Ansari" . "iqbalansari02@yahoo.com"))
   :maintainer
   '("Iqbal Ansari" . "iqbalansari02@yahoo.com")
   :keywords

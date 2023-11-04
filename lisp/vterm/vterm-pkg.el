@@ -1,6 +1,8 @@
-(define-package "vterm" "20221118.1354" "Fully-featured terminal emulator"
+(define-package "vterm" "20230417.424" "Fully-featured terminal emulator"
   '((emacs "25.1"))
-  :commit "f14d113ee4618f052879509ec378feb9766b871b" :authors
+  :commit "94e2b0b2b4a750e7907dacd5b4c0584900846dd1" :authors
+  '(("Lukas Fürmetz" . "fuermetz@mailbox.org"))
+  :maintainers
   '(("Lukas Fürmetz" . "fuermetz@mailbox.org"))
   :maintainer
   '("Lukas Fürmetz" . "fuermetz@mailbox.org")

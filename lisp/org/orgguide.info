@@ -1,7 +1,7 @@
-This is orgguide.info, produced by makeinfo version 7.0.1 from
+This is orgguide.info, produced by makeinfo version 6.8 from
 orgguide.texi.
 
-Copyright © 2004–2022 Free Software Foundation, Inc.
+Copyright © 2004–2023 Free Software Foundation, Inc.
 
      Permission is granted to copy, distribute and/or modify this
      document under the terms of the GNU Free Documentation License,
@@ -26,7 +26,7 @@ File: orgguide.info,  Node: Top,  Next: Introduction,  Up: (dir)
 Org Mode Compact Guide
 **********************
 
-Copyright © 2004–2022 Free Software Foundation, Inc.
+Copyright © 2004–2023 Free Software Foundation, Inc.
 
      Permission is granted to copy, distribute and/or modify this
      document under the terms of the GNU Free Documentation License,
@@ -244,8 +244,8 @@ File: orgguide.info,  Node: Visibility Cycling,  Next: Motion,  Prev: Headlines,
 ======================
 
 Outlines make it possible to hide parts of the text in the buffer.  Org
-uses just two commands, bound to ‘<TAB>’ and {{{kbd{S-TAB)}}} to change
-the visibility in the buffer.
+uses just two commands, bound to ‘<TAB>’ and ‘S-<TAB>’ to change the
+visibility in the buffer.
 
 ‘<TAB>’
      _Subtree cycling_: Rotate current subtree among the states
@@ -742,7 +742,7 @@ File: orgguide.info,  Node: Multi-state Workflow,  Next: Progress Logging,  Prev
 5.2 Multi-state Workflow
 ========================
 
-You can use TODO keywords to indicate @emph{sequential} working progress
+You can use TODO keywords to indicate _sequential_ working progress
 states:
 
      (setq org-todo-keywords
@@ -1135,8 +1135,8 @@ A timestamp is a specification of a date—possibly with a time or a range
 of times—in a special format, either ‘<2003-09-16 Tue>’ or ‘<2003-09-16
 Tue 09:39>’ or ‘<2003-09-16 Tue 12:00-12:30>’.  A timestamp can appear
 anywhere in the headline or body of an Org tree entry.  Its presence
-causes entries to be shown on specific dates in the agenda (see [BROKEN
-LINK: *The Weekly/daily Agenda]).  We distinguish:
+causes entries to be shown on specific dates in the agenda (see *note
+Built-in Agenda Views::).  We distinguish:
 
 Plain timestamp; Event; Appointment
      A simple timestamp just assigns a date/time to an item.  This is
@@ -1150,8 +1150,9 @@ Plain timestamp; Event; Appointment
 Timestamp with repeater interval
      A timestamp may contain a _repeater interval_, indicating that it
      applies not only on the given date, but again and again after a
-     certain interval of N days (d), weeks (w), months (m), or years
-     (y).  The following shows up in the agenda every Wednesday:
+     certain interval of N hours (h), days (d), weeks (w), months (m),
+     or years (y).  The following shows up in the agenda every
+     Wednesday:
 
           * Pick up Sam at school
             <2007-05-16 Wed 12:30 +1w>
@@ -1313,9 +1314,8 @@ project.
      ‘C-u’ prefix argument, select the target task from a list of
      recently clocked tasks.
 
-   The ‘l’ key may be used in the agenda (see [BROKEN LINK: *The
-Weekly/daily Agenda]) to show which tasks have been worked on or closed
-during a day.
+   The ‘l’ key may be used in the agenda (see *note Built-in Agenda
+Views::) to show which tasks have been worked on or closed during a day.
 
 
 File: orgguide.info,  Node: Capture Refile Archive,  Next: Agenda Views,  Prev: Dates and Times,  Up: Top
@@ -1550,8 +1550,8 @@ execute a command.  The dispatcher offers the following default
 commands:
 
 ‘a’
-     Create the calendar-like agenda (see [BROKEN LINK: *The
-     Weekly/daily Agenda]).
+     Create the calendar-like agenda (see *note Built-in Agenda
+     Views::).
 
 ‘t’
 ‘T’
@@ -2534,105 +2534,105 @@ file, use
 
 
 Tag Table:
-Node: Top924
-Node: Introduction5670
-Ref: Installation6356
-Ref: Activation7068
-Ref: Feedback7511
-Node: Document Structure7745
-Node: Headlines8816
-Ref: Headlines-Footnote-19698
-Node: Visibility Cycling9821
-Node: Motion11096
-Node: Structure Editing11518
-Ref: Structure Editing-Footnote-112712
-Node: Sparse Trees12816
-Ref: Sparse Trees-Footnote-113884
-Node: Plain Lists13999
-Node: Tables16505
-Ref: Creation and conversion18198
-Ref: Re-aligning and field motion18750
-Ref: Column and row editing19266
-Node: Hyperlinks20271
-Ref: Internal links21029
-Ref: External Links21482
-Ref: Handling Links23312
-Node: TODO Items24701
-Node: TODO Basics25678
-Node: Multi-state Workflow27073
-Node: Progress Logging28869
-Ref: Closing items29616
-Ref: Tracking TODO state changes30171
-Ref: Progress Logging-Footnote-131170
-Ref: Progress Logging-Footnote-231243
-Node: Priorities31321
-Node: Breaking Down Tasks32217
-Node: Checkboxes33020
-Node: Tags34080
-Ref: Tag inheritance34705
-Ref: Setting tags35443
-Ref: Tag groups37163
-Ref: Tag searches37959
-Ref: Tags-Footnote-139051
-Node: Properties39155
-Node: Dates and Times40914
-Node: Timestamps41516
-Node: Creating Timestamps43573
-Node: Deadlines and Scheduling45234
-Ref: Deadlines and Scheduling-Footnote-147258
-Ref: Deadlines and Scheduling-Footnote-247419
-Node: Clocking Work Time47582
-Node: Capture Refile Archive48895
-Node: Capture49703
-Ref: Setting up capture50005
-Ref: Using capture50276
-Ref: Capture templates50871
-Ref: Capture-Footnote-152287
-Ref: Capture-Footnote-252398
-Node: Refile and Copy52489
-Node: Archiving53687
-Node: Agenda Views54999
-Node: Agenda Files56454
-Node: Agenda Dispatcher57114
-Node: Built-in Agenda Views58044
-Node: Global TODO List59133
-Node: Matching Tags and Properties59850
-Node: Search View61819
-Node: Agenda Commands62929
-Ref: Motion (1)63515
-Ref: View/Go to Org file63656
-Ref: Change display64003
-Ref: Remote editing65091
-Ref: Quit and exit66282
-Node: Custom Agenda Views66488
-Node: Markup67964
-Node: Paragraphs68790
-Node: Emphasis and Monospace69912
-Node: Embedded LaTeX70330
-Node: Literal examples71199
-Node: Images72289
-Node: Creating Footnotes72890
-Node: Exporting73810
-Node: The Export Dispatcher74686
-Node: Export Settings75216
-Node: Table of Contents76041
-Node: Include Files76774
-Node: Comment Lines77460
-Node: ASCII/UTF-8 Export78158
-Node: HTML Export78857
-Node: LaTeX Export79865
-Node: iCalendar Export81504
-Node: Publishing82205
-Node: Working with Source Code83807
-Ref: Using header arguments85074
-Ref: Evaluating code blocks86252
-Ref: Results of evaluation87127
-Ref: Exporting code blocks88349
-Ref: Extracting source code88813
-Node: Miscellaneous89340
-Ref: Completion89463
-Ref: Structure Templates89800
-Ref: Clean view90126
+Node: Top922
+Node: Introduction5668
+Ref: Installation6354
+Ref: Activation7066
+Ref: Feedback7509
+Node: Document Structure7743
+Node: Headlines8814
+Ref: Headlines-Footnote-19696
+Node: Visibility Cycling9819
+Node: Motion11091
+Node: Structure Editing11513
+Ref: Structure Editing-Footnote-112707
+Node: Sparse Trees12811
+Ref: Sparse Trees-Footnote-113879
+Node: Plain Lists13994
+Node: Tables16500
+Ref: Creation and conversion18193
+Ref: Re-aligning and field motion18745
+Ref: Column and row editing19261
+Node: Hyperlinks20266
+Ref: Internal links21024
+Ref: External Links21477
+Ref: Handling Links23307
+Node: TODO Items24696
+Node: TODO Basics25673
+Node: Multi-state Workflow27068
+Node: Progress Logging28859
+Ref: Closing items29606
+Ref: Tracking TODO state changes30161
+Ref: Progress Logging-Footnote-131160
+Ref: Progress Logging-Footnote-231233
+Node: Priorities31311
+Node: Breaking Down Tasks32207
+Node: Checkboxes33010
+Node: Tags34070
+Ref: Tag inheritance34695
+Ref: Setting tags35433
+Ref: Tag groups37153
+Ref: Tag searches37949
+Ref: Tags-Footnote-139041
+Node: Properties39145
+Node: Dates and Times40904
+Node: Timestamps41506
+Node: Creating Timestamps43569
+Node: Deadlines and Scheduling45230
+Ref: Deadlines and Scheduling-Footnote-147254
+Ref: Deadlines and Scheduling-Footnote-247415
+Node: Clocking Work Time47578
+Node: Capture Refile Archive48881
+Node: Capture49689
+Ref: Setting up capture49991
+Ref: Using capture50262
+Ref: Capture templates50857
+Ref: Capture-Footnote-152273
+Ref: Capture-Footnote-252384
+Node: Refile and Copy52475
+Node: Archiving53673
+Node: Agenda Views54985
+Node: Agenda Files56440
+Node: Agenda Dispatcher57100
+Node: Built-in Agenda Views58020
+Node: Global TODO List59109
+Node: Matching Tags and Properties59826
+Node: Search View61795
+Node: Agenda Commands62905
+Ref: Motion (1)63491
+Ref: View/Go to Org file63632
+Ref: Change display63979
+Ref: Remote editing65067
+Ref: Quit and exit66258
+Node: Custom Agenda Views66464
+Node: Markup67940
+Node: Paragraphs68766
+Node: Emphasis and Monospace69888
+Node: Embedded LaTeX70306
+Node: Literal examples71175
+Node: Images72265
+Node: Creating Footnotes72866
+Node: Exporting73786
+Node: The Export Dispatcher74662
+Node: Export Settings75192
+Node: Table of Contents76017
+Node: Include Files76750
+Node: Comment Lines77436
+Node: ASCII/UTF-8 Export78134
+Node: HTML Export78833
+Node: LaTeX Export79841
+Node: iCalendar Export81480
+Node: Publishing82181
+Node: Working with Source Code83783
+Ref: Using header arguments85050
+Ref: Evaluating code blocks86228
+Ref: Results of evaluation87103
+Ref: Exporting code blocks88325
+Ref: Extracting source code88789
+Node: Miscellaneous89316
+Ref: Completion89439
+Ref: Structure Templates89776
+Ref: Clean view90102
 
 End Tag Table
 

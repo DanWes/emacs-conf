@@ -5,6 +5,8 @@
     (web-completion-data "0.1.0"))
   :commit "e0c6bfa3ae7006c73d0fdfc0fdb69816309baf1b" :authors
   '(("Olexandr Sydorchuk" . "olexandr.syd@gmail.com"))
+  :maintainers
+  '(("Olexandr Sydorchuk" . "olexandr.syd@gmail.com"))
   :maintainer
   '("Olexandr Sydorchuk" . "olexandr.syd@gmail.com")
   :keywords

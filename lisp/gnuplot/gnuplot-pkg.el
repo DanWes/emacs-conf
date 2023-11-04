@@ -1,6 +1,9 @@
-(define-package "gnuplot" "20221112.2049" "Major-mode and interactive frontend for gnuplot"
+(define-package "gnuplot" "20230323.1400" "Major-mode and interactive frontend for gnuplot"
   '((emacs "25.1"))
-  :commit "fe7ce76d797b34214178ac8e470f2fa9a63b2520" :maintainer
+  :commit "f99effa21f85a4c0963fec6a38e9112a8157d27e" :maintainers
+  '(("Maxime Tréca" . "maxime@gmail.com")
+    ("Daniel Mendler" . "mail@daniel-mendler.de"))
+  :maintainer
   '("Maxime Tréca" . "maxime@gmail.com")
   :keywords
   '("data" "gnuplot" "plotting")

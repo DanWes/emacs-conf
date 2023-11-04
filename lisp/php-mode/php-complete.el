@@ -1,12 +1,12 @@
 ;;; php-complete.el --- PHP auto-compiletion functions         -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2022  Friends of Emacs-PHP development
+;; Copyright (C) 2023  Friends of Emacs-PHP development
 ;; Copyright (C) 2021, 2022  Free Software Foundation, Inc.
 
 ;; Author: USAMI Kenta <tadsan@zonu.me>
 
 ;; Created: 18 Sep 2022
-;; Version: 1.24.2
+;; Version: 1.25.0
 ;; Keywords: languages, php
 
 ;; This program is free software; you can redistribute it and/or modify

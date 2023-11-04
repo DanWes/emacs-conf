@@ -1,11 +1,11 @@
 ;;; treemacs.el --- A tree style file explorer package -*- lexical-binding: t -*-
 
-;; Copyright (C) 2022 Alexander Miller
+;; Copyright (C) 2023 Alexander Miller
 
 ;; Author: Alexander Miller <alexanderm@web.de>
 ;; Package-Requires: ((emacs "26.1") (cl-lib "0.5") (dash "2.11.0") (s "1.12.0") (ace-window "0.9.0") (pfuture "1.7") (hydra "0.13.2") (ht "2.2") (cfrs "1.3.2"))
 ;; Homepage: https://github.com/Alexander-Miller/treemacs
-;; Version: 3.0
+;; Version: 3.1
 
 ;; This program is free software; you can redistribute it and/or modify
 ;; it under the terms of the GNU General Public License as published by
@@ -51,7 +51,7 @@
 
 (defconst treemacs-version
   (eval-when-compile
-    (format "v3.0 (installed %s) @ Emacs %s"
+    (format "v3.1 (installed %s) @ Emacs %s"
             (format-time-string "%Y.%m.%d" (current-time))
             emacs-version)))
 
@@ -256,8 +256,11 @@ workspace."
             (name (treemacs--filename path))
             (ws (treemacs-current-workspace)))
        (treemacs-return-if
-           (and (= 1 (length (treemacs-workspace->projects ws)))
-                (treemacs-is-path path :in-workspace ws))
+           (-let [projects (treemacs-workspace->projects ws)]
+             (and (= 1 (length projects))
+                  (string=
+                   path
+                   (treemacs-project->path (car projects)))))
          (treemacs-select-window))
        (treemacs--show-single-project path name)
        (treemacs-pulse-on-success "Now showing %s"

@@ -194,6 +194,7 @@ DISPLAY-START: `integer', e.g. 3820"
     ))
 
 (use-package dashboard
+  :after (all-the-icons)
   :delight (dashboard-mode "Db")  ;; "\u01F153
   :config
   ;; see `dashboad-widget'

@@ -1,9 +1,9 @@
-(define-package "git-commit" "20221127.2227" "Edit Git commit messages."
+(define-package "git-commit" "20231030.2243" "Edit Git commit messages."
   '((emacs "25.1")
-    (compat "28.1.1.2")
-    (transient "20210920")
-    (with-editor "20211001"))
-  :commit "3cf308c1c4cdb9404e3d3c6f9935ad9f628311d9" :authors
+    (compat "29.1.3.4")
+    (transient "20230201")
+    (with-editor "20230118"))
+  :commit "5cf664cd32010d3a5207c09da60e0c8f0c37b496" :authors
   '(("Jonas Bernoulli" . "jonas@bernoul.li")
     ("Sebastian Wiesner" . "lunaryorn@gmail.com")
     ("Florian Ragwitz" . "rafl@debian.org")

@@ -1,4 +1,4 @@
-This is org-roam.info, produced by makeinfo version 7.0.1 from
+This is org-roam.info, produced by makeinfo version 6.8 from
 org-roam.texi.
 
      Copyright (C) 2020-2022 Jethro Kuan <jethrokuan95@gmail.com>
@@ -24,7 +24,8 @@ File: org-roam.info,  Node: Top,  Next: Introduction,  Up: (dir)
 Org-roam User Manual
 ********************
 
-This manual is for Org-roam version 2.2.2.
+
+   This manual is for Org-roam version 2.2.2.
 
      Copyright (C) 2020-2022 Jethro Kuan <jethrokuan95@gmail.com>
 
@@ -391,14 +392,6 @@ reading the documentation in the Emacs manual, see *note
 
    Org-roam also depends on a recent version of Org, which can be
 obtained in Org’s package repository (see *note (org)Installation::).
-To use Org’s ELPA archive:
-
-     (add-to-list 'package-archives '("org" . "https://orgmode.org/elpa/") t)
-
-   Once you have added your preferred archive, you need to update the
-local package list using:
-
-     M-x package-refresh-contents RET
 
    Once you have done that, you can install Org-roam and its
 dependencies using:
@@ -786,19 +779,25 @@ set:
 
      (setq org-roam-database-connector 'sqlite3)
 
-   **emacsql-libsqlite3**
-(https://github.com/emacscollective/emacsql-libsqlite3/)
+   **emacssql-sqlite-module**
+(https://melpa.org/#/emacsql-sqlite-module) (previously
+emacsql-libsqlite3)
 
-   ‘emacs-libsqlite3’ is a relatively young package which uses an Emacs
-module that exposes parts of the SQLite C API to Emacs Lisp, instead of
-using subprocess as ‘emacsql-sqlite’ does.  It is expected to be a more
-performant drop-in replacement for ‘emacs-sqlite’.
+   ‘emacs-sqlite-module’ is a relatively young package which uses an
+Emacs module that exposes parts of the SQLite C API to Emacs Lisp,
+instead of using subprocess as ‘emacsql-sqlite’ does.  It is expected to
+be a more performant drop-in replacement for ‘emacs-sqlite’.
 
-   At the moment it is experimental and does not work well with the SQL
-query load required by Org-roam, but you may still try it by ensuring
-the package is installed and setting:
+     (setq org-roam-database-connector 'sqlite-module)
 
-     (setq org-roam-database-connector 'libsqlite3)
+   **emacsql-sqlite-builtin**
+(https://melpa.org/#/emacsql-sqlite-builtin)
+
+   ‘emacsql-sqlite-builtin’ uses the in-built SQLite support for Emacs
+29 and later.  This is the recommended option if you are using a version
+of Emacs that supports it.
+
+     (setq org-roam-database-connector 'sqlite-builtin)
 
 
 File: org-roam.info,  Node: What to cache,  Next: When to cache,  Prev: How to cache,  Up: Customizing Node Caching
@@ -1868,7 +1867,7 @@ File: org-roam.info,  Node: Garbage Collection,  Up: Performance Optimization
 During the cache-build process, Org-roam generates a lot of in-memory
 data-structures (such as the Org file’s AST), which are discarded after
 use.  These structures are garbage collected at regular intervals (see
-*note info:elisp#Garbage Collection: (elisp)Garbage Collection.).
+*note info:elisp#Garbage Collection: (elisp)Garbage Collection.).
 
    Org-roam provides the option ‘org-roam-db-gc-threshold’ to
 temporarily change the threshold value for GC to be triggered during
@@ -2621,97 +2620,97 @@ Emacs 29.0.50 (Org mode 9.6)
 
 
 Tag Table:
-Node: Top756
-Node: Introduction4512
-Ref: Introduction-Footnote-16657
-Node: Target Audience6766
-Node: A Brief Introduction to the Zettelkasten Method8642
-Node: Installation11800
-Node: Installing from MELPA12164
-Node: Installing from Source13423
-Node: Installation Troubleshooting16406
-Node: C Compiler16608
-Node: C Compiler for Windows17179
-Node: Getting Started18420
-Node: The Org-roam Node18712
-Node: Links between Nodes19540
-Node: Setting up Org-roam19945
-Node: Creating and Linking Nodes21552
-Node: Customizing Node Completions23272
-Node: Customizing Node Caching25492
-Node: How to cache25728
-Node: What to cache27764
-Node: When to cache29892
-Node: The Org-roam Buffer30661
-Node: Navigating the Org-roam Buffer32117
-Node: Configuring what is displayed in the buffer32833
-Node: Configuring the Org-roam buffer display34164
-Node: Styling the Org-roam buffer35665
-Node: Node Properties35877
-Node: Standard Org properties36096
-Node: Titles and Aliases36446
-Node: Tags37447
-Node: Refs38107
-Node: Citations39307
-Node: Using the Cached Information39873
-Node: Completion41020
-Node: Completing within Link Brackets41816
-Node: Completing anywhere42266
-Node: Encryption43042
-Node: The Templating System43798
-Node: Template Walkthrough44515
-Node: Org-roam Template Expansion46359
-Node: Extensions48246
-Node: org-roam-protocol48482
-Node: Installation (1)48944
-Node: Linux49786
-Node: Mac OS51312
-Ref: Testing org-protocol53350
-Node: Windows54363
-Node: The roam-node protocol55106
-Node: The roam-ref protocol55493
-Node: org-roam-graph56672
-Node: Graph Options58569
-Node: org-roam-dailies59591
-Node: Configuration59878
-Node: Usage60675
-Node: org-roam-export62417
-Node: Performance Optimization62937
-Node: Garbage Collection63143
-Node: The Org-mode Ecosystem63939
-Node: Browsing History with winner-mode64436
-Node: Versioning Notes65308
-Node: Full-text search with Deft66099
-Node: Org-journal66850
-Node: Org-download67662
-Node: mathpixel68181
-Node: Org-noter / Interleave68762
-Node: Bibliography69154
-Node: Spaced Repetition69915
-Node: FAQ70571
-Node: How do I have more than one Org-roam directory?71178
-Node: How do I create a note whose title already matches one of the candidates?72749
-Node: How can I stop Org-roam from creating IDs everywhere?73669
-Node: How do I migrate from Roam Research?74363
-Node: How to migrate from Org-roam v1?74860
-Node: How do I publish my notes with an Internet-friendly graph?76269
-Node: Configure org-mode for publishing77711
-Node: Overriding the default link creation function79197
-Node: Copying the generated file to the export directory79869
-Node: I'm seeing this ``Selecting deleted buffer'' error What do I do?80840
-Node: Developer's Guide to Org-roam81898
-Node: Org-roam's Design Principle82172
-Node: Building Extensions and Advanced Customization of Org-roam84162
-Node: Accessing the Database85424
-Node: Accessing and Modifying Nodes86153
-Node: Extending the Capture System88029
-Node: Appendix89571
-Node: Note-taking Workflows89758
-Node: Ecosystem91040
-Node: Keystroke Index91157
-Node: Command Index91308
-Node: Function Index91461
-Node: Variable Index93239
+Node: Top754
+Node: Introduction4514
+Ref: Introduction-Footnote-16659
+Node: Target Audience6768
+Node: A Brief Introduction to the Zettelkasten Method8644
+Node: Installation11802
+Node: Installing from MELPA12166
+Node: Installing from Source13181
+Node: Installation Troubleshooting16164
+Node: C Compiler16366
+Node: C Compiler for Windows16937
+Node: Getting Started18178
+Node: The Org-roam Node18470
+Node: Links between Nodes19298
+Node: Setting up Org-roam19703
+Node: Creating and Linking Nodes21310
+Node: Customizing Node Completions23030
+Node: Customizing Node Caching25250
+Node: How to cache25486
+Node: What to cache27679
+Node: When to cache29807
+Node: The Org-roam Buffer30576
+Node: Navigating the Org-roam Buffer32032
+Node: Configuring what is displayed in the buffer32748
+Node: Configuring the Org-roam buffer display34079
+Node: Styling the Org-roam buffer35580
+Node: Node Properties35792
+Node: Standard Org properties36011
+Node: Titles and Aliases36361
+Node: Tags37362
+Node: Refs38022
+Node: Citations39222
+Node: Using the Cached Information39788
+Node: Completion40935
+Node: Completing within Link Brackets41731
+Node: Completing anywhere42181
+Node: Encryption42957
+Node: The Templating System43713
+Node: Template Walkthrough44430
+Node: Org-roam Template Expansion46274
+Node: Extensions48161
+Node: org-roam-protocol48397
+Node: Installation (1)48859
+Node: Linux49701
+Node: Mac OS51227
+Ref: Testing org-protocol53265
+Node: Windows54278
+Node: The roam-node protocol55021
+Node: The roam-ref protocol55408
+Node: org-roam-graph56587
+Node: Graph Options58484
+Node: org-roam-dailies59506
+Node: Configuration59793
+Node: Usage60590
+Node: org-roam-export62332
+Node: Performance Optimization62852
+Node: Garbage Collection63058
+Node: The Org-mode Ecosystem63852
+Node: Browsing History with winner-mode64349
+Node: Versioning Notes65221
+Node: Full-text search with Deft66012
+Node: Org-journal66763
+Node: Org-download67575
+Node: mathpixel68094
+Node: Org-noter / Interleave68675
+Node: Bibliography69067
+Node: Spaced Repetition69828
+Node: FAQ70484
+Node: How do I have more than one Org-roam directory?71091
+Node: How do I create a note whose title already matches one of the candidates?72662
+Node: How can I stop Org-roam from creating IDs everywhere?73582
+Node: How do I migrate from Roam Research?74276
+Node: How to migrate from Org-roam v1?74773
+Node: How do I publish my notes with an Internet-friendly graph?76182
+Node: Configure org-mode for publishing77624
+Node: Overriding the default link creation function79110
+Node: Copying the generated file to the export directory79782
+Node: I'm seeing this ``Selecting deleted buffer'' error What do I do?80753
+Node: Developer's Guide to Org-roam81811
+Node: Org-roam's Design Principle82085
+Node: Building Extensions and Advanced Customization of Org-roam84075
+Node: Accessing the Database85337
+Node: Accessing and Modifying Nodes86066
+Node: Extending the Capture System87942
+Node: Appendix89484
+Node: Note-taking Workflows89671
+Node: Ecosystem90953
+Node: Keystroke Index91070
+Node: Command Index91221
+Node: Function Index91374
+Node: Variable Index93152
 
 End Tag Table
 

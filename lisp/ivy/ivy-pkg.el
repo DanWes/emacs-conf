@@ -1,9 +1,11 @@
-(define-package "ivy" "20220926.1250" "Incremental Vertical completYon"
+(define-package "ivy" "20231025.2311" "Incremental Vertical completYon"
   '((emacs "24.5"))
-  :commit "29b61fe1f4d5268d750b666a7ffc1269e22c6477" :authors
+  :commit "8c30f4cab5948aa8d942a3b2bbf5fb6a94d9441d" :authors
   '(("Oleh Krehel" . "ohwoeowho@gmail.com"))
+  :maintainers
+  '(("Basil L. Contovounesios" . "contovob@tcd.ie"))
   :maintainer
-  '("Oleh Krehel" . "ohwoeowho@gmail.com")
+  '("Basil L. Contovounesios" . "contovob@tcd.ie")
   :keywords
   '("matching")
   :url "https://github.com/abo-abo/swiper")

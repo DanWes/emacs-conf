@@ -1,6 +1,6 @@
-(define-package "srefactor" "20180703.1810" "A refactoring tool based on Semantic parser framework"
+(define-package "srefactor" "20230504.617" "A refactoring tool based on Semantic parser framework"
   '((emacs "24.4"))
-  :commit "6f2c97d17fb70f4ca2112f5a2b99a8ec162004f5" :authors
+  :commit "95c70a94b5aad4c85b35569e2f2325047791153a" :authors
   '(("Do Hoang" . "tuhdo1710@gmail.com"))
   :keywords
   '("c" "languages" "tools")

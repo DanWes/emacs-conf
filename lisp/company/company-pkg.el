@@ -1,7 +1,9 @@
-(define-package "company" "20221206.2122" "Modular text completion framework"
+(define-package "company" "20231023.1033" "Modular text completion framework"
   '((emacs "25.1"))
-  :commit "6884e3ad717419b4a64a5fab08c8cb9bd20a0b27" :maintainer
-  '("Dmitry Gutov" . "dgutov@yandex.ru")
+  :commit "66201465a962ac003f320a1df612641b2b276ab5" :maintainers
+  '(("Dmitry Gutov" . "dmitry@gutov.dev"))
+  :maintainer
+  '("Dmitry Gutov" . "dmitry@gutov.dev")
   :keywords
   '("abbrev" "convenience" "matching")
   :url "http://company-mode.github.io/")

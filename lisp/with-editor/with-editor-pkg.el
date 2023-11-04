@@ -1,7 +1,9 @@
-(define-package "with-editor" "20221127.2243" "Use the Emacsclient as $EDITOR"
+(define-package "with-editor" "20230917.958" "Use the Emacsclient as $EDITOR"
   '((emacs "25.1")
-    (compat "28.1.1.0"))
-  :commit "4da109748da0828b79198701eb641d5b724153ce" :authors
+    (compat "29.1.4.1"))
+  :commit "fcd186d1e684c2dca6497c89af77b27b2b036c11" :authors
+  '(("Jonas Bernoulli" . "jonas@bernoul.li"))
+  :maintainers
   '(("Jonas Bernoulli" . "jonas@bernoul.li"))
   :maintainer
   '("Jonas Bernoulli" . "jonas@bernoul.li")

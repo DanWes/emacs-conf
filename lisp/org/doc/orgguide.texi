@@ -13,7 +13,7 @@
 @c %**end of header
 
 @copying
-Copyright @copyright{} 2004--2022  Free Software Foundation, Inc.
+Copyright @copyright{} 2004--2023  Free Software Foundation, Inc.
 
 @quotation
 Permission is granted to copy, distribute and/or modify this document
@@ -257,7 +257,7 @@ See @ref{Miscellaneous} for a setup to realize this.
 
 Outlines make it possible to hide parts of the text in the buffer.
 Org uses just two commands, bound to @kbd{@key{TAB}} and
-@{@{@{kbd@{S-TAB)@}@}@} to change the visibility in the buffer.
+@kbd{S-@key{TAB}} to change the visibility in the buffer.
 
 @table @asis
 @item @kbd{@key{TAB}}
@@ -795,7 +795,7 @@ of the option @code{org-todo-state-tags-triggers} for details.
 @node Multi-state Workflow
 @section Multi-state Workflow
 
-You can use TODO keywords to indicate @@emph@{sequential@} working progress
+You can use TODO keywords to indicate @emph{sequential} working progress
 states:
 
 @lisp
@@ -1220,7 +1220,7 @@ a range of times---in a special format, either @samp{<2003-09-16 Tue>} or
 @samp{<2003-09-16 Tue 09:39>} or @samp{<2003-09-16 Tue 12:00-12:30>}.
 A timestamp can appear anywhere in the headline or body of an Org tree
 entry.  Its presence causes entries to be shown on specific dates in
-the agenda (see [BROKEN LINK: *The Weekly/daily Agenda]).  We distinguish:
+the agenda (see @ref{Built-in Agenda Views}).  We distinguish:
 
 @table @asis
 @item Plain timestamp; Event; Appointment
@@ -1237,8 +1237,8 @@ just like writing down an appointment or event in a paper agenda.
 @item Timestamp with repeater interval
 A timestamp may contain a @emph{repeater interval}, indicating that it
 applies not only on the given date, but again and again after
-a certain interval of N days (d), weeks (w), months (m), or years
-(y).  The following shows up in the agenda every Wednesday:
+a certain interval of N hours (h), days (d), weeks (w), months (m),
+or years (y).  The following shows up in the agenda every Wednesday:
 
 @example
 * Pick up Sam at school
@@ -1411,7 +1411,7 @@ a @kbd{C-u} prefix argument, select the target task from a list
 of recently clocked tasks.
 @end table
 
-The @kbd{l} key may be used in the agenda (see [BROKEN LINK: *The Weekly/daily Agenda]) to show which tasks have been worked on or closed during
+The @kbd{l} key may be used in the agenda (see @ref{Built-in Agenda Views}) to show which tasks have been worked on or closed during
 a day.
 
 @node Capture Refile Archive
@@ -1646,7 +1646,7 @@ commands:
 
 @table @asis
 @item @kbd{a}
-Create the calendar-like agenda (see [BROKEN LINK: *The Weekly/daily Agenda]).
+Create the calendar-like agenda (see @ref{Built-in Agenda Views}).
 
 @item @kbd{t}
 @itemx @kbd{T}

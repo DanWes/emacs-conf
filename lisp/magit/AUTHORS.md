@@ -1,7 +1,4 @@
-The following people have contributed to Magit, including the
-libraries `git-commit.el`, `magit-popup.el`, and `with-editor.el`
-which are distributed as separate Elpa packages.
-
+The following people have contributed to Magit.
 For statistics see https://magit.vc/stats/magit/authors.html.
 
 Authors
@@ -48,6 +45,7 @@ All Contributors
 - Alex Dunn
 - Alexey Voinov
 - Alex Kost
+- Alex Kreisher
 - Alex Ott
 - Allen Li
 - Andreas Fuchs
@@ -96,7 +94,9 @@ All Contributors
 - Chris Shoemaker
 - Christian Dietrich
 - Christian Kluge
+- Christian Tietze
 - Christophe Junke
+- Christopher Carlile
 - Christopher Monsanto
 - Clément Pit-Claudel
 - Cornelius Mika
@@ -114,6 +114,7 @@ All Contributors
 - Daniel Kraus
 - Daniel Mai
 - Daniel Martín
+- Daniel Mendler
 - Daniel Nagy
 - Dan Kessler
 - Dan LaManna
@@ -136,9 +137,11 @@ All Contributors
 - Eric Prud'hommeaux
 - Eric Schulte
 - Erik Anderson
+- Eugene Mikhaylov
 - Evan Torrie
 - Evgkeni Sampelnikof
 - Eyal Lotem
+- Eyal Soha
 - Fabian Wiget
 - Felix Geller
 - Felix Yan
@@ -216,6 +219,7 @@ All Contributors
 - Laverne Schrock
 - Leandro Facchinetti
 - Lele Gaifax
+- Lénaïc Huard
 - Leo Liu
 - Leonardo Etcheverry
 - Leo Vivier
@@ -243,6 +247,7 @@ All Contributors
 - Mark Hepburn
 - Mark Karpov
 - Mark Oteiza
+- Markus Beppler
 - Martin Joerg
 - Martin Polden
 - Matthew Fluet
@@ -264,6 +269,7 @@ All Contributors
 - Natalie Weizenbaum
 - Nguyễn Tuấn Anh
 - Nic Ferier
+- Nicholas Vollmer
 - Nick Alcock
 - Nick Alexander
 - Nick Dimiduk
@@ -302,6 +308,7 @@ All Contributors
 - rabio
 - Radon Rosborough
 - Rafael Laboissiere
+- Rahul Rameshbabu
 - Raimon Grau
 - Ramkumar Ramachandra
 - Remco van 't Veer
@@ -333,6 +340,7 @@ All Contributors
 - Sergey Pashinin
 - Sergey Vinokurov
 - Servilio Afre Puentes
+- shoefone
 - Shuguang Sun
 - Siavash Askari Nasr
 - Silent Sphere
@@ -370,6 +378,7 @@ All Contributors
 - Troy Hinckley
 - Tsuyoshi Kitamoto
 - Tunc Uzlu
+- Ulrich Müller
 - Vineet Naik
 - Vitaly Ostashov
 - Vladimir Ivanov
@@ -392,4 +401,5 @@ All Contributors
 - Zach Latta
 - zakora
 - Zhu Zihao
+- ziggy
 - zilongshanren

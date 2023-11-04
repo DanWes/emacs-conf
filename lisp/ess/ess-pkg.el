@@ -1,6 +1,6 @@
-(define-package "ess" "20221204.1348" "Emacs Speaks Statistics"
+(define-package "ess" "20230807.1422" "Emacs Speaks Statistics"
   '((emacs "25.1"))
-  :commit "b6aefb9ca231c3cbb1a6532b8afa4022c2678f81" :authors
+  :commit "d8914196ceb2061d850cc899aed79342519972ff" :authors
   '(("David Smith" . "dsmith@stats.adelaide.edu.au")
     ("A.J. Rossini" . "blindglobe@gmail.com")
     ("Richard M. Heiberger" . "rmh@temple.edu")
@@ -13,6 +13,8 @@
     ("Vitalie Spinu" . "spinuvit@gmail.com")
     ("Lionel Henry" . "lionel.hry@gmail.com")
     ("J. Alexander Branham" . "alex.branham@gmail.com"))
+  :maintainers
+  '(("ESS Core Team" . "ESS-core@r-project.org"))
   :maintainer
   '("ESS Core Team" . "ESS-core@r-project.org")
   :url "https://ess.r-project.org/")

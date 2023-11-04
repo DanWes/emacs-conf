@@ -1,4 +1,4 @@
-(define-package "citeproc" "20221216.1238" "A CSL 1.0.2 Citation Processor"
+(define-package "citeproc" "20230228.1414" "A CSL 1.0.2 Citation Processor"
   '((emacs "26")
     (dash "2.13.0")
     (s "1.12.0")
@@ -7,7 +7,9 @@
     (string-inflection "1.0")
     (org "9")
     (parsebib "2.4"))
-  :commit "3cb83db147bdda208520246e82dbf9878fa3cbd0" :authors
+  :commit "290320fc579f886255f00d7268600df7fa5cc7e8" :authors
+  '(("András Simonyi" . "andras.simonyi@gmail.com"))
+  :maintainers
   '(("András Simonyi" . "andras.simonyi@gmail.com"))
   :maintainer
   '("András Simonyi" . "andras.simonyi@gmail.com")

@@ -10,7 +10,7 @@
 ;;     Asana Math (debian texlive-fonts-extra)
 
 ;;; Code:
-(use-package spacemacs-common
+(use-package spacemacs-theme
   :after (cl-lib)  ;; spacemacs-common misses to load cl-lib
   :config
   (load-theme 'spacemacs-dark t))

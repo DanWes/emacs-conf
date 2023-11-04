@@ -99,11 +99,11 @@ sorted."
       (push (cons 'editor-translator editor) result))
     result))
 
-(defun citeproc-proc--put-item (proc item itemid)
+(defun citeproc-proc--put-item (proc item itemid &optional uncited)
   "Put parsed csl-json ITEM with ITEMID into PROC.
 Return the added itemdata structure."
   (let* ((int-vars (citeproc-proc--internalize-item proc item))
-	 (itemdata (citeproc-itemdata-create :varvals int-vars :rc-uptodate nil)))
+	 (itemdata (citeproc-itemdata-create :varvals int-vars :uncited uncited)))
     (citeproc-proc-put-itd-put itemid itemdata proc)
     (citeproc-itd-setvar itemdata 'citation-number
 			 (number-to-string (hash-table-count
@@ -150,7 +150,7 @@ Return the itemdata struct that was added."
 	 (citeproc-proc--put-item
 	  proc
 	  (or item `((unprocessed-with-id . ,id)))
-	  id))))))
+	  id t))))))
 
 (defun citeproc-proc-delete-occurrence-info (proc)
   "Remove all itemdata occurrence info from PROC."
@@ -224,6 +224,11 @@ Return the PROC-internal representation of REP."
 	  (byte-compile (citeproc-style-bib-layout style)))
     (when bib-sort (setf (citeproc-style-bib-sort style) (byte-compile bib-sort)))
     (when cite-sort (setf (citeproc-style-cite-sort style) (byte-compile cite-sort)))))
+
+(defun citeproc-proc-filtered-bib-p (proc)
+  "Return whether PROC has nontrivial filters"
+  (let ((filters (citeproc-proc-bib-filters proc)))
+    (and filters (not (equal filters '(nil))))))
 
 (provide 'citeproc-proc)
 

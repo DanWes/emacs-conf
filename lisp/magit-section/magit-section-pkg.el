@@ -1,8 +1,8 @@
-(define-package "magit-section" "20221127.2227" "Sections for read-only buffers."
+(define-package "magit-section" "20231014.1405" "Sections for read-only buffers."
   '((emacs "25.1")
-    (compat "28.1.1.2")
-    (dash "20210826"))
-  :commit "3cf308c1c4cdb9404e3d3c6f9935ad9f628311d9" :authors
+    (compat "29.1.3.4")
+    (dash "20221013"))
+  :commit "22c99839c9fad89461412f153a290779cf3af82c" :authors
   '(("Jonas Bernoulli" . "jonas@bernoul.li"))
   :maintainer
   '("Jonas Bernoulli" . "jonas@bernoul.li")

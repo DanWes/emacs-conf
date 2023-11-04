@@ -6,7 +6,7 @@ effective plain text system.
 Check the [Org Mode website] for more.
 
 
-[Org Mode website] <https://orgmode.org>
+[Org Mode website] https://orgmode.org
 
 
 1 Install Org
@@ -18,7 +18,7 @@ Check the [Org Mode website] for more.
   running this command: `M-x package-install RET org RET'
 
 
-[GNU ELPA] <https://elpa.gnu.org/packages/org.html>
+[GNU ELPA] https://elpa.gnu.org/packages/org.html
 
 
 2 Join the GNU Project
@@ -30,13 +30,13 @@ Check the [Org Mode website] for more.
   If you are the author of an awesome program and want to join us in
   writing Free (libre) Software, please consider making it an official
   GNU program and become a GNU Maintainer.  Instructions on how to do
-  this are here <http://www.gnu.org/help/evaluation>.
+  this are here [http://www.gnu.org/help/evaluation].
 
   Don't have a program to contribute?  Look at all the other ways to
-  help: <https://www.gnu.org/help/help.html>.
+  help: [https://www.gnu.org/help/help.html].
 
   And to learn more about Free (libre) Software in general, please read
-  and share this page: <https://gnu.org/philosophy/free-sw.html>
+  and share this page: [https://gnu.org/philosophy/free-sw.html]
 
 
 3 License
@@ -56,7 +56,7 @@ Check the [Org Mode website] for more.
   General Public License for more details.
 
   You should have received a copy of the GNU General Public License
-  along with Org mode.  If not, see <https://www.gnu.org/licenses/>.
+  along with Org mode.  If not, see [https://www.gnu.org/licenses/].
 
 
-[GNU GPLv3 license] <https://www.gnu.org/licenses/gpl-3.0.html>
+[GNU GPLv3 license] https://www.gnu.org/licenses/gpl-3.0.html

@@ -1,6 +1,8 @@
-(define-package "php-mode" "20221112.1616" "Major mode for editing PHP code"
-  '((emacs "25.2"))
-  :commit "d01cfc9cd51706e076bf7e5cbf0cfa7ee885efb4" :maintainer
+(define-package "php-mode" "20230929.123" "Major mode for editing PHP code"
+  '((emacs "26.1"))
+  :commit "4a29636243ba7f4afba476348587713531d994bc" :maintainers
+  '(("USAMI Kenta" . "tadsan@zonu.me"))
+  :maintainer
   '("USAMI Kenta" . "tadsan@zonu.me")
   :keywords
   '("languages" "php")

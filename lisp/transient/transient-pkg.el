@@ -1,7 +1,10 @@
-(define-package "transient" "20221202.1727" "Transient commands"
-  '((emacs "25.1")
-    (compat "28.1.1.0"))
-  :commit "c6cf2f2705ab56cd89d807e723ce45b9fcdfb9e1" :authors
+(define-package "transient" "20231103.2312" "Transient commands"
+  '((emacs "26.1")
+    (compat "29.1.4.1")
+    (seq "2.24"))
+  :commit "b4a29636365d12a8079c3908ff8ffce5f84b85d3" :authors
+  '(("Jonas Bernoulli" . "jonas@bernoul.li"))
+  :maintainers
   '(("Jonas Bernoulli" . "jonas@bernoul.li"))
   :maintainer
   '("Jonas Bernoulli" . "jonas@bernoul.li")

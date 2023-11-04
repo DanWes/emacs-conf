@@ -1,6 +1,8 @@
-(define-package "posframe" "20221220.544" "Pop a posframe (just a frame) at point"
+(define-package "posframe" "20230714.227" "Pop a posframe (just a frame) at point"
   '((emacs "26.1"))
-  :commit "aa88860a16e28a311f81e18f1d9ed2e7d9e33991" :authors
+  :commit "017deece88360c7297265680d78a0bb316470716" :authors
+  '(("Feng Shu" . "tumashu@163.com"))
+  :maintainers
   '(("Feng Shu" . "tumashu@163.com"))
   :maintainer
   '("Feng Shu" . "tumashu@163.com")

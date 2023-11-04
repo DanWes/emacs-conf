@@ -1,7 +1,9 @@
-(define-package "async" "20221217.649" "Asynchronous processing in Emacs"
+(define-package "async" "20230528.622" "Asynchronous processing in Emacs"
   '((emacs "24.4"))
-  :commit "c4772bec684776e93f1b8d845b452dc850ee2315" :authors
+  :commit "3ae74c0a4ba223ba373e0cb636c385e08d8838be" :authors
   '(("John Wiegley" . "jwiegley@gmail.com"))
+  :maintainers
+  '(("Thierry Volpiatto" . "thievol@posteo.net"))
   :maintainer
   '("Thierry Volpiatto" . "thievol@posteo.net")
   :keywords

@@ -1,6 +1,6 @@
 ;;; magit-blame.el --- Blame support for Magit  -*- lexical-binding:t -*-
 
-;; Copyright (C) 2008-2022 The Magit Project Contributors
+;; Copyright (C) 2008-2023 The Magit Project Contributors
 
 ;; Author: Jonas Bernoulli <jonas@bernoul.li>
 ;; Maintainer: Jonas Bernoulli <jonas@bernoul.li>
@@ -259,7 +259,7 @@ Also see option `magit-blame-styles'."
                  (file (and (not (derived-mode-p 'dired-mode))
                             (magit-file-relative-name
                              nil (not magit-buffer-file-name))))
-                 (line (format "%i,+1" (line-number-at-pos))))
+                 (line (format "%d,+1" (line-number-at-pos))))
              (cond (file (with-temp-buffer
                            (magit-with-toplevel
                              (magit-git-insert
@@ -289,33 +289,29 @@ Also see option `magit-blame-styles'."
 
 ;;; Keymaps
 
-(defvar magit-blame-mode-map
-  (let ((map (make-sparse-keymap)))
-    (define-key map (kbd "C-c C-q") 'magit-blame-quit)
-    map)
-  "Keymap for `magit-blame-mode'.
+(defvar-keymap magit-blame-mode-map
+  :doc "Keymap for `magit-blame-mode'.
 Note that most blaming key bindings are defined
-in `magit-blame-read-only-mode-map' instead.")
+in `magit-blame-read-only-mode-map' instead."
+  "C-c C-q" #'magit-blame-quit)
 
-(defvar magit-blame-read-only-mode-map
-  (let ((map (make-sparse-keymap)))
-    (define-key map (kbd "C-m")   #'magit-show-commit)
-    (define-key map (kbd   "p")   #'magit-blame-previous-chunk)
-    (define-key map (kbd   "P")   #'magit-blame-previous-chunk-same-commit)
-    (define-key map (kbd   "n")   #'magit-blame-next-chunk)
-    (define-key map (kbd   "N")   #'magit-blame-next-chunk-same-commit)
-    (define-key map (kbd   "b")   #'magit-blame-addition)
-    (define-key map (kbd   "r")   #'magit-blame-removal)
-    (define-key map (kbd   "f")   #'magit-blame-reverse)
-    (define-key map (kbd   "B")   #'magit-blame)
-    (define-key map (kbd   "c")   #'magit-blame-cycle-style)
-    (define-key map (kbd   "q")   #'magit-blame-quit)
-    (define-key map (kbd "M-w")   #'magit-blame-copy-hash)
-    (define-key map (kbd "SPC")   #'magit-diff-show-or-scroll-up)
-    (define-key map (kbd "S-SPC") #'magit-diff-show-or-scroll-down)
-    (define-key map (kbd "DEL")   #'magit-diff-show-or-scroll-down)
-    map)
-  "Keymap for `magit-blame-read-only-mode'.")
+(defvar-keymap magit-blame-read-only-mode-map
+  :doc "Keymap for `magit-blame-read-only-mode'."
+  "C-m" #'magit-show-commit
+  "p"   #'magit-blame-previous-chunk
+  "P"   #'magit-blame-previous-chunk-same-commit
+  "n"   #'magit-blame-next-chunk
+  "N"   #'magit-blame-next-chunk-same-commit
+  "b"   #'magit-blame-addition
+  "r"   #'magit-blame-removal
+  "f"   #'magit-blame-reverse
+  "B"   #'magit-blame
+  "c"   #'magit-blame-cycle-style
+  "q"   #'magit-blame-quit
+  "M-w" #'magit-blame-copy-hash
+  "SPC"   #'magit-diff-show-or-scroll-up
+  "S-SPC" #'magit-diff-show-or-scroll-down
+  "DEL"   #'magit-diff-show-or-scroll-down)
 
 ;;; Modes
 ;;;; Base Mode
@@ -323,8 +319,10 @@ in `magit-blame-read-only-mode-map' instead.")
 (define-minor-mode magit-blame-mode
   "Display blame information inline."
   :lighter magit-blame-mode-lighter
+  :interactive nil
   (cond (magit-blame-mode
-         (when (called-interactively-p 'any)
+         (unless arg
+           ;; Emacs < 28.1 doesn't support `:interactive'.
            (setq magit-blame-mode nil)
            (user-error
             (concat "Don't call `magit-blame-mode' directly; "
@@ -402,10 +400,12 @@ modes is toggled, then this mode also gets toggled automatically.
 
 (defun magit-blame-put-keymap-before-view-mode ()
   "Put `magit-blame-read-only-mode' ahead of `view-mode' in `minor-mode-map-alist'."
-  (--when-let (assq 'magit-blame-read-only-mode
-                    (cl-member 'view-mode minor-mode-map-alist :key #'car))
+  (when-let ((entry (assq 'magit-blame-read-only-mode
+                          (cl-member 'view-mode minor-mode-map-alist
+                                     :key #'car))))
     (setq minor-mode-map-alist
-          (cons it (delq it minor-mode-map-alist))))
+          (cons entry
+                (delq entry minor-mode-map-alist))))
   (remove-hook 'view-mode-hook #'magit-blame-put-keymap-before-view-mode))
 
 (add-hook 'view-mode-hook #'magit-blame-put-keymap-before-view-mode)
@@ -511,7 +511,8 @@ modes is toggled, then this mode also gets toggled automatically.
                  (setf prev-file (magit-decode-git-path (match-string 2))))
                 ((looking-at "^\\([^ ]+\\) \\(.+\\)")
                  (push (cons (match-string 1)
-                             (match-string 2)) revinfo)))
+                             (match-string 2))
+                       revinfo)))
           (forward-line)))
       (when (and (eq type 'removal) prev-rev)
         (cl-rotatef orig-rev  prev-rev)
@@ -641,8 +642,8 @@ modes is toggled, then this mode also gets toggled automatically.
 (defun magit-blame--update-heading-overlay (ov)
   (overlay-put
    ov 'before-string
-   (--if-let (magit-blame--style-get 'heading-format)
-       (magit-blame--format-string ov it 'magit-blame-heading)
+   (if-let ((format (magit-blame--style-get 'heading-format)))
+       (magit-blame--format-string ov format 'magit-blame-heading)
      (and (magit-blame--style-get 'show-lines)
           (or (not (magit-blame--style-get 'margin-format))
               (save-excursion
@@ -863,15 +864,17 @@ then also kill the buffer."
 (defun magit-blame-next-chunk ()
   "Move to the next chunk."
   (interactive)
-  (--if-let (next-single-char-property-change (point) 'magit-blame-chunk)
-      (goto-char it)
+  (if-let ((next (next-single-char-property-change
+                  (point) 'magit-blame-chunk)))
+      (goto-char next)
     (user-error "No more chunks")))
 
 (defun magit-blame-previous-chunk ()
   "Move to the previous chunk."
   (interactive)
-  (--if-let (previous-single-char-property-change (point) 'magit-blame-chunk)
-      (goto-char it)
+  (if-let ((prev (previous-single-char-property-change
+                  (point) 'magit-blame-chunk)))
+      (goto-char prev)
     (user-error "No more chunks")))
 
 (defun magit-blame-next-chunk-same-commit (&optional previous)
@@ -887,9 +890,9 @@ then also kill the buffer."
                                      #'previous-single-char-property-change
                                    #'next-single-char-property-change)
                                  pos 'magit-blame-chunk)))
-            (--when-let (magit-blame--overlay-at pos)
+            (when-let ((o (magit-blame--overlay-at pos)))
               (when (equal (oref (magit-blame-chunk-at pos) orig-rev) rev)
-                (setq ov it)))))
+                (setq ov o)))))
         (if ov
             (goto-char (overlay-start ov))
           (user-error "No more chunks from same commit")))

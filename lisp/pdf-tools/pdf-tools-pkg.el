@@ -1,9 +1,11 @@
-(define-package "pdf-tools" "20221202.1104" "Support library for PDF documents"
+(define-package "pdf-tools" "20230611.239" "Support library for PDF documents"
   '((emacs "26.3")
     (tablist "1.0")
     (let-alist "1.0.4"))
-  :commit "b8079e4ebc2936f9772657332d50936350a65825" :authors
+  :commit "c69e7656a4678fe25afbd29f3503dd19ee7f9896" :authors
   '(("Andreas Politz" . "mail@andreas-politz.de"))
+  :maintainers
+  '(("Vedang Manerikar" . "vedang.manerikar@gmail.com"))
   :maintainer
   '("Vedang Manerikar" . "vedang.manerikar@gmail.com")
   :keywords
