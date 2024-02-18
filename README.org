@@ -37,6 +37,8 @@ sh -c "$(fetch -o - http://gitea.weseng.de/daniel/emacs/raw/master/scripts/insta
 :CUSTOM_ID: programs
 :END:
 - =ripgrep= (optional) used by =counsel-rg= (package =counsel=)
+- =texlive-luatex= for =luainputenc.sty= used by org latex export
+- =texlive-xetex= for =realscripts.sty= for =KpRoman= used by org latex export
 
 * Usage
 :PROPERTIES:

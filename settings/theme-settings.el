@@ -54,7 +54,7 @@
 (use-package emojify
   :if window-system
   :commands emojify-mode
-  :hook (after-init . global-emojify-mode)
+  ;; :hook (after-init . global-emojify-mode)
   :init
   (setq emojify-emojis-dir (concat user-emacs-directory ".cache/emojify")))
 
