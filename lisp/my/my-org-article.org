@@ -78,7 +78,8 @@ Keywords (also used in pdf metadata field)
 Export options
 #+begin_src org
 # draft:t - display a block at the end of a line, which is too long (indication bad line break)
-#+OPTIONS: draft:t
+# fontsize:"12pt" - set fontsize to 12pt (default: 11pt)
+#+OPTIONS: draft:t fontsize:"12pt"
 #+end_src
 
 Language (en default)
