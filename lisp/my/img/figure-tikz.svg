@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="iso-8859-1" standalone="no"?> 
+<?xml-stylesheet href="latex-MnixaZ.css" type="text/css"?> 
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="408.1542pt" height="191.8542pt" viewBox="-42.77742 -43.03674 408.1542 191.8542 "> 
+<g transform="translate(0, 148.81746 ) scale(1,-1) translate(0,43.03674 )"> 
+             <g stroke="#000" fill="#000">
+ <g stroke-width="0.4">
+ <g stroke-width="0.4">
+ <g stroke="#c0c0c0" fill="#c0c0c0">
+ <g stroke="#d9d9d9" fill="#d9d9d9">
+ <path d=" M 0.0 0.0 L 355.6549 0.0 M 0.0 28.45245 L 355.6549 28.45245 M 0.0 56.9049 L 355.6549 56.9049 M 0.0 85.35736 L 355.6549 85.35736 M 0.0 113.80981 L 355.6549 113.80981 M 0.0 142.26227 L 355.6549 142.26227  " fill="none"/>
+ </g>
+ </g>
+ </g>
+ <g stroke-width="0.2">
+ <g stroke="#808080" fill="#808080">
+ <path d=" M 0.0 -2.13425 L 0.0 2.13425 M 23.71033 -2.13425 L 23.71033 2.13425 M 47.42065 -2.13425 L 47.42065 2.13425 M 71.13098 -2.13425 L 71.13098 2.13425 M 94.84131 -2.13425 L 94.84131 2.13425 M 118.55164 -2.13425 L 118.55164 2.13425 M 142.26196 -2.13425 L 142.26196 2.13425 M 165.97229 -2.13425 L 165.97229 2.13425 M 189.68262 -2.13425 L 189.68262 2.13425 M 213.39294 -2.13425 L 213.39294 2.13425 M 237.10327 -2.13425 L 237.10327 2.13425 M 260.8136 -2.13425 L 260.8136 2.13425 M 284.52393 -2.13425 L 284.52393 2.13425 M 308.23425 -2.13425 L 308.23425 2.13425 M 331.94458 -2.13425 L 331.94458 2.13425 M 355.6549 -2.13425 L 355.6549 2.13425  " fill="none"/>
+ </g>
+ </g>
+ <g stroke-width="0.2">
+ <g stroke="#808080" fill="#808080">
+ <path d=" M -2.13432 0.0 L 2.13432 0.0 M -2.13432 28.45245 L 2.13432 28.45245 M -2.13432 56.9049 L 2.13432 56.9049 M -2.13432 85.35736 L 2.13432 85.35736 M -2.13432 113.80981 L 2.13432 113.80981 M -2.13432 142.26227 L 2.13432 142.26227  " fill="none"/>
+ </g>
+ </g>
+ <path d=" M 0.0 0.0 L 353.65494 0.0  " fill="none"/>
+ <g transform="translate(353.65494,0.0)">
+ <path d=" M 1.99997 0.0 L -1.19998 1.59998 L 0.0 0.0 L -1.19998 -1.59998  " stroke="none"/>
+  </g>
+ <path d=" M 0.0 0.0 L 0.0 140.2623  " fill="none"/>
+ <g transform="matrix(0.0,1.0,-1.0,0.0,0.0,140.2623)">
+ <path d=" M 1.99997 0.0 L -1.19998 1.59998 L 0.0 0.0 L -1.19998 -1.59998  " stroke="none"/>
+  </g>
+ <g transform="translate(-6.3889,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 0<tspan font-family="\cmmi" font-size="\10">.</tspan>0</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(17.32143,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 0<tspan font-family="\cmmi" font-size="\10">.</tspan>2</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(41.03175,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 0<tspan font-family="\cmmi" font-size="\10">.</tspan>4</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(64.74208,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 0<tspan font-family="\cmmi" font-size="\10">.</tspan>6</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(88.45241,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 0<tspan font-family="\cmmi" font-size="\10">.</tspan>8</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(112.16273,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 1<tspan font-family="\cmmi" font-size="\10">.</tspan>0</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(135.87306,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 1<tspan font-family="\cmmi" font-size="\10">.</tspan>2</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(159.58339,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 1<tspan font-family="\cmmi" font-size="\10">.</tspan>4</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(183.29372,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 1<tspan font-family="\cmmi" font-size="\10">.</tspan>6</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(207.00404,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 1<tspan font-family="\cmmi" font-size="\10">.</tspan>8</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(230.71437,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 2<tspan font-family="\cmmi" font-size="\10">.</tspan>0</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(254.4247,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 2<tspan font-family="\cmmi" font-size="\10">.</tspan>2</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(278.13503,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 2<tspan font-family="\cmmi" font-size="\10">.</tspan>4</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(301.84535,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 2<tspan font-family="\cmmi" font-size="\10">.</tspan>6</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(325.55568,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 2<tspan font-family="\cmmi" font-size="\10">.</tspan>8</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(349.266,-12.11165)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(6.3889,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 3<tspan font-family="\cmmi" font-size="\10">.</tspan>0</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(-10.6673,-3.22221)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(2.5,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 0 </g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(-10.6673,25.23024)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(2.5,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 2 </g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(-10.6673,53.6827)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(2.5,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 4 </g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(-10.6673,82.13515)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(2.5,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 6 </g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(-10.6673,110.5876)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(2.5,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 8 </g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="translate(-15.66733,139.04005)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(5.00002,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> 10 </g> </g>
+ </text> 
+</g>
+ </g>
+ <clipPath id="pgfcp1"><path d=" M 0.0 0.0 L 355.6549 0.0 L 355.6549 142.26227 L 0.0 142.26227 Z  "/> </clipPath>
+ <g clip-path="url(#pgfcp1)">
+ <g stroke="#f00" fill="#f00">
+ <g stroke-width="0.8">
+ <path d=" M 0.0 14.22623 L 71.13098 56.9049 L 142.26196 71.13113 L 213.39294 42.67868 L 284.52393 28.45245 L 355.6549 85.35736  " fill="none"/>
+ </g>
+ </g>
+ <g stroke="#00f" fill="#00f">
+ <g stroke-width="0.8">
+ <path d=" M 0.0 28.45245 L 71.13098 71.13113 L 142.26196 85.35736 L 213.39294 56.9049 L 284.52393 42.67868 L 355.6549 99.58359  " fill="none"/>
+ </g>
+ </g>
+ </g>
+ <g stroke="#f00" fill="#f00">
+ <g stroke-width="0.8">
+ <g stroke="#f00" fill="#f00">
+ <g stroke-width="0.8">
+ <path d=" M -1.41422 12.81201 L 1.41422 15.64044 M -1.41422 15.64044 L 1.41422 12.81201  " fill="none"/>
+ <path d=" M 69.71677 55.49069 L 72.5452 58.31912 M 69.71677 58.31912 L 72.5452 55.49069  " fill="none"/>
+ <path d=" M 140.84775 69.71692 L 143.67618 72.54535 M 140.84775 72.54535 L 143.67618 69.71692  " fill="none"/>
+ <path d=" M 211.97873 41.26447 L 214.80716 44.0929 M 211.97873 44.0929 L 214.80716 41.26447  " fill="none"/>
+ <path d=" M 283.10971 27.03824 L 285.93814 29.86667 M 283.10971 29.86667 L 285.93814 27.03824  " fill="none"/>
+ <path d=" M 354.24069 83.94315 L 357.06912 86.77158 M 354.24069 86.77158 L 357.06912 83.94315  " fill="none"/>
+ <path d="  " fill="none"/>
+ </g>
+ </g>
+ </g>
+ </g>
+ <g stroke="#00f" fill="#00f">
+ <g stroke-width="0.8">
+ <g stroke="#00f" fill="#00f">
+ <g stroke-width="0.8">
+ <path d=" M -1.41422 27.03824 L 1.41422 29.86667 M -1.41422 29.86667 L 1.41422 27.03824  " fill="none"/>
+ <path d=" M 69.71677 69.71692 L 72.5452 72.54535 M 69.71677 72.54535 L 72.5452 69.71692  " fill="none"/>
+ <path d=" M 140.84775 83.94315 L 143.67618 86.77158 M 140.84775 86.77158 L 143.67618 83.94315  " fill="none"/>
+ <path d=" M 211.97873 55.49069 L 214.80716 58.31912 M 211.97873 58.31912 L 214.80716 55.49069  " fill="none"/>
+ <path d=" M 283.10971 41.26447 L 285.93814 44.0929 M 283.10971 44.0929 L 285.93814 41.26447  " fill="none"/>
+ <path d=" M 354.24069 98.16937 L 357.06912 100.9978 M 354.24069 100.9978 L 357.06912 98.16937  " fill="none"/>
+ <path d="  " fill="none"/>
+ </g>
+ </g>
+ </g>
+ </g>
+ <g transform="translate(162.88646,-39.70377)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(14.941,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> <tspan font-family="\cmmi" font-size="\10">x </tspan>label</g> </g>
+ </text> 
+</g>
+ </g>
+ <g transform="matrix(0.0,1.0,-1.0,0.0,-32.5,56.41698)">
+ <g fill="#000">
+ <text style="stroke:none" transform="scale(1,-1) translate(14.71416,0)" text-anchor="middle"  font-size="10"> 
+<g fill="#000">
+ <g stroke="none"> <tspan font-family="\cmmi" font-size="\10">y </tspan>label </g> </g>
+ </text> 
+</g>
+ </g>
+ </g>
+ </g>
+ 
+                                                                                                                          </g> 
+</svg> 
