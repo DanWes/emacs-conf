@@ -54,6 +54,7 @@
 (require 'shell-settings)                          ;; sh-script powershell
 (require 'web-settings)                            ;; css js2 php web-mode company-web
 (require 'filetype-settings)                       ;; markdown sql systemd
+(require 'dot-settings)                            ;; graphviz dot
 (require 'polymode-settings)                       ;; polymode
 
 (require 'post-settings)
