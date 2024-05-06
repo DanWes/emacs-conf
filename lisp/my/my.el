@@ -115,6 +115,11 @@
   *Export LaTeX* [[help:org-latex-remove-logfiles][Logfiles are removed]] (deactivate for debugging)
 
 
+*Python*
+
+  IDE view ........ [[help:my-view-python][my-view-python]]
+
+
 *Elisp*
 
   [[help:eval-expression][Evaluate expression]] ........ =M-:=    [[help:forward-sexp][Jump to next expression]] .. =C-M-f=

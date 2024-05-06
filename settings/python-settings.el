@@ -10,7 +10,7 @@
 ;; https://github.com/joaotavora/eglot
 ;; connects to LSP
 ;; activate with `eglot'
-;; after changing comfigurations run `eglot-reconnect'
+;; after changing configurations run `eglot-reconnect'
 ;; follow documentation at point `eldoc-doc-buffer'
 
 ;; Language Server Protocol (LSP), python package `python-lsp-server'
