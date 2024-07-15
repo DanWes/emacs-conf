@@ -62,6 +62,7 @@
 #+LATEX: \thispagestyle{plain}
 
 * Glossary, Acronym and List of Symbols                              :ignore:
+# NOTE! the following table will be split into an glossary and a symbol table
 #+name: glossary
 | label | name  | description                                         | unit   |
 |-------+-------+-----------------------------------------------------+--------|
