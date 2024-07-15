@@ -709,7 +709,6 @@ replacements.")
   headsepline,
   %<<documentclass>>,
   captions=tableheading,
-  version=first,
   bibliography=totoc,
   listof=totoc,
   dvipsnames,
