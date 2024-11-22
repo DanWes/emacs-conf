@@ -4,24 +4,14 @@
 # key: ?article-gls
 # --
 * Glossary, Acronym and List of Symbols                              :ignore:
-#+name: glossary
-| label | name  | description                                         | unit   |
-|-------+-------+-----------------------------------------------------+--------|
-| tree  | Tree  | A woody plant                                       |        |
-| shrub | Shrub | A woody bush                                        |        |
-| api-g | API   | An Application Programming Interface (API) is a ... |        |
-| w     | \\(w\\) | Width                                               | mm     |
-| A     | \\(A\\) | Area                                                | mm^{2} |
-| L     | \\(L\\) | Length                                              | mm     |
-| f     | \\(f\\) | Eigen frequency                                     | Hz     |
 
-#+name: acronyms
-| label | abbreviation | full form                         |
-|-------+--------------+-----------------------------------|
-| mimo  |              | multiple-input multiple output    |
-| qos   | QoS          | quality-of-service                |
-| bb    | BB           | branch and bound                  |
-| api   | API          | Application Programming Interface |
+# glossaries (label, name, description)
+#+latex_header_extra: \newglossaryentry{tree}{name={tree},description={A description for the glossary entry}}
+#+latex_header_extra: \newglossaryentry{shrub}{name={shrub},description={A description for the other glossary entry}}
+
+# acronyms (label, abbreviation, full form)
+#+latex_header_extra: \newacronym{bb}{BB}{Two Letter Acronym}
+#+latex_header_extra: \newacronym{qos}{QoS}{quality-of-service}
 
 #+LATEX: \printglossary\thispagestyle{plain}
 #+LATEX: \printglossary[type=\acronymtype,title=Abkürzungsverzeichnis]\thispagestyle{plain}

@@ -705,16 +705,52 @@ Create math matrix objects with org tables
 | 1 | 2 |
 | 3 | 4 |
 
-* Glossary and Acronym and References
+* Table of Contents and List of Tables, Figures, Glossaries, Symbols, Acronyms and References
 
-** Glossary
+to display the table of contents
+#+begin_src org
+,#+LATEX: \clearpage\pdfbookmark[1]{\contentsname}{toc}
+,#+TOC: headlines
+#+end_src
 
-Define glossary entries with
+to display the list of figures
+#+begin_src org
+#+LATEX: \listoffigures
+# `#+TOC: figures' is not working
+#+end_src
+
+to display the list of tables
+#+begin_src org
+,#+TOC: tables
+# old:  #+LATEX: \listoftables
+#+end_src
+
+to display the list of listing
+#+begin_src org
+,#+TOC: listings
+# old:  #+LATEX: \lstlistoflistings
+#+end_src
+
+to display the tables for glossaries, symbols and acronyms
+#+begin_src org
+,#+LATEX: \printglossary\thispagestyle{plain}
+,#+LATEX: \printglossary[type=\acronymtype,title=Abkürzungsverzeichnis]\thispagestyle{plain}
+,#+LATEX: \printglossary[type=symbols,style=mysymbols,title=Symbolverzeichnis]\thispagestyle{plain}
+,#+LATEX: \glsaddallunused
+#+end_src
+
+** Glossary and List of Symbols
+
+Define glossary and symbol entries with
 #+latex_header_extra: \newglossaryentry{tree}{name={tree},description={A description for the glossary entry}}
 #+latex_header_extra: \newglossaryentry{shrub}{name={shrub},description={A description for the other glossary entry}}
 #+begin_src org
-,#+latex_header_extra: \newglossaryentry{tree}{name={tree},description={A description for the glossary entry}}
-,#+latex_header_extra: \newglossaryentry{shrub}{name={shrub},description={A description for the other glossary entry}}
+# glossaries
+,#+latex_header_extra: \newglossaryentry{tree}{name={tree},description={A description for the glossary entry},type=main,symbol=}
+,#+latex_header_extra: \newglossaryentry{shrub}{name={shrub},description={A description for the other glossary entry},type=main,symbol=}
+# symbols
+,#+latex_header_extra: \newglossaryentry{A}{name=\(A\),description={{Area}},type=symbols,symbol=mm^{2}}
+,#+latex_header_extra: \newglossaryentry{L}{name=\(L\),description={{Length}},type=symbols,symbol=mm}
 #+end_src
 
 
@@ -739,6 +775,27 @@ Use a glossary entry using
 | =glsdesc=   | The description associated with the label                   |
 | =Glsdesc=   | The capitalized description associated with the label       |
 |-----------+-------------------------------------------------------------|
+
+
+#
+# ALTERNATIVE to define glossary and symbols entries via org tables;
+# but problem with link hanging
+#
+# NOTE! the following table will be split into an glossary and a symbol table
+# #+name: glossary
+# | label | name  | description                                         | unit   |
+# |-------+-------+-----------------------------------------------------+--------|
+# | tree  | Tree  | A woody plant                                       |        |
+# | shrub | Shrub | A woody bush                                        |        |
+# | api-g | API   | An Application Programming Interface (API) is a ... |        |
+# | w     | \(w\) | Width                                               | mm     |
+# | A     | \(A\) | Area                                                | mm^{2} |
+# | L     | \(L\) | Length                                              | mm     |
+# | f     | \(f\) | Eigen frequency                                     | Hz     |
+
+
+# OR simply use an org table for the list of symbols , e.g.
+# | \(L\) | m | Length |
 
 ** Acronym
 
@@ -779,6 +836,19 @@ Use a acronyms entry using
 | =ACRfull=    | Both the acronym and its definition in ALL-CAPS           |
 | =ACRfullpl=  | Both the acronym and its definition in plurall ALL-CAPS   |
 |------------+-----------------------------------------------------------|
+
+
+#
+# ALTERNATIVE to define acronym entries via org tables; but problem
+# with link hanging
+#
+# #+name: acronyms
+# | label | abbreviation | full form                         |
+# |-------+--------------+-----------------------------------|
+# | mimo  |              | multiple-input multiple output    |
+# | qos   | QoS          | quality-of-service                |
+# | bb    | BB           | branch and bound                  |
+# | api   | API          | Application Programming Interface |
 
 ** References
 check regarding the style defined in the preamble
