@@ -1,11 +1,11 @@
-(define-package "olivetti" "20231104.538" "Minor mode for a nice writing environment"
+(define-package "olivetti" "20241030.542" "Minor mode to automatically balance window margins"
   '((emacs "24.4"))
-  :commit "1f8b3d5cb155f7497083001037a09a972befab21" :authors
-  '(("Paul W. Rankin" . "hello@paulwrankin.com"))
+  :commit "845eb7a95a3ca3325f1120c654d761b91683f598" :authors
+  '(("Paul W. Rankin" . "rnkn@rnkn.xyz"))
   :maintainers
-  '(("Paul W. Rankin" . "hello@paulwrankin.com"))
+  '(("Paul W. Rankin" . "rnkn@rnkn.xyz"))
   :maintainer
-  '("Paul W. Rankin" . "hello@paulwrankin.com")
+  '("Paul W. Rankin" . "rnkn@rnkn.xyz")
   :keywords
   '("wp" "text")
   :url "https://github.com/rnkn/olivetti")

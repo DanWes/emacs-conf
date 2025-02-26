@@ -1,4 +1,6 @@
-(define-package "htmlize" "20210825.2150" "Convert buffer text and decorations to HTML." 'nil :commit "dd27bc3f26efd728f2b1f01f9e4ac4f61f2ffbf9" :authors
+(define-package "htmlize" "20240915.1657" "Convert buffer text and decorations to HTML."
+  '((emacs "25.1"))
+  :commit "8e3841c837b4b78bd72ad7f0436e919f39315a46" :authors
   '(("Hrvoje Niksic" . "hniksic@gmail.com"))
   :maintainers
   '(("Hrvoje Niksic" . "hniksic@gmail.com"))

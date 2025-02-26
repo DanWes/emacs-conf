@@ -1,6 +1,6 @@
-(define-package "company" "20231023.1033" "Modular text completion framework"
-  '((emacs "25.1"))
-  :commit "66201465a962ac003f320a1df612641b2b276ab5" :maintainers
+(define-package "company" "20250223.352" "Modular text completion framework"
+  '((emacs "26.1"))
+  :commit "5bb6f6d3d44ed919378e6968a06feed442165545" :maintainers
   '(("Dmitry Gutov" . "dmitry@gutov.dev"))
   :maintainer
   '("Dmitry Gutov" . "dmitry@gutov.dev")

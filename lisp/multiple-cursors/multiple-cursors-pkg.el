@@ -1,6 +1,8 @@
-(define-package "multiple-cursors" "20230728.518" "Multiple cursors for Emacs."
+(define-package "multiple-cursors" "20250210.1813" "Multiple cursors for emacs."
   '((cl-lib "0.5"))
-  :commit "234806c832994cadedb42596fe235e91bbd59e8c" :authors
+  :commit "89f1a8df9b1fc721b1672b4c7b6d3ab451e7e3ef" :authors
+  '(("Magnar Sveen" . "magnars@gmail.com"))
+  :maintainers
   '(("Magnar Sveen" . "magnars@gmail.com"))
   :maintainer
   '("Magnar Sveen" . "magnars@gmail.com")

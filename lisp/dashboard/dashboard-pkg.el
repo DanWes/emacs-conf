@@ -1,12 +1,12 @@
-(define-package "dashboard" "20231031.359" "A startup screen extracted from Spacemacs"
-  '((emacs "26.1"))
-  :commit "22786237e16cfeae33f07ae9c5eeaf061408579a" :authors
+(define-package "dashboard" "20250212.1925" "A startup screen extracted from Spacemacs"
+  '((emacs "27.1"))
+  :commit "9adf24569d76e428fb98a562f1f1e087dc9d608d" :authors
   '(("Rakan Al-Hneiti" . "rakan.alhneiti@gmail.com"))
   :maintainers
-  '(("Jesús Martínez" . "jesusmartinez93@gmail.com")
-    ("Jen-Chieh" . "jcs090218@gmail.com"))
+  '(("Jen-Chieh" . "jcs090218@gmail.com")
+    ("Ricardo Arredondo" . "ricardo.richo@gmail.com"))
   :maintainer
-  '("Jesús Martínez" . "jesusmartinez93@gmail.com")
+  '("Jen-Chieh" . "jcs090218@gmail.com")
   :keywords
   '("startup" "screen" "tools" "dashboard")
   :url "https://github.com/emacs-dashboard/emacs-dashboard")

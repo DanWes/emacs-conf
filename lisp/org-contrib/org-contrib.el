@@ -1,11 +1,11 @@
-;;; org-contrib.el --- Unmaintained add-ons for Org-mode
+;;; org-contrib.el --- Unmaintained add-ons for Org-mode  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2021 Bastien Guerry
 
 ;; Author: Bastien Guerry <bzg@gnu.org>
 ;; Homepage: https://git.sr.ht/~bzg/org-contrib
 ;; Package-Requires: ((emacs "25.1") (org "9.4.6"))
-;; Version: 0.4.2
+;; Version: 0.6
 ;; Keywords: org
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 

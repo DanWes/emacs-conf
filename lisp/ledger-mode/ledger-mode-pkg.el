@@ -1,6 +1,6 @@
-(define-package "ledger-mode" "20230925.1013" "Helper code for use with the \"ledger\" command-line tool"
+(define-package "ledger-mode" "20241114.1751" "Helper code for use with the \"ledger\" command-line tool"
   '((emacs "25.1"))
-  :commit "105d67626e91acb4550ab860e0dc4247c8a4c79e")
+  :commit "15b7d29f2539f9e9671ab3c062bd5165e5b80ae8")
 ;; Local Variables:
 ;; no-byte-compile: t
 ;; End:

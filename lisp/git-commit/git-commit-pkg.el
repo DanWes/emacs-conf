@@ -1,18 +1,12 @@
-(define-package "git-commit" "20231030.2243" "Edit Git commit messages."
-  '((emacs "25.1")
-    (compat "29.1.3.4")
-    (transient "20230201")
-    (with-editor "20230118"))
-  :commit "5cf664cd32010d3a5207c09da60e0c8f0c37b496" :authors
-  '(("Jonas Bernoulli" . "jonas@bernoul.li")
+(define-package "git-commit" "20250221.105" "Edit Git commit messages" 'nil :commit "d4fdadc127d3d8b98e71d38675bb0438c6ae93f1" :authors
+  '(("Jonas Bernoulli" . "emacs.magit@jonas.bernoulli.dev")
     ("Sebastian Wiesner" . "lunaryorn@gmail.com")
     ("Florian Ragwitz" . "rafl@debian.org")
     ("Marius Vollmer" . "marius.vollmer@gmail.com"))
+  :maintainers
+  '(("Jonas Bernoulli" . "emacs.magit@jonas.bernoulli.dev"))
   :maintainer
-  '("Jonas Bernoulli" . "jonas@bernoul.li")
-  :keywords
-  '("git" "tools" "vc")
-  :url "https://github.com/magit/magit")
+  '("Jonas Bernoulli" . "emacs.magit@jonas.bernoulli.dev"))
 ;; Local Variables:
 ;; no-byte-compile: t
 ;; End:

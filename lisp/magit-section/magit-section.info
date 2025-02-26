@@ -1,7 +1,8 @@
 This is magit-section.info, produced by makeinfo version 6.8 from
 magit-section.texi.
 
-     Copyright (C) 2015-2023 Jonas Bernoulli <jonas@bernoul.li>
+     Copyright (C) 2015-2025 Jonas Bernoulli
+     <emacs.magit@jonas.bernoulli.dev>
 
      You can redistribute this document and/or modify it under the terms
      of the GNU General Public License as published by the Free Software
@@ -33,9 +34,10 @@ packages that have nothing to do with Magit or Git.
 and user options see *note (magit)Sections::.  This manual documents how
 you can use sections in your own packages.
 
-This manual is for Magit-Section version 3.3.0.50-git.
+This manual is for Magit-Section version 4.3.0.
 
-     Copyright (C) 2015-2023 Jonas Bernoulli <jonas@bernoul.li>
+     Copyright (C) 2015-2025 Jonas Bernoulli
+     <emacs.magit@jonas.bernoulli.dev>
 
      You can redistribute this document and/or modify it under the terms
      of the GNU General Public License as published by the Free Software
@@ -119,7 +121,7 @@ File: magit-section.info,  Node: Creating Sections,  Next: Core Functions,  Prev
      section by washing Git’s output and Git didn’t actually output
      anything this time around.
 
- -- Function: magit-insert-heading &rest args
+ -- Function: magit-insert-heading [child-count] &rest args
      Insert the heading for the section currently being inserted.
 
      This function should only be used inside ‘magit-insert-section’.
@@ -146,6 +148,13 @@ File: magit-section.info,  Node: Creating Sections,  Next: Core Functions,  Prev
      character.  This isn’t enforced, you are responsible for getting it
      right.  The only exception is that this function does insert a
      newline character if necessary.
+
+     If provided, optional CHILD-COUNT must evaluate to an integer or
+     boolean.  If t, then the count is determined once the children have
+     been inserted, using ‘magit-insert-child-count’ (which see).  For
+     historic reasons, if the heading ends with ":", the count is
+     substituted for that, at this time as well.  If
+     ‘magit-section-show-child-count’ is nil, no counts are inserted
 
  -- Macro: magit-insert-section-body &rest body
      Use BODY to insert the section body, once the section is expanded.
@@ -198,9 +207,10 @@ Function magit-section-at &optional position
      then search in that section tree instead of in the one whose root
      ‘magit-root-section’ is.
 
- -- Function: magit-section-lineage section
-     Return the lineage of SECTION.  The return value has the form
-     ‘(TYPE...)’.
+ -- Function: magit-section-lineage section &optional raw
+     Return the lineage of SECTION.  If optional RAW is non-nil, return
+     a list of section objects, beginning with SECTION, otherwise return
+     a list of section types.
 
  -- Function: magit-section-content-p section
      Return non-nil if SECTION has content or an unused washer function.
@@ -293,11 +303,11 @@ File: magit-section.info,  Node: Matching Functions,  Prev: Core Functions,  Up:
 
 
 Tag Table:
-Node: Top788
-Node: Introduction2076
-Node: Creating Sections2846
-Node: Core Functions7354
-Node: Matching Functions10406
+Node: Top808
+Node: Introduction2109
+Node: Creating Sections2879
+Node: Core Functions7812
+Node: Matching Functions10964
 
 End Tag Table
 

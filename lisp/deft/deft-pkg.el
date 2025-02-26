@@ -1,4 +1,4 @@
-(define-package "deft" "20210707.1633" "quickly browse, filter, and edit plain text notes" 'nil :commit "28be94d89bff2e1c7edef7244d7c5ba0636b1296" :authors
+(define-package "deft" "20240524.1524" "quickly browse, filter, and edit plain text notes" 'nil :commit "b369d7225d86551882568788a23c5497b232509c" :authors
   '(("Jason R. Blevins" . "jrblevin@xbeta.org"))
   :maintainers
   '(("Jason R. Blevins" . "jrblevin@xbeta.org"))

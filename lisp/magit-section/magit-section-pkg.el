@@ -1,11 +1,14 @@
-(define-package "magit-section" "20231014.1405" "Sections for read-only buffers."
-  '((emacs "25.1")
-    (compat "29.1.3.4")
-    (dash "20221013"))
-  :commit "22c99839c9fad89461412f153a290779cf3af82c" :authors
-  '(("Jonas Bernoulli" . "jonas@bernoul.li"))
+(define-package "magit-section" "20250221.105" "Sections for read-only buffers"
+  '((emacs "27.1")
+    (compat "30.0.2.0")
+    (llama "0.6.0")
+    (seq "2.24"))
+  :commit "3ad94012b0f570809c52eb3323fa1436e180984e" :authors
+  '(("Jonas Bernoulli" . "emacs.magit@jonas.bernoulli.dev"))
+  :maintainers
+  '(("Jonas Bernoulli" . "emacs.magit@jonas.bernoulli.dev"))
   :maintainer
-  '("Jonas Bernoulli" . "jonas@bernoul.li")
+  '("Jonas Bernoulli" . "emacs.magit@jonas.bernoulli.dev")
   :keywords
   '("tools")
   :url "https://github.com/magit/magit")

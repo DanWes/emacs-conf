@@ -1,6 +1,6 @@
-(define-package "key-chord" "20230522.223" "map pairs of simultaneously pressed keys to commands"
+(define-package "key-chord" "20240910.1441" "map pairs of simultaneously pressed keys to commands"
   '((emacs "24"))
-  :commit "e724def60fdf6473858f2962ae276cf4413473eb" :authors
+  :commit "fc75b1451759121601110da8ddfadcf5156318af" :authors
   '(("David Andersson" . "l.david.anderssonsverige.nu"))
   :maintainers
   '(("David Andersson" . "l.david.anderssonsverige.nu"))

@@ -1,13 +1,9 @@
-(define-package "emacsql-sqlite-builtin" "20230409.1847" "EmacSQL back-end for SQLite using builtin support"
-  '((emacs "29")
-    (emacsql "20230220"))
-  :commit "f25de357fee74aae7a538e8eae3d9be5eb55c20e" :authors
-  '(("Jonas Bernoulli" . "jonas@bernoul.li"))
+(define-package "emacsql-sqlite-builtin" "20250220.1155" "EmacSQL back-end for SQLite using builtin support" 'nil :commit "b868ee6bda90022379730432610f040c62882064" :authors
+  '(("Jonas Bernoulli" . "emacs.emacsql@jonas.bernoulli.dev"))
   :maintainers
-  '(("Jonas Bernoulli" . "jonas@bernoul.li"))
+  '(("Jonas Bernoulli" . "emacs.emacsql@jonas.bernoulli.dev"))
   :maintainer
-  '("Jonas Bernoulli" . "jonas@bernoul.li")
-  :url "https://github.com/magit/emacsql")
+  '("Jonas Bernoulli" . "emacs.emacsql@jonas.bernoulli.dev"))
 ;; Local Variables:
 ;; no-byte-compile: t
 ;; End:

@@ -1,6 +1,6 @@
-(define-package "async" "20230528.622" "Asynchronous processing in Emacs"
+(define-package "async" "20241126.810" "Asynchronous processing in Emacs"
   '((emacs "24.4"))
-  :commit "3ae74c0a4ba223ba373e0cb636c385e08d8838be" :authors
+  :commit "b99658e831bc7e7d20ed4bb0a85bdb5c7dd74142" :authors
   '(("John Wiegley" . "jwiegley@gmail.com"))
   :maintainers
   '(("Thierry Volpiatto" . "thievol@posteo.net"))

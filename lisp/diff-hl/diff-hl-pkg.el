@@ -1,12 +1,12 @@
-(define-package "diff-hl" "20230807.1516" "Highlight uncommitted changes using VC"
+(define-package "diff-hl" "20250223.2320" "Highlight uncommitted changes using VC"
   '((cl-lib "0.2")
     (emacs "25.1"))
-  :commit "b5651f1c57b42e0f38e01a8fc8c7df9bc76d5d38" :authors
-  '(("Dmitry Gutov" . "dgutov@yandex.ru"))
+  :commit "685e99135001da13caecdff71acea1ee20bed373" :authors
+  '(("Dmitry Gutov" . "dmitry@gutov.dev"))
   :maintainers
-  '(("Dmitry Gutov" . "dgutov@yandex.ru"))
+  '(("Dmitry Gutov" . "dmitry@gutov.dev"))
   :maintainer
-  '("Dmitry Gutov" . "dgutov@yandex.ru")
+  '("Dmitry Gutov" . "dmitry@gutov.dev")
   :keywords
   '("vc" "diff")
   :url "https://github.com/dgutov/diff-hl")
