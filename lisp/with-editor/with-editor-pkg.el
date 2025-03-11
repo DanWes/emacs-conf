@@ -1,12 +1,12 @@
-(define-package "with-editor" "20230917.958" "Use the Emacsclient as $EDITOR"
-  '((emacs "25.1")
-    (compat "29.1.4.1"))
-  :commit "fcd186d1e684c2dca6497c89af77b27b2b036c11" :authors
-  '(("Jonas Bernoulli" . "jonas@bernoul.li"))
+(define-package "with-editor" "20241201.1419" "Use the Emacsclient as $EDITOR"
+  '((emacs "26.1")
+    (compat "30.0.0.0"))
+  :commit "ca902ae02972bdd6919a902be2593d8cb6bd991b" :authors
+  '(("Jonas Bernoulli" . "emacs.with-editor@jonas.bernoulli.dev"))
   :maintainers
-  '(("Jonas Bernoulli" . "jonas@bernoul.li"))
+  '(("Jonas Bernoulli" . "emacs.with-editor@jonas.bernoulli.dev"))
   :maintainer
-  '("Jonas Bernoulli" . "jonas@bernoul.li")
+  '("Jonas Bernoulli" . "emacs.with-editor@jonas.bernoulli.dev")
   :keywords
   '("processes" "terminals")
   :url "https://github.com/magit/with-editor")

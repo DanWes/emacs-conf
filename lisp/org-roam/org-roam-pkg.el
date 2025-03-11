@@ -1,10 +1,10 @@
-(define-package "org-roam" "20230307.1721" "A database abstraction layer for Org-mode"
+(define-package "org-roam" "20250218.1722" "A database abstraction layer for Org-mode"
   '((emacs "26.1")
     (dash "2.13")
-    (org "9.4")
-    (emacsql "20230228")
+    (org "9.6")
+    (emacsql "4.1.0")
     (magit-section "3.0.0"))
-  :commit "5c06471c3a11348342719fd9011486455adeb701" :authors
+  :commit "0037daaf3eb2d1c3a1c215efb4d38a32db140224" :authors
   '(("Jethro Kuan" . "jethrokuan95@gmail.com"))
   :maintainers
   '(("Jethro Kuan" . "jethrokuan95@gmail.com"))

@@ -1,8 +1,8 @@
-(define-package "org-roam-bibtex" "20230628.2036" "Org Roam meets BibTeX"
+(define-package "org-roam-bibtex" "20250215.1156" "Org Roam meets BibTeX"
   '((emacs "27.1")
     (org-roam "2.2.0")
-    (bibtex-completion "2.0.0"))
-  :commit "f90ac12b7ae5ba7bcdebfe53796fd0417946e5e1" :authors
+    (bibtex-completion "1.0.0"))
+  :commit "b065198f2c3bc2a47ae520acd2b1e00e7b0171e6" :authors
   '(("Mykhailo Shevchuk" . "mail@mshevchuk.com")
     ("Leo Vivier" . "leo.vivier+dev@gmail.com"))
   :maintainers

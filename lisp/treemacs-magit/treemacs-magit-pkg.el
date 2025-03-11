@@ -1,9 +1,9 @@
-(define-package "treemacs-magit" "20230830.1936" "Magit integration for treemacs"
+(define-package "treemacs-magit" "20240131.2042" "Magit integration for treemacs"
   '((emacs "26.1")
     (treemacs "0.0")
     (pfuture "1.3")
     (magit "2.90.0"))
-  :commit "3cd2a0d64b4afc76503706f90567e8914836da18" :authors
+  :commit "bcba09c1581c4bd93ff0217d464aead04f6d26d4" :authors
   '(("Alexander Miller" . "alexanderm@web.de"))
   :maintainers
   '(("Alexander Miller" . "alexanderm@web.de"))

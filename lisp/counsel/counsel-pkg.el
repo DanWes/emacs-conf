@@ -1,8 +1,8 @@
-(define-package "counsel" "20250224.2125" "Various completion functions using Ivy"
+(define-package "counsel" "20250304.939" "Various completion functions using Ivy"
   '((emacs "24.5")
     (ivy "0.15.0")
     (swiper "0.15.0"))
-  :commit "7a0d554aaf4ebbb2c45f2451d77747df4f7e2742" :authors
+  :commit "db61f55bc281c28beb723ef17cfe74f59580d2f4" :authors
   '(("Oleh Krehel" . "ohwoeowho@gmail.com"))
   :maintainers
   '(("Basil L. Contovounesios" . "basil@contovou.net"))

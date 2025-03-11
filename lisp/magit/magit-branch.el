@@ -38,17 +38,17 @@
 (defcustom magit-branch-read-upstream-first t
   "Whether to read upstream before name of new branch when creating a branch.
 
-nil        Read the branch name first.
-t          Read the upstream first.
+`nil'      Read the branch name first.
+`t'        Read the upstream first.
 `fallback' Read the upstream first, but if it turns out that the chosen
            value is not a valid upstream (because it cannot be resolved
            as an existing revision), then treat it as the name of the
            new branch and continue by reading the upstream next."
   :package-version '(magit . "2.2.0")
   :group 'magit-commands
-  :type '(choice (const :tag "read branch name first" nil)
-                 (const :tag "read upstream first" t)
-                 (const :tag "read upstream first, with fallback" fallback)))
+  :type '(choice (const :tag "Read branch name first" nil)
+                 (const :tag "Read upstream first" t)
+                 (const :tag "Read upstream first, with fallback" fallback)))
 
 (defcustom magit-branch-prefer-remote-upstream nil
   "Whether to favor remote upstreams when creating new branches.
@@ -154,10 +154,10 @@ However, I recommend that you use local branches as UPSTREAM."
   :package-version '(magit . "2.9.0")
   :group 'magit-commands
   :type '(repeat (cons (string :tag "Use upstream")
-                       (choice :tag "for branches"
-                               (regexp :tag "matching")
-                               (repeat :tag "except"
-                                       (string :tag "branch"))))))
+                       (choice :tag "For branches" ;???
+                               (regexp :tag "Matching")
+                               (repeat :tag "Except"
+                                       (string :tag "Branch"))))))
 
 (defcustom magit-branch-rename-push-target t
   "Whether the push-remote setup is preserved when renaming a branch.
@@ -177,7 +177,7 @@ When t, then rename the branch named OLD on the remote specified
   remote and unless NEW already exists on the remote.
 
 When `forge-only' and the `forge' package is available, then
-  behave like t if the remote points to a repository on a forge
+  behave like `t' if the remote points to a repository on a forge
   (currently Github or Gitlab), otherwise like `local-only'."
   :package-version '(magit . "2.90.0")
   :group 'magit-commands

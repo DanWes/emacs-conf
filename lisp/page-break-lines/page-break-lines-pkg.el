@@ -1,6 +1,6 @@
-(define-package "page-break-lines" "20230804.658" "Display ^L page breaks as tidy horizontal lines"
-  '((emacs "24.4"))
-  :commit "c4283f580fa4feeb9abcaebb99709007db0a3159" :authors
+(define-package "page-break-lines" "20250218.1607" "Display ^L page breaks as tidy horizontal lines"
+  '((emacs "25.1"))
+  :commit "982571749c8fe2b5e2997dd043003a1b9fe87b38" :authors
   '(("Steve Purcell" . "steve@sanityinc.com"))
   :maintainers
   '(("Steve Purcell" . "steve@sanityinc.com"))

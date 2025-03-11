@@ -1,4 +1,4 @@
-This is org-roam.info, produced by makeinfo version 6.8 from
+This is org-roam.info, produced by makeinfo version 7.1.1 from
 org-roam.texi.
 
      Copyright (C) 2020-2022 Jethro Kuan <jethrokuan95@gmail.com>
@@ -24,8 +24,7 @@ File: org-roam.info,  Node: Top,  Next: Introduction,  Up: (dir)
 Org-roam User Manual
 ********************
 
-
-   This manual is for Org-roam version 2.2.2.
+This manual is for Org-roam version 2.2.2.
 
      Copyright (C) 2020-2022 Jethro Kuan <jethrokuan95@gmail.com>
 
@@ -64,21 +63,12 @@ Org-roam User Manual
 * Function Index::
 * Variable Index::
 
-— The Detailed Node Listing —
+-- The Detailed Node Listing --
 
 Installation
 
 * Installing from MELPA::
 * Installing from Source::
-* Installation Troubleshooting::
-
-Installation Troubleshooting
-
-* C Compiler::
-
-C Compiler
-
-* C Compiler for Windows::
 
 Getting Started
 
@@ -174,7 +164,6 @@ FAQ
 * How do I migrate from Roam Research?::
 * How to migrate from Org-roam v1?::
 * How do I publish my notes with an Internet-friendly graph?::
-* I’m seeing this “Selecting deleted buffer” error. What do I do?: I'm seeing this ``Selecting deleted buffer'' error What do I do?.
 
 How do I publish my notes with an Internet-friendly graph?
 
@@ -182,7 +171,7 @@ How do I publish my notes with an Internet-friendly graph?
 * Overriding the default link creation function::
 * Copying the generated file to the export directory::
 
-Developer’s Guide to Org-roam
+Developer's Guide to Org-roam
 
 * Org-roam's Design Principle::
 * Building Extensions and Advanced Customization of Org-roam::
@@ -206,7 +195,7 @@ File: org-roam.info,  Node: Introduction,  Next: Target Audience,  Prev: Top,  U
 **************
 
 Org-roam is a tool for networked thought.  It reproduces some of Roam
-Research’s (https://roamresearch.com/) (1) key features within Org-mode
+Research's (https://roamresearch.com/) (1) key features within Org-mode
 (https://orgmode.org/).
 
    Org-roam allows for effortless non-hierarchical note-taking: with
@@ -217,31 +206,27 @@ using Org-mode for their personal wiki.
    Org-roam leverages the mature ecosystem around Org-mode.  For
 example, it has first-class support for org-ref
 (https://github.com/jkitchin/org-ref) for citation management, and is
-able to piggyback off Org’s excellent LaTeX and source-block evaluation
+able to piggyback off Org's excellent LaTeX and source-block evaluation
 capabilities.
 
    Org-roam provides these benefits over other tooling:
 
    • *Privacy and Security:* Your personal wiki belongs only to you,
      entirely offline and in your control.  Encrypt your notes with GPG.
-
    • *Longevity of Plain Text:* Unlike web solutions like Roam Research,
-     the notes are first and foremost plain Org-mode files – Org-roam
+     the notes are first and foremost plain Org-mode files - Org-roam
      simply builds an auxiliary database to give the personal wiki
      superpowers.  Having your notes in plain-text is crucial for the
      longevity of your wiki.  Never have to worry about proprietary web
      solutions being taken down.  The notes are still functional even if
      Org-roam ceases to exist.
-
    • *Free and Open Source:* Org-roam is free and open-source, which
      means that if you feel unhappy with any part of Org-roam, you may
      choose to extend Org-roam, or open a pull request.
-
    • *Leverage the Org-mode ecosystem:* Over the decades, Emacs and
      Org-mode has developed into a mature system for plain-text
      organization.  Building upon Org-mode already puts Org-roam
      light-years ahead of many other solutions.
-
    • *Built on Emacs:* Emacs is also a fantastic interface for editing
      text, and Org-roam inherits many of the powerful text-navigation
      and editing packages available to Emacs.
@@ -276,7 +261,7 @@ become more advanced.
    One key advantage to Org-roam is that building on top of Emacs gives
 it malleability.  This is especially important for note-taking
 workflows.  It is our belief that note-taking workflows are extremely
-personal, and there is no one tool that’s perfect for you.  Org-mode and
+personal, and there is no one tool that's perfect for you.  Org-mode and
 Org-roam allows you to discover what works for you, and build that
 perfect tool for yourself.
 
@@ -296,8 +281,8 @@ File: org-roam.info,  Node: A Brief Introduction to the Zettelkasten Method,  Ne
 *************************************************
 
 Org-roam provides utilities for maintaining a digital slip-box.  This
-section aims to provide a brief introduction to the “slip-box”, or
-“Zettelkasten” method.  By providing some background on the method, we
+section aims to provide a brief introduction to the "slip-box", or
+"Zettelkasten" method.  By providing some background on the method, we
 hope that the design decisions of Org-roam will become clear, and that
 will aid in using Org-roam appropriately.  In this section we will
 introduce terms commonly used within the Zettelkasten community and the
@@ -311,8 +296,8 @@ partner, where conversations with it may produce new and surprising
 lines of thought.
 
    This method is attributed to German sociologist Niklas Luhmann, who
-using the method had produced volumes of written works.  Luhmann’s
-slip-box was simply a box of cards.  These cards are small – often only
+using the method had produced volumes of written works.  Luhmann's
+slip-box was simply a box of cards.  These cards are small - often only
 large enough to fit a single concept.  The size limitation encourages
 ideas to be broken down into individual concepts.  These ideas are
 explicitly linked together.  The breakdown of ideas encourages
@@ -335,7 +320,7 @@ pre-filling boilerplate content using a powerful templating system.
 called *fleeting notes*: they are simple reminders of information or
 ideas that will need to be processed later on, or trashed.  This is
 typically accomplished using ‘org-capture’ (see *note (org)Capture::),
-or using Org-roam’s daily notes functionality (see *note
+or using Org-roam's daily notes functionality (see *note
 org-roam-dailies::).  This provides a central inbox for collecting
 thoughts, to be processed later into permanent notes.
 
@@ -343,14 +328,14 @@ thoughts, to be processed later into permanent notes.
 
    Permanent notes are further split into two categories: *literature
 notes* and *concept notes*.  Literature notes can be brief annotations
-on a particular source (e.g.  book, website or paper), that you’d like
+on a particular source (e.g.  book, website or paper), that you'd like
 to access later on.  Concept notes require much more care in authoring:
-they need to be self-explanatory and detailed.  Org-roam’s templating
+they need to be self-explanatory and detailed.  Org-roam's templating
 system supports the addition of different templates to facilitate the
 creation of these notes.
 
-   For further reading on the Zettelkasten method, “How to Take Smart
-Notes” by Sonke Ahrens is a decent guide.
+   For further reading on the Zettelkasten method, "How to Take Smart
+Notes" by Sonke Ahrens is a decent guide.
 
 
 File: org-roam.info,  Node: Installation,  Next: Getting Started,  Prev: A Brief Introduction to the Zettelkasten Method,  Up: Top
@@ -358,14 +343,13 @@ File: org-roam.info,  Node: Installation,  Next: Getting Started,  Prev: A Brief
 4 Installation
 **************
 
-Org-roam can be installed using Emacs’ package manager or manually from
+Org-roam can be installed using Emacs' package manager or manually from
 its development repository.
 
 * Menu:
 
 * Installing from MELPA::
 * Installing from Source::
-* Installation Troubleshooting::
 
 
 File: org-roam.info,  Node: Installing from MELPA,  Next: Installing from Source,  Up: Installation
@@ -373,8 +357,8 @@ File: org-roam.info,  Node: Installing from MELPA,  Next: Installing from Source
 4.1 Installing from MELPA
 =========================
 
-Org-roam is available from Melpa and Melpa-Stable.  If you haven’t used
-Emacs’ package manager before, you may familiarize yourself with it by
+Org-roam is available from Melpa and Melpa-Stable.  If you haven't used
+Emacs' package manager before, you may familiarize yourself with it by
 reading the documentation in the Emacs manual, see *note
 (emacs)Packages::.  Then, add one of the archives to ‘package-archives’:
 
@@ -391,7 +375,7 @@ reading the documentation in the Emacs manual, see *note
                   '("melpa-stable" . "http://stable.melpa.org/packages/") t)
 
    Org-roam also depends on a recent version of Org, which can be
-obtained in Org’s package repository (see *note (org)Installation::).
+obtained in Org's package repository (see *note (org)Installation::).
 
    Once you have done that, you can install Org-roam and its
 dependencies using:
@@ -399,7 +383,7 @@ dependencies using:
      M-x package-install RET org-roam RET
 
 
-File: org-roam.info,  Node: Installing from Source,  Next: Installation Troubleshooting,  Prev: Installing from MELPA,  Up: Installation
+File: org-roam.info,  Node: Installing from Source,  Prev: Installing from MELPA,  Up: Installation
 
 4.2 Installing from Source
 ==========================
@@ -412,7 +396,7 @@ repositories.  This will also give you access to various developmental
 branches that may be available.
 
    Note, however, that development version, and especially any feature
-branches, may not always be in working order.  You’ll need to be
+branches, may not always be in working order.  You'll need to be
 prepared to do some debugging, or to manually roll-back to working
 versions, if you install from GitHub.
 
@@ -429,21 +413,14 @@ the Org-roam library.  Add the following code to your ‘.emacs’:
      (add-to-list 'load-path "/path/to/org/roam")
      (require 'org-roam)
 
-   You now have Org-roam installed.  However, you don’t necessarily have
+   You now have Org-roam installed.  However, you don't necessarily have
 the dependencies that it requires.  These include:
 
    • dash
-
    • f
-
    • s
-
    • org
-
    • emacsql
-
-   • emacsql-sqlite
-
    • magit-section
 
    You can install this manually as well, or get the latest version from
@@ -451,8 +428,8 @@ MELPA.  You may wish to use use-package
 (https://github.com/jwiegley/use-package), straight.el
 (https://github.com/raxod502/straight.el) to help manage this.
 
-   If you would like to install the manual for access from Emacs’
-built-in Info system, you’ll need to compile the .texi source file, and
+   If you would like to install the manual for access from Emacs'
+built-in Info system, you'll need to compile the .texi source file, and
 install it in an appropriate location.
 
    To compile the .texi source file, from a terminal navigate to the
@@ -462,7 +439,7 @@ install it in an appropriate location.
 
    Where ‘/path/to/my/info/files’ is the location where you keep info
 files.  This target directory needs to be stored in the variable
-‘Info-default-directory-list‘.  If you aren’t using one of the default
+'Info-default-directory-list'.  If you aren't using one of the default
 info locations, you can configure this with the following in your
 ‘.emacs’ file:
 
@@ -473,78 +450,16 @@ info locations, you can configure this with the following in your
    You can also use one of the default locations, such as:
 
    • _usr/local/share/info_
-
    • _usr/share/info_
-
    • _usr/local/share/info_
 
-   If you do this, you’ll need to make sure you have write-access to
+   If you do this, you'll need to make sure you have write-access to
 that location, or run the above ‘make’ command as root.
 
    Now that the info file is ready, you need to add it to the
 corresponding ‘dir’ file:
 
      install-info /path/to/my/info/files/org-roam.info /path/to/my/info/files/dir
-
-
-File: org-roam.info,  Node: Installation Troubleshooting,  Prev: Installing from Source,  Up: Installation
-
-4.3 Installation Troubleshooting
-================================
-
-* Menu:
-
-* C Compiler::
-
-
-File: org-roam.info,  Node: C Compiler,  Up: Installation Troubleshooting
-
-4.3.1 C Compiler
-----------------
-
-Org-roam relies on an Emacs package called ‘emacsql’ and
-‘emacsql-sqlite’ to work with the ‘sqlite’ database.  Both of them
-should be installed automatically in your Emacs environment as a
-prerequisite for Org-roam when you install it.
-
-   ‘emacsql-sqlite’ requires a C compiler (e.g.  ‘gcc’ or ‘clang’) to be
-present in your computer.  How to install a C compiler depends on the OS
-that you use.
-
-* Menu:
-
-* C Compiler for Windows::
-
-
-File: org-roam.info,  Node: C Compiler for Windows,  Up: C Compiler
-
-C Compiler for Windows
-......................
-
-One of the easiest ways to install a C compiler in Windows is to use
-MSYS2 (https://www.msys2.org/) as at the time of this writing:
-
-   • Download and use the installer in the official MSYS2 website
-
-   • Run MSYS2 and in its terminal, type the following and answer “Y” to
-     proceed – this will install ‘gcc’ in your PC:
-
-          pacman -S gcc
-
-   • On Windows, add ‘C:\msys64\usr\bin’ (command ‘where gcc’ in MSYS2
-     terminal can tell you the correct path) to ‘PATH’ in your
-     environmental variables
-
-   • Launch Emacs and call ‘M-x org-roam-db-autosync-mode’ (launch Emacs
-     after defining the path, so that Emacs can recognize it)
-
-   This will automatically start compiling ‘emacsql-sqlite’; you should
-see a message in minibuffer.  It may take a while until compilation
-completes.  Once complete, you should see a new file
-‘emacsql-sqlite.exe’ created in a subfolder named ‘sqlite’ under
-‘emacsql-sqlite’ installation folder.  It’s typically in your Emacs
-configuration folder like this:
-‘/.config/emacs/elpa/emacsql-sqlite-20190727.1710/sqlite’
 
 
 File: org-roam.info,  Node: Getting Started,  Next: Customizing Node Caching,  Prev: Installation,  Up: Top
@@ -566,7 +481,7 @@ File: org-roam.info,  Node: The Org-roam Node,  Next: Links between Nodes,  Up: 
 5.1 The Org-roam Node
 =====================
 
-We first begin with some terminology we’ll use throughout the manual.
+We first begin with some terminology we'll use throughout the manual.
 We term the basic denomination in Org-roam a node.  We define a node as
 follows:
 
@@ -586,9 +501,8 @@ follows:
 
    We create two nodes:
 
-   • A file node “Foo” with id ‘foo’.
-
-   • A headline node “Bar” with id ‘bar’.
+  1. A file node "Foo" with id ‘foo’.
+  2. A headline node "Bar" with id ‘bar’.
 
    Headlines without IDs will not be considered Org-roam nodes.  Org IDs
 can be added to files or headlines via the interactive command ‘M-x
@@ -600,7 +514,7 @@ File: org-roam.info,  Node: Links between Nodes,  Next: Setting up Org-roam,  Pr
 5.2 Links between Nodes
 =======================
 
-We link between nodes using Org’s standard ID link (e.g.  ‘id:foo’).
+We link between nodes using Org's standard ID link (e.g.  ‘id:foo’).
 While only ID links will be considered during the computation of links
 between nodes, Org-roam caches all other links in the documents for
 external use.
@@ -611,7 +525,7 @@ File: org-roam.info,  Node: Setting up Org-roam,  Next: Creating and Linking Nod
 5.3 Setting up Org-roam
 =======================
 
-Org-roam’s capabilities stem from its aggressive caching: it crawls all
+Org-roam's capabilities stem from its aggressive caching: it crawls all
 files within ‘org-roam-directory’, and maintains a cache of all links
 and nodes.
 
@@ -656,19 +570,17 @@ are 2 main functions for creating nodes:
 
    • ‘org-roam-node-insert’: creates a node if it does not exist, and
      inserts a link to the node at point.
-
    • ‘org-roam-node-find’: creates a node if it does not exist, and
      visits the node.
-
    • ‘org-roam-capture’: creates a node if it does not exist, and
      restores the current window configuration upon completion.
 
-   Let’s first try ‘org-roam-node-find’.  Calling ‘M-x
+   Let's first try ‘org-roam-node-find’.  Calling ‘M-x
 org-roam-node-find’ will show a list of titles for nodes that reside in
 ‘org-roam-directory’.  It should show nothing right now, since there are
 no notes in the directory.  Enter the title of the note you wish to
 create, and press ‘RET’.  This begins the note creation process.  This
-process uses ‘org-capture’’s templating system, and can be customized
+process uses ‘org-capture’'s templating system, and can be customized
 (see *note The Templating System::).  Using the default template,
 pressing ‘C-c C-c’ finishes the note capture.
 
@@ -689,41 +601,41 @@ File: org-roam.info,  Node: Customizing Node Completions,  Prev: Creating and Li
 ================================
 
 Node selection is achieved via the ‘completing-read’ interface,
-typically through ‘org-roam-node-read‘.  The presentation of these nodes
+typically through ‘org-roam-node-read’.  The presentation of these nodes
 are governed by ‘org-roam-node-display-template’.
 
- -- Variable: org-roam-node-display-template
+   • Variable: org-roam-node-display-template
 
      Configures display formatting for Org-roam node.
 
-     Patterns of form “${field-name:length}” are interpolated based on
+     Patterns of form "${field-name:length}" are interpolated based on
      the current node.
 
-     Each “field-name” is replaced with the return value of each
-     corresponding accessor function for org-roam-node, e.g.  “${title}”
+     Each "field-name" is replaced with the return value of each
+     corresponding accessor function for org-roam-node, e.g.  "${title}"
      will be interpolated by the result of org-roam-node-title.  You can
      also define custom accessors using cl-defmethod.  For example, you
      can define:
 
      (cl-defmethod org-roam-node-my-title ((node org-roam-node)) (concat
-     “My ” (org-roam-node-title node)))
+     "My " (org-roam-node-title node)))
 
      and then reference it here or in the capture templates as
-     “${my-title}”.
+     "${my-title}".
 
-     “length” is an optional specifier and declares how many characters
+     "length" is an optional specifier and declares how many characters
      can be used to display the value of the corresponding field.  If
-     it’s not specified, the field will be inserted as is, i.e.  it
-     won’t be aligned nor trimmed.  If it’s an integer, the field will
+     it's not specified, the field will be inserted as is, i.e.  it
+     won't be aligned nor trimmed.  If it's an integer, the field will
      be aligned accordingly and all the exceeding characters will be
-     trimmed out.  If it’s “*”, the field will use as many characters as
+     trimmed out.  If it's "*", the field will use as many characters as
      possible and will be aligned accordingly.
 
      A closure can also be assigned to this variable in which case the
      closure is evaluated and the return value is used as the template.
      The closure must evaluate to a valid template string.
 
-   If you’re using a vertical completion framework, such as Ivy and
+   If you're using a vertical completion framework, such as Ivy and
 Selectrum, Org-roam supports the generation of an aligned, tabular
 completion interface.  For example, to include a column for tags up to
 10 character widths wide, one can set ‘org-roam-node-display-template’
@@ -751,53 +663,9 @@ File: org-roam.info,  Node: How to cache,  Next: What to cache,  Up: Customizing
 6.1 How to cache
 ================
 
-Org-roam uses a sqlite database to perform caching, but there are
-multiple Emacs libraries that can be used.  The default used by Org-roam
-is ‘emacs-sqlite’.  Below the pros and cons of each package is used:
-
-   **emacs-sqlite** (https://github.com/skeeto/emacsql)
-
-   The default option used by Org-roam.  This library is the most mature
-and well-supported and is imported by default in Org-roam.
-
-   One downside of using ‘emacs-sqlite’ is that using it requires
-compilation and can cause issues in some environments (especially
-Windows).  If you have issues producing the customized binary required
-by ‘emacs-sqlite’, consider using ‘emacs-sqlite3’.
-
-   **emacs-sqlite3** (https://github.com/cireu/emacsql-sqlite3)
-
-   ‘emacs-sqlite3’ uses the official sqlite3 binary that can be obtained
-from your system’s package manager.  This is useful if you have issues
-producing the ‘sqlite3’ binary required by the other packages.  However,
-it is not recommended because it has some compatibility issues with
-Emacs, but should work for most regular cases.  See Chris Wellon’s blog
-post (https://nullprogram.com/blog/2014/02/06/) for more information.
-
-   To use ‘emacsql-sqlite3’, ensure that the package is installed, and
-set:
-
-     (setq org-roam-database-connector 'sqlite3)
-
-   **emacssql-sqlite-module**
-(https://melpa.org/#/emacsql-sqlite-module) (previously
-emacsql-libsqlite3)
-
-   ‘emacs-sqlite-module’ is a relatively young package which uses an
-Emacs module that exposes parts of the SQLite C API to Emacs Lisp,
-instead of using subprocess as ‘emacsql-sqlite’ does.  It is expected to
-be a more performant drop-in replacement for ‘emacs-sqlite’.
-
-     (setq org-roam-database-connector 'sqlite-module)
-
-   **emacsql-sqlite-builtin**
-(https://melpa.org/#/emacsql-sqlite-builtin)
-
-   ‘emacsql-sqlite-builtin’ uses the in-built SQLite support for Emacs
-29 and later.  This is the recommended option if you are using a version
-of Emacs that supports it.
-
-     (setq org-roam-database-connector 'sqlite-builtin)
+Org-roam uses a SQLite database to perform caching.  This integration is
+managed by the emacsql (https://github.com/magit/emacsql) library.  It
+should "just work".
 
 
 File: org-roam.info,  Node: What to cache,  Next: When to cache,  Prev: How to cache,  Up: Customizing Node Caching
@@ -833,11 +701,11 @@ Org-roam takes special care of additionally trying to process these
 links.  Use ‘org-roam-db-extra-links-elements’ to specify which
 additional Org AST element types to consider.
 
- -- Variable: org-roam-db-extra-links-elements
+   • Variable: org-roam-db-extra-links-elements
 
      The list of Org element types to include for parsing by Org-roam.
 
-     By default, when parsing Org’s AST, links within keywords and
+     By default, when parsing Org's AST, links within keywords and
      property drawers are not parsed as links.  Sometimes however, it is
      desirable to parse and cache these links (e.g.  hiding links in a
      property drawer).
@@ -847,7 +715,7 @@ within property drawers.  For example, we would not want ‘ROAM_REFS’
 links to be self-referential.  Hence, to exclude specific keys, we use
 ‘org-roam-db-extra-links-exclude-keys’.
 
- -- Variable: org-roam-db-extra-links-exclude-keys
+   • Variable: org-roam-db-extra-links-exclude-keys
 
      Keys to ignore when mapping over links.
 
@@ -870,7 +738,7 @@ using the interactive commands.
 can be a slow operation.  You can disable the automatic updating of the
 database by setting ‘org-roam-db-update-on-save’ to ‘nil’.
 
- -- Variable: org-roam-db-update-on-save
+   • Variable: org-roam-db-update-on-save
 
    If t, update the Org-roam database upon saving the file.  Disable
 this if your files are large and updating the database is slow.
@@ -888,24 +756,23 @@ references etc.).  There are two main commands to use here:
    • ‘org-roam-buffer-toggle’: Launch an Org-roam buffer that tracks the
      node currently at point.  This means that the content of the buffer
      changes as the point is moved, if necessary.
-
    • ‘org-roam-buffer-display-dedicated’: Launch an Org-roam buffer for
      a specific node without visiting its file.  Unlike
      ‘org-roam-buffer-toggle’ you can have multiple such buffers and
-     their content won’t be automatically replaced with a new node at
+     their content won't be automatically replaced with a new node at
      point.
 
    To bring up a buffer that tracks the current node at point, call ‘M-x
 org-roam-buffer-toggle’.
 
- -- Function: org-roam-buffer-toggle
+   • Function: org-roam-buffer-toggle
 
      Toggle display of the ‘org-roam-buffer’.
 
-   To bring up a buffer that’s dedicated for a specific node, call ‘M-x
+   To bring up a buffer that's dedicated for a specific node, call ‘M-x
 org-roam-buffer-display-dedicated’.
 
- -- Function: org-roam-buffer-display-dedicated
+   • Function: org-roam-buffer-display-dedicated
 
      Launch node dedicated Org-roam buffer without visiting the node
      itself.
@@ -928,11 +795,8 @@ The Org-roam buffer uses ‘magit-section’, making the typical
 useful ones:
 
    • ‘M-{N}’: ‘magit-section-show-level-{N}-all’
-
    • ‘n’: ‘magit-section-forward’
-
    • ‘<TAB>’: ‘magit-section-toggle’
-
    • ‘<RET>’: ‘org-roam-buffer-visit-thing’
 
    ‘org-roam-buffer-visit-thing’ is a placeholder command, that is
@@ -946,15 +810,16 @@ File: org-roam.info,  Node: Configuring what is displayed in the buffer,  Next: 
 
 There are currently 3 provided widget types:
 
-   • BacklinksView (preview of) nodes that link to this node
-
-   • Reference LinksNodes that reference this node (see *note Refs::)
-
-   • Unlinked referencesView nodes that contain text that match the
-     nodes title/alias but are not linked
+Backlinks
+     View (preview of) nodes that link to this node
+Reference Links
+     Nodes that reference this node (see *note Refs::)
+Unlinked references
+     View nodes that contain text that match the nodes title/alias but
+     are not linked
 
    To configure what sections are displayed in the buffer, set
-~org-roam-mode-sections.
+‘org-roam-mode-sections’.
 
      (setq org-roam-mode-sections
            (list #'org-roam-backlinks-section
@@ -974,6 +839,17 @@ backlinks (and also keep rendering reference links), set
            '((org-roam-backlinks-section :unique t)
              org-roam-reflinks-section))
 
+   The backlinks section ‘org-roam-backlinks-section’ also supports a
+predicate to filter backlinks, ‘:show-backlink-p’.  This can be used as
+follows:
+
+     (defun my-org-roam-show-backlink-p (backlink)
+       (not (member "daily" (org-roam-node-tags (org-roam-backlink-source-node backlink)))))
+
+     (setq org-roam-mode-sections
+           '((org-roam-backlinks-section :unique t :show-backlink-p my-org-roam-show-backlink-p)
+             org-roam-reflinks-section))
+
 
 File: org-roam.info,  Node: Configuring the Org-roam buffer display,  Next: Styling the Org-roam buffer,  Prev: Configuring what is displayed in the buffer,  Up: The Org-roam Buffer
 
@@ -981,7 +857,7 @@ File: org-roam.info,  Node: Configuring the Org-roam buffer display,  Next: Styl
 ===========================================
 
 Org-roam does not control how the pop-up buffer is displayed: this is
-left to the user.  The author’s recommended configuration is as follows:
+left to the user.  The author's recommended configuration is as follows:
 
      (add-to-list 'display-buffer-alist
                   '("\\*org-roam\\*"
@@ -995,7 +871,6 @@ this allows for predictable navigation:
 
    • ‘RET’ navigates to thing-at-point in the current window, replacing
      the Org-roam buffer.
-
    • ‘C-u RET’ navigates to thing-at-point in the other window.
 
    For users that prefer using a side-window for the org-roam buffer,
@@ -1040,15 +915,10 @@ Org-roam caches most of the standard Org properties.  The full list now
 includes:
 
    • outline level
-
    • todo state
-
    • priority
-
    • scheduled
-
    • deadline
-
    • tags
 
 
@@ -1058,14 +928,14 @@ File: org-roam.info,  Node: Titles and Aliases,  Next: Tags,  Prev: Standard Org
 ======================
 
 Each node has a single title.  For file nodes, this is specified with
-the ‘#+title‘ property for the file.  For headline nodes, this is the
+the '#+title' property for the file.  For headline nodes, this is the
 main text.
 
    Nodes can also have multiple aliases.  Aliases allow searching for
 nodes via an alternative name.  For example, one may want to assign a
-well-known acronym (AI) to a node titled “Artificial Intelligence”.
+well-known acronym (AI) to a node titled "Artificial Intelligence".
 
-   To assign an alias to a node, add the “ROAM_ALIASES” property to the
+   To assign an alias to a node, add the "ROAM_ALIASES" property to the
 node:
 
      * Artificial Intelligence
@@ -1076,12 +946,12 @@ node:
    Alternatively, Org-roam provides some functions to add or remove
 aliases.
 
- -- Function: org-roam-alias-add alias
+   • Function: org-roam-alias-add alias
 
      Add ALIAS to the node at point.  When called interactively, prompt
      for the alias to add.
 
- -- Function: org-roam-alias-remove
+   • Function: org-roam-alias-remove
 
      Remove an alias from the node at point.
 
@@ -1113,7 +983,7 @@ the key to show up in the Org-roam buffer.  For example, a node for a
 website may use the URL as the ref, and a node for a paper may use an
 Org-ref citation key.
 
-   To add a ref, add to the “ROAM_REFS” property as follows:
+   To add a ref, add to the "ROAM_REFS" property as follows:
 
      * Google
      :PROPERTIES:
@@ -1132,12 +1002,12 @@ has a citation key and a URL at the same time.
 
    Org-roam also provides some functions to add or remove refs.
 
- -- Function: org-roam-ref-add ref
+   • Function: org-roam-ref-add ref
 
      Add REF to the node at point.  When called interactively, prompt
      for the ref to add.
 
- -- Function: org-roam-ref-remove
+   • Function: org-roam-ref-remove
 
      Remove a ref from the node at point.
 
@@ -1211,7 +1081,6 @@ Completions for Org-roam are provided via ‘completion-at-point’.
 Org-roam currently provides completions in two scenarios:
 
    • When within an Org bracket link
-
    • Anywhere
 
    Completions are installed locally in all Org-roam files.  To trigger
@@ -1254,12 +1123,12 @@ are the titles and aliases for all Org-roam nodes, and upon choosing a
 candidate a ‘roam:Title’ link will be inserted linking to the node of
 choice.
 
-   This is disable by default.  To enable it, set
+   This is disabled by default.  To enable it, set
 ‘org-roam-completion-everywhere’ to ‘t’:
 
      (setq org-roam-completion-everywhere t)
 
- -- Variable: org-roam-completion-everywhere
+   • Variable: org-roam-completion-everywhere
 
    When non-nil, provide link completion matching outside of Org links.
 
@@ -1293,7 +1162,7 @@ Org-roam extends the ‘org-capture’ system, providing a smoother
 note-taking experience.  However, these extensions mean Org-roam capture
 templates are incompatible with ‘org-capture’ templates.
 
-   Org-roam’s templates are specified by ‘org-roam-capture-templates’.
+   Org-roam's templates are specified by ‘org-roam-capture-templates’.
 Just like ‘org-capture-templates’, ‘org-roam-capture-templates’ can
 contain multiple templates.  If ‘org-roam-capture-templates’ only
 contains one template, there will be no prompt for template selection.
@@ -1318,30 +1187,24 @@ the elements of the template are similar to ‘org-capture’ templates.
                           "#+title: ${title}\n")
        :unnarrowed t))
 
-   • The template has short key ‘"d"’.  If you have only one template,
+  1. The template has short key ‘"d"’.  If you have only one template,
      org-roam automatically chooses this template for you.
-
-   • The template is given a description of ‘"default"’.
-
-   • ‘plain’ text is inserted.  Other options include Org headings via
+  2. The template is given a description of ‘"default"’.
+  3. ‘plain’ text is inserted.  Other options include Org headings via
      ‘entry’.
-
-   • Notice that the ‘target’ that’s usually in Org-capture templates is
+  4. Notice that the ‘target’ that's usually in Org-capture templates is
      missing here.
-
-   • ‘"%?"’ is the template inserted on each call to
-     ‘org-roam-capture-’.  This template means don’t insert any content,
+  5. ‘"%?"’ is the template inserted on each call to
+     ‘org-roam-capture-’.  This template means don't insert any content,
      but place the cursor here.
-
-   • ‘:target’ is a compulsory specification in the Org-roam capture
+  6. ‘:target’ is a compulsory specification in the Org-roam capture
      template.  The first element of the list indicates the type of the
      target, the second element indicates the location of the captured
      node, and the rest of the elements indicate prefilled template that
      will be inserted and the position of the point will be adjusted
      for.  The latter behavior varies from type to type of the capture
      target.
-
-   • ‘:unnarrowed t’ tells org-capture to show the contents for the
+  7. ‘:unnarrowed t’ tells org-capture to show the contents for the
      whole file, rather than narrowing to just the entry.  This is part
      of the Org-capture templates.
 
@@ -1354,27 +1217,24 @@ File: org-roam.info,  Node: Org-roam Template Expansion,  Prev: Template Walkthr
 12.2 Org-roam Template Expansion
 ================================
 
-Org-roam’s template definitions also extend org-capture’s template
+Org-roam's template definitions also extend org-capture's template
 syntax, to allow prefilling of strings.  We have seen a glimpse of this
 in *note Template Walkthrough: Template Walkthrough.
 
    Org-roam provides the ‘${foo}’ syntax for substituting variables with
-known strings.  ‘${foo}’’s substitution is performed as follows:
+known strings.  ‘${foo}’'s substitution is performed as follows:
 
-   • If ‘foo’ is a function, ‘foo’ is called with the current node as
+  1. If ‘foo’ is a function, ‘foo’ is called with the current node as
      its argument.
-
-   • Else if ‘org-roam-node-foo’ is a function, ‘foo’ is called with the
+  2. Else if ‘org-roam-node-foo’ is a function, ‘foo’ is called with the
      current node as its argument.  The ‘org-roam-node-’ prefix defines
-     many of Org-roam’s node accessors such as ‘org-roam-node-title’ and
+     many of Org-roam's node accessors such as ‘org-roam-node-title’ and
      ‘org-roam-node-level’.
-
-   • Else look up ‘org-roam-capture--info’ for ‘foo’.  This is an
+  3. Else look up ‘org-roam-capture--info’ for ‘foo’.  This is an
      internal variable that is set before the capture process begins.
-
-   • If none of the above applies, read a string using
+  4. If none of the above applies, read a string using
      ‘completing-read’.
-        • Org-roam also provides the ‘${foo=default_val}’ syntax, where
+       1. Org-roam also provides the ‘${foo=default_val}’ syntax, where
           if a default value is provided, will be the initial value for
           the ‘foo’ key during minibuffer completion.
 
@@ -1426,7 +1286,7 @@ File: org-roam.info,  Node: Installation (1),  Next: The roam-node protocol,  Up
 13.1.1 Installation
 -------------------
 
-To enable Org-roam’s protocol extensions, simply add the following to
+To enable Org-roam's protocol extensions, simply add the following to
 your init file:
 
      (require 'org-roam-protocol)
@@ -1439,9 +1299,8 @@ up ‘org-protocol’ are reproduced here.
 based on the protocols registered.  Hence, to use ‘org-protocol’, once
 must:
 
-   • launch the ‘emacsclient’ process
-
-   • Register ‘org-protocol://’ as a valid scheme-handler
+  1. launch the ‘emacsclient’ process
+  2. Register ‘org-protocol://’ as a valid scheme-handler
 
    The instructions for the latter for each operating system is detailed
 below.
@@ -1474,7 +1333,7 @@ running in your shell:
 
      xdg-mime default org-protocol.desktop x-scheme-handler/org-protocol
 
-   To disable the “confirm” prompt in Chrome, you can also make Chrome
+   To disable the "confirm" prompt in Chrome, you can also make Chrome
 show a checkbox to tick, so that the ‘Org-Protocol Client’ app will be
 used without confirmation.  To do this, run in a shell:
 
@@ -1504,22 +1363,20 @@ Mac OS
 
 For Mac OS, we need to create our own application.
 
-   • Launch Script Editor
-
-   • Use the following script, paying attention to the path to
+  1. Launch Script Editor
+  2. Use the following script, paying attention to the path to
      ‘emacsclient’:
 
      on open location this_URL
          set EC to "/usr/local/bin/emacsclient --no-wait "
          set filePath to quoted form of this_URL
-         do shell script EC & filePath
+         do shell script EC & filePath & " &> /dev/null &"
          tell application "Emacs" to activate
      end open location
 
-   • Save the script in ‘/Applications/OrgProtocolClient.app’, changing
-     the script type to “Application”, rather than “Script”.
-
-   • Edit ‘/Applications/OrgProtocolClient.app/Contents/Info.plist’,
+  1. Save the script in ‘/Applications/OrgProtocolClient.app’, changing
+     the script type to "Application", rather than "Script".
+  2. Edit ‘/Applications/OrgProtocolClient.app/Contents/Info.plist’,
      adding the following before the last ‘</dict>’ tag:
 
      <key>CFBundleURLTypes</key>
@@ -1534,24 +1391,42 @@ For Mac OS, we need to create our own application.
        </dict>
      </array>
 
-   • Save the file, and run the ‘OrgProtocolClient.app’ to register the
+  1. Save the file, and run the ‘OrgProtocolClient.app’ to register the
      protocol.
 
-   To disable the “confirm” prompt in Chrome, you can also make Chrome
+   To disable the "confirm" prompt in Chrome, you can also make Chrome
 show a checkbox to tick, so that the ‘OrgProtocol’ app will be used
 without confirmation.  To do this, run in a shell:
 
      defaults write com.google.Chrome ExternalProtocolDialogShowAlwaysOpenCheckbox -bool true
 
-   If you’re using Emacs Mac Port
+   If you're using Emacs Mac Port
 (https://github.com/railwaycat/homebrew-emacsmacport), it registered its
-‘Emacs.app‘ as the default handler for the URL scheme ‘org-protocol‘.
+'Emacs.app' as the default handler for the URL scheme 'org-protocol'.
 To make ‘OrgProtocol.app’ the default handler instead, run:
 
      defaults write com.apple.LaunchServices/com.apple.launchservices.secure LSHandlers -array-add \
      '{"LSHandlerPreferredVersions" = { "LSHandlerRoleAll" = "-"; }; LSHandlerRoleAll = "org.yourusername.OrgProtocol"; LSHandlerURLScheme = "org-protocol";}'
 
    Then restart your computer.
+
+   If you're using the Emacs Homebrew formula
+(https://formulae.brew.sh/formula/emacs), you may need one of the
+following additional configurations:
+
+  1. Add option '-c' to 'emacsclient' in the script, and start emacs
+     from command line with 'emacs -daemon'
+
+     on open location this_URL
+         set EC to "/usr/local/bin/emacsclient -c --no-wait "
+         set filePath to quoted form of this_URL
+         do shell script EC & filePath & " &> /dev/null &"
+         tell application "Emacs" to activate
+     end open location
+
+  1. Add '(server-start)' in .emacs (in this case you do not need option
+     '-c' for 'emacsclient' in the script, and you do not need to start
+     emacs with 'emacs -daemon'
 
    • Testing org-protocol
 
@@ -1565,8 +1440,8 @@ To make ‘OrgProtocol.app’ the default handler instead, run:
           No application knows how to open URL
           org-protocol://roam-ref?template=r&ref=test&title=this (Error
           Domain=NSOSStatusErrorDomain Code=-10814
-          “kLSApplicationNotFoundErr: E.g.  no application claims the
-          file” UserInfo={_LSLine=1489, _LSFunction=runEvaluator}).
+          "kLSApplicationNotFoundErr: E.g.  no application claims the
+          file" UserInfo={_LSLine=1489, _LSFunction=runEvaluator}).
 
      You may need to manually register your handler, like this:
 
@@ -1656,16 +1531,16 @@ org-roam-protocol::.
 
    The entry point to graph creation is ‘org-roam-graph’.
 
- -- Function: org-roam-graph & optional arg node
+   • Function: org-roam-graph & optional arg node
 
    Build and display a graph for NODE.  ARG may be any of the following
 values:
 
    • ‘nil’ show the full graph.
-
    • ‘integer’ an integer argument ‘N’ will show the graph for the
      connected components to node up to ‘N’ steps away.
- -- User Option: org-roam-graph-executable
+
+   • User Option: org-roam-graph-executable
 
      Path to the graphing executable (in this case, Graphviz).  Set this
      if Org-roam is unable to find the Graphviz executable on your
@@ -1674,14 +1549,13 @@ values:
      You may also choose to use ‘neato’ in place of ‘dot’, which
      generates a more compact graph layout.
 
- -- User Option: org-roam-graph-viewer
+   • User Option: org-roam-graph-viewer
 
      Org-roam defaults to using Firefox (located on PATH) to view the
      SVG, but you may choose to set it to:
 
-        • A string, which is a path to the program used
-
-        • a function accepting a single argument: the graph file path.
+       1. A string, which is a path to the program used
+       2. a function accepting a single argument: the graph file path.
 
      ‘nil’ uses ‘view-file’ to view the graph.
 
@@ -1709,24 +1583,24 @@ Org-roam supports some of them.  See
 <https://graphviz.gitlab.io/_pages/doc/info/attrs.html> for customizable
 options.
 
- -- User Option: org-roam-graph-filetype
+   • User Option: org-roam-graph-filetype
 
      The file type to generate for graphs.  This defaults to ‘"svg"’.
 
- -- User Option: org-roam-graph-extra-config
+   • User Option: org-roam-graph-extra-config
 
-     Extra options passed to graphviz for the digraph (The “G”
+     Extra options passed to graphviz for the digraph (The "G"
      attributes).  Example: ‘'~(("rankdir" . "LR"))’
 
- -- User Option: org-roam-graph-node-extra-config
+   • User Option: org-roam-graph-node-extra-config
 
      An alist of options to style the nodes.  The car of the alist node
      type such as ‘"id"’, or ‘"http"’.  The cdr of the list is another
-     alist of Graphviz node options (the “N” attributes).
+     alist of Graphviz node options (the "N" attributes).
 
- -- User Option: org-roam-graph-edge-extra-config
+   • User Option: org-roam-graph-edge-extra-config
 
-     Extra options for edges in the graphviz output (The “E”
+     Extra options for edges in the graphviz output (The "E"
      attributes).  Example: ‘'(("dir" . "back"))’
 
 
@@ -1751,12 +1625,12 @@ File: org-roam.info,  Node: Configuration,  Next: Usage,  Up: org-roam-dailies
 
 For ‘org-roam-dailies’ to work, you need to define two variables:
 
- -- Variable: org-roam-dailies-directory
+   • Variable: ‘org-roam-dailies-directory’
 
      Path to daily-notes.  This path is relative to
      ‘org-roam-directory’.
 
- -- Variable: org-roam-dailies-capture-templates
+   • Variable: ‘org-roam-dailies-capture-templates’
 
      Capture templates for daily-notes in Org-roam.
 
@@ -1780,57 +1654,57 @@ File: org-roam.info,  Node: Usage,  Prev: Configuration,  Up: org-roam-dailies
 
 ‘org-roam-dailies’ provides these interactive functions:
 
- -- Function: org-roam-dailies-capture-today &optional goto
+   • Function: ‘org-roam-dailies-capture-today’ &optional goto
 
      Create an entry in the daily note for today.
 
      When ‘goto’ is non-nil, go to the note without creating an entry.
 
- -- Function: org-roam-dailies-goto-today
+   • Function: ‘org-roam-dailies-goto-today’
 
      Find the daily note for today, creating it if necessary.
 
    There are variants of those commands for ‘-yesterday’ and
 ‘-tomorrow’:
 
- -- Function: org-roam-dailies-capture-yesterday n &optional goto
+   • Function: ‘org-roam-dailies-capture-yesterday’ n &optional goto
 
      Create an entry in the daily note for yesterday.
 
      With numeric argument ‘n’, use the daily note ‘n’ days in the past.
 
- -- Function: org-roam-dailies-goto-yesterday
+   • Function: ‘org-roam-dailies-goto-yesterday’
 
      With numeric argument N, use the daily-note N days in the future.
 
    There are also commands which allow you to use Emacs’s ‘calendar’ to
 find the date
 
- -- Function: org-roam-dailies-capture-date
+   • Function: ‘org-roam-dailies-capture-date’
 
      Create an entry in the daily note for a date using the calendar.
 
      Prefer past dates, unless ‘prefer-future’ is non-nil.
 
-     With a ’C-u’ prefix or when ‘goto’ is non-nil, go the note without
+     With a 'C-u' prefix or when ‘goto’ is non-nil, go the note without
      creating an entry.
 
- -- Function: org-roam-dailies-goto-date
+   • Function: ‘org-roam-dailies-goto-date’
 
      Find the daily note for a date using the calendar, creating it if
      necessary.
 
      Prefer past dates, unless ‘prefer-future’ is non-nil.
 
- -- Function: org-roam-dailies-find-directory
+   • Function: ‘org-roam-dailies-find-directory’
 
      Find and open ‘org-roam-dailies-directory’.
 
- -- Function: org-roam-dailies-goto-previous-note
+   • Function: ‘org-roam-dailies-goto-previous-note’
 
      When in an daily-note, find the previous one.
 
- -- Function: org-roam-dailies-goto-next-note
+   • Function: ‘org-roam-dailies-goto-next-note’
 
      When in an daily-note, find the next one.
 
@@ -1842,7 +1716,7 @@ File: org-roam.info,  Node: org-roam-export,  Prev: org-roam-dailies,  Up: Exten
 
 Because Org-roam files are plain org files, they can be exported easily
 using ‘org-export’ to a variety of formats, including ‘html’ and ‘pdf’.
-However, Org-roam relies heavily on ID links, which Org’s html export
+However, Org-roam relies heavily on ID links, which Org's html export
 has poor support of.  To fix this, Org-roam provides a bunch of
 overrides to better support export.  To use them, simply run:
 
@@ -1865,9 +1739,9 @@ File: org-roam.info,  Node: Garbage Collection,  Up: Performance Optimization
 =======================
 
 During the cache-build process, Org-roam generates a lot of in-memory
-data-structures (such as the Org file’s AST), which are discarded after
+data-structures (such as the Org file's AST), which are discarded after
 use.  These structures are garbage collected at regular intervals (see
-*note info:elisp#Garbage Collection: (elisp)Garbage Collection.).
+*note info:elisp#Garbage Collection: (elisp)Garbage Collection.).
 
    Org-roam provides the option ‘org-roam-db-gc-threshold’ to
 temporarily change the threshold value for GC to be triggered during
@@ -1992,7 +1866,6 @@ screenshot and yank images from the web into your notes:
  [image src="images/org-download.gif" ]
 
 
-
 Figure: org-download
 
      (use-package org-download
@@ -2008,11 +1881,10 @@ File: org-roam.info,  Node: mathpixel,  Next: Org-noter / Interleave,  Prev: Org
 15.6 mathpix.el
 ===============
 
-mathpix.el (https://github.com/jethrokuan/mathpix.el) uses Mathpix’s
+mathpix.el (https://github.com/jethrokuan/mathpix.el) uses Mathpix's
 (https://mathpix.com/) API to convert clips into latex equations:
 
  [image src="images/mathpix.gif" ]
-
 
 
 Figure: mathpix
@@ -2042,7 +1914,7 @@ File: org-roam.info,  Node: Bibliography,  Next: Spaced Repetition,  Prev: Org-n
 =================
 
 Org 9.5 added native citation and bibliography functionality, called
-“org-cite”, which org-roam supports.
+"org-cite", which org-roam supports.
 
    org-roam-bibtex (https://github.com/org-roam/org-roam-bibtex) offers
 tight integration between org-ref (https://github.com/jkitchin/org-ref),
@@ -2084,7 +1956,6 @@ File: org-roam.info,  Node: FAQ,  Next: Developer's Guide to Org-roam,  Prev: Th
 * How do I migrate from Roam Research?::
 * How to migrate from Org-roam v1?::
 * How do I publish my notes with an Internet-friendly graph?::
-* I’m seeing this “Selecting deleted buffer” error. What do I do?: I'm seeing this ``Selecting deleted buffer'' error What do I do?.
 
 
 File: org-roam.info,  Node: How do I have more than one Org-roam directory?,  Next: How do I create a note whose title already matches one of the candidates?,  Up: FAQ
@@ -2126,17 +1997,18 @@ File: org-roam.info,  Node: How do I create a note whose title already matches o
 ==============================================================================
 
 This situation arises when, for example, one would like to create a note
-titled “bar” when “barricade” already exists.
+titled "bar" when "barricade" already exists.
 
    The solution is dependent on the mini-buffer completion framework in
 use.  Here are the solutions:
 
-   • Ivycall ‘ivy-immediate-done’, typically bound to ‘C-M-j’.
+Ivy
+     call ‘ivy-immediate-done’, typically bound to ‘C-M-j’.
      Alternatively, set ‘ivy-use-selectable-prompt’ to ‘t’, so that
-     “bar” is now selectable.
-
-   • HelmOrg-roam should provide a selectable “[?]  bar” candidate at
-     the top of the candidate list.
+     "bar" is now selectable.
+Helm
+     Org-roam should provide a selectable "[?]  bar" candidate at the
+     top of the candidate list.
 
 
 File: org-roam.info,  Node: How can I stop Org-roam from creating IDs everywhere?,  Next: How do I migrate from Roam Research?,  Prev: How do I create a note whose title already matches one of the candidates?,  Up: FAQ
@@ -2146,7 +2018,7 @@ File: org-roam.info,  Node: How can I stop Org-roam from creating IDs everywhere
 
 Other than the interactive commands that Org-roam provides, Org-roam
 does not create IDs everywhere.  If you are noticing that IDs are being
-created even when you don’t want them to be (e.g.  when tangling an Org
+created even when you don't want them to be (e.g.  when tangling an Org
 file), check the value you have set for ‘org-id-link-to-org-use-id’:
 setting it to ‘'create-if-interactive’ is a popular option.
 
@@ -2176,45 +2048,38 @@ documentation above about nodes.
 migrate your v1 notes to v2, use ‘M-x org-roam-migrate-wizard’.  This
 blog post
 (https://d12frosted.io/posts/2021-06-11-path-to-org-roam-v2.html)
-provides a good overview of what’s new in v2 and how to migrate.
+provides a good overview of what's new in v2 and how to migrate.
 
    Essentially, to migrate notes from v1 to v2, one must:
 
-   • Add IDs to all existing notes.  These are located in top-level
+  1. Add IDs to all existing notes.  These are located in top-level
      property drawers (Although note that in v2, not all files need to
      have IDs).
-
-   • Update the Org-roam database to conform to the new schema.
-
-   • Replace ‘#+ROAM_KEY’ into the ‘ROAM_REFS’ property
-
-   • Replace ‘#+ROAM_ALIAS’ into the ‘ROAM_ALIASES’ property
-
-   • Move ‘#+ROAM_TAGS’ into the ‘#+FILETAGS’ property for file-level
+  2. Update the Org-roam database to conform to the new schema.
+  3. Replace ‘#+ROAM_KEY’ into the ‘ROAM_REFS’ property
+  4. Replace ‘#+ROAM_ALIAS’ into the ‘ROAM_ALIASES’ property
+  5. Move ‘#+ROAM_TAGS’ into the ‘#+FILETAGS’ property for file-level
      nodes, and the ‘ROAM_TAGS’ property for headline nodes
-
-   • Replace existing file links with ID links.
+  6. Replace existing file links with ID links.
 
 
-File: org-roam.info,  Node: How do I publish my notes with an Internet-friendly graph?,  Next: I'm seeing this ``Selecting deleted buffer'' error What do I do?,  Prev: How to migrate from Org-roam v1?,  Up: FAQ
+File: org-roam.info,  Node: How do I publish my notes with an Internet-friendly graph?,  Prev: How to migrate from Org-roam v1?,  Up: FAQ
 
 16.6 How do I publish my notes with an Internet-friendly graph?
 ===============================================================
 
 The default graph builder creates a graph with an org-protocol
 (https://orgmode.org/worg/org-contrib/org-protocol.html) handler which
-is convenient when you’re working locally but inconvenient when you want
+is convenient when you're working locally but inconvenient when you want
 to publish your notes for remote access.  Likewise, it defaults to
 displaying the graph in Emacs which has the exact same caveats.  This
-problem is solvable in the following way using org-mode’s native
+problem is solvable in the following way using org-mode's native
 publishing (https://orgmode.org/manual/Publishing.html) capability:
 
-   • configure org-mode to publish your org-roam notes as a project.
-
-   • create a function that overrides the default org-protocol link
+  1. configure org-mode to publish your org-roam notes as a project.
+  2. create a function that overrides the default org-protocol link
      creation function(‘org-roam-default-link-builder’).
-
-   • create a hook that’s called at the end of graph creation to copy
+  3. create a hook that's called at the end of graph creation to copy
      the generated graph to the appropriate place.
 
    The example code below is used to publish to a local directory where
@@ -2233,11 +2098,9 @@ File: org-roam.info,  Node: Configure org-mode for publishing,  Next: Overriding
 ----------------------------------------
 
 This has two steps:
-   • Setting of a _roam_ project that publishes your notes.
-
-   • Configuring the _sitemap.html_ generation.
-
-   • Setting up ‘org-publish’ to generate the graph.
+  1. Setting of a _roam_ project that publishes your notes.
+  2. Configuring the _sitemap.html_ generation.
+  3. Setting up ‘org-publish’ to generate the graph.
 
    This will require code like the following:
      (defun roam-sitemap (title list)
@@ -2296,31 +2159,9 @@ to the publishing directory.  Example code follows:
                                             (setq my-publish-time 0)))))
 
 
-File: org-roam.info,  Node: I'm seeing this ``Selecting deleted buffer'' error What do I do?,  Prev: How do I publish my notes with an Internet-friendly graph?,  Up: FAQ
-
-16.7 I’m seeing this “Selecting deleted buffer” error. What do I do?
-====================================================================
-
-The “selecting deleted buffer” error usually occurs when you don’t have
-a working ‘emacsql-sqlite’ executable.  Org-roam relies on this
-executable to function properly, and doesn’t catch this error.  This
-issue is most commonly seen on Windows setups.  You can browse through
-the various GitHub issues posted about this here
-(https://github.com/org-roam/org-roam/issues?q=is%3Aissue+selecting+deleted).
-
-   To fix this, you can try the following:
-
-   • If on Windows, try replacing your system binary with this one
-     (https://github.com/nobiot/emacsql-sqlite.exe) that has been proven
-     to work
-
-   • Use the ‘emacsql-sqlite3’ option rather than compiling your own
-     emacsql binary (see *note How to cache::).
-
-
 File: org-roam.info,  Node: Developer's Guide to Org-roam,  Next: Appendix,  Prev: FAQ,  Up: Top
 
-17 Developer’s Guide to Org-roam
+17 Developer's Guide to Org-roam
 ********************************
 
 * Menu:
@@ -2331,7 +2172,7 @@ File: org-roam.info,  Node: Developer's Guide to Org-roam,  Next: Appendix,  Pre
 
 File: org-roam.info,  Node: Org-roam's Design Principle,  Next: Building Extensions and Advanced Customization of Org-roam,  Up: Developer's Guide to Org-roam
 
-17.1 Org-roam’s Design Principle
+17.1 Org-roam's Design Principle
 ================================
 
 Org-roam is primarily motivated by the need for a dual representation.
@@ -2348,21 +2189,19 @@ due by next week?).  Interfaces such as Org-agenda slow to a crawl when
 the number of files becomes unwieldy, which can quickly become the case.
 
    At its core, Org-roam provides a database abstraction layer,
-providing a dual representation of what’s already available in
+providing a dual representation of what's already available in
 plain-text.  This allows us (humans) to continue working with
 plain-text, while programs can utilize the database layer to perform
 complex queries.  These capabilities include, but are not limited to:
 
    • link graph traversal and visualization
-
    • Instantaneous SQL-like queries on headlines
         • What are my TODOs, scheduled for X, or due by Y?
-
    • Accessing the properties of a node, such as its tags, refs, TODO
      state or priority
 
    All of these functionality is powered by this database abstraction
-layer.  Hence, at its core Org-roam’s primary goal is to provide a
+layer.  Hence, at its core Org-roam's primary goal is to provide a
 resilient dual representation that is cheap to maintain, easy to
 understand, and is as up-to-date as it possibly can.  Org-roam also then
 exposes an API to this database abstraction layer for users who would
@@ -2374,23 +2213,21 @@ File: org-roam.info,  Node: Building Extensions and Advanced Customization of Or
 17.2 Building Extensions and Advanced Customization of Org-roam
 ===============================================================
 
-Because Org-roam’s core functionality is small, it is possible and
+Because Org-roam's core functionality is small, it is possible and
 sometimes desirable to build extensions on top of it.  These extensions
-may one or more of the following functionalities:
+may use one or more of the following functionalities:
 
-   • Access to Org-roam’s database
-
-   • Usage/modification of Org-roam’s interactive commands
+   • Access to Org-roam's database
+   • Usage/modification of Org-roam's interactive commands
 
    Org-roam provides no guarantees that extensions will continue to
 function as Org-roam evolves, but by following these simple rules,
 extensions can be made robust to local changes in Org-roam.
 
-   • Extensions should not modify the database schema.  Any extension
+  1. Extensions should not modify the database schema.  Any extension
      that requires the caching of additional data should make a request
      upstream to Org-roam.
-
-   • Extensions requiring access to the database should explicitly state
+  2. Extensions requiring access to the database should explicitly state
      support for the database version (‘org-roam-db-version’), and only
      conditionally load when support is available.
 
@@ -2428,16 +2265,15 @@ The node interface is cleanly defined using ‘cl-defstruct’.  The primary
 method to access nodes is ‘org-roam-node-at-point’ and
 ‘org-roam-node-read’:
 
- -- Function: org-roam-node-at-point &optional assert
+   • Function: org-roam-node-at-point &optional assert
 
      Return the node at point.  If ASSERT, throw an error if there is no
      node at point.
 
- -- Function: org-roam-node-read &optional initial-input filter-fn
-          sort-fn
-     require-match
+   • Function: org-roam-node-read &optional initial-input filter-fn
+     sort-fn require-match
 
-     Read and return an ‘org-roam-node’.  INITIAL-INPUT is the initial
+     Read and return an 'org-roam-node'.  INITIAL-INPUT is the initial
      minibuffer prompt value.  FILTER-FN is a function to filter out
      nodes: it takes a single argument (an ‘org-roam-node’), and when
      nil is returned the node will be filtered out.  SORT-FN is a
@@ -2469,16 +2305,17 @@ File: org-roam.info,  Node: Extending the Capture System,  Prev: Accessing and M
 17.2.3 Extending the Capture System
 -----------------------------------
 
-Org-roam applies some patching over Org’s capture system to smooth out
-the user experience, and sometimes it is desirable to use Org-roam’s
+Org-roam applies some patching over Org's capture system to smooth out
+the user experience, and sometimes it is desirable to use Org-roam's
 capturing system instead.  The exposed function to be used in extensions
 is ‘org-roam-capture-’:
 
- -- Function: org-roam-capture- &key goto keys node info props templates
+   • Function: org-roam-capture- &key goto keys node info props
+     templates
 
-     Main entry point.  GOTO and KEYS correspond to ‘org-capture’
-     arguments.  INFO is a plist for filling up Org-roam’s capture
-     templates.  NODE is an ‘org-roam-node’ construct containing
+     Main entry point.  GOTO and KEYS correspond to 'org-capture'
+     arguments.  INFO is a plist for filling up Org-roam's capture
+     templates.  NODE is an 'org-roam-node' construct containing
      information about the node.  PROPS is a plist containing additional
      Org-roam properties for each template.  TEMPLATES is a list of
      org-roam templates.
@@ -2513,32 +2350,25 @@ File: org-roam.info,  Node: Note-taking Workflows,  Next: Ecosystem,  Up: Append
 18.1 Note-taking Workflows
 ==========================
 
-   • Books
+Books
         • How To Take Smart Notes
           (https://www.goodreads.com/book/show/34507927-how-to-take-smart-notes)
-
-   • Articles
+Articles
         • The Zettelkasten Method - LessWrong 2.0
           (https://www.lesswrong.com/posts/NfdHG6oHBJ8Qxc26s/the-zettelkasten-method-1)
-
         • Building a Second Brain in Roam...And Why You Might Want To :
           RoamResearch
           (https://reddit.com/r/RoamResearch/comments/eho7de/building_a_second_brain_in_roamand_why_you_might)
-
         • Roam Research: Why I Love It and How I Use It - Nat Eliason
           (https://www.nateliason.com/blog/roam)
-
-        • Adam Keesling’s Twitter Thread
+        • Adam Keesling's Twitter Thread
           (https://twitter.com/adam_keesling/status/1196864424725774336?s=20)
-
         • How To Take Smart Notes With Org-mode · Jethro Kuan
           (https://blog.jethro.dev/posts/how_to_take_smart_notes_org/)
-
-   • Threads
+Threads
         • Ask HN: How to Take Good Notes
           (https://news.ycombinator.com/item?id=22473209)
-
-   • Videos
+Videos
         • How to Use Roam to Outline a New Article in Under 20 Minutes
           (https://www.youtube.com/watch?v=RvWic15iXjk)
 
@@ -2566,151 +2396,103 @@ File: org-roam.info,  Node: Function Index,  Next: Variable Index,  Prev: Comman
 Appendix C Function Index
 *************************
 
- [index ]
-* Menu:
-
-* org-roam-alias-add:                    Titles and Aliases.   (line 25)
-* org-roam-alias-remove:                 Titles and Aliases.   (line 30)
-* org-roam-buffer-display-dedicated:     The Org-roam Buffer.  (line 30)
-* org-roam-buffer-toggle:                The Org-roam Buffer.  (line 23)
-* org-roam-capture-:                     Extending the Capture System.
-                                                               (line 11)
-* org-roam-dailies-capture-date:         Usage.                (line 34)
-* org-roam-dailies-capture-today:        Usage.                (line  8)
-* org-roam-dailies-capture-yesterday:    Usage.                (line 21)
-* org-roam-dailies-find-directory:       Usage.                (line 50)
-* org-roam-dailies-goto-date:            Usage.                (line 43)
-* org-roam-dailies-goto-next-note:       Usage.                (line 58)
-* org-roam-dailies-goto-previous-note:   Usage.                (line 54)
-* org-roam-dailies-goto-today:           Usage.                (line 14)
-* org-roam-dailies-goto-yesterday:       Usage.                (line 27)
-* org-roam-graph:                        org-roam-graph.       (line 14)
-* org-roam-node-at-point:                Accessing and Modifying Nodes.
-                                                               (line 10)
-* org-roam-node-read:                    Accessing and Modifying Nodes.
-                                                               (line 15)
-* org-roam-ref-add:                      Refs.                 (line 30)
-* org-roam-ref-remove:                   Refs.                 (line 35)
-
 
 File: org-roam.info,  Node: Variable Index,  Prev: Function Index,  Up: Top
 
 Appendix D Variable Index
 *************************
 
- [index ]
-* Menu:
-
-* org-roam-completion-everywhere:        Completing anywhere.  (line 18)
-* org-roam-dailies-capture-templates:    Configuration.        (line 13)
-* org-roam-dailies-directory:            Configuration.        (line  8)
-* org-roam-db-extra-links-elements:      What to cache.        (line 34)
-* org-roam-db-extra-links-exclude-keys:  What to cache.        (line 48)
-* org-roam-db-update-on-save:            When to cache.        (line 15)
-* org-roam-graph-edge-extra-config:      Graph Options.        (line 26)
-* org-roam-graph-executable:             org-roam-graph.       (line 23)
-* org-roam-graph-extra-config:           Graph Options.        (line 15)
-* org-roam-graph-filetype:               Graph Options.        (line 11)
-* org-roam-graph-node-extra-config:      Graph Options.        (line 20)
-* org-roam-graph-viewer:                 org-roam-graph.       (line 32)
-* org-roam-node-display-template:        Customizing Node Completions.
-                                                               (line 10)
-
-Emacs 29.0.50 (Org mode 9.6)
+Emacs 29.4 (Org mode 9.7.19)
 
 
 Tag Table:
-Node: Top754
-Node: Introduction4514
-Ref: Introduction-Footnote-16659
-Node: Target Audience6768
-Node: A Brief Introduction to the Zettelkasten Method8644
-Node: Installation11802
-Node: Installing from MELPA12166
-Node: Installing from Source13181
-Node: Installation Troubleshooting16164
-Node: C Compiler16366
-Node: C Compiler for Windows16937
-Node: Getting Started18178
-Node: The Org-roam Node18470
-Node: Links between Nodes19298
-Node: Setting up Org-roam19703
-Node: Creating and Linking Nodes21310
-Node: Customizing Node Completions23030
-Node: Customizing Node Caching25250
-Node: How to cache25486
-Node: What to cache27679
-Node: When to cache29807
-Node: The Org-roam Buffer30576
-Node: Navigating the Org-roam Buffer32032
-Node: Configuring what is displayed in the buffer32748
-Node: Configuring the Org-roam buffer display34079
-Node: Styling the Org-roam buffer35580
-Node: Node Properties35792
-Node: Standard Org properties36011
-Node: Titles and Aliases36361
-Node: Tags37362
-Node: Refs38022
-Node: Citations39222
-Node: Using the Cached Information39788
-Node: Completion40935
-Node: Completing within Link Brackets41731
-Node: Completing anywhere42181
-Node: Encryption42957
-Node: The Templating System43713
-Node: Template Walkthrough44430
-Node: Org-roam Template Expansion46274
-Node: Extensions48161
-Node: org-roam-protocol48397
-Node: Installation (1)48859
-Node: Linux49701
-Node: Mac OS51227
-Ref: Testing org-protocol53265
-Node: Windows54278
-Node: The roam-node protocol55021
-Node: The roam-ref protocol55408
-Node: org-roam-graph56587
-Node: Graph Options58484
-Node: org-roam-dailies59506
-Node: Configuration59793
-Node: Usage60590
-Node: org-roam-export62332
-Node: Performance Optimization62852
-Node: Garbage Collection63058
-Node: The Org-mode Ecosystem63852
-Node: Browsing History with winner-mode64349
-Node: Versioning Notes65221
-Node: Full-text search with Deft66012
-Node: Org-journal66763
-Node: Org-download67575
-Node: mathpixel68094
-Node: Org-noter / Interleave68675
-Node: Bibliography69067
-Node: Spaced Repetition69828
-Node: FAQ70484
-Node: How do I have more than one Org-roam directory?71091
-Node: How do I create a note whose title already matches one of the candidates?72662
-Node: How can I stop Org-roam from creating IDs everywhere?73582
-Node: How do I migrate from Roam Research?74276
-Node: How to migrate from Org-roam v1?74773
-Node: How do I publish my notes with an Internet-friendly graph?76182
-Node: Configure org-mode for publishing77624
-Node: Overriding the default link creation function79110
-Node: Copying the generated file to the export directory79782
-Node: I'm seeing this ``Selecting deleted buffer'' error What do I do?80753
-Node: Developer's Guide to Org-roam81811
-Node: Org-roam's Design Principle82085
-Node: Building Extensions and Advanced Customization of Org-roam84075
-Node: Accessing the Database85337
-Node: Accessing and Modifying Nodes86066
-Node: Extending the Capture System87942
-Node: Appendix89484
-Node: Note-taking Workflows89671
-Node: Ecosystem90953
-Node: Keystroke Index91070
-Node: Command Index91221
-Node: Function Index91374
-Node: Variable Index93152
+Node: Top756
+Node: Introduction4250
+Ref: Introduction-Footnote-16385
+Node: Target Audience6494
+Node: A Brief Introduction to the Zettelkasten Method8368
+Node: Installation11504
+Node: Installing from MELPA11833
+Node: Installing from Source12842
+Node: Getting Started15742
+Node: The Org-roam Node16034
+Node: Links between Nodes16847
+Node: Setting up Org-roam17250
+Node: Creating and Linking Nodes18855
+Node: Customizing Node Completions20569
+Node: Customizing Node Caching22754
+Node: How to cache22990
+Node: What to cache23287
+Node: When to cache25419
+Node: The Org-roam Buffer26191
+Node: Navigating the Org-roam Buffer27648
+Node: Configuring what is displayed in the buffer28361
+Node: Configuring the Org-roam buffer display30170
+Node: Styling the Org-roam buffer31668
+Node: Node Properties31880
+Node: Standard Org properties32099
+Node: Titles and Aliases32444
+Node: Tags33439
+Node: Refs34099
+Node: Citations35301
+Node: Using the Cached Information35867
+Node: Completion37014
+Node: Completing within Link Brackets37809
+Node: Completing anywhere38259
+Node: Encryption39039
+Node: The Templating System39795
+Node: Template Walkthrough40510
+Node: Org-roam Template Expansion42330
+Node: Extensions44196
+Node: org-roam-protocol44432
+Node: Installation (1)44894
+Node: Linux45729
+Node: Mac OS47251
+Ref: Testing org-protocol49988
+Node: Windows50997
+Node: The roam-node protocol51740
+Node: The roam-ref protocol52127
+Node: org-roam-graph53306
+Node: Graph Options55207
+Node: org-roam-dailies56229
+Node: Configuration56516
+Node: Usage57331
+Node: org-roam-export59150
+Node: Performance Optimization59668
+Node: Garbage Collection59874
+Node: The Org-mode Ecosystem60668
+Node: Browsing History with winner-mode61165
+Node: Versioning Notes62037
+Node: Full-text search with Deft62828
+Node: Org-journal63579
+Node: Org-download64391
+Node: mathpixel64909
+Node: Org-noter / Interleave65487
+Node: Bibliography65879
+Node: Spaced Repetition66636
+Node: FAQ67292
+Node: How do I have more than one Org-roam directory?67760
+Node: How do I create a note whose title already matches one of the candidates?69331
+Node: How can I stop Org-roam from creating IDs everywhere?70232
+Node: How do I migrate from Roam Research?70924
+Node: How to migrate from Org-roam v1?71421
+Node: How do I publish my notes with an Internet-friendly graph?72811
+Node: Configure org-mode for publishing74166
+Node: Overriding the default link creation function75644
+Node: Copying the generated file to the export directory76316
+Node: Developer's Guide to Org-roam77287
+Node: Org-roam's Design Principle77559
+Node: Building Extensions and Advanced Customization of Org-roam79541
+Node: Accessing the Database80795
+Node: Accessing and Modifying Nodes81524
+Node: Extending the Capture System83392
+Node: Appendix84928
+Node: Note-taking Workflows85115
+Node: Ecosystem86360
+Node: Keystroke Index86477
+Node: Command Index86628
+Node: Function Index86781
+Node: Variable Index86935
 
 End Tag Table
 

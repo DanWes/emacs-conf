@@ -1,13 +1,13 @@
-(define-package "transient" "20231103.2312" "Transient commands"
+(define-package "transient" "20250306.1916" "Transient commands"
   '((emacs "26.1")
-    (compat "29.1.4.1")
+    (compat "30.0.0.0")
     (seq "2.24"))
-  :commit "b4a29636365d12a8079c3908ff8ffce5f84b85d3" :authors
-  '(("Jonas Bernoulli" . "jonas@bernoul.li"))
+  :commit "4030862396130b3dcfedabe509a4fc6cb218c49f" :authors
+  '(("Jonas Bernoulli" . "emacs.transient@jonas.bernoulli.dev"))
   :maintainers
-  '(("Jonas Bernoulli" . "jonas@bernoul.li"))
+  '(("Jonas Bernoulli" . "emacs.transient@jonas.bernoulli.dev"))
   :maintainer
-  '("Jonas Bernoulli" . "jonas@bernoul.li")
+  '("Jonas Bernoulli" . "emacs.transient@jonas.bernoulli.dev")
   :keywords
   '("extensions")
   :url "https://github.com/magit/transient")

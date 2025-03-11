@@ -94,7 +94,7 @@
 (declare-function posframe-show "posframe")
 
 ;;; Server.
-(defvar anaconda-mode-server-version "0.1.16"
+(defvar anaconda-mode-server-version "0.1.17"
   "Server version needed to run `anaconda-mode'.")
 
 (defvar anaconda-mode-process-name "anaconda-mode"
@@ -784,14 +784,14 @@ Show ERROR-MESSAGE if result is empty."
 (defun turn-on-anaconda-eldoc-mode ()
   "Turn on `anaconda-eldoc-mode'."
   (add-hook 'eldoc-documentation-functions
-            'anaconda-mode-eldoc-function nil 't)
-  (eldoc-mode +1))
+            #'anaconda-mode-eldoc-function nil 't)
+  (unless (bound-and-true-p eldoc-mode)
+    (eldoc-mode +1)))
 
 (defun turn-off-anaconda-eldoc-mode ()
   "Turn off `anaconda-eldoc-mode'."
   (remove-hook 'eldoc-documentation-functions
-               'anaconda-mode-eldoc-function 't)
-  (eldoc-mode -1))
+               #'anaconda-mode-eldoc-function 't))
 
 (provide 'anaconda-mode)
 

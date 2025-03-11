@@ -1,11 +1,11 @@
-(define-package "popwin" "20210215.1849" "Popup Window Manager"
+(define-package "popwin" "20240925.752" "Popup Window Manager"
   '((emacs "24.3"))
-  :commit "1184368d3610bd0d0ca4a3db4068048c562c2b50" :authors
+  :commit "58adcd0ca7c3dbd58626ec7019252d64cbc73042" :authors
   '(("Tomohiro Matsuyama" . "m2ym.pub@gmail.com"))
   :maintainers
-  '(("Tomohiro Matsuyama" . "m2ym.pub@gmail.com"))
+  '(("Jen-Chieh Shen" . "jcs090218@gmail.com"))
   :maintainer
-  '("Tomohiro Matsuyama" . "m2ym.pub@gmail.com")
+  '("Jen-Chieh Shen" . "jcs090218@gmail.com")
   :keywords
   '("convenience")
   :url "https://github.com/emacsorphanage/popwin")

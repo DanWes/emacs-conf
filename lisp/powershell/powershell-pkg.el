@@ -1,6 +1,6 @@
-(define-package "powershell" "20220805.1712" "Mode for editing PowerShell scripts"
+(define-package "powershell" "20240825.1440" "Mode for editing PowerShell scripts"
   '((emacs "24"))
-  :commit "f2da15857e430206e215a3c65289b4058ae3c976" :authors
+  :commit "38727f1cdaf0c937a62b68ee52ec7196b8149f93" :authors
   '(("Frédéric Perrin" . "fredericperrinreselfr"))
   :maintainers
   '(("Frédéric Perrin" . "fredericperrinreselfr"))

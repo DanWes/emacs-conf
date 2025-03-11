@@ -1,6 +1,6 @@
 ;;; org-ref-core.el --- citations, cross-references and bibliographies in org-mode -*- lexical-binding: t; -*-
 
-;; Copyright(C) 2014-2021 John Kitchin
+;; Copyright(C) 2014-2024 John Kitchin
 
 ;; This file is not currently part of GNU Emacs.
 
@@ -53,6 +53,7 @@
 (require 'org-ref-utils)
 (require 'org-ref-bibtex)
 (require 'org-ref-glossary)
+(require 'openalex)
 
 
 ;;* Custom variables
@@ -337,3 +338,7 @@ provide their own version."
 (provide 'org-ref-core)
 
 ;;; org-ref-core.el ends here
+
+;; Local Variables:
+;; byte-compile-warnings: (not docstrings docstrings-wide)
+;; End:

@@ -1,4 +1,4 @@
-(define-package "org-ref" "20231101.2355" "citations, cross-references and bibliographies in org-mode"
+(define-package "org-ref" "20250301.1918" "citations, cross-references and bibliographies in org-mode"
   '((org "9.4")
     (dash "0")
     (s "0")
@@ -9,8 +9,9 @@
     (parsebib "0")
     (bibtex-completion "0")
     (citeproc "0")
-    (ox-pandoc "0"))
-  :commit "195b8d3209aff956ecdd755422700e8517a34d11" :authors
+    (ox-pandoc "0")
+    (request "0"))
+  :commit "edbb80863ef63ef52ef04fce3239e063843f8d30" :authors
   '(("John Kitchin" . "jkitchin@andrew.cmu.edu"))
   :maintainers
   '(("John Kitchin" . "jkitchin@andrew.cmu.edu"))

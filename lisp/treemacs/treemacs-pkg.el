@@ -1,4 +1,4 @@
-(define-package "treemacs" "20231101.1150" "A tree style file explorer package"
+(define-package "treemacs" "20250105.1321" "A tree style file explorer package"
   '((emacs "26.1")
     (cl-lib "0.5")
     (dash "2.11.0")
@@ -8,7 +8,7 @@
     (hydra "0.13.2")
     (ht "2.2")
     (cfrs "1.3.2"))
-  :commit "92e173b3daac5e3f03fa7a63475f1d692e0c1958" :authors
+  :commit "32bb3dd02ddfca85661614b3b227e770fab821e2" :authors
   '(("Alexander Miller" . "alexanderm@web.de"))
   :maintainers
   '(("Alexander Miller" . "alexanderm@web.de"))

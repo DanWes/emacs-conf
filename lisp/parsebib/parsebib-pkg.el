@@ -1,6 +1,6 @@
-(define-package "parsebib" "20230228.1530" "A library for parsing bib files"
+(define-package "parsebib" "20250225.840" "A library for parsing bib files"
   '((emacs "25.1"))
-  :commit "ace9df707108b17759c004c7387655277122d4c1" :authors
+  :commit "735e308fc5b7aaed975764f6c7139d1c4bf28d0c" :authors
   '(("Joost Kremers" . "joostkremers@fastmail.fm"))
   :maintainers
   '(("Joost Kremers" . "joostkremers@fastmail.fm"))

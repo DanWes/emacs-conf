@@ -1,6 +1,6 @@
-(define-package "visual-fill-column" "20230102.1830" "fill-column for visual-line-mode"
+(define-package "visual-fill-column" "20250204.2336" "fill-column for visual-line-mode"
   '((emacs "25.1"))
-  :commit "695a59789209c42fa08a5bce92963ee32f4455be" :authors
+  :commit "d4464130a21733671a53f915a697dea65888473f" :authors
   '(("Joost Kremers" . "joostkremers@fastmail.fm"))
   :maintainers
   '(("Joost Kremers" . "joostkremers@fastmail.fm"))

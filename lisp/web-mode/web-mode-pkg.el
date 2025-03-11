@@ -1,6 +1,6 @@
-(define-package "web-mode" "20231025.1927" "major mode for editing web templates"
+(define-package "web-mode" "20241227.530" "major mode for editing web templates"
   '((emacs "23.1"))
-  :commit "848fce94de202541cd3fcd35e9c9d22783e9e828" :maintainers
+  :commit "be2d59c8fa02b1a45ae54ce4079e502e659cefe6" :maintainers
   '(("François-Xavier Bois" . "fxbois@gmail.com"))
   :maintainer
   '("François-Xavier Bois" . "fxbois@gmail.com")

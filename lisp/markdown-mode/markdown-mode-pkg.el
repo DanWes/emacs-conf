@@ -1,6 +1,6 @@
-(define-package "markdown-mode" "20250226.231" "Major mode for Markdown-formatted text"
+(define-package "markdown-mode" "20250310.417" "Major mode for Markdown-formatted text"
   '((emacs "28.1"))
-  :commit "f945f12d517ea3fd03bf7d8496c1251dbdf71ebe" :authors
+  :commit "dd2cb2cdcd6594c3663cda20b465f09c773fcc90" :authors
   '(("Jason R. Blevins" . "jblevins@xbeta.org"))
   :maintainers
   '(("Jason R. Blevins" . "jblevins@xbeta.org"))

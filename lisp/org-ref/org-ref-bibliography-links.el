@@ -1,6 +1,6 @@
-;;; org-ref-bibliography-links.el --- Bibliography and bibliographystyle links
+;;; org-ref-bibliography-links.el --- Bibliography and bibliographystyle links -*- lexical-binding: t; -*-
 ;;
-;; Copyright (C) 2021  John Kitchin
+;; Copyright (C) 2024  John Kitchin
 
 ;; Author: John Kitchin <jkitchin@andrew.cmu.edu>
 ;; Keywords: convenience
@@ -310,3 +310,7 @@ Optional argument BACKEND is the export backend."
 (provide 'org-ref-bibliography-links)
 
 ;;; org-ref-bibliography-links.el ends here
+
+;; Local Variables:
+;; byte-compile-warnings: (not docstrings)
+;; End:

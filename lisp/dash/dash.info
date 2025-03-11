@@ -1,16 +1,16 @@
-This is dash.info, produced by makeinfo version 6.8 from dash.texi.
+This is dash.info, produced by makeinfo version 7.1.1 from dash.texi.
 
 This manual is for Dash version 2.19.1.
 
-   Copyright © 2012–2024 Free Software Foundation, Inc.
+   Copyright © 2012-2024 Free Software Foundation, Inc.
 
      Permission is granted to copy, distribute and/or modify this
      document under the terms of the GNU Free Documentation License,
      Version 1.3 or any later version published by the Free Software
-     Foundation; with the Invariant Sections being “GNU General Public
-     License,” and no Front-Cover Texts or Back-Cover Texts.  A copy of
-     the license is included in the section entitled “GNU Free
-     Documentation License”.
+     Foundation; with the Invariant Sections being "GNU General Public
+     License," and no Front-Cover Texts or Back-Cover Texts.  A copy of
+     the license is included in the section entitled "GNU Free
+     Documentation License".
 INFO-DIR-SECTION Emacs
 START-INFO-DIR-ENTRY
 * Dash: (dash.info).    A modern list library for GNU Emacs.
@@ -24,15 +24,15 @@ Dash
 
 This manual is for Dash version 2.19.1.
 
-   Copyright © 2012–2024 Free Software Foundation, Inc.
+   Copyright © 2012-2024 Free Software Foundation, Inc.
 
      Permission is granted to copy, distribute and/or modify this
      document under the terms of the GNU Free Documentation License,
      Version 1.3 or any later version published by the Free Software
-     Foundation; with the Invariant Sections being “GNU General Public
-     License,” and no Front-Cover Texts or Back-Cover Texts.  A copy of
-     the license is included in the section entitled “GNU Free
-     Documentation License”.
+     Foundation; with the Invariant Sections being "GNU General Public
+     License," and no Front-Cover Texts or Back-Cover Texts.  A copy of
+     the license is included in the section entitled "GNU Free
+     Documentation License".
 
 * Menu:
 
@@ -46,7 +46,7 @@ Appendices
 * GPL::                 Conditions for copying and changing Dash.
 * Index::               Index including functions and macros.
 
- — The Detailed Node Listing —
+ -- The Detailed Node Listing --
 
 Installation
 
@@ -108,7 +108,7 @@ File: dash.info,  Node: Using in a package,  Next: Fontification of special vari
 ======================
 
 If you use Dash in your own package, be sure to list it as a dependency
-in the library’s headers as follows (*note (elisp)Library Headers::).
+in the library's headers as follows (*note (elisp)Library Headers::).
 
      ;; Package-Requires: ((dash "2.19.1"))
 
@@ -214,7 +214,7 @@ The results are collected in order and returned as a new list.
  -- Function: -map (fn list)
      Apply FN to each item in LIST and return the list of results.
 
-     This function’s anaphoric counterpart is ‘--map’.
+     This function's anaphoric counterpart is ‘--map’.
 
           (-map (lambda (num) (* num num)) '(1 2 3 4))
               ⇒ (1 4 9 16)
@@ -275,7 +275,7 @@ The results are collected in order and returned as a new list.
      arguments: the index of the current element within LIST, and the
      element itself.
 
-     This function’s anaphoric counterpart is ‘--map-indexed’.
+     This function's anaphoric counterpart is ‘--map-indexed’.
 
      For a side-effecting variant, see also ‘-each-indexed’ (*note
      -each-indexed::).
@@ -294,7 +294,7 @@ The results are collected in order and returned as a new list.
      corresponding element of LIST, and RESULT is the value obtained by
      calling FN on ITEM.
 
-     This function’s anaphoric counterpart is ‘--annotate’.
+     This function's anaphoric counterpart is ‘--annotate’.
 
           (-annotate #'1+ '(1 2 3))
               ⇒ ((2 . 1) (3 . 2) (4 . 3))
@@ -316,7 +316,7 @@ The results are collected in order and returned as a new list.
      structure, in case you need to splice several lists at marked
      positions (for example with keywords).
 
-     This function’s anaphoric counterpart is ‘--splice’.
+     This function's anaphoric counterpart is ‘--splice’.
 
      See also: ‘-splice-list’ (*note -splice-list::), ‘-insert-at’
      (*note -insert-at::).
@@ -374,7 +374,7 @@ Functions returning a sublist of the original list.
 
      Alias: ‘-select’.
 
-     This function’s anaphoric counterpart is ‘--filter’.
+     This function's anaphoric counterpart is ‘--filter’.
 
      For similar operations, see also ‘-keep’ (*note -keep::) and
      ‘-remove’ (*note -remove::).
@@ -392,7 +392,7 @@ Functions returning a sublist of the original list.
 
      Alias: ‘-reject’.
 
-     This function’s anaphoric counterpart is ‘--remove’.
+     This function's anaphoric counterpart is ‘--remove’.
 
      For similar operations, see also ‘-keep’ (*note -keep::) and
      ‘-filter’ (*note -filter::).
@@ -407,13 +407,13 @@ Functions returning a sublist of the original list.
  -- Function: -remove-first (pred list)
      Remove the first item from LIST for which PRED returns non-‘nil’.
      This is a non-destructive operation, but only the front of LIST
-     leading up to the removed item is a copy; the rest is LIST’s
+     leading up to the removed item is a copy; the rest is LIST's
      original tail.  If no item is removed, then the result is a
      complete copy.
 
      Alias: ‘-reject-first’.
 
-     This function’s anaphoric counterpart is ‘--remove-first’.
+     This function's anaphoric counterpart is ‘--remove-first’.
 
      See also ‘-map-first’ (*note -map-first::), ‘-remove-item’ (*note
      -remove-item::), and ‘-remove-last’ (*note -remove-last::).
@@ -432,7 +432,7 @@ Functions returning a sublist of the original list.
 
      Alias: ‘-reject-last’.
 
-     This function’s anaphoric counterpart is ‘--remove-last’.
+     This function's anaphoric counterpart is ‘--remove-last’.
 
      See also ‘-map-last’ (*note -map-last::), ‘-remove-item’ (*note
      -remove-item::), and ‘-remove-first’ (*note -remove-first::).
@@ -543,7 +543,7 @@ Functions returning a sublist of the original list.
      successive elements from the start of LIST for which PRED returns
      non-‘nil’.
 
-     This function’s anaphoric counterpart is ‘--take-while’.
+     This function's anaphoric counterpart is ‘--take-while’.
 
      For another variant, see also ‘-drop-while’ (*note -drop-while::).
 
@@ -560,7 +560,7 @@ Functions returning a sublist of the original list.
      of LIST starting from its first element for which PRED returns
      ‘nil’.
 
-     This function’s anaphoric counterpart is ‘--drop-while’.
+     This function's anaphoric counterpart is ‘--drop-while’.
 
      For another variant, see also ‘-take-while’ (*note -take-while::).
 
@@ -573,7 +573,7 @@ Functions returning a sublist of the original list.
 
  -- Function: -select-by-indices (indices list)
      Return a list whose elements are elements from LIST selected as
-     ‘(nth i list)‘ for all i from INDICES.
+     '(nth i list)' for all i from INDICES.
 
           (-select-by-indices '(4 10 2 3 6) '("v" "e" "l" "o" "c" "i" "r" "a" "p" "t" "o" "r"))
               ⇒ ("c" "o" "l" "o" "r")
@@ -664,7 +664,7 @@ Functions returning a modified copy of the input list.
      them back.
 
      Conses of two atoms are considered "terminals", that is, they
-     aren’t flattened further.
+     aren't flattened further.
 
      See also: ‘-flatten-n’ (*note -flatten-n::)
 
@@ -818,7 +818,7 @@ Functions reducing lists to a single value (which may also be a list).
      applying FN to that result and the second element, etc.  If LIST is
      empty, return INIT without calling FN.
 
-     This function’s anaphoric counterpart is ‘--reduce-from’.
+     This function's anaphoric counterpart is ‘--reduce-from’.
 
      For other folds, see also ‘-reduce’ (*note -reduce::) and
      ‘-reduce-r’ (*note -reduce-r::).
@@ -845,7 +845,7 @@ Functions reducing lists to a single value (which may also be a list).
      applications of FN, and its last link with INIT, and evaluating the
      resulting expression.
 
-     This function’s anaphoric counterpart is ‘--reduce-r-from’.
+     This function's anaphoric counterpart is ‘--reduce-r-from’.
 
      For other folds, see also ‘-reduce-r’ (*note -reduce-r::) and
      ‘-reduce’ (*note -reduce::).
@@ -864,7 +864,7 @@ Functions reducing lists to a single value (which may also be a list).
      element, return it without calling FN.  If LIST is empty, return
      the result of calling FN with no arguments.
 
-     This function’s anaphoric counterpart is ‘--reduce’.
+     This function's anaphoric counterpart is ‘--reduce’.
 
      For other folds, see also ‘-reduce-from’ (*note -reduce-from::) and
      ‘-reduce-r’ (*note -reduce-r::).
@@ -892,7 +892,7 @@ Functions reducing lists to a single value (which may also be a list).
      applications of FN, ignoring its last link, and evaluating the
      resulting expression.
 
-     This function’s anaphoric counterpart is ‘--reduce-r’.
+     This function's anaphoric counterpart is ‘--reduce-r’.
 
      For other folds, see also ‘-reduce-r-from’ (*note -reduce-r-from::)
      and ‘-reduce’ (*note -reduce::).
@@ -905,12 +905,12 @@ Functions reducing lists to a single value (which may also be a list).
               ⇒ "3-2-1"
 
  -- Function: -reductions-from (fn init list)
-     Return a list of FN’s intermediate reductions across LIST.  That
+     Return a list of FN's intermediate reductions across LIST.  That
      is, a list of the intermediate values of the accumulator when
      ‘-reduce-from’ (*note -reduce-from::) (which see) is called with
      the same arguments.
 
-     This function’s anaphoric counterpart is ‘--reductions-from’.
+     This function's anaphoric counterpart is ‘--reductions-from’.
 
      For other folds, see also ‘-reductions’ (*note -reductions::) and
      ‘-reductions-r’ (*note -reductions-r::).
@@ -923,12 +923,12 @@ Functions reducing lists to a single value (which may also be a list).
               ⇒ ("INIT" "(FN INIT 1)" "(FN (FN INIT 1) 2)" "(FN (FN (FN INIT 1) 2) 3)")
 
  -- Function: -reductions-r-from (fn init list)
-     Return a list of FN’s intermediate reductions across reversed LIST.
+     Return a list of FN's intermediate reductions across reversed LIST.
      That is, a list of the intermediate values of the accumulator when
      ‘-reduce-r-from’ (*note -reduce-r-from::) (which see) is called
      with the same arguments.
 
-     This function’s anaphoric counterpart is ‘--reductions-r-from’.
+     This function's anaphoric counterpart is ‘--reductions-r-from’.
 
      For other folds, see also ‘-reductions’ (*note -reductions::) and
      ‘-reductions-r’ (*note -reductions-r::).
@@ -941,12 +941,12 @@ Functions reducing lists to a single value (which may also be a list).
               ⇒ ("(FN 1 (FN 2 (FN 3 INIT)))" "(FN 2 (FN 3 INIT))" "(FN 3 INIT)" "INIT")
 
  -- Function: -reductions (fn list)
-     Return a list of FN’s intermediate reductions across LIST.  That
+     Return a list of FN's intermediate reductions across LIST.  That
      is, a list of the intermediate values of the accumulator when
      ‘-reduce’ (*note -reduce::) (which see) is called with the same
      arguments.
 
-     This function’s anaphoric counterpart is ‘--reductions’.
+     This function's anaphoric counterpart is ‘--reductions’.
 
      For other folds, see also ‘-reductions’ (*note -reductions::) and
      ‘-reductions-r’ (*note -reductions-r::).
@@ -959,12 +959,12 @@ Functions reducing lists to a single value (which may also be a list).
               ⇒ (1 "(FN 1 2)" "(FN (FN 1 2) 3)")
 
  -- Function: -reductions-r (fn list)
-     Return a list of FN’s intermediate reductions across reversed LIST.
+     Return a list of FN's intermediate reductions across reversed LIST.
      That is, a list of the intermediate values of the accumulator when
      ‘-reduce-r’ (*note -reduce-r::) (which see) is called with the same
      arguments.
 
-     This function’s anaphoric counterpart is ‘--reductions-r’.
+     This function's anaphoric counterpart is ‘--reductions-r’.
 
      For other folds, see also ‘-reductions-r-from’ (*note
      -reductions-r-from::) and ‘-reductions’ (*note -reductions::).
@@ -1213,7 +1213,7 @@ Reductions of one or more lists to a boolean value.
 
      Alias: ‘-any’.
 
-     This function’s anaphoric counterpart is ‘--some’.
+     This function's anaphoric counterpart is ‘--some’.
 
           (-some #'stringp '(1 "2" 3))
               ⇒ t
@@ -1231,7 +1231,7 @@ Reductions of one or more lists to a boolean value.
      This function is like ‘-every-p’, but on success returns the last
      non-‘nil’ result of PRED instead of just ‘t’.
 
-     This function’s anaphoric counterpart is ‘--every’.
+     This function's anaphoric counterpart is ‘--every’.
 
           (-every #'numberp '(1 2 3))
               ⇒ t
@@ -1263,7 +1263,7 @@ Reductions of one or more lists to a boolean value.
 
      Alias: ‘-all-p’, ‘-every-p’, ‘-every?’.
 
-     This function’s anaphoric counterpart is ‘--all?’.
+     This function's anaphoric counterpart is ‘--all?’.
 
           (-all? #'numberp '(1 2 3))
               ⇒ t
@@ -1531,7 +1531,7 @@ Functions partitioning the input list into a list of lists.
  -- Function: -partition-after-pred (pred list)
      Partition LIST after each element for which PRED returns non-‘nil’.
 
-     This function’s anaphoric counterpart is ‘--partition-after-pred’.
+     This function's anaphoric counterpart is ‘--partition-after-pred’.
 
           (-partition-after-pred #'booleanp ())
               ⇒ ()
@@ -1624,7 +1624,7 @@ predicates.
      PRED is called with one argument, the current list element, until
      it returns non-‘nil’, at which point the search terminates.
 
-     This function’s anaphoric counterpart is ‘--find-index’.
+     This function's anaphoric counterpart is ‘--find-index’.
 
      See also: ‘-first’ (*note -first::), ‘-find-last-index’ (*note
      -find-last-index::).
@@ -1643,7 +1643,7 @@ predicates.
      Predicate PRED is called with one argument each time, namely the
      current list element.
 
-     This function’s anaphoric counterpart is ‘--find-last-index’.
+     This function's anaphoric counterpart is ‘--find-last-index’.
 
      See also: ‘-last’ (*note -last::), ‘-find-index’ (*note
      -find-index::).
@@ -1663,7 +1663,7 @@ predicates.
      result.  The returned indices are in ascending order, i.e., in the
      same order as they appear in LIST.
 
-     This function’s anaphoric counterpart is ‘--find-indices’.
+     This function's anaphoric counterpart is ‘--find-indices’.
 
      See also: ‘-find-index’ (*note -find-index::), ‘-elem-indices’
      (*note -elem-indices::).
@@ -1887,7 +1887,7 @@ Other list functions not fit to be classified elsewhere.
      LIST1 and as second argument the next element of LIST2 at the
      corresponding position.  The result is as long as the shorter list.
 
-     This function’s anaphoric counterpart is ‘--zip-with’.
+     This function's anaphoric counterpart is ‘--zip-with’.
 
      For other zips, see also ‘-zip-lists’ (*note -zip-lists::) and
      ‘-zip-fill’ (*note -zip-fill::).
@@ -2087,7 +2087,7 @@ Other list functions not fit to be classified elsewhere.
      The results are flattened, ignoring the tensor structure of the
      result.  This is equivalent to calling:
 
-     (-flatten-n (1- (length lists)) (apply ’-table fn lists))
+     (-flatten-n (1- (length lists)) (apply '-table fn lists))
 
      but the implementation here is much more efficient.
 
@@ -2110,7 +2110,7 @@ Other list functions not fit to be classified elsewhere.
 
      Alias: ‘-find’.
 
-     This function’s anaphoric counterpart is ‘--first’.
+     This function's anaphoric counterpart is ‘--first’.
 
           (-first #'natnump '(-1 0 1))
               ⇒ 0
@@ -2583,8 +2583,8 @@ control.
      (-let [PATTERN SOURCE] ...).
 
      ‘-let’ (*note -let::) uses a convention of not binding places
-     (symbols) starting with _ whenever it’s possible.  You can use this
-     to skip over entries you don’t care about.  However, this is not
+     (symbols) starting with _ whenever it's possible.  You can use this
+     to skip over entries you don't care about.  However, this is not
      *always* possible (as a result of implementation) and these symbols
      might get bound to undefined values.
 
@@ -2651,7 +2651,7 @@ control.
      patterns be optionally left out and derived from the key name in
      the following fashion:
 
-     - a key :foo is converted into ‘foo’ pattern, - a key ’bar is
+     - a key :foo is converted into ‘foo’ pattern, - a key 'bar is
      converted into ‘bar’ pattern, - a key "baz" is converted into ‘baz’
      pattern.
 
@@ -2665,11 +2665,11 @@ control.
 
      Thus the patterns are normalized as follows:
 
-     ;; derive all the missing patterns (&plist :foo ’bar "baz") =>
-     (&plist :foo foo ’bar bar "baz" baz)
+     ;; derive all the missing patterns (&plist :foo 'bar "baz") =>
+     (&plist :foo foo 'bar bar "baz" baz)
 
-     ;; we can specify some but not others (&plist :foo ’bar
-     explicit-bar) => (&plist :foo foo ’bar explicit-bar)
+     ;; we can specify some but not others (&plist :foo 'bar
+     explicit-bar) => (&plist :foo foo 'bar explicit-bar)
 
      ;; nothing happens, we store :foo in x (&plist :foo x) => (&plist
      :foo x)
@@ -2808,7 +2808,7 @@ Functions iterating over lists for side effect only.
 
      Its anaphoric counterpart is ‘--each’.
 
-     For access to the current element’s index in LIST, see
+     For access to the current element's index in LIST, see
      ‘-each-indexed’ (*note -each-indexed::).
 
           (let (l) (-each '(1 2 3) (lambda (x) (push x l))) l)
@@ -2879,7 +2879,7 @@ Functions iterating over lists for side effect only.
      a single argument on successive integers running from 0, inclusive,
      to NUM, exclusive.  FN is not called if NUM is less than 1.
 
-     This function’s anaphoric counterpart is ‘--dotimes’.
+     This function's anaphoric counterpart is ‘--dotimes’.
 
           (let (s) (-dotimes 3 (lambda (n) (push n s))) s)
               ⇒ (2 1 0)
@@ -2997,8 +2997,8 @@ Functions that manipulate and compose other functions.
      For example, the following pairs of expressions are morally
      equivalent:
 
-     (funcall (-on #’+ #’1+) 1 2 3) = (+ (1+ 1) (1+ 2) (1+ 3)) (funcall
-     (-on #’+ #’1+)) = (+)
+     (funcall (-on #'+ #'1+) 1 2 3) = (+ (1+ 1) (1+ 2) (1+ 3)) (funcall
+     (-on #'+ #'1+)) = (+)
 
           (-sort (-on #'< #'length) '((1 2 3) (1) (1 2)))
               ⇒ ((1) (1 2) (1 2 3))
@@ -3013,7 +3013,7 @@ Functions that manipulate and compose other functions.
 
      For example, the following two expressions are morally equivalent:
 
-     (funcall (-flip #’-) 1 2) = (- 2 1)
+     (funcall (-flip #'-) 1 2) = (- 2 1)
 
      See also: ‘-rotate-args’ (*note -rotate-args::).
 
@@ -3182,17 +3182,17 @@ Functions that manipulate and compose other functions.
 
      This function satisfies the following laws:
 
-     (-compose (-prodfn f g ...) (-prodfn f’ g’ ...)) = (-prodfn
-     (-compose f f’) (-compose g g’) ...)
+     (-compose (-prodfn f g ...) (-prodfn f' g' ...)) = (-prodfn
+     (-compose f f') (-compose g g') ...)
 
-     (-prodfn f g ...) = (-juxt (-compose f (-partial #’nth 0))
-     (-compose g (-partial #’nth 1)) ...)
+     (-prodfn f g ...) = (-juxt (-compose f (-partial #'nth 0))
+     (-compose g (-partial #'nth 1)) ...)
 
-     (-compose (-prodfn f g ...) (-juxt f’ g’ ...)) = (-juxt (-compose f
-     f’) (-compose g g’) ...)
+     (-compose (-prodfn f g ...) (-juxt f' g' ...)) = (-juxt (-compose f
+     f') (-compose g g') ...)
 
-     (-compose (-partial #’nth n) (-prod f1 f2 ...)) = (-compose fn
-     (-partial #’nth n))
+     (-compose (-partial #'nth n) (-prod f1 f2 ...)) = (-compose fn
+     (-partial #'nth n))
 
           (funcall (-prodfn #'1+ #'1- #'number-to-string) '(1 2 3))
               ⇒ (2 1 "3")
@@ -3222,7 +3222,7 @@ File: dash.info,  Node: Contribute,  Next: Contributors,  Up: Development
 ==============
 
 Yes, please do.  Pure functions in the list manipulation realm only,
-please.  There’s a suite of examples/tests in ‘dev/examples.el’, so
+please.  There's a suite of examples/tests in ‘dev/examples.el’, so
 remember to add tests for your additions, or they may get broken later.
 
    Run the tests with ‘make check’.  Regenerate the docs with ‘make
@@ -3232,7 +3232,7 @@ always in sync:
 
      $ cp dev/pre-commit.sh .git/hooks/pre-commit
 
-   Oh, and don’t edit ‘README.md’ or ‘dash.texi’ directly, as they are
+   Oh, and don't edit ‘README.md’ or ‘dash.texi’ directly, as they are
 auto-generated.  Instead, change their respective templates
 ‘readme-template.md’ or ‘dash-template.texi’.
 
@@ -3308,7 +3308,7 @@ Appendix A GNU Free Documentation License
      author and publisher a way to get credit for their work, while not
      being considered responsible for modifications made by others.
 
-     This License is a kind of “copyleft”, which means that derivative
+     This License is a kind of "copyleft", which means that derivative
      works of the document must themselves be free in the same sense.
      It complements the GNU General Public License, which is a copyleft
      license designed for free software.
@@ -3329,18 +3329,18 @@ Appendix A GNU Free Documentation License
      be distributed under the terms of this License.  Such a notice
      grants a world-wide, royalty-free license, unlimited in duration,
      to use that work under the conditions stated herein.  The
-     “Document”, below, refers to any such manual or work.  Any member
-     of the public is a licensee, and is addressed as “you”.  You accept
+     "Document", below, refers to any such manual or work.  Any member
+     of the public is a licensee, and is addressed as "you".  You accept
      the license if you copy, modify or distribute the work in a way
      requiring permission under copyright law.
 
-     A “Modified Version” of the Document means any work containing the
+     A "Modified Version" of the Document means any work containing the
      Document or a portion of it, either copied verbatim, or with
      modifications and/or translated into another language.
 
-     A “Secondary Section” is a named appendix or a front-matter section
+     A "Secondary Section" is a named appendix or a front-matter section
      of the Document that deals exclusively with the relationship of the
-     publishers or authors of the Document to the Document’s overall
+     publishers or authors of the Document to the Document's overall
      subject (or to related matters) and contains nothing that could
      fall directly within that overall subject.  (Thus, if the Document
      is in part a textbook of mathematics, a Secondary Section may not
@@ -3349,7 +3349,7 @@ Appendix A GNU Free Documentation License
      of legal, commercial, philosophical, ethical or political position
      regarding them.
 
-     The “Invariant Sections” are certain Secondary Sections whose
+     The "Invariant Sections" are certain Secondary Sections whose
      titles are designated, as being those of Invariant Sections, in the
      notice that says that the Document is released under this License.
      If a section does not fit the above definition of Secondary then it
@@ -3357,13 +3357,13 @@ Appendix A GNU Free Documentation License
      contain zero Invariant Sections.  If the Document does not identify
      any Invariant Sections then there are none.
 
-     The “Cover Texts” are certain short passages of text that are
+     The "Cover Texts" are certain short passages of text that are
      listed, as Front-Cover Texts or Back-Cover Texts, in the notice
      that says that the Document is released under this License.  A
      Front-Cover Text may be at most 5 words, and a Back-Cover Text may
      be at most 25 words.
 
-     A “Transparent” copy of the Document means a machine-readable copy,
+     A "Transparent" copy of the Document means a machine-readable copy,
      represented in a format whose specification is available to the
      general public, that is suitable for revising the document
      straightforwardly with generic text editors or (for images composed
@@ -3375,7 +3375,7 @@ Appendix A GNU Free Documentation License
      been arranged to thwart or discourage subsequent modification by
      readers is not Transparent.  An image format is not Transparent if
      used for any substantial amount of text.  A copy that is not
-     “Transparent” is called “Opaque”.
+     "Transparent" is called "Opaque".
 
      Examples of suitable formats for Transparent copies include plain
      ASCII without markup, Texinfo input format, LaTeX input format,
@@ -3388,23 +3388,23 @@ Appendix A GNU Free Documentation License
      the machine-generated HTML, PostScript or PDF produced by some word
      processors for output purposes only.
 
-     The “Title Page” means, for a printed book, the title page itself,
+     The "Title Page" means, for a printed book, the title page itself,
      plus such following pages as are needed to hold, legibly, the
      material this License requires to appear in the title page.  For
-     works in formats which do not have any title page as such, “Title
-     Page” means the text near the most prominent appearance of the
-     work’s title, preceding the beginning of the body of the text.
+     works in formats which do not have any title page as such, "Title
+     Page" means the text near the most prominent appearance of the
+     work's title, preceding the beginning of the body of the text.
 
-     The “publisher” means any person or entity that distributes copies
+     The "publisher" means any person or entity that distributes copies
      of the Document to the public.
 
-     A section “Entitled XYZ” means a named subunit of the Document
+     A section "Entitled XYZ" means a named subunit of the Document
      whose title either is precisely XYZ or contains XYZ in parentheses
      following text that translates XYZ in another language.  (Here XYZ
      stands for a specific section name mentioned below, such as
-     “Acknowledgements”, “Dedications”, “Endorsements”, or “History”.)
-     To “Preserve the Title” of such a section when you modify the
-     Document means that it remains a section “Entitled XYZ” according
+     "Acknowledgements", "Dedications", "Endorsements", or "History".)
+     To "Preserve the Title" of such a section when you modify the
+     Document means that it remains a section "Entitled XYZ" according
      to this definition.
 
      The Document may include Warranty Disclaimers next to the notice
@@ -3434,7 +3434,7 @@ Appendix A GNU Free Documentation License
 
      If you publish printed copies (or copies in media that commonly
      have printed covers) of the Document, numbering more than 100, and
-     the Document’s license notice requires Cover Texts, you must
+     the Document's license notice requires Cover Texts, you must
      enclose the copies in covers that carry, clearly and legibly, all
      these Cover Texts: Front-Cover Texts on the front cover, and
      Back-Cover Texts on the back cover.  Both covers must also clearly
@@ -3506,15 +3506,15 @@ Appendix A GNU Free Documentation License
           the Addendum below.
 
        G. Preserve in that license notice the full lists of Invariant
-          Sections and required Cover Texts given in the Document’s
+          Sections and required Cover Texts given in the Document's
           license notice.
 
        H. Include an unaltered copy of this License.
 
-       I. Preserve the section Entitled “History”, Preserve its Title,
+       I. Preserve the section Entitled "History", Preserve its Title,
           and add to it an item stating at least the title, year, new
           authors, and publisher of the Modified Version as given on the
-          Title Page.  If there is no section Entitled “History” in the
+          Title Page.  If there is no section Entitled "History" in the
           Document, create one stating the title, year, authors, and
           publisher of the Document as given on its Title Page, then add
           an item describing the Modified Version as stated in the
@@ -3524,12 +3524,12 @@ Appendix A GNU Free Documentation License
           for public access to a Transparent copy of the Document, and
           likewise the network locations given in the Document for
           previous versions it was based on.  These may be placed in the
-          “History” section.  You may omit a network location for a work
+          "History" section.  You may omit a network location for a work
           that was published at least four years before the Document
           itself, or if the original publisher of the version it refers
           to gives permission.
 
-       K. For any section Entitled “Acknowledgements” or “Dedications”,
+       K. For any section Entitled "Acknowledgements" or "Dedications",
           Preserve the Title of the section, and preserve in the section
           all the substance and tone of each of the contributor
           acknowledgements and/or dedications given therein.
@@ -3538,11 +3538,11 @@ Appendix A GNU Free Documentation License
           in their text and in their titles.  Section numbers or the
           equivalent are not considered part of the section titles.
 
-       M. Delete any section Entitled “Endorsements”.  Such a section
+       M. Delete any section Entitled "Endorsements".  Such a section
           may not be included in the Modified Version.
 
        N. Do not retitle any existing section to be Entitled
-          “Endorsements” or to conflict in title with any Invariant
+          "Endorsements" or to conflict in title with any Invariant
           Section.
 
        O. Preserve any Warranty Disclaimers.
@@ -3551,15 +3551,15 @@ Appendix A GNU Free Documentation License
      appendices that qualify as Secondary Sections and contain no
      material copied from the Document, you may at your option designate
      some or all of these sections as invariant.  To do this, add their
-     titles to the list of Invariant Sections in the Modified Version’s
+     titles to the list of Invariant Sections in the Modified Version's
      license notice.  These titles must be distinct from any other
      section titles.
 
-     You may add a section Entitled “Endorsements”, provided it contains
+     You may add a section Entitled "Endorsements", provided it contains
      nothing but endorsements of your Modified Version by various
-     parties—for example, statements of peer review or that the text has
-     been approved by an organization as the authoritative definition of
-     a standard.
+     parties--for example, statements of peer review or that the text
+     has been approved by an organization as the authoritative
+     definition of a standard.
 
      You may add a passage of up to five words as a Front-Cover Text,
      and a passage of up to 25 words as a Back-Cover Text, to the end of
@@ -3597,10 +3597,10 @@ Appendix A GNU Free Documentation License
      combined work.
 
      In the combination, you must combine any sections Entitled
-     “History” in the various original documents, forming one section
-     Entitled “History”; likewise combine any sections Entitled
-     “Acknowledgements”, and any sections Entitled “Dedications”.  You
-     must delete all sections Entitled “Endorsements.”
+     "History" in the various original documents, forming one section
+     Entitled "History"; likewise combine any sections Entitled
+     "Acknowledgements", and any sections Entitled "Dedications".  You
+     must delete all sections Entitled "Endorsements."
 
   6. COLLECTIONS OF DOCUMENTS
 
@@ -3621,16 +3621,16 @@ Appendix A GNU Free Documentation License
 
      A compilation of the Document or its derivatives with other
      separate and independent documents or works, in or on a volume of a
-     storage or distribution medium, is called an “aggregate” if the
+     storage or distribution medium, is called an "aggregate" if the
      copyright resulting from the compilation is not used to limit the
-     legal rights of the compilation’s users beyond what the individual
+     legal rights of the compilation's users beyond what the individual
      works permit.  When the Document is included in an aggregate, this
      License does not apply to the other works in the aggregate which
      are not themselves derivative works of the Document.
 
      If the Cover Text requirement of section 3 is applicable to these
      copies of the Document, then if the Document is less than one half
-     of the entire aggregate, the Document’s Cover Texts may be placed
+     of the entire aggregate, the Document's Cover Texts may be placed
      on covers that bracket the Document within the aggregate, or the
      electronic equivalent of covers if the Document is in electronic
      form.  Otherwise they must appear on printed covers that bracket
@@ -3652,8 +3652,8 @@ Appendix A GNU Free Documentation License
      this License or a notice or disclaimer, the original version will
      prevail.
 
-     If a section in the Document is Entitled “Acknowledgements”,
-     “Dedications”, or “History”, the requirement (section 4) to
+     If a section in the Document is Entitled "Acknowledgements",
+     "Dedications", or "History", the requirement (section 4) to
      Preserve its Title (section 1) will typically require changing the
      actual title.
 
@@ -3694,7 +3694,7 @@ Appendix A GNU Free Documentation License
 
      Each version of the License is given a distinguishing version
      number.  If the Document specifies that a particular numbered
-     version of this License “or any later version” applies to it, you
+     version of this License "or any later version" applies to it, you
      have the option of following the terms and conditions either of
      that specified version or of any later version that has been
      published (not as a draft) by the Free Software Foundation.  If the
@@ -3702,29 +3702,29 @@ Appendix A GNU Free Documentation License
      choose any version ever published (not as a draft) by the Free
      Software Foundation.  If the Document specifies that a proxy can
      decide which future versions of this License can be used, that
-     proxy’s public statement of acceptance of a version permanently
+     proxy's public statement of acceptance of a version permanently
      authorizes you to choose that version for the Document.
 
   11. RELICENSING
 
-     “Massive Multiauthor Collaboration Site” (or “MMC Site”) means any
+     "Massive Multiauthor Collaboration Site" (or "MMC Site") means any
      World Wide Web server that publishes copyrightable works and also
      provides prominent facilities for anybody to edit those works.  A
      public wiki that anybody can edit is an example of such a server.
-     A “Massive Multiauthor Collaboration” (or “MMC”) contained in the
+     A "Massive Multiauthor Collaboration" (or "MMC") contained in the
      site means any set of copyrightable works thus published on the MMC
      site.
 
-     “CC-BY-SA” means the Creative Commons Attribution-Share Alike 3.0
+     "CC-BY-SA" means the Creative Commons Attribution-Share Alike 3.0
      license published by Creative Commons Corporation, a not-for-profit
      corporation with a principal place of business in San Francisco,
      California, as well as future copyleft versions of that license
      published by that same organization.
 
-     “Incorporate” means to publish or republish a Document, in whole or
+     "Incorporate" means to publish or republish a Document, in whole or
      in part, as part of another Document.
 
-     An MMC is “eligible for relicensing” if it is licensed under this
+     An MMC is "eligible for relicensing" if it is licensed under this
      License, and if all works that were first published under this
      License somewhere other than this MMC, and subsequently
      incorporated in whole or in part into the MMC, (1) had no cover
@@ -3751,7 +3751,7 @@ notices just after the title page:
        Free Documentation License''.
 
    If you have Invariant Sections, Front-Cover Texts and Back-Cover
-Texts, replace the “with...Texts.” line with this:
+Texts, replace the "with...Texts." line with this:
 
          with the Invariant Sections being LIST THEIR TITLES, with
          the Front-Cover Texts being LIST, and with the Back-Cover Texts
@@ -3788,7 +3788,7 @@ and other kinds of works.
    The licenses for most software and other practical works are designed
 to take away your freedom to share and change the works.  By contrast,
 the GNU General Public License is intended to guarantee your freedom to
-share and change all versions of a program—to make sure it remains free
+share and change all versions of a program--to make sure it remains free
 software for all its users.  We, the Free Software Foundation, use the
 GNU General Public License for most of our software; it applies also to
 any other work released this way by its authors.  You can apply it to
@@ -3816,16 +3816,16 @@ know their rights.
 (1) assert copyright on the software, and (2) offer you this License
 giving you legal permission to copy, distribute and/or modify it.
 
-   For the developers’ and authors’ protection, the GPL clearly explains
-that there is no warranty for this free software.  For both users’ and
-authors’ sake, the GPL requires that modified versions be marked as
+   For the developers' and authors' protection, the GPL clearly explains
+that there is no warranty for this free software.  For both users' and
+authors' sake, the GPL requires that modified versions be marked as
 changed, so that their problems will not be attributed erroneously to
 authors of previous versions.
 
    Some devices are designed to deny users access to install or run
 modified versions of the software inside them, although the manufacturer
 can do so.  This is fundamentally incompatible with the aim of
-protecting users’ freedom to change the software.  The systematic
+protecting users' freedom to change the software.  The systematic
 pattern of such abuse occurs in the area of products for individuals to
 use, which is precisely where it is most unacceptable.  Therefore, we
 have designed this version of the GPL to prohibit the practice for those
@@ -3848,25 +3848,25 @@ TERMS AND CONDITIONS
 
   0. Definitions.
 
-     “This License” refers to version 3 of the GNU General Public
+     "This License" refers to version 3 of the GNU General Public
      License.
 
-     “Copyright” also means copyright-like laws that apply to other
+     "Copyright" also means copyright-like laws that apply to other
      kinds of works, such as semiconductor masks.
 
-     “The Program” refers to any copyrightable work licensed under this
-     License.  Each licensee is addressed as “you”.  “Licensees” and
-     “recipients” may be individuals or organizations.
+     "The Program" refers to any copyrightable work licensed under this
+     License.  Each licensee is addressed as "you".  "Licensees" and
+     "recipients" may be individuals or organizations.
 
-     To “modify” a work means to copy from or adapt all or part of the
+     To "modify" a work means to copy from or adapt all or part of the
      work in a fashion requiring copyright permission, other than the
-     making of an exact copy.  The resulting work is called a “modified
-     version” of the earlier work or a work “based on” the earlier work.
+     making of an exact copy.  The resulting work is called a "modified
+     version" of the earlier work or a work "based on" the earlier work.
 
-     A “covered work” means either the unmodified Program or a work
+     A "covered work" means either the unmodified Program or a work
      based on the Program.
 
-     To “propagate” a work means to do anything with it that, without
+     To "propagate" a work means to do anything with it that, without
      permission, would make you directly or secondarily liable for
      infringement under applicable copyright law, except executing it on
      a computer or modifying a private copy.  Propagation includes
@@ -3874,12 +3874,12 @@ TERMS AND CONDITIONS
      available to the public, and in some countries other activities as
      well.
 
-     To “convey” a work means any kind of propagation that enables other
+     To "convey" a work means any kind of propagation that enables other
      parties to make or receive copies.  Mere interaction with a user
      through a computer network, with no transfer of a copy, is not
      conveying.
 
-     An interactive user interface displays “Appropriate Legal Notices”
+     An interactive user interface displays "Appropriate Legal Notices"
      to the extent that it includes a convenient and prominently visible
      feature that (1) displays an appropriate copyright notice, and (2)
      tells the user that there is no warranty for the work (except to
@@ -3891,33 +3891,33 @@ TERMS AND CONDITIONS
 
   1. Source Code.
 
-     The “source code” for a work means the preferred form of the work
-     for making modifications to it.  “Object code” means any non-source
+     The "source code" for a work means the preferred form of the work
+     for making modifications to it.  "Object code" means any non-source
      form of a work.
 
-     A “Standard Interface” means an interface that either is an
+     A "Standard Interface" means an interface that either is an
      official standard defined by a recognized standards body, or, in
      the case of interfaces specified for a particular programming
      language, one that is widely used among developers working in that
      language.
 
-     The “System Libraries” of an executable work include anything,
+     The "System Libraries" of an executable work include anything,
      other than the work as a whole, that (a) is included in the normal
      form of packaging a Major Component, but which is not part of that
      Major Component, and (b) serves only to enable use of the work with
      that Major Component, or to implement a Standard Interface for
      which an implementation is available to the public in source code
-     form.  A “Major Component”, in this context, means a major
+     form.  A "Major Component", in this context, means a major
      essential component (kernel, window system, and so on) of the
      specific operating system (if any) on which the executable work
      runs, or a compiler used to produce the work, or an object code
      interpreter used to run it.
 
-     The “Corresponding Source” for a work in object code form means all
+     The "Corresponding Source" for a work in object code form means all
      the source code needed to generate, install, and (for an executable
      work) run the object code and to modify the work, including scripts
      to control those activities.  However, it does not include the
-     work’s System Libraries, or general-purpose tools or generally
+     work's System Libraries, or general-purpose tools or generally
      available free programs which are used unmodified in performing
      those activities but which are not part of the work.  For example,
      Corresponding Source includes interface definition files associated
@@ -3961,7 +3961,7 @@ TERMS AND CONDITIONS
      the conditions stated below.  Sublicensing is not allowed; section
      10 makes it unnecessary.
 
-  3. Protecting Users’ Legal Rights From Anti-Circumvention Law.
+  3. Protecting Users' Legal Rights From Anti-Circumvention Law.
 
      No covered work shall be deemed part of an effective technological
      measure under any applicable law fulfilling obligations under
@@ -3974,12 +3974,12 @@ TERMS AND CONDITIONS
      circumvention is effected by exercising rights under this License
      with respect to the covered work, and you disclaim any intention to
      limit operation or modification of the work as a means of
-     enforcing, against the work’s users, your or third parties’ legal
+     enforcing, against the work's users, your or third parties' legal
      rights to forbid circumvention of technological measures.
 
   4. Conveying Verbatim Copies.
 
-     You may convey verbatim copies of the Program’s source code as you
+     You may convey verbatim copies of the Program's source code as you
      receive it, in any medium, provided that you conspicuously and
      appropriately publish on each copy an appropriate copyright notice;
      keep intact all notices stating that this License and any
@@ -4003,7 +4003,7 @@ TERMS AND CONDITIONS
        b. The work must carry prominent notices stating that it is
           released under this License and any conditions added under
           section 7.  This requirement modifies the requirement in
-          section 4 to “keep intact all notices”.
+          section 4 to "keep intact all notices".
 
        c. You must license the entire work, as a whole, under this
           License to anyone who comes into possession of a copy.  This
@@ -4023,9 +4023,9 @@ TERMS AND CONDITIONS
      works, which are not by their nature extensions of the covered
      work, and which are not combined with it such as to form a larger
      program, in or on a volume of a storage or distribution medium, is
-     called an “aggregate” if the compilation and its resulting
+     called an "aggregate" if the compilation and its resulting
      copyright are not used to limit the access or legal rights of the
-     compilation’s users beyond what the individual works permit.
+     compilation's users beyond what the individual works permit.
      Inclusion of a covered work in an aggregate does not cause this
      License to apply to the other parts of the aggregate.
 
@@ -4083,13 +4083,13 @@ TERMS AND CONDITIONS
      excluded from the Corresponding Source as a System Library, need
      not be included in conveying the object code work.
 
-     A “User Product” is either (1) a “consumer product”, which means
+     A "User Product" is either (1) a "consumer product", which means
      any tangible personal property which is normally used for personal,
      family, or household purposes, or (2) anything designed or sold for
      incorporation into a dwelling.  In determining whether a product is
      a consumer product, doubtful cases shall be resolved in favor of
      coverage.  For a particular product received by a particular user,
-     “normally used” refers to a typical or common use of that class of
+     "normally used" refers to a typical or common use of that class of
      product, regardless of the status of the particular user or of the
      way in which the particular user actually uses, or expects or is
      expected to use, the product.  A product is a consumer product
@@ -4097,7 +4097,7 @@ TERMS AND CONDITIONS
      industrial or non-consumer uses, unless such uses represent the
      only significant mode of use of the product.
 
-     “Installation Information” for a User Product means any methods,
+     "Installation Information" for a User Product means any methods,
      procedures, authorization keys, or other information required to
      install and execute modified versions of a covered work in that
      User Product from a modified version of its Corresponding Source.
@@ -4133,7 +4133,7 @@ TERMS AND CONDITIONS
 
   7. Additional Terms.
 
-     “Additional permissions” are terms that supplement the terms of
+     "Additional permissions" are terms that supplement the terms of
      this License by making exceptions from one or more of its
      conditions.  Additional permissions that are applicable to the
      entire Program shall be treated as though they were included in
@@ -4178,8 +4178,8 @@ TERMS AND CONDITIONS
           the recipient, for any liability that these contractual
           assumptions directly impose on those licensors and authors.
 
-     All other non-permissive additional terms are considered “further
-     restrictions” within the meaning of section 10.  If the Program as
+     All other non-permissive additional terms are considered "further
+     restrictions" within the meaning of section 10.  If the Program as
      you received it, or any part of it, contains a notice stating that
      it is governed by this License along with a term that is a further
      restriction, you may remove that term.  If a license document
@@ -4245,12 +4245,12 @@ TERMS AND CONDITIONS
      responsible for enforcing compliance by third parties with this
      License.
 
-     An “entity transaction” is a transaction transferring control of an
+     An "entity transaction" is a transaction transferring control of an
      organization, or substantially all assets of one, or subdividing an
      organization, or merging organizations.  If propagation of a
      covered work results from an entity transaction, each party to that
      transaction who receives a copy of the work also receives whatever
-     licenses to the work the party’s predecessor in interest had or
+     licenses to the work the party's predecessor in interest had or
      could give under the previous paragraph, plus a right to possession
      of the Corresponding Source of the work from the predecessor in
      interest, if the predecessor has it or can get it with reasonable
@@ -4267,31 +4267,31 @@ TERMS AND CONDITIONS
 
   11. Patents.
 
-     A “contributor” is a copyright holder who authorizes use under this
+     A "contributor" is a copyright holder who authorizes use under this
      License of the Program or a work on which the Program is based.
-     The work thus licensed is called the contributor’s “contributor
-     version”.
+     The work thus licensed is called the contributor's "contributor
+     version".
 
-     A contributor’s “essential patent claims” are all patent claims
+     A contributor's "essential patent claims" are all patent claims
      owned or controlled by the contributor, whether already acquired or
      hereafter acquired, that would be infringed by some manner,
      permitted by this License, of making, using, or selling its
      contributor version, but do not include claims that would be
      infringed only as a consequence of further modification of the
-     contributor version.  For purposes of this definition, “control”
+     contributor version.  For purposes of this definition, "control"
      includes the right to grant patent sublicenses in a manner
      consistent with the requirements of this License.
 
      Each contributor grants you a non-exclusive, worldwide,
-     royalty-free patent license under the contributor’s essential
+     royalty-free patent license under the contributor's essential
      patent claims, to make, use, sell, offer for sale, import and
      otherwise run, modify and propagate the contents of its contributor
      version.
 
-     In the following three paragraphs, a “patent license” is any
+     In the following three paragraphs, a "patent license" is any
      express agreement or commitment, however denominated, not to
      enforce a patent (such as an express permission to practice a
-     patent or covenant not to sue for patent infringement).  To “grant”
+     patent or covenant not to sue for patent infringement).  To "grant"
      such a patent license to a party means to make such an agreement or
      commitment not to enforce a patent against the party.
 
@@ -4304,9 +4304,9 @@ TERMS AND CONDITIONS
      yourself of the benefit of the patent license for this particular
      work, or (3) arrange, in a manner consistent with the requirements
      of this License, to extend the patent license to downstream
-     recipients.  “Knowingly relying” means you have actual knowledge
+     recipients.  "Knowingly relying" means you have actual knowledge
      that, but for the patent license, your conveying the covered work
-     in a country, or your recipient’s use of the covered work in a
+     in a country, or your recipient's use of the covered work in a
      country, would infringe one or more identifiable patents in that
      country that you have reason to believe are valid.
 
@@ -4318,7 +4318,7 @@ TERMS AND CONDITIONS
      patent license you grant is automatically extended to all
      recipients of the covered work and works based on it.
 
-     A patent license is “discriminatory” if it does not include within
+     A patent license is "discriminatory" if it does not include within
      the scope of its coverage, prohibits the exercise of, or is
      conditioned on the non-exercise of one or more of the rights that
      are specifically granted under this License.  You may not convey a
@@ -4338,7 +4338,7 @@ TERMS AND CONDITIONS
      any implied license or other defenses to infringement that may
      otherwise be available to you under applicable patent law.
 
-  12. No Surrender of Others’ Freedom.
+  12. No Surrender of Others' Freedom.
 
      If conditions are imposed on you (whether by court order, agreement
      or otherwise) that contradict the conditions of this License, they
@@ -4371,7 +4371,7 @@ TERMS AND CONDITIONS
 
      Each version is given a distinguishing version number.  If the
      Program specifies that a certain numbered version of the GNU
-     General Public License “or any later version” applies to it, you
+     General Public License "or any later version" applies to it, you
      have the option of following the terms and conditions either of
      that numbered version or of any later version published by the Free
      Software Foundation.  If the Program does not specify a version
@@ -4380,7 +4380,7 @@ TERMS AND CONDITIONS
 
      If the Program specifies that a proxy can decide which future
      versions of the GNU General Public License can be used, that
-     proxy’s public statement of acceptance of a version permanently
+     proxy's public statement of acceptance of a version permanently
      authorizes you to choose that version for the Program.
 
      Later license versions may give you additional or different
@@ -4392,7 +4392,7 @@ TERMS AND CONDITIONS
 
      THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
      APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE
-     COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS”
+     COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS"
      WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED,
      INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
      MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.  THE ENTIRE
@@ -4436,7 +4436,7 @@ terms.
    To do so, attach the following notices to the program.  It is safest
 to attach them to the start of each source file to most effectively
 state the exclusion of warranty; and each file should have at least the
-“copyright” line and a pointer to where the full notice is found.
+"copyright" line and a pointer to where the full notice is found.
 
      ONE LINE TO GIVE THE PROGRAM'S NAME AND A BRIEF IDEA OF WHAT IT DOES.
      Copyright (C) YEAR NAME OF AUTHOR
@@ -4467,11 +4467,11 @@ notice like this when it starts in an interactive mode:
 
    The hypothetical commands ‘show w’ and ‘show c’ should show the
 appropriate parts of the General Public License.  Of course, your
-program’s commands might be different; for a GUI interface, you would
-use an “about box”.
+program's commands might be different; for a GUI interface, you would
+use an "about box".
 
    You should also get your employer (if you work as a programmer) or
-school, if any, to sign a “copyright disclaimer” for the program, if
+school, if any, to sign a "copyright disclaimer" for the program, if
 necessary.  For more information on this, and how to apply and follow
 the GNU GPL, see <https://www.gnu.org/licenses/>.
 
@@ -4491,10 +4491,6 @@ Index
  [index ]
 * Menu:
 
-* !cdr:                                  Destructive operations.
-                                                              (line  16)
-* !cons:                                 Destructive operations.
-                                                              (line   8)
 * -->:                                   Threading macros.    (line  35)
 * ->:                                    Threading macros.    (line   9)
 * ->>:                                   Threading macros.    (line  22)
@@ -4514,9 +4510,9 @@ Index
 * -compose:                              Function combinators.
                                                               (line  49)
 * -concat:                               List to list.        (line  23)
+* -cons-pair?:                           Predicates.          (line 154)
 * -cons*:                                Other list operations.
                                                               (line  19)
-* -cons-pair?:                           Predicates.          (line 154)
 * -const:                                Function combinators.
                                                               (line 128)
 * -contains?:                            Predicates.          (line 100)
@@ -4720,6 +4716,10 @@ Index
                                                               (line  98)
 * -zip-with:                             Other list operations.
                                                               (line  80)
+* !cdr:                                  Destructive operations.
+                                                              (line  16)
+* !cons:                                 Destructive operations.
+                                                              (line   8)
 * dash-fontify-mode:                     Fontification of special variables.
                                                               (line   6)
 * dash-register-info-lookup:             Info symbol lookup.  (line   6)
@@ -4729,216 +4729,216 @@ Index
 
 
 Tag Table:
-Node: Top742
-Node: Installation2397
-Node: Using in a package3159
-Node: Fontification of special variables3504
-Node: Info symbol lookup4294
-Node: Functions4877
-Node: Maps6361
-Ref: -map6658
-Ref: -map-when7031
-Ref: -map-first7605
-Ref: -map-last8200
-Ref: -map-indexed8790
-Ref: -annotate9476
-Ref: -splice10080
-Ref: -splice-list11155
-Ref: -mapcat11614
-Ref: -copy11987
-Node: Sublist selection12175
-Ref: -filter12368
-Ref: -remove12921
-Ref: -remove-first13470
-Ref: -remove-last14318
-Ref: -remove-item15048
-Ref: -non-nil15448
-Ref: -slice15730
-Ref: -take16259
-Ref: -take-last16677
-Ref: -drop17114
-Ref: -drop-last17561
-Ref: -take-while17993
-Ref: -drop-while18620
-Ref: -select-by-indices19253
-Ref: -select-columns19764
-Ref: -select-column20467
-Node: List to list20930
-Ref: -keep21122
-Ref: -concat21698
-Ref: -flatten22226
-Ref: -flatten-n22988
-Ref: -replace23372
-Ref: -replace-first23833
-Ref: -replace-last24328
-Ref: -insert-at24816
-Ref: -replace-at25141
-Ref: -update-at25528
-Ref: -remove-at26069
-Ref: -remove-at-indices26696
-Node: Reductions27386
-Ref: -reduce-from27582
-Ref: -reduce-r-from28306
-Ref: -reduce29569
-Ref: -reduce-r30320
-Ref: -reductions-from31598
-Ref: -reductions-r-from32404
-Ref: -reductions33234
-Ref: -reductions-r33945
-Ref: -count34690
-Ref: -sum34920
-Ref: -running-sum35108
-Ref: -product35429
-Ref: -running-product35637
-Ref: -inits35978
-Ref: -tails36223
-Ref: -common-prefix36468
-Ref: -common-suffix36762
-Ref: -min37056
-Ref: -min-by37282
-Ref: -max37803
-Ref: -max-by38028
-Ref: -frequencies38554
-Node: Unfolding39169
-Ref: -iterate39410
-Ref: -unfold39857
-Ref: -repeat40662
-Ref: -cycle40946
-Node: Predicates41343
-Ref: -some41520
-Ref: -every41949
-Ref: -any?42663
-Ref: -all?43012
-Ref: -none?43754
-Ref: -only-some?44074
-Ref: -contains?44619
-Ref: -is-prefix?45125
-Ref: -is-suffix?45457
-Ref: -is-infix?45789
-Ref: -cons-pair?46149
-Node: Partitioning46480
-Ref: -split-at46668
-Ref: -split-with47332
-Ref: -split-on47972
-Ref: -split-when48643
-Ref: -separate49286
-Ref: -partition49820
-Ref: -partition-all50269
-Ref: -partition-in-steps50694
-Ref: -partition-all-in-steps51240
-Ref: -partition-by51754
-Ref: -partition-by-header52132
-Ref: -partition-after-pred52733
-Ref: -partition-before-pred53186
-Ref: -partition-before-item53571
-Ref: -partition-after-item53878
-Ref: -group-by54180
-Node: Indexing54613
-Ref: -elem-index54815
-Ref: -elem-indices55302
-Ref: -find-index55761
-Ref: -find-last-index56430
-Ref: -find-indices57081
-Ref: -grade-up57843
-Ref: -grade-down58250
-Node: Set operations58664
-Ref: -union58847
-Ref: -difference59277
-Ref: -intersection59705
-Ref: -powerset60134
-Ref: -permutations60411
-Ref: -distinct60849
-Ref: -same-items?61243
-Node: Other list operations61852
-Ref: -rotate62077
-Ref: -cons*62430
-Ref: -snoc62852
-Ref: -interpose63264
-Ref: -interleave63558
-Ref: -iota63924
-Ref: -zip-with64407
-Ref: -zip-pair65215
-Ref: -zip-lists65781
-Ref: -zip-lists-fill66579
-Ref: -zip67289
-Ref: -zip-fill68316
-Ref: -unzip-lists69230
-Ref: -unzip69853
-Ref: -pad70846
-Ref: -table71331
-Ref: -table-flat72117
-Ref: -first73122
-Ref: -last73655
-Ref: -first-item74001
-Ref: -second-item74413
-Ref: -third-item74830
-Ref: -fourth-item75205
-Ref: -fifth-item75583
-Ref: -last-item75958
-Ref: -butlast76319
-Ref: -sort76564
-Ref: -list77058
-Ref: -fix77627
-Node: Tree operations78116
-Ref: -tree-seq78312
-Ref: -tree-map79173
-Ref: -tree-map-nodes79613
-Ref: -tree-reduce80477
-Ref: -tree-reduce-from81359
-Ref: -tree-mapreduce81959
-Ref: -tree-mapreduce-from82818
-Ref: -clone84103
-Node: Threading macros84441
-Ref: ->84666
-Ref: ->>85154
-Ref: -->85657
-Ref: -as->86214
-Ref: -some->86668
-Ref: -some->>87053
-Ref: -some-->87500
-Ref: -doto88067
-Node: Binding88620
-Ref: -when-let88827
-Ref: -when-let*89288
-Ref: -if-let89817
-Ref: -if-let*90183
-Ref: -let90806
-Ref: -let*96896
-Ref: -lambda97833
-Ref: -setq98639
-Node: Side effects99440
-Ref: -each99634
-Ref: -each-while100161
-Ref: -each-indexed100781
-Ref: -each-r101373
-Ref: -each-r-while101815
-Ref: -dotimes102459
-Node: Destructive operations103012
-Ref: !cons103230
-Ref: !cdr103434
-Node: Function combinators103627
-Ref: -partial103831
-Ref: -rpartial104349
-Ref: -juxt104997
-Ref: -compose105449
-Ref: -applify106056
-Ref: -on106486
-Ref: -flip107258
-Ref: -rotate-args107782
-Ref: -const108411
-Ref: -cut108753
-Ref: -not109233
-Ref: -orfn109777
-Ref: -andfn110570
-Ref: -iteratefn111357
-Ref: -fixfn112059
-Ref: -prodfn113633
-Node: Development114784
-Node: Contribute115073
-Node: Contributors116085
-Node: FDL118178
-Node: GPL143498
-Node: Index181247
+Node: Top734
+Node: Installation2377
+Node: Using in a package3139
+Node: Fontification of special variables3482
+Node: Info symbol lookup4272
+Node: Functions4855
+Node: Maps6339
+Ref: -map6636
+Ref: -map-when7007
+Ref: -map-first7581
+Ref: -map-last8176
+Ref: -map-indexed8766
+Ref: -annotate9450
+Ref: -splice10052
+Ref: -splice-list11125
+Ref: -mapcat11584
+Ref: -copy11957
+Node: Sublist selection12145
+Ref: -filter12338
+Ref: -remove12889
+Ref: -remove-first13436
+Ref: -remove-last14280
+Ref: -remove-item15008
+Ref: -non-nil15408
+Ref: -slice15690
+Ref: -take16219
+Ref: -take-last16637
+Ref: -drop17074
+Ref: -drop-last17521
+Ref: -take-while17953
+Ref: -drop-while18578
+Ref: -select-by-indices19209
+Ref: -select-columns19716
+Ref: -select-column20419
+Node: List to list20882
+Ref: -keep21074
+Ref: -concat21650
+Ref: -flatten22178
+Ref: -flatten-n22938
+Ref: -replace23322
+Ref: -replace-first23783
+Ref: -replace-last24278
+Ref: -insert-at24766
+Ref: -replace-at25091
+Ref: -update-at25478
+Ref: -remove-at26019
+Ref: -remove-at-indices26646
+Node: Reductions27336
+Ref: -reduce-from27532
+Ref: -reduce-r-from28254
+Ref: -reduce29515
+Ref: -reduce-r30264
+Ref: -reductions-from31540
+Ref: -reductions-r-from32342
+Ref: -reductions33168
+Ref: -reductions-r33875
+Ref: -count34616
+Ref: -sum34846
+Ref: -running-sum35034
+Ref: -product35355
+Ref: -running-product35563
+Ref: -inits35904
+Ref: -tails36149
+Ref: -common-prefix36394
+Ref: -common-suffix36688
+Ref: -min36982
+Ref: -min-by37208
+Ref: -max37729
+Ref: -max-by37954
+Ref: -frequencies38480
+Node: Unfolding39095
+Ref: -iterate39336
+Ref: -unfold39783
+Ref: -repeat40588
+Ref: -cycle40872
+Node: Predicates41269
+Ref: -some41446
+Ref: -every41873
+Ref: -any?42585
+Ref: -all?42934
+Ref: -none?43674
+Ref: -only-some?43994
+Ref: -contains?44539
+Ref: -is-prefix?45045
+Ref: -is-suffix?45377
+Ref: -is-infix?45709
+Ref: -cons-pair?46069
+Node: Partitioning46400
+Ref: -split-at46588
+Ref: -split-with47252
+Ref: -split-on47892
+Ref: -split-when48563
+Ref: -separate49206
+Ref: -partition49740
+Ref: -partition-all50189
+Ref: -partition-in-steps50614
+Ref: -partition-all-in-steps51160
+Ref: -partition-by51674
+Ref: -partition-by-header52052
+Ref: -partition-after-pred52653
+Ref: -partition-before-pred53104
+Ref: -partition-before-item53489
+Ref: -partition-after-item53796
+Ref: -group-by54098
+Node: Indexing54531
+Ref: -elem-index54733
+Ref: -elem-indices55220
+Ref: -find-index55679
+Ref: -find-last-index56346
+Ref: -find-indices56995
+Ref: -grade-up57755
+Ref: -grade-down58162
+Node: Set operations58576
+Ref: -union58759
+Ref: -difference59189
+Ref: -intersection59617
+Ref: -powerset60046
+Ref: -permutations60323
+Ref: -distinct60761
+Ref: -same-items?61155
+Node: Other list operations61764
+Ref: -rotate61989
+Ref: -cons*62342
+Ref: -snoc62764
+Ref: -interpose63176
+Ref: -interleave63470
+Ref: -iota63836
+Ref: -zip-with64319
+Ref: -zip-pair65125
+Ref: -zip-lists65691
+Ref: -zip-lists-fill66489
+Ref: -zip67199
+Ref: -zip-fill68226
+Ref: -unzip-lists69140
+Ref: -unzip69763
+Ref: -pad70756
+Ref: -table71241
+Ref: -table-flat72027
+Ref: -first73030
+Ref: -last73561
+Ref: -first-item73907
+Ref: -second-item74319
+Ref: -third-item74736
+Ref: -fourth-item75111
+Ref: -fifth-item75489
+Ref: -last-item75864
+Ref: -butlast76225
+Ref: -sort76470
+Ref: -list76964
+Ref: -fix77533
+Node: Tree operations78022
+Ref: -tree-seq78218
+Ref: -tree-map79079
+Ref: -tree-map-nodes79519
+Ref: -tree-reduce80383
+Ref: -tree-reduce-from81265
+Ref: -tree-mapreduce81865
+Ref: -tree-mapreduce-from82724
+Ref: -clone84009
+Node: Threading macros84347
+Ref: ->84572
+Ref: ->>85060
+Ref: -->85563
+Ref: -as->86120
+Ref: -some->86574
+Ref: -some->>86959
+Ref: -some-->87406
+Ref: -doto87973
+Node: Binding88526
+Ref: -when-let88733
+Ref: -when-let*89194
+Ref: -if-let89723
+Ref: -if-let*90089
+Ref: -let90712
+Ref: -let*96788
+Ref: -lambda97725
+Ref: -setq98531
+Node: Side effects99332
+Ref: -each99526
+Ref: -each-while100051
+Ref: -each-indexed100671
+Ref: -each-r101263
+Ref: -each-r-while101705
+Ref: -dotimes102349
+Node: Destructive operations102900
+Ref: !cons103118
+Ref: !cdr103322
+Node: Function combinators103515
+Ref: -partial103719
+Ref: -rpartial104237
+Ref: -juxt104885
+Ref: -compose105337
+Ref: -applify105944
+Ref: -on106374
+Ref: -flip107138
+Ref: -rotate-args107660
+Ref: -const108289
+Ref: -cut108631
+Ref: -not109111
+Ref: -orfn109655
+Ref: -andfn110448
+Ref: -iteratefn111235
+Ref: -fixfn111937
+Ref: -prodfn113511
+Node: Development114638
+Node: Contribute114927
+Node: Contributors115935
+Node: FDL118028
+Node: GPL143147
+Node: Index180693
 
 End Tag Table
 

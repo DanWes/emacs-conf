@@ -1,6 +1,6 @@
-(define-package "emacsql" "20250223.1743" "High-level SQL database front-end"
+(define-package "emacsql" "20250301.1637" "High-level SQL database front-end"
   '((emacs "26.1"))
-  :commit "e4f1dcae91f91c5fa6dc1b0097a6c524e98fdf2b" :authors
+  :commit "f111b0acc79eadeeb3c6c1332d943f11fd6932ff" :authors
   '(("Christopher Wellons" . "wellons@nullprogram.com"))
   :maintainers
   '(("Jonas Bernoulli" . "emacs.emacsql@jonas.bernoulli.dev"))
