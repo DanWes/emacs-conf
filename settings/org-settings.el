@@ -688,6 +688,7 @@ Updating an old preamble.org should remove this warning."))
   :after (org))
 
 (use-package ob-csharp
+  :defer t
   :after (org-contrib))
 
 (use-package ob-ditaa
