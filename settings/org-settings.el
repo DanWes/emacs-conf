@@ -328,7 +328,8 @@ Example defines
 
 ;; Make invisible parts of Org elements appear visible.
 (use-package org-appear
-  :hook (org-mode . org-appear-mode)
+  :commands (org-appear-mode)
+  ;; :hook (org-mode . org-appear-mode)
   :config
   (setq org-appear-autoentities t)    ;; toogle entities: \alpha -> ɑ, needs `org-pretty-entities' active
   (setq org-appear-autoemphasis t)    ;; toggle emphasis markers, t by default, needs `org-hide-emphasis-markers' active
@@ -336,7 +337,7 @@ Example defines
   (setq org-appear-autosubmarkers t)  ;; toogle subscripts and superscripts: ^3 -> ³, needs `org-pretty-entities' active
   (setq org-appear-autokeywords t)    ;; toogle keywords: #+TITLE: foo -> foo, needs `org-hidden-keywords' active
   (setq org-appear-delay 0.5)         ;; with delay a mouse click open a link directly and holding down shows the description
-  (setq org-appear-trigger 'always))
+  (setq org-appear-trigger 'manual))  ;; 'always toggled every time with cursor
 
 (use-package org-brain  ;; uses org-id If you find that org-brain is missing entries, or list entries which doesn’t exist, try using M-x org-brain-update-id-locations, which syncs the org-brain entries with the org-id caching system.
   :commands (org-brain-visualize)
@@ -1006,6 +1007,7 @@ except:
 
 (use-package ol
   :config
+  (setq org-link-descriptive nil)  ;; toggle with: `org-toggle-link-display`
   (setq org-link-frame-setup
         '((vm . vm-visit-folder-other-frame)
           (vm-imap . vm-visit-imap-folder-other-frame)
