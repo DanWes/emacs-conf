@@ -26,14 +26,13 @@
 
 ;; !in a org document run org-ref to test the installation
 (use-package org-ref  ;; used with some preamble defs and \printbibliography (biblatex/biber, no html export), see also ox-bibtex
-  :after (org)
-  :defer 1
+  :defer t
   :init
   ;; specify completion backends
   (defvar org-ref-completion-library 'org-ref-ivy-cite) ;; requires ivy-bibtex, must be set before requiring org-ref otherwise helm will be loaded
   :config
   ;; TODO: version 3 not working (with article-latex), the tex file still has the from cite:&... -> \cite{&...}
-  (setq org-ref-cite-insert-version 2)  ;; org-ref-citation-links.el
+  ;; (setq org-ref-cite-insert-version 2)  ;; org-ref-citation-links.el
   (setq bibtex-dialect 'biblatex)  ;; biblatex also for biber
   (setq org-latex-prefer-user-labels t))  ;; reference to headings ref:section-name
 
