@@ -1016,7 +1016,7 @@ except:
           (wl . wl-other-frame))))
 
 (use-package ol-notmuch
-  :after (org))
+  :defer t)
 
 (use-package ox
   :defer t
