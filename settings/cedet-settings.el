@@ -82,5 +82,17 @@
 (use-package stickyfunc-enhance  ;; https://melpa.org/#/stickyfunc-enhance
   :after (semantic))
 
+(use-package eglot
+  :defer t
+  :bind (:map eglot-mode-map
+              ("C-c e a" . eglot-code-actions)
+              ("C-c e d" . eldoc)
+              ("C-c e f" . eglot-format-buffer)
+              ("C-c e r" . eglot-rename))
+  ;; :hook (python-mode . eglot-ensure)
+  :config
+  (require 'markdown-mode)  ;; beautify eldoc-doc-buffer
+  )
+
 (provide 'cedet-settings)
 ;;; cedet-settings.el ends here
