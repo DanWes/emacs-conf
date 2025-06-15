@@ -12,7 +12,7 @@
   (setq sh-basic-offset 2))
 
 (use-package powershell                            ;; https://melpa.org/#/powershell
-  :commands powershell-mode)
+  :commands (powershell powershell-mode))
 
 (use-package eshell-mode
   :defer t
