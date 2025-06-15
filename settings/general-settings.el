@@ -720,6 +720,8 @@ Version 2016-07-13"
        :style toggle :selected flycheck-mode :help "flycheck-mode"]  ;; flymake supports less languages
       ["Flyspell" flyspell-mode
        :style toggle :selected flyspell-mode :help "flyspell-mode"]  ;; uses ispell
+      ["Focus" focus-mode
+       :style toggle :selected focus-mode :help "focus-mode"]
       ["HideShow" hs-minor-mode
        :style toggle :selected hs-minor-mode :help "hs-minor-mode"]
       ["Horizontal Scroll Bar" horizontal-scroll-bar-mode
