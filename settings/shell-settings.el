@@ -6,7 +6,7 @@
               ("<up>" . comint-previous-input)
               ("<down>" . comint-next-input)))
 
-(use-package sh-script
+(use-package sh-script  ;; built-in
   :defer t
   :config
   (setq sh-basic-offset 2))

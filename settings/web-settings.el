@@ -13,7 +13,7 @@
 ;;; Code:
 
 (use-package css-mode
-  :defer t
+  :commands css-mode
   :config
   (setq css-indent-offset 2))
 

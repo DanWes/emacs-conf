@@ -724,6 +724,8 @@ Version 2016-07-13"
        :style toggle :selected focus-mode :help "focus-mode"]
       ["HideShow" hs-minor-mode
        :style toggle :selected hs-minor-mode :help "hs-minor-mode"]
+      ["Highlight Line" hl-line-mode
+       :style toggle :selected hl-line-mode :help "hl-lien-mode"]
       ["Horizontal Scroll Bar" horizontal-scroll-bar-mode
        :style toggle :selected horizontal-scroll-bar-mode :help "horizontal-scroll-bar-mode"]
   ;;    ["Ido" ido-mode
