@@ -11,6 +11,7 @@
 ;; Requirements: git gnuplot ledger
 
 ;;; Code:
+;; early-init spacemacs-theme
 (require 'early-init
          (concat
           (file-name-directory (file-truename (or load-file-name
@@ -30,7 +31,7 @@
 (require 'general-settings)                        ;; requires which-key
 (require 'my-settings)
 (require 'gui-settings)                            ;; emacs modeline indent rainbow focus dashboard
-(require 'theme-settings)                          ;; spacemacs-theme fonts emojify
+(require 'theme-settings)                          ;; fonts emojify
 (require 'popwin-settings)                         ;; https://melpa.org/#/popwin
 (require 'toolbar-settings)
 (require 'deft-settings)                           ;; https://melpa.org/#/deft
