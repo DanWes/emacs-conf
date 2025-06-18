@@ -121,6 +121,7 @@
 ;; https://www.gnu.org/software/emacs/manual/html_node/elisp/Tool-Bar.html
 ;; auto-resize-tool-bars
 (use-package tool-bar
+  :after (image)
   :defer t
   :config
   ;; add local icon folder to the image-load-path
