@@ -9,7 +9,8 @@
 ;; Maintainer: USAMI Kenta <tadsan@zonu.me>
 ;; URL: https://github.com/emacs-php/php-mode
 ;; Keywords: languages php
-;; Version: 1.26.1
+;; Package-Version: 20250602.1308
+;; Package-Revision: 40b8abed3079
 ;; Package-Requires: ((emacs "27.1"))
 ;; License: GPL-3.0-or-later
 

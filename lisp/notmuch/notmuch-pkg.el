@@ -1,4 +1,7 @@
-(define-package "notmuch" "20250218.1254" "run notmuch within emacs" 'nil :commit "0e10ca3a625c25c0238ecca2767aab7035b88a22" :url "https://notmuchmail.org")
-;; Local Variables:
-;; no-byte-compile: t
-;; End:
+;; -*- no-byte-compile: t; lexical-binding: nil -*-
+(define-package "notmuch" "20250620.1557"
+  "Run notmuch within emacs."
+  ()
+  :url "https://notmuchmail.org"
+  :commit "63665f1ebd6eff7753b7798add657fd6dbd110d6"
+  :revdesc "63665f1ebd6e")

@@ -4,7 +4,8 @@
 
 ;; Author: Steve Purcell <steve@sanityinc.com>
 ;; Homepage: https://github.com/purcell/flycheck-ledger
-;; Version: DEV
+;; Package-Version: 20200304.2204
+;; Package-Revision: 628e25ba6660
 ;; Keywords: convenience languages tools
 ;; Package-Requires: ((emacs "24.1") (flycheck "0.15"))
 

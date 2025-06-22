@@ -4,7 +4,6 @@
 
 ;; Author: John Kitchin <jkitchin@andrew.cmu.edu>
 ;; URL: https://github.com/jkitchin/org-ref
-;; Version: 1.0
 ;; Keywords: org-mode, cite, ref, label
 ;; Package-Requires: ((helm-bibtex "0") (org-ref "0"))
 

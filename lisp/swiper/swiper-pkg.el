@@ -1,15 +1,11 @@
-(define-package "swiper" "20250224.2125" "Isearch with an overview.  Oh, man!"
+;; -*- no-byte-compile: t; lexical-binding: nil -*-
+(define-package "swiper" "20250329.1401"
+  "Isearch with an overview.  Oh, man!."
   '((emacs "24.5")
-    (ivy "0.15.0"))
-  :commit "7a0d554aaf4ebbb2c45f2451d77747df4f7e2742" :authors
-  '(("Oleh Krehel" . "ohwoeowho@gmail.com"))
-  :maintainers
-  '(("Basil L. Contovounesios" . "basil@contovou.net"))
-  :maintainer
-  '("Basil L. Contovounesios" . "basil@contovou.net")
-  :keywords
-  '("matching")
-  :url "https://github.com/abo-abo/swiper")
-;; Local Variables:
-;; no-byte-compile: t
-;; End:
+    (ivy   "0.15.1"))
+  :url "https://github.com/abo-abo/swiper"
+  :commit "e33b028ed4b1258a211c87fd5fe801bed25de429"
+  :revdesc "e33b028ed4b1"
+  :keywords '("matching")
+  :authors '(("Oleh Krehel" . "ohwoeowho@gmail.com"))
+  :maintainers '(("Basil L. Contovounesios" . "basil@contovou.net")))

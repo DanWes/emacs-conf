@@ -4,7 +4,6 @@
 
 ;; Author: John Kitchin <jkitchin@andrew.cmu.edu>
 ;; URL: https://github.com/jkitchin/org-ref
-;; Version: 0.1
 ;; Keywords: org-mode, bibtex
 
 ;; This file is not currently part of GNU Emacs.

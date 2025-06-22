@@ -3,7 +3,8 @@
 ;; Author: Yuan Fu <casouri@gmail.com>
 ;; Maintainer: Yuan Fu <casouri@gmail.com>
 ;; URL: https://github.com/casouri/iscroll
-;; Version: 1.0.0
+;; Package-Version: 20220612.310
+;; Package-Revision: 76aa4e7e72f9
 ;; Keywords: convenience, image
 ;; Package-Requires: ((emacs "26.0"))
 

@@ -9,7 +9,8 @@
 ;; Maintainer: Ryan C. Thompson <rct@thompsonclan.org>
 ;; URL: http://github.com/DarwinAwardWinner/amx/
 ;; Package-Requires: ((emacs "24.4") (s "0"))
-;; Version: 3.4
+;; Package-Version: 20230413.1210
+;; Package-Revision: 1c2428d21e9d
 ;; Keywords: convenience, usability, completion
 
 ;; This file is not part of GNU Emacs.

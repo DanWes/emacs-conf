@@ -7,7 +7,8 @@
 ;; URL: http://github.com/Kungsgeten/org-brain
 ;; Keywords: outlines hypermedia
 ;; Package-Requires: ((emacs "25.1") (org "9.2"))
-;; Version: 0.94
+;; Package-Version: 20230217.1908
+;; Package-Revision: 2bad7732aae1
 
 ;;; Commentary:
 

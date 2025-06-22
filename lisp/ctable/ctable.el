@@ -4,7 +4,8 @@
 
 ;; Author: SAKURAI Masashi <m.sakurai at kiwanami.net>
 ;; URL: https://github.com/kiwanami/emacs-ctable
-;; Version: 0.1.3
+;; Package-Version: 20210128.629
+;; Package-Revision: 48b73742757a
 ;; Package-Requires: ((emacs "24.3") (cl-lib "0.5"))
 ;; Keywords: table
 

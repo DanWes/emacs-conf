@@ -4,7 +4,8 @@
 ;;
 ;; Author: Boris Buliga <boris@d12frosted.io>
 ;; URL: https://github.com/d12frosted/flyspell-correct
-;; Version: 0.6.1
+;; Package-Version: 20220520.630
+;; Package-Revision: 7d7b6b01188b
 ;; Package-Requires: ((flyspell-correct "0.6.1") (ivy "0.8.0") (emacs "24.4"))
 ;;
 ;; This file is not part of GNU Emacs.

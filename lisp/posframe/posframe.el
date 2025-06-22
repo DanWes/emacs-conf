@@ -5,7 +5,8 @@
 ;; Author: Feng Shu <tumashu@163.com>
 ;; Maintainer: Feng Shu <tumashu@163.com>
 ;; URL: https://github.com/tumashu/posframe
-;; Version: 1.4.4
+;; Package-Version: 20250211.110
+;; Package-Revision: 12f540c9ad5d
 ;; Keywords: convenience, tooltip
 ;; Package-Requires: ((emacs "26.1"))
 

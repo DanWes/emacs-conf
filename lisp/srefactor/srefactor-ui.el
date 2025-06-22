@@ -5,7 +5,6 @@
 ;; Author: Tu, Do Hoang <tuhdo1710@gmail.com
 ;; Maintainer: Tu, Do Hoang
 ;; Created: Wed Feb 11 21:25:51 2015 (+0700)
-;; Version: 0.1
 ;; Package-Requires: ()
 ;; Last-Updated: Wed Feb 11 21:25:51 2015 (+0700)
 ;;           By: Tu, Do Hoang

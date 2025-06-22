@@ -13,7 +13,7 @@
 @c %**end of header
 
 @copying
-Copyright @copyright{} 2004--2023  Free Software Foundation, Inc.
+Copyright @copyright{} 2004--2025  Free Software Foundation, Inc.
 
 @quotation
 Permission is granted to copy, distribute and/or modify this document
@@ -39,7 +39,7 @@ modify this GNU manual.''
 @finalout
 @titlepage
 @title Org Mode Compact Guide
-@subtitle Release 9.6
+@subtitle Release 9.7
 @author The Org Mode Developers
 @page
 @vskip 0pt plus 1filll
@@ -53,6 +53,7 @@ modify this GNU manual.''
 @top Org Mode Compact Guide
 
 @insertcopying
+
 @end ifnottex
 
 @menu
@@ -202,8 +203,8 @@ Files with extension @samp{.org} will be put into Org mode automatically.
 
 If you find problems with Org, or if you have questions, remarks, or
 ideas about it, please mail to the Org mailing list
-@email{emacs-orgmode@@gnu.org}.  For information on how to submit bug
-reports, see the main manual.
+@email{mailto:emacs-orgmode@@gnu.org}.  For information on how to submit bug
+reports, see the @ref{Top,main manual,,org,}.
 
 @node Document Structure
 @chapter Document Structure
@@ -257,10 +258,11 @@ See @ref{Miscellaneous} for a setup to realize this.
 
 Outlines make it possible to hide parts of the text in the buffer.
 Org uses just two commands, bound to @kbd{@key{TAB}} and
-@kbd{S-@key{TAB}} to change the visibility in the buffer.
+@kbd{S-@key{TAB}} (@code{org-cycle} and @code{org-shifttab}) to change the
+visibility in the buffer.
 
 @table @asis
-@item @kbd{@key{TAB}}
+@item @kbd{@key{TAB}} (@code{org-cycle})
 @emph{Subtree cycling}: Rotate current subtree among the states
 
 @example
@@ -272,8 +274,8 @@ Org uses just two commands, bound to @kbd{@key{TAB}} and
 When called with a prefix argument (@kbd{C-u @key{TAB}}), or with the
 Shift key, global cycling is invoked.
 
-@item @kbd{S-@key{TAB}}
-@itemx @kbd{C-u @key{TAB}}
+@item @kbd{S-@key{TAB}} (@code{org-global-cycle})
+@itemx @kbd{C-u @key{TAB}} (@code{org-cycle})
 @emph{Global cycling}: Rotate the entire buffer among the states
 
 @example
@@ -281,12 +283,12 @@ Shift key, global cycling is invoked.
 '--------------------------------------'
 @end example
 
-@item @kbd{C-u C-u C-u @key{TAB}}
+@item @kbd{C-u C-u C-u @key{TAB}} (@code{org-show-all})
 Show all, including drawers.
 @end table
 
 When Emacs first visits an Org file, the global state is set to
-OVERVIEW, i.e., only the top level headlines are visible.  This can be
+@code{showeverything}, i.e., all file content is visible.  This can be
 configured through the variable @code{org-startup-folded}, or on a per-file
 basis by adding a @samp{STARTUP} keyword to @samp{overview}, @samp{content},
 @samp{showall}, @samp{showeverything} or @samp{show<n>levels} (n = 2..5) like this:
@@ -301,55 +303,58 @@ basis by adding a @samp{STARTUP} keyword to @samp{overview}, @samp{content},
 The following commands jump to other headlines in the buffer.
 
 @table @asis
-@item @kbd{C-c C-n}
+@item @kbd{C-c C-n} (@code{org-next-visible-heading})
 Next heading.
+@item @kbd{C-c C-p} (@code{org-previous-visible-heading})
+Previous
+heading.
 
-@item @kbd{C-c C-p}
-Previous heading.
+@item @kbd{C-c C-f} (@code{org-backward-heading-same-level})
+Next
+heading same level.
 
-@item @kbd{C-c C-f}
-Next heading same level.
+@item @kbd{C-c C-b} (@code{outline-backward-same-level})
+Previous
+heading same level.
 
-@item @kbd{C-c C-b}
-Previous heading same level.
-
-@item @kbd{C-c C-u}
-Backward to higher level heading.
+@item @kbd{C-c C-u} (@code{outline-up-heading})
+Backward to higher
+level heading.
 @end table
 
 @node Structure Editing
 @section Structure Editing
 
 @table @asis
-@item @kbd{M-@key{RET}}
+@item @kbd{M-@key{RET}} (@code{org-meta-return})
 Insert new heading with same level as current.  If point is in
 a plain list item, a new item is created (see @ref{Plain Lists}).  When
 this command is used in the middle of a line, the line is split and
 the rest of the line becomes the new headline@footnote{If you do not want the line to be split, customize the variable
 @code{org-M-RET-may-split-line}.}.
 
-@item @kbd{M-S-@key{RET}}
+@item @kbd{M-S-@key{RET}} (@code{org-insert-todo-heading})
 Insert new TODO entry with same level as current heading.
 
-@item @kbd{@key{TAB}} in new
+@item @kbd{@key{TAB}} (@code{org-cycle}) in new
 @itemx empty entry
 In a new entry with no text yet, @kbd{@key{TAB}} cycles through
 reasonable levels.
 
-@item @kbd{M-@key{LEFT}}
-@itemx @kbd{M-@key{RIGHT}}
+@item @kbd{M-@key{LEFT}} (@code{org-metaleft})
+@itemx @kbd{M-@key{RIGHT}} (@code{org-metaright})
 Promote or demote current heading by one level.
 
-@item @kbd{M-@key{UP}}
-@itemx @kbd{M-@key{DOWN}}
+@item @kbd{M-@key{UP}} (@code{org-move-subtree-up})
+@itemx @kbd{M-@key{DOWN}} (@code{org-move-subtree-down})
 Move subtree up or down, i.e., swap with previous or next subtree of
 same level.
 
-@item @kbd{C-c C-w}
+@item @kbd{C-c C-w} (@code{org-refile})
 Refile entry or region to a different location.  See @ref{Refile and Copy}.
 
-@item @kbd{C-x n s}
-@itemx @kbd{C-x n w}
+@item @kbd{C-x n s} (@code{org-narrow-to-subtree})
+@itemx @kbd{C-x n w} (@code{widen})
 Narrow buffer to current subtree and widen it again.
 @end table
 
@@ -370,11 +375,11 @@ Org mode contains several commands creating such trees, all these
 commands can be accessed through a dispatcher:
 
 @table @asis
-@item @kbd{C-c /}
+@item @kbd{C-c /} (@code{org-sparse-tree})
 This prompts for an extra key to select a sparse-tree creating
 command.
 
-@item @kbd{C-c / r}
+@item @kbd{C-c / r} (@code{org-occur})
 Occur.  Prompts for a regexp and shows a sparse tree with all
 matches.  Each match is also highlighted; the highlights disappear
 by pressing @kbd{C-c C-c}.
@@ -427,37 +432,37 @@ The following commands act on items when point is in the first line of
 an item (the line with the bullet or number).
 
 @table @asis
-@item @kbd{@key{TAB}}
+@item @kbd{@key{TAB}} (@code{org-cycle})
 Items can be folded just like headline levels.
 
-@item @kbd{M-@key{RET}}
+@item @kbd{M-@key{RET}} (@code{org-insert-heading})
 Insert new item at current level.  With a prefix argument, force
 a new heading (see @ref{Structure Editing}).
 
-@item @kbd{M-S-@key{RET}}
+@item @kbd{M-S-@key{RET}} (@code{org-insert-todo-heading})
 Insert a new item with a checkbox (see @ref{Checkboxes}).
 
-@item @kbd{M-S-@key{UP}}
-@itemx @kbd{M-S-@key{DOWN}}
+@item @kbd{M-@key{UP}} (@code{org-move-item-up})
+@itemx @kbd{M-@key{DOWN}} (@code{org-move-item-down})
 Move the item including subitems up/down (swap with previous/next
 item of same indentation).  If the list is ordered, renumbering is
 automatic.
 
-@item @kbd{M-@key{LEFT}}
-@itemx @kbd{M-@key{RIGHT}}
+@item @kbd{M-@key{LEFT}} (@code{org-do-promote})
+@itemx @kbd{M-@key{RIGHT}} (@code{org-do-demote})
 Decrease/increase the indentation of an item, leaving children
 alone.
 
-@item @kbd{M-S-@key{LEFT}}
-@itemx @kbd{M-S-@key{RIGHT}}
+@item @kbd{M-S-@key{LEFT}} (@code{org-promote-subtree})
+@itemx @kbd{M-S-@key{RIGHT}} (@code{org-demote-subtree})
 Decrease/increase the indentation of the item, including subitems.
 
-@item @kbd{C-c C-c}
+@item @kbd{C-c C-c} (@code{org-toggle-checkbox})
 If there is a checkbox (see @ref{Checkboxes}) in the item line, toggle
 the state of the checkbox.  Also verify bullets and indentation
 consistency in the whole list.
 
-@item @kbd{C-c -}
+@item @kbd{C-c -} (@code{org-cycle-list-bullet})
 Cycle the entire list level through the different itemize/enumerate
 bullets (@samp{-}, @samp{+}, @samp{*}, @samp{1.}, @samp{1)}).
 @end table
@@ -511,7 +516,7 @@ automatically made blank.
 @heading Creation and conversion
 
 @table @asis
-@item @kbd{C-c |}
+@item @kbd{C-c |} (@code{org-table-create-or-convert-from-region})
 Convert the active region to table.  If every line contains at least
 one @kbd{@key{TAB}} character, the function assumes that the material
 is tab separated.  If every line contains a comma, comma-separated
@@ -526,24 +531,24 @@ table.  But it is easier just to start typing, like @kbd{| N a m e | P h o n e |
 @heading Re-aligning and field motion
 
 @table @asis
-@item @kbd{C-c C-c}
+@item @kbd{C-c C-c} (@code{org-table-align})
 Re-align the table without moving point.
 
-@item @kbd{@key{TAB}}
+@item @kbd{@key{TAB}} (@code{org-table-next-field})
 Re-align the table, move to the next field.  Creates a new row if
 necessary.
 
-@item @kbd{S-@key{TAB}}
+@item @kbd{S-@key{TAB}} (@code{org-table-previous-field})
 Re-align, move to previous field.
 
-@item @kbd{@key{RET}}
+@item @kbd{@key{RET}} (@code{org-table-next-row})
 Re-align the table and move down to next row.  Creates a new row if
 necessary.
 
-@item @kbd{S-@key{UP}}
-@itemx @kbd{S-@key{DOWN}}
-@itemx @kbd{S-@key{LEFT}}
-@itemx @kbd{S-@key{RIGHT}}
+@item @kbd{S-@key{UP}} (@code{org-table-move-cell-up})
+@itemx @kbd{S-@key{DOWN}} (@code{org-table-move-cell-down})
+@itemx @kbd{S-@key{LEFT}} (@code{org-table-move-cell-left})
+@itemx @kbd{S-@key{RIGHT}} (@code{org-table-move-cell-right})
 Move a cell up, down, left, and right by swapping with adjacent
 cell.
 @end table
@@ -552,34 +557,34 @@ cell.
 @heading Column and row editing
 
 @table @asis
-@item @kbd{M-@key{LEFT}}, @kbd{M-@key{RIGHT}}
+@item @kbd{M-@key{LEFT}} (@code{org-table-move-column-left}), @kbd{M-@key{RIGHT}} (@code{org-table-move-column-right})
 Move the current column left/right.
 
-@item @kbd{M-S-@key{LEFT}}
+@item @kbd{M-S-@key{LEFT}} (@code{org-table-delete-column})
 Kill the current column.
 
-@item @kbd{M-S-@key{RIGHT}}
+@item @kbd{M-S-@key{RIGHT}} (@code{org-table-insert-column})
 Insert a new column to the left of point position.
 
-@item @kbd{M-@key{UP}}, @kbd{M-@key{DOWN}}
+@item @kbd{M-@key{UP}} (@code{org-table-move-row-up}), @kbd{M-@key{DOWN}} (@code{org-table-move-row-down})
 Move the current row up/down.
 
-@item @kbd{M-S-@key{UP}}
+@item @kbd{M-S-@key{UP}} (@code{org-table-kill-row})
 Kill the current row or horizontal line.
 
-@item @kbd{M-S-@key{DOWN}}
+@item @kbd{M-S-@key{DOWN}} (@code{org-table-insert-row})
 Insert a new row above the current row.  With a prefix argument, the
 line is created below the current one.
 
-@item @kbd{C-c -}
+@item @kbd{C-c -} (@code{org-table-insert-hline})
 Insert a horizontal line below current row.  With a prefix argument,
 the line is created above the current line.
 
-@item @kbd{C-c @key{RET}}
+@item @kbd{C-c @key{RET}} (@code{org-table-hline-and-move})
 Insert a horizontal line below current row, and move the point into
 the row below that line.
 
-@item @kbd{C-c ^}
+@item @kbd{C-c ^} (@code{org-table-sort-lines})
 Sort the table lines in the region.  The position of point indicates
 the column to be used for sorting, and the range of lines is the
 range between the nearest horizontal separator lines, or the entire
@@ -700,7 +705,7 @@ From an Org buffer, the following commands create, navigate or, more
 generally, act on links.
 
 @table @asis
-@item @kbd{C-c C-l}
+@item @kbd{C-c C-l} (@code{org-insert-link})
 Insert a link.  This prompts for a link to be inserted into the
 buffer.  You can just type a link, or use history keys @kbd{@key{UP}}
 and @kbd{@key{DOWN}} to access stored links.  You will be prompted
@@ -709,14 +714,14 @@ for the description part of the link.
 When called with a @kbd{C-u} prefix argument, file name
 completion is used to link to a file.
 
-@item @kbd{C-c C-l} (with point on existing link)
+@item @kbd{C-c C-l} (with point on existing link) (@code{org-insert-link})
 When point is on an existing link, @kbd{C-c C-l} allows you to
 edit the link and description parts of the link.
 
-@item @kbd{C-c C-o}
+@item @kbd{C-c C-o} (@code{open-link-at-point})
 Open link at point.
 
-@item @kbd{C-c &}
+@item @kbd{C-c &} (@code{org-mark-ring-goto})
 Jump back to a recorded position.  A position is recorded by the
 commands following internal links, and by @kbd{C-c %}.  Using
 this command several times in direct succession moves through a ring
@@ -759,7 +764,7 @@ for example:
 The most important commands to work with TODO entries are:
 
 @table @asis
-@item @kbd{C-c C-t}
+@item @kbd{C-c C-t} (@code{org-todo})
 Rotate the TODO state of the current item among
 
 @example
@@ -771,21 +776,21 @@ Rotate the TODO state of the current item among
 The same rotation can also be done ``remotely'' from the agenda buffer
 with the @kbd{t} command key (see @ref{Agenda Commands}).
 
-@item @kbd{S-@key{RIGHT}}
-@itemx @kbd{S-@key{LEFT}}
+@item @kbd{S-@key{RIGHT}} (@code{org-shiftright})
+@itemx @kbd{S-@key{LEFT}} (@code{org-shiftleft})
 Select the following/preceding TODO state, similar to cycling.
 
-@item @kbd{C-c / t}
+@item @kbd{C-c / t} (@code{org-show-todo-tree})
 View TODO items in a @emph{sparse tree} (see @ref{Sparse Trees}).  Folds the
 entire buffer, but shows all TODO items---with not-DONE state---and
 the headings hierarchy above them.
 
-@item @kbd{M-x org-agenda t}
+@item @kbd{M-x org-agenda t} (@code{org-todo-list})
 Show the global TODO list.  Collects the TODO items (with not-DONE
 states) from all agenda files (see @ref{Agenda Views}) into a single
 buffer.  See @ref{Global TODO List}, for more information.
 
-@item @kbd{S-M-@key{RET}}
+@item @kbd{S-M-@key{RET}} (@code{org-insert-todo-heading})
 Insert a new TODO entry below the current one.
 @end table
 
@@ -848,7 +853,7 @@ To record a timestamp and a note when changing a TODO state, call the
 command @code{org-todo} with a prefix argument.
 
 @table @asis
-@item @kbd{C-u C-c C-t}
+@item @kbd{C-u C-c C-t} (@code{org-todo})
 Prompt for a note and record a the time of the TODO state change.
 @end table
 
@@ -929,7 +934,7 @@ highest, @samp{B} the default if none is given.  Priorities make
 a difference only in the agenda.
 
 @table @asis
-@item @kbd{C-c ,}
+@item @kbd{C-c ,} (@code{org-priority})
 Set the priority of the current headline.  Press @kbd{A},
 @kbd{B} or @kbd{C} to select a priority, or @kbd{@key{SPC}}
 to remove the cookie.
@@ -985,11 +990,11 @@ checked.
 The following commands work with checkboxes:
 
 @table @asis
-@item @kbd{C-c C-c}
+@item @kbd{C-c C-c}, @kbd{C-u C-c C-c} (@code{org-toggle-checkbox})
 Toggle checkbox status or---with prefix argument---checkbox presence
 at point.
 
-@item @kbd{M-S-@key{RET}}
+@item @kbd{M-S-@key{RET}} (@code{org-insert-todo-heading})
 Insert a new item with a checkbox.  This works only if point is
 already in a plain list item (see @ref{Plain Lists}).
 @end table
@@ -1041,12 +1046,12 @@ After a colon, @kbd{M-@key{TAB}} offers completion on tags.  There is
 also a special command for inserting tags:
 
 @table @asis
-@item @kbd{C-c C-q}
+@item @kbd{C-c C-q} (@code{org-set-tags-command})
 Enter new tags for the current headline.  Org mode either offers
 completion or a special single-key interface for setting tags, see
 below.
 
-@item @kbd{C-c C-c}
+@item @kbd{C-c C-c} (@code{org-set-tags-command})
 When point is in a headline, this does the same as @kbd{C-c C-q}.
 @end table
 
@@ -1117,19 +1122,18 @@ support with @code{org-toggle-tags-groups}, bound to @kbd{C-c C-x q}.
 @heading Tag searches
 
 @table @asis
-@item @kbd{C-c / m} or @kbd{C-c \}
+@item @kbd{C-c / m} or @kbd{C-c \} (@code{org-match-sparse-tree})
 Create a sparse tree with all headlines matching a tags search.
 With a @kbd{C-u} prefix argument, ignore headlines that are not
 a TODO line.
 
-@item @kbd{M-x org-agenda m}
+@item @kbd{M-x org-agenda m} (@code{org-tags-view})
 Create a global list of tag matches from all agenda files.  See
 @ref{Matching Tags and Properties}.
 
-@item @kbd{M-x org-agenda M}
+@item @kbd{M-x org-agenda M} (@code{org-tags-view})
 Create a global list of tag matches from all agenda files, but check
-only TODO items and force checking subitems (see the option
-@code{org-tags-match-list-sublevels}).
+only TODO items.
 @end table
 
 These commands all prompt for a match string which allows basic
@@ -1187,10 +1191,10 @@ a file, use a line like:
 The following commands help to work with properties:
 
 @table @asis
-@item @kbd{C-c C-x p}
+@item @kbd{C-c C-x p} (@code{org-set-property})
 Set a property.  This prompts for a property name and a value.
 
-@item @kbd{C-c C-c d}
+@item @kbd{C-c C-c d} (@code{org-delete-property})
 Remove a property from the current entry.
 @end table
 
@@ -1203,7 +1207,15 @@ properties, the same commands are used as for tag searches (see
 
 To assist project planning, TODO items can be labeled with a date
 and/or a time.  The specially formatted string carrying the date and
-time information is called a @emph{timestamp} in Org mode.
+time information is called a @emph{timestamp} in Org mode.  This may be
+a little confusing because timestamp is often used as indicating when
+something was created or last changed.  However, in Org mode this term
+is used in a much wider sense.
+
+Timestamps can be used to plan appointments, schedule tasks, set
+deadlines, track time, and more.  The following sections describe
+the timestamp format and tooling that Org mode provides for common
+use cases dealing with time and time intervals.
 
 @menu
 * Timestamps::                   Assigning a time to a tree entry.
@@ -1226,12 +1238,16 @@ the agenda (see @ref{Built-in Agenda Views}).  We distinguish:
 @item Plain timestamp; Event; Appointment
 A simple timestamp just assigns a date/time to an item.  This is
 just like writing down an appointment or event in a paper agenda.
+There can be multiple timestamps in an item.
 
 @example
 * Meet Peter at the movies
   <2006-11-01 Wed 19:15>
 * Discussion on climate change
   <2006-11-02 Thu 20:00-22:00>
+* My days off
+  <2006-11-03 Fri>
+  <2006-11-06 Mon>
 @end example
 
 @item Timestamp with repeater interval
@@ -1246,8 +1262,6 @@ or years (y).  The following shows up in the agenda every Wednesday:
 @end example
 
 @item Diary-style expression entries
-@cindex diary style timestamps
-@cindex sexp timestamps
 For more complex date specifications, Org mode supports using the
 special expression diary entries implemented in the Emacs Calendar
 package.  For example, with optional time:
@@ -1257,12 +1271,26 @@ package.  For example, with optional time:
   <%%(diary-float t 4 2)>
 @end example
 
+@item Time range
+Time range is a timestamp having two time units connected by @samp{-}
+
+@example
+* Discussion on climate change
+  <2006-11-02 Thu 10:00-12:00>
+@end example
+
 @item Time/Date range
-Two timestamps connected by @samp{--} denote a range.
+Two timestamps connected by @samp{--} denote a range.  In the agenda, the
+headline is shown on the first and last day of the range, and on any
+dates that are displayed and fall in the range.  The first example
+specifies just the dates of the range while the second example
+specifies a time range for each date.
 
 @example
 ** Meeting in Amsterdam
    <2004-08-23 Mon>--<2004-08-26 Thu>
+** This weeks committee meetings
+   <2004-08-23 Mon 10:00-11:00>--<2004-08-26 Thu 10:00-11:00>
 @end example
 
 @item Inactive timestamp
@@ -1284,23 +1312,23 @@ format.  All commands listed below produce timestamps in the correct
 format.
 
 @table @asis
-@item @kbd{C-c .}
+@item @kbd{C-c .} (@code{org-timestamp})
 Prompt for a date and insert a corresponding timestamp.  When point
 is at an existing timestamp in the buffer, the command is used to
 modify this timestamp instead of inserting a new one.  When this
 command is used twice in succession, a time range is inserted.  With
 a prefix argument, it also adds the current time.
 
-@item @kbd{C-c !}
+@item @kbd{C-c !} (@code{org-timestamp-inactive})
 Like @kbd{C-c .}, but insert an inactive timestamp that does
 not cause an agenda entry.
 
-@item @kbd{S-@key{LEFT}}
-@itemx @kbd{S-@key{RIGHT}}
+@item @kbd{S-@key{LEFT}} (@code{org-timestamp-down-day})
+@itemx @kbd{S-@key{RIGHT}} (@code{org-timestamp-up-day})
 Change date at point by one day.
 
-@item @kbd{S-@key{UP}}
-@itemx @kbd{S-@key{DOWN}}
+@item @kbd{S-@key{UP}} (@code{org-timestamp-up})
+@itemx @kbd{S-@key{DOWN}} (@code{org-timestamp-down})
 On the beginning or enclosing bracket of a timestamp, change its
 type.  Within a timestamp, change the item under point.  Point can
 be on a year, month, day, hour or minute.  When the timestamp
@@ -1314,7 +1342,7 @@ When Org mode prompts for a date/time, it accepts any string
 containing some date and/or time information, and intelligently
 interprets the string, deriving defaults for unspecified information
 from the current date and time.  You can also select a date in the
-pop-up calendar.  See the manual for more information on how exactly
+pop-up calendar.  See the @ref{Top,manual,,org,} for more information on how exactly
 the date/time prompt works.
 
 @node Deadlines and Scheduling
@@ -1324,7 +1352,7 @@ A timestamp may be preceded by special keywords to facilitate
 planning:
 
 @table @asis
-@item @kbd{C-c C-d}
+@item @kbd{C-c C-d} (@code{org-deadline})
 Insert @samp{DEADLINE} keyword along with a time stamp, in the line
 following the headline.
 
@@ -1343,7 +1371,7 @@ done.  An example:
     The editor in charge is [[bbdb:Ford Prefect]]
 @end example
 
-@item @kbd{C-c C-s}
+@item @kbd{C-c C-s} (@code{org-schedule})
 Insert @samp{SCHEDULED} keyword along with a stamp, in the line following
 the headline.
 
@@ -1386,26 +1414,26 @@ Org mode allows you to clock the time you spend on specific tasks in
 a project.
 
 @table @asis
-@item @kbd{C-c C-x C-i}
+@item @kbd{C-c C-x C-i} (@code{org-clock-in})
 Start the clock on the current item (clock-in).  This inserts the
 @samp{CLOCK} keyword together with a timestamp.  When called with
 a @kbd{C-u} prefix argument, select the task from a list of
 recently clocked tasks.
 
-@item @kbd{C-c C-x C-o}
+@item @kbd{C-c C-x C-o} (@code{org-clock-out})
 Stop the clock (clock-out).  This inserts another timestamp at the
 same location where the clock was last started.  It also directly
 computes the resulting time in inserts it after the time range as
 @samp{=>HH:MM}.
 
-@item @kbd{C-c C-x C-e}
+@item @kbd{C-c C-x C-e} (@code{org-clock-modify-effort-estimate})
 Update the effort estimate for the current clock task.
 
-@item @kbd{C-c C-x C-q}
+@item @kbd{C-c C-x C-q} (@code{org-clock-cancel})
 Cancel the current clock.  This is useful if a clock was started by
 mistake, or if you ended up working on something else.
 
-@item @kbd{C-c C-x C-j}
+@item @kbd{C-c C-x C-j} (@code{org-clock-goto})
 Jump to the headline of the currently clocked in task.  With
 a @kbd{C-u} prefix argument, select the target task from a list
 of recently clocked tasks.
@@ -1455,21 +1483,21 @@ You may also define a global key for capturing new material (see
 @subheading Using capture
 
 @table @asis
-@item @kbd{M-x org-capture}
+@item @kbd{M-x org-capture} (@code{org-capture})
 Start a capture process, placing you into a narrowed indirect buffer
 to edit.
 
-@item @kbd{C-c C-c}
+@item @kbd{C-c C-c} (@code{org-capture-finalize})
 Once you have finished entering information into the capture buffer,
 @kbd{C-c C-c} returns you to the window configuration before
 the capture process, so that you can resume your work without
 further distraction.
 
-@item @kbd{C-c C-w}
+@item @kbd{C-c C-w} (@code{org-capture-refile})
 Finalize the capture process by refiling the note to a different
 place (see @ref{Refile and Copy}).
 
-@item @kbd{C-c C-k}
+@item @kbd{C-c C-k} (@code{org-capture-kill})
 Abort the capture process and return to the previous state.
 @end table
 
@@ -1504,7 +1532,7 @@ the template for you like this:
 During expansion of the template, special %-escapes@footnote{If you need one of these sequences literally, escape the @samp{%}
 with a backslash.} allow
 dynamic insertion of content.  Here is a small selection of the
-possibilities, consult the manual for more.
+possibilities, consult the @ref{Top,manual,,org,} for more.
 
 @multitable {aaaaaaaaaa} {aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
 @item @samp{%a}
@@ -1529,7 +1557,7 @@ cumbersome.  To simplify this process, you can use the following
 special command:
 
 @table @asis
-@item @kbd{C-c C-w}
+@item @kbd{C-c C-w} (@code{org-agenda-refile})
 Refile the entry or region at point.  This command offers possible
 locations for refiling the entry and lets you select one with
 completion.  The item (or all items in the region) is filed below
@@ -1540,13 +1568,13 @@ considered to be targets, but you can have more complex definitions
 across a number of files.  See the variable @code{org-refile-targets} for
 details.
 
-@item @kbd{C-u C-c C-w}
+@item @kbd{C-u C-c C-w} (@code{org-agenda-refile})
 Use the refile interface to jump to a heading.
 
-@item @kbd{C-u C-u C-c C-w}
+@item @kbd{C-u C-u C-c C-w} (@code{org-refile-goto-last-stored})
 Jump to the location where @code{org-refile} last moved a tree to.
 
-@item @kbd{C-c M-w}
+@item @kbd{C-c M-w} (@code{org-refile-copy})
 Copying works like refiling, except that the original note is not
 deleted.
 @end table
@@ -1563,11 +1591,11 @@ The most common archiving action is to move a project tree to another
 file, the archive file.
 
 @table @asis
-@item @kbd{C-c C-x C-a}
+@item @kbd{C-c C-x C-a} (@code{org-archive-subtree-default})
 Archive the current entry using the command specified in the
 variable @code{org-archive-default-command}.
 
-@item @kbd{C-c C-x C-s} or short @kbd{C-c $}
+@item @kbd{C-c C-x C-s} or short @kbd{C-c $} (@code{org-archive-subtree})
 Archive the subtree starting at point position to the location given
 by @code{org-archive-location}.
 @end table
@@ -1622,17 +1650,17 @@ The information to be shown is normally collected from all @emph{agenda
 files}, the files listed in the variable @code{org-agenda-files}.
 
 @table @asis
-@item @kbd{C-c [}
+@item @kbd{C-c [} (@code{org-agenda-file-to-front})
 Add current file to the list of agenda files.  The file is added to
 the front of the list.  If it was already in the list, it is moved
 to the front.  With a prefix argument, file is added/moved to the
 end.
 
-@item @kbd{C-c ]}
+@item @kbd{C-c ]} (@code{org-remove-file})
 Remove current file from the list of agenda files.
 
 @item @kbd{C-'}
-@itemx @kbd{C-,}
+@itemx @kbd{C-,} (@code{org-cycle-agenda-files})
 Cycle through agenda file list, visiting one file after the other.
 @end table
 
@@ -1671,7 +1699,7 @@ The purpose of the weekly/daily @emph{agenda} is to act like a page of
 a paper agenda, showing all the tasks for the current week or day.
 
 @table @asis
-@item @kbd{M-x org-agenda a}
+@item @kbd{M-x org-agenda a} (@code{org-agenda-list})
 Compile an agenda for the current week from a list of Org files.
 The agenda shows the entries for each day.
 @end table
@@ -1707,11 +1735,11 @@ can change the state of a TODO entry with a single key press.  For
 commands available in the TODO list, see @ref{Agenda Commands}.
 
 @table @asis
-@item @kbd{M-x org-agenda t}
+@item @kbd{M-x org-agenda t} (@code{org-todo-list})
 Show the global TODO list.  This collects the TODO items from all
 agenda files (see @ref{Agenda Views}) into a single buffer.
 
-@item @kbd{M-x org-agenda T}
+@item @kbd{M-x org-agenda T} (@code{org-todo-list})
 Like the above, but allows selection of a specific TODO keyword.
 @end table
 
@@ -1725,14 +1753,14 @@ syntax described here also applies when creating sparse trees with
 @kbd{C-c / m}.
 
 @table @asis
-@item @kbd{M-x org-agenda m}
+@item @kbd{M-x org-agenda m} (@code{org-tags-view})
 Produce a list of all headlines that match a given set of tags.  The
 command prompts for a selection criterion, which is a boolean logic
 expression with tags, like @samp{+work+urgent-withboss} or @samp{work|home}
 (see @ref{Tags}).  If you often need a specific search, define a custom
 command for it (see @ref{Agenda Dispatcher}).
 
-@item @kbd{M-x org-agenda M}
+@item @kbd{M-x org-agenda M} (@code{org-tags-view})
 Like @kbd{m}, but only select headlines that are also TODO
 items.
 @end table
@@ -1761,7 +1789,7 @@ Like before, but require the @samp{laptop} lines to be tagged also
 @end table
 
 You may also test for properties at the same time as matching tags,
-see the manual for more information.
+see the @ref{Top,manual,,org,} for more information.
 
 @node Search View
 @section Search View
@@ -1798,16 +1826,16 @@ file where they originate.  You are not allowed to edit the agenda
 buffer itself, but commands are provided to show and jump to the
 original entry location, and to edit the Org files ``remotely'' from the
 agenda buffer.  This is just a selection of the many commands, explore
-the agenda menu and the manual for a complete list.
+the agenda menu and the @ref{Top,manual,,org,} for a complete list.
 
 @anchor{Motion (1)}
 @subheading Motion
 
 @table @asis
-@item @kbd{n}
+@item @kbd{n} (@code{org-agenda-next-line})
 Next line (same as @kbd{@key{DOWN}} and @kbd{C-n}).
 
-@item @kbd{p}
+@item @kbd{p} (@code{org-agenda-previous-line})
 Previous line (same as @kbd{@key{UP}} and @kbd{C-p}).
 @end table
 
@@ -1815,14 +1843,14 @@ Previous line (same as @kbd{@key{UP}} and @kbd{C-p}).
 @subheading View/Go to Org file
 
 @table @asis
-@item @kbd{@key{SPC}}
+@item @kbd{@key{SPC}} (@code{org-agenda-show-and-scroll-up})
 Display the original location of the item in another window.
 With a prefix argument, make sure that drawers stay folded.
 
-@item @kbd{@key{TAB}}
+@item @kbd{@key{TAB}} (@code{org-agenda-goto})
 Go to the original location of the item in another window.
 
-@item @kbd{@key{RET}}
+@item @kbd{@key{RET}} (@code{org-agenda-switch-to})
 Go to the original location of the item and delete other windows.
 @end table
 
@@ -1830,30 +1858,30 @@ Go to the original location of the item and delete other windows.
 @subheading Change display
 
 @table @asis
-@item @kbd{o}
+@item @kbd{o} (@code{delete-other-windows})
 Delete other windows.
 
-@item @kbd{v d} or short @kbd{d}
+@item @kbd{v d} or short @kbd{d} (@code{org-agenda-day-view})
 Switch to day view.
 
-@item @kbd{v w} or short @kbd{w}
+@item @kbd{v w} or short @kbd{w} (@code{org-agenda-week-view})
 Switch to week view.
 
-@item @kbd{f}
+@item @kbd{f} (@code{org-agenda-later})
 Go forward in time to display the span following the current one.
 For example, if the display covers a week, switch to the following
 week.
 
-@item @kbd{b}
+@item @kbd{b} (@code{org-agenda-earlier})
 Go backward in time to display earlier dates.
 
-@item @kbd{.}
+@item @kbd{.} (@code{org-agenda-goto-today})
 Go to today.
 
-@item @kbd{j}
+@item @kbd{j} (@code{org-agenda-goto-date})
 Prompt for a date and go there.
 
-@item @kbd{v l} or @kbd{v L} or short @kbd{l}
+@item @kbd{v l} or @kbd{v L} or short @kbd{l} (@code{org-agenda-log-mode})
 Toggle Logbook mode.  In Logbook mode, entries that were marked as
 done while logging was on (see the variable @code{org-log-done}) are
 shown in the agenda, as are entries that have been clocked on that
@@ -1861,11 +1889,11 @@ day.  When called with a @kbd{C-u} prefix argument, show all
 possible logbook entries, including state changes.
 
 @item @kbd{r}
-@itemx @kbd{g}
+@itemx @kbd{g} (@code{org-agenda-redo})
 Recreate the agenda buffer, for example to reflect the changes after
 modification of the timestamps of items.
 
-@item @kbd{s}
+@item @kbd{s} (@code{org-save-all-org-buffers})
 @kindex C-x C-s
 @findex org-save-all-org-buffers
 @kindex s
@@ -1880,50 +1908,50 @@ locations of IDs.
 @item @kbd{0--9}
 Digit argument.
 
-@item @kbd{t}
+@item @kbd{t} (@code{org-agenda-todo})
 Change the TODO state of the item, both in the agenda and in the
 original Org file.
 
-@item @kbd{C-k}
+@item @kbd{C-k} (@code{org-agenda-kill})
 Delete the current agenda item along with the entire subtree
 belonging to it in the original Org file.
 
-@item @kbd{C-c C-w}
+@item @kbd{C-c C-w} (@code{org-agenda-refile})
 Refile the entry at point.
 
-@item @kbd{a}
+@item @kbd{a} (@code{org-agenda-archive-default-with-confirmation})
 Archive the subtree corresponding to the entry at point using the
 default archiving command set in @code{org-archive-default-command}.
 
-@item @kbd{$}
+@item @kbd{$} (@code{org-agenda-archive})
 Archive the subtree corresponding to the current headline.
 
-@item @kbd{C-c C-s}
+@item @kbd{C-c C-s} (@code{org-agenda-schedule})
 Schedule this item.  With a prefix argument, remove the
 scheduling timestamp
 
-@item @kbd{C-c C-d}
+@item @kbd{C-c C-d} (@code{org-agenda-deadline})
 Set a deadline for this item.  With a prefix argument, remove the
 deadline.
 
-@item @kbd{S-@key{RIGHT}}
+@item @kbd{S-@key{RIGHT}} (@code{org-agenda-do-date-later})
 Change the timestamp associated with the current line by one day
 into the future.
 
-@item @kbd{S-@key{LEFT}}
+@item @kbd{S-@key{LEFT}} (@code{org-agenda-do-date-earlier})
 Change the timestamp associated with the current line by one day
 into the past.
 
-@item @kbd{I}
+@item @kbd{I} (@code{org-agenda-clock-in})
 Start the clock on the current item.
 
-@item @kbd{O}
+@item @kbd{O} (@code{org-agenda-clock-out})
 Stop the previously started clock.
 
-@item @kbd{X}
+@item @kbd{X} (@code{org-agenda-clock-cancel})
 Cancel the currently running clock.
 
-@item @kbd{J}
+@item @kbd{J} (@code{org-agenda-clock-goto})
 Jump to the running clock in another window.
 @end table
 
@@ -1931,10 +1959,10 @@ Jump to the running clock in another window.
 @subheading Quit and exit
 
 @table @asis
-@item @kbd{q}
+@item @kbd{q} (@code{org-agenda-quit})
 Quit agenda, remove the agenda buffer.
 
-@item @kbd{x}
+@item @kbd{x} (@code{org-agenda-exit})
 Exit agenda, remove the agenda buffer and all buffers loaded by
 Emacs for the compilation of the agenda.
 @end table
@@ -2143,14 +2171,14 @@ The Org website[fn:1] now looks a lot better than it used to.
 The following commands handle footnotes:
 
 @table @asis
-@item @kbd{C-c C-x f}
+@item @kbd{C-c C-x f} (@code{org-footnote-action})
 The footnote action command.  When point is on a footnote reference,
 jump to the definition.  When it is at a definition, jump to the
 (first) reference.  Otherwise, create a new footnote.  When this
 command is called with a prefix argument, a menu of additional
 options including renumbering is offered.
 
-@item @kbd{C-c C-c}
+@item @kbd{C-c C-c} (@code{org-ctrl-c-ctrl-c})
 Jump between definition and reference.
 @end table
 
@@ -2181,7 +2209,7 @@ A hierarchical menu presents the currently configured export formats.
 Options are shown as easy toggle switches on the same screen.
 
 @table @asis
-@item @kbd{C-c C-e}
+@item @kbd{C-c C-e} (@code{org-export-dispatch})
 Invokes the export dispatcher interface.
 @end table
 
@@ -2271,7 +2299,7 @@ any other keyword or priority cookie, comments out the entire subtree.
 The command below helps changing the comment status of a headline.
 
 @table @asis
-@item @kbd{C-c ;}
+@item @kbd{C-c ;} (@code{org-toggle-comment})
 Toggle the @samp{COMMENT} keyword at the beginning of an entry.
 @end table
 
@@ -2285,7 +2313,7 @@ characters and symbols available in this encoding standards.
 
 @table @asis
 @item @kbd{C-c C-e t a}
-@itemx @kbd{C-c C-e t u}
+@itemx @kbd{C-c C-e t u} (@code{org-ascii-export-to-ascii})
 Export as an ASCII file with a @samp{.txt} extension.  For @samp{myfile.org},
 Org exports to @samp{myfile.txt}, overwriting without warning.  For
 @samp{myfile.txt}, Org exports to @samp{myfile.txt.txt} in order to prevent
@@ -2299,13 +2327,13 @@ Org mode contains an HTML exporter with extensive HTML formatting
 compatible with XHTML 1.0 strict standard.
 
 @table @asis
-@item @kbd{C-c C-e h h}
+@item @kbd{C-c C-e h h} (@code{org-html-export-to-html})
 Export as HTML file with a @samp{.html} extension.  For @samp{myfile.org}, Org
 exports to @samp{myfile.html}, overwriting without warning.  @kbd{C-c C-e h o} exports to HTML and opens it in a web browser.
 @end table
 
-The HTML export back-end transforms @samp{<} and @samp{>} to @samp{&lt;} and @samp{&gt;}.
-To include raw HTML code in the Org file so the HTML export back-end
+The HTML export backend transforms @samp{<} and @samp{>} to @samp{&lt;} and @samp{&gt;}.
+To include raw HTML code in the Org file so the HTML export backend
 can insert that HTML code in the output, use this inline syntax:
 @samp{@@@@html:...@@@@}.  For example:
 
@@ -2327,7 +2355,7 @@ For larger raw HTML code blocks, use these HTML export code blocks:
 @node @LaTeX{} Export
 @section @LaTeX{} Export
 
-The @LaTeX{} export back-end can handle complex documents, incorporate
+The @LaTeX{} export backend can handle complex documents, incorporate
 standard or custom @LaTeX{} document classes, generate documents using
 alternate @LaTeX{} engines, and produce fully linked PDF files with
 indexes, bibliographies, and tables of contents, destined for
@@ -2338,19 +2366,19 @@ this by adding an option like @samp{#+LATEX_CLASS: myclass} in your file.
 The class must be listed in @code{org-latex-classes}.
 
 @table @asis
-@item @kbd{C-c C-e l l}
+@item @kbd{C-c C-e l l} (@code{org-latex-export-to-latex})
 Export to a @LaTeX{} file with a @samp{.tex} extension.  For @samp{myfile.org},
 Org exports to @samp{myfile.tex}, overwriting without warning.
 
-@item @kbd{C-c C-e l p}
+@item @kbd{C-c C-e l p} (@code{org-latex-export-to-pdf})
 Export as @LaTeX{} file and convert it to PDF file.
 
-@item @kbd{C-c C-e l o}
+@item @kbd{C-c C-e l o} (@code{<no corresponding named command>})
 Export as @LaTeX{} file and convert it to PDF, then open the PDF using
 the default viewer.
 @end table
 
-The @LaTeX{} export back-end can insert any arbitrary @LaTeX{} code, see
+The @LaTeX{} export backend can insert any arbitrary @LaTeX{} code, see
 @ref{Embedded @LaTeX{}}.  There are three ways to embed such code in the Org
 file and they all use different quoting syntax.
 
@@ -2368,7 +2396,7 @@ Inserting as one or more keyword lines in the Org file:
 @end example
 
 
-Inserting as an export block in the Org file, where the back-end
+Inserting as an export block in the Org file, where the backend
 exports any code between begin and end markers:
 
 @example
@@ -2382,15 +2410,15 @@ exports any code between begin and end markers:
 
 A large part of Org mode's interoperability success is its ability to
 easily export to or import from external applications.  The iCalendar
-export back-end takes calendar data from Org files and exports to the
+export backend takes calendar data from Org files and exports to the
 standard iCalendar format.
 
 @table @asis
-@item @kbd{C-c C-e c f}
+@item @kbd{C-c C-e c f} (@code{org-icalendar-export-to-ics})
 Create iCalendar entries from the current Org buffer and store them
 in the same directory, using a file extension @samp{.ics}.
 
-@item @kbd{C-c C-e c c}
+@item @kbd{C-c C-e c c} (@code{org-icalendar-combine-agenda-files})
 Create a combined iCalendar file from Org files in
 @code{org-agenda-files} and write it to
 @code{org-icalendar-combined-agenda-file} file name.
@@ -2409,7 +2437,7 @@ You can also use Org to convert files into PDF, or even combine HTML
 and PDF conversion so that files are available in both formats on the
 server.
 
-For detailed instructions about setup, see the manual. Here is an
+For detailed instructions about setup, see the @ref{Top,manual,,org,}. Here is an
 example:
 
 @lisp
@@ -2426,17 +2454,17 @@ example:
 @end lisp
 
 @table @asis
-@item @kbd{C-c C-e P x}
+@item @kbd{C-c C-e P x} (@code{org-publish})
 Prompt for a specific project and publish all files that belong to
 it.
 
-@item @kbd{C-c C-e P p}
+@item @kbd{C-c C-e P p} (@code{org-publish-current-project})
 Publish the project containing the current file.
 
-@item @kbd{C-c C-e P f}
+@item @kbd{C-c C-e P f} (@code{org-publish-current-file})
 Publish only the current file.
 
-@item @kbd{C-c C-e P a}
+@item @kbd{C-c C-e P a} (@code{org-publish-all})
 Publish every project.
 @end table
 
@@ -2533,7 +2561,7 @@ Use @kbd{C-c C-c} to evaluate the current code block and insert
 its results in the Org document.  By default, evaluation is only
 turned on for @samp{emacs-lisp} code blocks, however support exists for
 evaluating blocks in many languages.  For a complete list of supported
-languages see the manual.  The following shows a code block and its
+languages see the @ref{Top,manual,,org,}.  The following shows a code block and its
 results.
 
 @example
@@ -2613,13 +2641,11 @@ referred to as ``tangling''---a term adopted from the literate
 programming community.  During tangling of code blocks their bodies
 are expanded using @code{org-babel-expand-src-block}, which can expand both
 variable and ``Noweb'' style references.  In order to tangle a code
-block it must have a @samp{tangle} header argument, see the manual for
+block it must have a @samp{tangle} header argument, see the @ref{Top,manual,,org,} for
 details.
 
 @node Miscellaneous
 @chapter Miscellaneous
-
-
 
 @anchor{Completion}
 @heading Completion
@@ -2639,7 +2665,7 @@ To quickly insert empty structural blocks, such as @samp{#+BEGIN_SRC}
 @dots{} @samp{#+END_SRC}, or to wrap existing text in such a block, use
 
 @table @asis
-@item @kbd{C-c C-,}
+@item @kbd{C-c C-,} (@code{org-insert-structure-template})
 Prompt for a type of block structure, and insert the block at point.
 If the region is active, it is wrapped in the block.
 @end table

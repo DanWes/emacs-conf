@@ -1,14 +1,10 @@
-(define-package "parsebib" "20250225.840" "A library for parsing bib files"
+;; -*- no-byte-compile: t; lexical-binding: nil -*-
+(define-package "parsebib" "20250316.2257"
+  "A library for parsing bib files."
   '((emacs "25.1"))
-  :commit "735e308fc5b7aaed975764f6c7139d1c4bf28d0c" :authors
-  '(("Joost Kremers" . "joostkremers@fastmail.fm"))
-  :maintainers
-  '(("Joost Kremers" . "joostkremers@fastmail.fm"))
-  :maintainer
-  '("Joost Kremers" . "joostkremers@fastmail.fm")
-  :keywords
-  '("text" "bibtex")
-  :url "https://github.com/joostkremers/parsebib")
-;; Local Variables:
-;; no-byte-compile: t
-;; End:
+  :url "https://github.com/joostkremers/parsebib"
+  :commit "7bfde4e4679413424a9a9af099203d5c23e32cd2"
+  :revdesc "7bfde4e46794"
+  :keywords '("text" "bibtex")
+  :authors '(("Joost Kremers" . "joostkremers@fastmail.fm"))
+  :maintainers '(("Joost Kremers" . "joostkremers@fastmail.fm")))

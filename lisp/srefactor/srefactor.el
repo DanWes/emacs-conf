@@ -6,7 +6,8 @@
 ;; URL      : https://github.com/tuhdo/semantic-refactor
 ;; Maintainer: Tu, Do Hoang
 ;; Created: Wed Feb 11 21:25:51 2015 (+0700)
-;; Version: 0.3
+;; Package-Version: 20230504.617
+;; Package-Revision: 95c70a94b5aa
 ;; Package-Requires: ((emacs "24.4"))
 ;; Last-Updated: Wed Feb 11 21:25:51 2015 (+0700)
 ;;           By: Tu, Do Hoang

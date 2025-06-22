@@ -4,7 +4,8 @@
 
 ;; Author: Junpeng Qiu <qjpchmail@gmail.com>
 ;; Keywords: extensions
-;; Version: 0.1.0
+;; Package-Version: 20190924.506
+;; Package-Revision: b65442857128
 ;; Package-Requires: ((org "8.2.10") (emacs "24.4"))
 
 ;; This program is free software; you can redistribute it and/or modify

@@ -1,9 +1,9 @@
-(define-package "llama" "20250309.1622" "Compact syntax for short lambda"
-  '((emacs "26.1")
-    (compat "30.0.2.0"))
-  :commit "4d3141aceb70a1c672d1f4e9394037e2407d3a90" :keywords
-  '("extensions")
-  :url "https://github.com/tarsius/llama")
-;; Local Variables:
-;; no-byte-compile: t
-;; End:
+;; -*- no-byte-compile: t; lexical-binding: nil -*-
+(define-package "llama" "20250601.1000"
+  "Compact syntax for short lambda."
+  '((emacs  "26.1")
+    (compat "30.1"))
+  :url "https://github.com/tarsius/llama"
+  :commit "6a67e4253cc02aa9ce85ef96290c95198b65d913"
+  :revdesc "6a67e4253cc0"
+  :keywords '("extensions"))

@@ -4,7 +4,8 @@
 
 ;; Author: Paul W. Rankin <rnkn@rnkn.xyz>
 ;; Keywords: wp, text
-;; Version: 2.0.7
+;; Package-Version: 20241030.542
+;; Package-Revision: 845eb7a95a3c
 ;; Package-Requires: ((emacs "24.4"))
 ;; URL: https://github.com/rnkn/olivetti
 

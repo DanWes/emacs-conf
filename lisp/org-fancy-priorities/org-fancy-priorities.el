@@ -4,7 +4,8 @@
 ;;
 ;; Author: Harry Bournis <harrybournis@gmail.com>
 ;; Created: 5 Feb 2018
-;; Version: 1.1
+;; Package-Version: 20210830.1657
+;; Package-Revision: 7f677c6c14ec
 ;; Keywords: convenience faces outlines
 ;; Homepage: https://github.com/harrybournis/org-fancy-priorities
 ;;

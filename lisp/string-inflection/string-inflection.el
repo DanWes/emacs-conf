@@ -4,7 +4,8 @@
 
 ;; Author: akicho8 <akicho8@gmail.com>
 ;; Keywords: elisp
-;; Version: 1.1.0
+;; Package-Version: 20240816.523
+;; Package-Revision: 4cc92e1ecd3d
 
 ;; This file is free software; you can redistribute it and/or modify
 ;; it under the terms of the GNU General Public License as published by

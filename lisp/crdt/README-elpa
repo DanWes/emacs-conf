@@ -13,8 +13,7 @@
   • Comint derivatives integration (experimental)
 
 
-[CRDT]
-<https://en.wikipedia.org/wiki/Conflict-free_replicated_data_type>
+[CRDT] https://en.wikipedia.org/wiki/Conflict-free_replicated_data_type
 
 
 2 Usage
@@ -129,7 +128,7 @@
 ───────────────
 
   Visualizing author of parts of the document
-        Turn on `crdt-visualize-author-mode' to color text based on
+          Turn on `crdt-visualize-author-mode' to color text based on
         which user authored it.
 
   Synchronizing Org folding status
@@ -138,11 +137,11 @@
         enabling this minor mode are unaffected.
 
   Comint integration
-        Just go ahead and share you comint REPL buffer! Tested: `shell'
-        and `cmuscheme'.  By default, when sharing a comint buffer,
-        `crdt.el' temporarily reset input history (as in `M-n' `M-p') so
-        others don't spy into your `.bash_history' and alike.  You can
-        customize this behavior using variable
+          Just go ahead and share you comint REPL buffer! Tested:
+        `shell' and `cmuscheme'.  By default, when sharing a comint
+        buffer, `crdt.el' temporarily reset input history (as in `M-n'
+        `M-p') so others don't spy into your `.bash_history' and alike.
+        You can customize this behavior using variable
         `crdt-comint-share-input-history'.
 
 
@@ -194,8 +193,8 @@
     └────
 
 
-[tuntox] <https://gitlab.com/gjedeer/tuntox>
+[tuntox] https://gitlab.com/gjedeer/tuntox
 
-[Tox] <https://tox.chat>
+[Tox] https://tox.chat
 
-[their website] <https://www.remlab.net/miredo/>
+[their website] https://www.remlab.net/miredo/

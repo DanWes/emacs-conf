@@ -5,7 +5,6 @@
 ;; Author: Alexey Kutepov <reximkut@gmail.com>
 ;; Maintainer: Alexey Kutepov <reximkut@gmail.com>
 ;; URL: http://github.com/rexim/org-cliplink
-;; Version: 0.2
 
 ;; Permission is hereby granted, free of charge, to any person
 ;; obtaining a copy of this software and associated documentation

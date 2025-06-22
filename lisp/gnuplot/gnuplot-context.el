@@ -2,8 +2,7 @@
 
 ;; Copyright (C) 2012-2013 Jon Oddie <jonxfield@gmail.com>
 
-;; Author:     Jon Oddie <jonxfield@gmail.com>
-;; URL:        https://github.com/emacs-gnuplot/gnuplot
+;; Author: Jon Oddie <jonxfield@gmail.com>
 
 ;; This file is not part of GNU Emacs.
 
@@ -41,30 +40,18 @@
 ;;
 ;; Gnuplot's context sensitive mode is best controlled using Customize
 ;; (M-x customize-group gnuplot): simply enable the
-;; `gnuplot-context-sensitive-mode' setting. You may also want to turn
-;; on `gnuplot-tab-completion' so that the TAB key does auto-completion
-;; on lines which are already indented. (This just sets the Emacs
-;; variable `tab-always-indent' to `complete' in Gnuplot buffers).
+;; `gnuplot-context-sensitive-mode' setting.  You may also want to set
+;; the Emacs variable `tab-always-indent' to `complete' so that the
+;; TAB key does auto-completion on lines which are already indented.
 ;;
 ;; If you need to turn context sensitivity on or off from Lisp code
 ;; for some reason, call the function
 ;; `gnuplot-context-sensitive-mode', which behaves like a minor mode.
 ;;
-;; With `eldoc-mode' support, gnuplot-mode will show one-line syntax
-;; hints automatically in the echo area.  Whether eldoc-mode is active
-;; or not, you can always pop up a longer description of syntax using
-;; `gnuplot-help-function' (C-c C-/ or C-c M-h).  ElDoc support also
-;; requires an additional file of help strings, `gnuplot-eldoc.el',
-;; which should be included in recent Gnuplot releases.  If it didn't
-;; come with your Gnuplot installation, you'll need to grab a recent
-;; source distribution of Gnuplot from http://gnuplot.info, and use
-;; the `doc2texi.el' program in the docs/ directory to create it.  So
-;; long as the file is on your Emacs load path somewhere it will be
-;; loaded automatically when needed.
-;;
-;; You can customize gnuplot-mode to turn on eldoc mode automatically
-;; using variable `gnuplot-eldoc-mode'.  Simply calling `eldoc-mode'
-;; will also work.
+;; With `eldoc-mode' support, `gnuplot-mode' will show one-line syntax
+;; hints automatically in the echo area.  Whether `eldoc-mode' is
+;; active or not, you can always pop up a longer description of syntax
+;; using `gnuplot-context-help-at-point' (C-c C-/ or C-c M-h).
 ;;
 ;; Internal details
 ;; ================
@@ -74,20 +61,22 @@
 ;; features was to do a complete parse of the command line.  So that's
 ;; what this package does.  Instead of building a parse tree, it
 ;; matches up until the token at point, and then either makes a list
-;; of possible completions, or sets the variables `gnuplot-eldoc' and
-;; `gnuplot-info-at-point' based on where it is in the grammar at that
-;; point.
+;; of possible completions, or sets the variables
+;; `gnuplot-context--eldoc' and `gnuplot-context--info-at-point' based
+;; on where it is in the grammar at that point.
 ;;
 ;; The parsing/matching process happens in two phases: tokenizing
-;; (`gnuplot-tokenize') and matching (`gnuplot-match-pattern').  In
-;; order to be able to construct a full list of possible completions
-;; via backtracking, the matching algorithm simulates a simple stack
-;; machine with continuations.  At byte-compile time, the PEG-like
-;; grammar in S-expression notation (`gnuplot-grammar') is compiled
-;; down into a vector of "machine code" for the parsing machine (see
-;; `gnuplot-compile-pattern', `gnuplot-compile-grammar' and
-;; `gnuplot-compiled-grammar'). This is complicated, but it seems to
-;; work well enough, and it saves on the Emacs call stack.
+;; (`gnuplot-context--tokenize') and matching
+;; (`gnuplot-context--match-pattern').  In order to be able to
+;; construct a full list of possible completions via backtracking, the
+;; matching algorithm simulates a simple stack machine with
+;; continuations.  At byte-compile time, the PEG-like grammar in
+;; S-expression notation (`gnuplot-grammar') is compiled down into a
+;; vector of "machine code" for the parsing machine (see
+;; `gnuplot-context--compile-pattern',
+;; `gnuplot-context--compile-grammar' and
+;; `gnuplot-context--compiled-grammar').  This is complicated, but it
+;; seems to work well enough, and it saves on the Emacs call stack.
 ;;
 ;; Compiling the grammar does require increasing `max-lisp-eval-depth'
 ;; modestly.  This shouldn't cause any problems on modern machines, and
@@ -100,9 +89,9 @@
 ;; The pattern-matching language
 ;; =============================
 ;;
-;; The gnuplot-mode grammar (see `gnuplot-compiled-grammar') is a list
-;; of rules (RULE PATTERN), with each pattern written in S-expression
-;; notation as follows:
+;; The gnuplot-mode grammar (see `gnuplot-context--compiled-grammar')
+;; is a list of rules (RULE PATTERN), with each pattern written in
+;; S-expression notation as follows:
 ;;
 ;;    any
 ;;      Match any token
@@ -166,8 +155,8 @@
 ;;
 ;;    (capture NAME PATTERN)
 ;;      Match PATTERN, capturing the tokens in a capture group named
-;;      NAME.  Capture groups are stored in `gnuplot-captures'
-;;      and can be retrieved using `gnuplot-capture-group'.  This is
+;;      NAME.  Capture groups are stored in `gnuplot-context--captures'
+;;      and can be retrieved using `gnuplot-context--capture-group'.  This is
 ;;      used to store the plotting style, which we need in order to
 ;;      give the correct ElDoc string for "using" clauses, and for
 ;;      info keywords (see below)
@@ -192,7 +181,7 @@
 ;;  Evaluate LISP-FORM and fail if it returns NIL.  We need this in
 ;;  the patterns for "plot" and "splot" to check whether the
 ;;  command at point should be parsed in parametric mode or
-;;  not.  See `gnuplot-guess-parametric-p'.
+;;  not.  See `gnuplot-context--guess-parametric-p'.
 ;;
 ;;
 ;; Bugs, TODOs, etc.
@@ -229,22 +218,21 @@
 
 ;;; Code:
 
-(require 'cl-lib)
 (require 'gnuplot)
-(require 'eldoc)
-(require 'info)
-(require 'info-look)
+(require 'gnuplot-eldoc)
 
 
 ;;;; The tokenizer.
 
-(cl-defstruct gnuplot-token
+(cl-defstruct (gnuplot-context--token
+               (:constructor gnuplot-context--token-make)
+               (:copier nil))
   start     ; Buffer start position
   end       ; Buffer end position
   id        ; Text
   type)     ; a symbol: name, number, string, operator, separator
 
-(defvar gnuplot-operator-regexp
+(defvar gnuplot-context--operator-regexp
   (eval-when-compile
     (regexp-opt
      '("(" ")" "(" ")" "{" "," "}" "[" ":" "]" "!" "**" "-" "+" "~" "!" "*" "/"
@@ -253,7 +241,7 @@
   "Regexp to match Gnuplot operators for tokenizing.")
 
 (eval-when-compile
-  (defmacro gnuplot-tokenize-by-regexps (&rest rules)
+  (defmacro gnuplot-context--tokenize-by-regexps (&rest rules)
     `(cond ,@(mapcar
               (lambda (rule)
                 (let ((regexp (car rule))
@@ -261,27 +249,27 @@
                   `((looking-at ,regexp)
                     (let ((str (match-string-no-properties 0)))
                       (forward-char (length str))
-                      (make-gnuplot-token :id str
-                                          :type ',token-type
-                                          :start (match-beginning 0)
-                                          :end (match-end 0))))))
+                      (gnuplot-context--token-make :id str
+                                                   :type ',token-type
+                                                   :start (match-beginning 0)
+                                                   :end (match-end 0))))))
               rules))))
 
-(defun gnuplot-tokenize (&optional completing-p)
+(defun gnuplot-context--tokenize (&optional completing-p)
   "Tokenize the Gnuplot command at point.
-Return a list of `gnuplot-token' objects.
+Return a list of `gnuplot-context--token' objects.
 
 If COMPLETING-P is non-nil, omits the token at point if it is a
 name; otherwise continues tokenizing up to the token at point.  FIXME."
   (let ((tokens '())
         (stop-point (min (point)
-                         (gnuplot-point-at-end-of-command))))
+                         (gnuplot--point-at-end-of-command))))
     (save-excursion
       (if (save-excursion               ; HACK FIXME
-            (gnuplot-beginning-of-continuation)
+            (gnuplot--beginning-of-continuation)
             (looking-at "\\s-*if\\s-*("))
-          (gnuplot-beginning-of-continuation)
-        (gnuplot-beginning-of-command))
+          (gnuplot--beginning-of-continuation)
+        (gnuplot--beginning-of-command))
       (while
           ;; Skip whitespace and continuation lines
           (progn
@@ -295,23 +283,23 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
         (let* ((from (point))
                (token
                 (cond
-                 ((gnuplot-tokenize-by-regexps
+                 ((gnuplot-context--tokenize-by-regexps
                    ("[[:alpha:]_][[:alpha:]0-9_]*" name)
                    ("[0-9]+\\(\\.[0-9]*\\)?\\([eE][+-]?[0-9]+\\)?\\|\\.[0-9]+\\([eE][+-]?[0-9]+\\)?" number)
-                   (gnuplot-operator-regexp operator)
+                   (gnuplot-context--operator-regexp operator)
                    (";" separator)))
 
                  ((looking-at "['\"]")
                   (let* ((bounds (bounds-of-thing-at-point 'sexp))
                          (to (or (cdr bounds) stop-point)))
                     (goto-char to)
-                    (make-gnuplot-token
+                    (gnuplot-context--token-make
                      :id (buffer-substring-no-properties from to)
                      :type 'string
                      :start from :end to)))
 
                  (t (error
-                     "Gnuplot-tokenize: bad token beginning %s"
+                     "gnuplot-context--tokenize: bad token beginning %s"
                      (buffer-substring-no-properties (point) stop-point))))))
 
           (push token tokens))))
@@ -323,19 +311,18 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
     ;; in that position for completion.
     (if (and completing-p
              tokens
-             (eq (gnuplot-token-type (car tokens)) 'name)
-             (<= (point) (gnuplot-token-end (car tokens))))
+             (eq (gnuplot-context--token-type (car tokens)) 'name)
+             (<= (point) (gnuplot-context--token-end (car tokens))))
         (pop tokens))
 
     (nreverse tokens)))
-
 
 
 ;;;; The pattern and grammar compiler
 ;;
 ;; These functions compile the source S-expression grammar into a
 ;; vector of instructions for the parsing machine,
-;; `gnuplot-match-pattern'. Its state consists of a program counter
+;; `gnuplot-context--match-pattern'. Its state consists of a program counter
 ;; (PC), a position in the list of tokens, a call stack, and a second
 ;; stack of backtracking entries (continuations). Its "machine
 ;; instructions" are the following:
@@ -344,15 +331,15 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
 ;;      Match any token (fails only at end of command).
 ;;
 ;;    (literal LITERAL NO-COMPLETE)
-;;      Match token with `gnuplot-token-id' LITERAL or fail. If we
+;;      Match token with `gnuplot-context--token-id' LITERAL or fail. If we
 ;;      have reached the token before point, include LITERAL in the
 ;;      completion list unless NO-COMPLETE is non-`nil'.
 ;;
 ;;    (token-type TYPE)
-;;      Match a token with `gnuplot-token-type' TYPE, or fail.
+;;      Match a token with `gnuplot-context--token-type' TYPE, or fail.
 ;;
 ;;    (keyword REGEXP NAME)
-;;      Match any token whose `gnuplot-token-id' matches REGEXP. Use
+;;      Match any token whose `gnuplot-context--token-id' matches REGEXP. Use
 ;;      NAME for the completion list.
 ;;
 ;;    (jump OFFSET FIXED)
@@ -404,12 +391,12 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
 ;;
 ;;    (save-start NAME)
 ;;      Open a capture group named NAME. Pushes an entry onto
-;;      `gnuplot-captures' with current position in token list as the
+;;      `gnuplot-context--captures' with current position in token list as the
 ;;      start of the group.
 ;;
 ;;    (save-end NAME)
 ;;      Close the capture group named NAME. Finds the topmost entry in
-;;      `gnuplot-captures' with this name and sets its endpoint to the
+;;      `gnuplot-context--captures' with this name and sets its endpoint to the
 ;;      current position in token list. Error if no group with that
 ;;      name is found.
 ;;
@@ -419,13 +406,12 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
 ;;      for debugging purposes.
 ;;
 
-
 (eval-and-compile
   ;; Compile a single pattern into a list of instructions. Leaves
   ;; calls to other rules as symbolic instructions (call SYMBOL) and
   ;; jumps, commits etc. as relative offsets; these are resolved into
-  ;; absolute locations by `gnuplot-compile-grammar', below.
-  (defun gnuplot-compile-pattern (pat)
+  ;; absolute locations by `gnuplot-context--compile-grammar', below.
+  (defun gnuplot-context--compile-pattern (pat)
     (cond
      ;; Strings match a single token literally
      ((stringp pat)
@@ -442,7 +428,7 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
 
      ;; Syntactic sugar: write sequences (sequence ...) as vectors [...]
      ((vectorp pat)
-      (gnuplot-compile-pattern
+      (gnuplot-context--compile-pattern
        (append '(sequence) pat '())))
 
      ;; Other forms combine simpler patterns
@@ -454,11 +440,11 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
           ((sequence)
            (cl-destructuring-bind
                (subpats eldoc info)
-               (gnuplot-filter-arg-list (cdr pat))
+               (gnuplot-context--filter-arg-list (cdr pat))
              (let ((eldoc-push '()) (eldoc-pop '())
                    (info-push '()) (info-pop '())
                    (compiled
-                    (mapcar 'gnuplot-compile-pattern subpats)))
+                    (mapcar 'gnuplot-context--compile-pattern subpats)))
                (if eldoc
                    (setq eldoc-push `((push eldoc ,eldoc))
                          eldoc-pop `((pop eldoc))))
@@ -479,16 +465,16 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
           ((either)
            (cond
             ((= (length pat) 2)         ; trivial case
-             (gnuplot-compile-pattern (cadr pat)))
+             (gnuplot-context--compile-pattern (cadr pat)))
 
             ((> (length pat) 3)         ; could be more efficient...
-             (gnuplot-compile-pattern (gnuplot-either-helper pat)))
+             (gnuplot-context--compile-pattern (gnuplot-context--either-helper pat)))
 
             (t              ; two patterns
              (let* ((pat1 (cadr pat))
                     (pat2 (cl-caddr pat))
-                    (pat1-c (gnuplot-compile-pattern pat1))
-                    (pat2-c (gnuplot-compile-pattern pat2))
+                    (pat1-c (gnuplot-context--compile-pattern pat1))
+                    (pat2-c (gnuplot-context--compile-pattern pat2))
                     (pat1-l (length pat1-c))
                     (pat2-l (length pat2-c)))
                `((choice ,(+ pat1-l 2))
@@ -499,7 +485,7 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
           ;; Repetition (*)
           ((many)
            (let* ((pat1 (cons 'sequence (cdr pat)))
-                  (pat1-c (gnuplot-compile-pattern pat1))
+                  (pat1-c (gnuplot-context--compile-pattern pat1))
                   (pat1-l (length pat1-c)))
              `((choice ,(+ pat1-l 3))
                (check-progress)         ; bail out of infinite loops
@@ -509,14 +495,13 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
           ;; Repetition (+)
           ((many1)
            (let* ((pat1 (cdr pat)))
-             (gnuplot-compile-pattern
+             (gnuplot-context--compile-pattern
               `(sequence ,@pat1 (many ,@pat1)))))
-
 
           ;; Optional (?)
           ((maybe)
            (let* ((pat1 (cons 'sequence (cdr pat)))
-                  (pat1-c (gnuplot-compile-pattern pat1))
+                  (pat1-c (gnuplot-context--compile-pattern pat1))
                   (pat1-l (length pat1-c)))
              `((choice ,(+ pat1-l 1))
                ,@pat1-c)))
@@ -525,20 +510,20 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
           ((delimited-list)
            (let* ((item (cadr pat))
                   (sep (cl-caddr pat)))
-             (gnuplot-compile-pattern
+             (gnuplot-context--compile-pattern
               `(sequence ,item (many (sequence ,sep ,item))))))
 
           ;; keywords
           ((kw)
            (cl-destructuring-bind (regex name)
-               (gnuplot-keyword-helper (cdr pat))
+               (gnuplot-context--keyword-helper (cdr pat))
              `((keyword ,regex ,name))))
 
           ;; Capturing groups
           ((capture)
            (let* ((name (cadr pat))
                   (pat1 (cons 'sequence (cddr pat)))
-                  (pat1-c (gnuplot-compile-pattern pat1)))
+                  (pat1-c (gnuplot-context--compile-pattern pat1)))
              `((save-start ,name)
                ,@pat1-c
                (save-end ,name))))
@@ -546,7 +531,7 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
           ;; Use the first token as an info keyword
           ((info-keyword)
            (let* ((pat1 (cons 'sequence (cdr pat)))
-                  (pat1-c (gnuplot-compile-pattern pat1)))
+                  (pat1-c (gnuplot-context--compile-pattern pat1)))
              `((push info first-token)
                ,@pat1-c
                (pop info))))
@@ -557,12 +542,12 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
              `((assert ,form))))
 
           (t
-           (error "Gnuplot-compile-pattern: bad pattern form %s" pat)))))))
+           (error "gnuplot-context--compile-pattern: bad pattern form %s" pat)))))))
 
   ;; Helper function for destructuring (sequence ...) forms in patterns
   ;; Takes the cdr of the sequence form, returns a list (PATTERNS ELDOC
   ;; INFO).
-  (defun gnuplot-filter-arg-list (args)
+  (defun gnuplot-context--filter-arg-list (args)
     (let ((accum '())
           (eldoc nil) (info nil))
       (dolist (item args)
@@ -576,7 +561,7 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
 
   ;; Helper function for compiling (kw...) patterns
   ;; Takes the cdr of the kw form, returns a list (REGEXP KEYWORD)
-  (defun gnuplot-keyword-helper (args)
+  (defun gnuplot-context--keyword-helper (args)
     (let ((keyword (car args)) (aliases (cdr args)))
       (when (consp keyword)
         (let ((pre (car keyword)) (suf (cdr keyword)))
@@ -594,18 +579,18 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
 
   ;; Helper function for compiling (either ...) patterns. Rewrites
   ;; alternates (either A B C) into (either A (either B (either C D)))
-  (defun gnuplot-either-helper (pat)
+  (defun gnuplot-context--either-helper (pat)
     (if (= (length pat) 3)
         pat
       `(either ,(cadr pat)
-               ,(gnuplot-either-helper
+               ,(gnuplot-context--either-helper
                  (cons 'either (cddr pat))))))
 
   ;; Compile the grammar (a list of rule-pattern pairs (RULE PATTERN))
   ;; into a single vector of matching-machine instructions. Compiles
   ;; each pattern individually, then "links" them into one vector,
   ;; converting symbolic (call ...) instructions into numeric offsets
-  (defun gnuplot-compile-grammar (grammar start-symbol)
+  (defun gnuplot-context--compile-grammar (grammar start-symbol)
     (let ((compiled-pats '())         ; Alist of (name . instructions)
           ;; Reserve space for a jump to the start symbol
           (code-length 1))
@@ -614,7 +599,7 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
       (dolist (item grammar)
         (let* ((name (car item))
                (pat (cadr item))
-               (code (gnuplot-compile-pattern pat)))
+               (code (gnuplot-context--compile-pattern pat)))
           (push (cons name code) compiled-pats)
           ;; Reserve space for a label at the beginning and (return) at
           ;; the end
@@ -653,7 +638,7 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
                           (location (gethash name name->offset)))
                      (if (not location)
                          (error
-                          (concat "gnuplot-compile-grammar: "
+                          (concat "gnuplot-context--compile-grammar: "
                                   "No rule found for symbol `%s' in pattern `%s'")
                           name pattern-name))
                      (setcdr inst `(,location ,name))))
@@ -664,14 +649,14 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
                      (setcdr inst `(,location))))
 
                   (t
-                   (error "Gnuplot-compile-grammar: bad instruction %s" inst))))))))
+                   (error "gnuplot-context--compile-grammar: bad instruction %s" inst))))))))
         object-code))))
 
 ;;; The grammar.
-(defvar gnuplot-compiled-grammar
+(defvar gnuplot-context--compiled-grammar
   (eval-when-compile
     (let ((max-lisp-eval-depth 600))
-      (gnuplot-compile-grammar
+      (gnuplot-context--compile-grammar
        '((expression
           [infix-expression (maybe "?" expression ":" expression)])
 
@@ -781,7 +766,7 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
 
            (either
             ;; Parametric ranges
-            [(assert (gnuplot-guess-parametric-p))
+            [(assert (gnuplot-context--guess-parametric-p))
              (maybe t-axis-range) (maybe x-axis-range) (maybe y-axis-range)]
 
             ;; Non-parametric ranges
@@ -790,13 +775,13 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
            plot-body])
 
          (splot-command
-          [ ;; This capturing group lets `gnuplot-find-using-eldoc' know
+          [ ;; This capturing group lets `gnuplot-context--find-using-eldoc' know
            ;; that this is an splot command
            (capture :splot-command (kw ("spl" . "ot")))
 
            (either
             ;; Parametric ranges
-            [(assert (gnuplot-guess-parametric-p))
+            [(assert (gnuplot-context--guess-parametric-p))
              (maybe u-axis-range) (maybe v-axis-range)
              (maybe x-axis-range) (maybe y-axis-range) (maybe z-axis-range)]
 
@@ -1007,7 +992,7 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
           [(kw "thru") expression])
 
          (using-modifier
-          [(:eldoc gnuplot-find-using-eldoc)
+          [(:eldoc gnuplot-context--find-using-eldoc)
            (kw ("u" . "sing"))
            (either
             string
@@ -1660,7 +1645,6 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
                    "zzeroaxis")
            (maybe linestyle-spec)])
 
-
 ;;; Other commands
          (cd-command
           ["cd" string])
@@ -1720,58 +1704,52 @@ name; otherwise continues tokenizing up to the token at point.  FIXME."
 ;; them. For normal use, they compile to no-ops.
 (eval-when-compile
   (when (not (featurep 'gnuplot-debug-context))
-    (defmacro with-gnuplot-trace-buffer (&rest _) "No-op." '(progn nil))
-    (defmacro gnuplot-trace (&rest _) "No-op." '(progn nil))
-    (defmacro gnuplot-debug (&rest _) "No-op." '(progn nil))))
-
+    (defmacro gnuplot-context--with-trace-buffer (&rest _) "No-op." '(progn nil))
+    (defmacro gnuplot-context--trace (&rest _) "No-op." '(progn nil))
+    (defmacro gnuplot-context--debug (&rest _) "No-op." '(progn nil))))
 
 
 ;;;; Variables to be set via pattern matching
-(defvar gnuplot-completions nil
+(defvar gnuplot-context--completions nil
   "List of possible `gnuplot-mode' completions at point.
-This is filled in by `gnuplot-match-pattern' when it reaches the
+This is filled in by `gnuplot-context--match-pattern' when it reaches the
 token before point.")
 
-(defvar gnuplot-info-at-point nil
+(defvar gnuplot-context--info-at-point nil
   "Relevant page of the Gnuplot info manual for the construction at point.
 
-Set by `gnuplot-match-pattern' using information from
-`gnuplot-compiled-grammar'.  `gnuplot-match-pattern' pushes ElDoc
-and info strings onto the stack as it runs, and scans the stack
-for the topmost entry when it reaches the token at point.")
+Set by `gnuplot-context--match-pattern' using information from
+`gnuplot-context--compiled-grammar'.  `gnuplot-context--match-pattern'
+pushes ElDoc and info strings onto the stack as it runs, and scans the
+stack for the topmost entry when it reaches the token at point.")
 
-(defvar gnuplot-eldoc nil
-  "ElDoc documentation string for the Gnuplot construction at point.
-
-Set by `gnuplot-match-pattern'.  See also `gnuplot-info-at-point'.")
-
-(defvar gnuplot-captures nil
+(defvar gnuplot-context--captures nil
   "Alist of named capture groups for `gnuplot-mode' completion code.
 
 Each entry is of the form (NAME BEGIN END), where NAME is the
 name specified in the (capture NAME PATTERN) form in the
-`gnuplot-compiled-grammar' source, BEGIN is the tail of the token
+`gnuplot-context--compiled-grammar' source, BEGIN is the tail of the token
 list beginning the capture group, and END is the tail of the
 token list just after the end of the capture group.")
 
-(defvar gnuplot-eldoc-hash nil
-  "ElDoc strings for `gnuplot-mode'.
+(defvar gnuplot-context--eldoc nil
+  "ElDoc documentation string for the Gnuplot construction at point.
 
-These have to be compiled from the Gnuplot source tree using
-`doc2texi.el'.")
+Set by `gnuplot-context--match-pattern'.  See also
+`gnuplot-context-info-at-point'.")
 
 
 ;;;; The pattern matching machine
-(defun gnuplot-match-pattern (instructions tokens completing-p
-                                           &optional start-symbol)
+(defun gnuplot-context--match-pattern (instructions tokens completing-p
+                                                    &optional start-symbol)
   "Parse TOKENS, setting completions, info and ElDoc information.
 
 This function parses TOKENS by simulating a stack machine with
 unlimited backtracking.  If COMPLETING-P is non-nil, it stops
 before the token at point and collects a list of the next tokens
-that it would accept in `gnuplot-completions'.  If COMPLETING-P is
-nil, it parses up to the token at point and sets `gnuplot-eldoc'
-and `gnuplot-info-at-point' based on the contents of the stack
+that it would accept in `gnuplot-context--completions'.  If COMPLETING-P is
+nil, it parses up to the token at point and sets `gnuplot-context--eldoc'
+and `gnuplot-context--info-at-point' based on the contents of the stack
 there."
   (catch 'return
     (let ((pc 0)            ; Program counter
@@ -1789,7 +1767,7 @@ there."
           ;; of conses (pc . tokens)
           (progress '()))
 
-      (with-gnuplot-trace-buffer (erase-buffer))
+      (gnuplot-context--with-trace-buffer (erase-buffer))
 
       (when start-symbol        ; HACK FIXME
         (let ((look-for `(label ,start-symbol)))
@@ -1797,17 +1775,17 @@ there."
             (cl-incf pc))
           (cl-incf pc)))
 
-      (setq gnuplot-completions nil
-            gnuplot-eldoc nil
-            gnuplot-info-at-point nil
-            gnuplot-captures nil)
+      (setq gnuplot-context--completions nil
+            gnuplot-context--eldoc nil
+            gnuplot-context--info-at-point nil
+            gnuplot-context--captures nil)
 
       (cl-flet ((advance
-              ()
-              (pop tokens)
-              (if (and (null tokens) (not completing-p))
-                  (gnuplot-scan-stack stack tokens)))
-             (fail () (setq fail t)))
+                  ()
+                  (pop tokens)
+                  (if (and (null tokens) (not completing-p))
+                      (gnuplot-context--scan-stack stack tokens)))
+                (fail () (setq fail t)))
 
         ;; Main loop
         (while t
@@ -1815,7 +1793,7 @@ there."
                  (opcode (car inst))
                  (token (car tokens))
                  (end-of-tokens (null tokens)))
-            (gnuplot-trace "%s\t%s\t%s\n" pc inst (and token (gnuplot-token-id token)))
+            (gnuplot-context--trace "%s\t%s\t%s\n" pc inst (and token (gnuplot-context--token-id token)))
 
             (cl-case opcode
               ;; (literal LITERAL NO-COMPLETE)
@@ -1824,11 +1802,11 @@ there."
                      (no-complete (cl-caddr inst)))
                  (cond (end-of-tokens
                         (unless no-complete
-                          (gnuplot-trace "\tpushing \"%s\" to completions\n" expect)
-                          (push expect gnuplot-completions))
+                          (gnuplot-context--trace "\tpushing \"%s\" to completions\n" expect)
+                          (push expect gnuplot-context--completions))
                         (fail))
 
-                       ((not (equal (gnuplot-token-id token) expect))
+                       ((not (equal (gnuplot-context--token-id token) expect))
                         (fail))
 
                        ;; otherwise succeed
@@ -1838,7 +1816,7 @@ there."
               ((token-type)
                (let ((expect (cadr inst)))
                  (if (or end-of-tokens
-                         (not (eq (gnuplot-token-type token) expect)))
+                         (not (eq (gnuplot-context--token-type token) expect)))
                      (fail)
                    (advance))))
 
@@ -1848,16 +1826,16 @@ there."
                (let ((regexp (cadr inst))
                      (name (cl-caddr inst)))
                  (cond (end-of-tokens
-                        (gnuplot-trace "\tpushing \"%s\" to completions\n" name)
-                        (push name gnuplot-completions)
+                        (gnuplot-context--trace "\tpushing \"%s\" to completions\n" name)
+                        (push name gnuplot-context--completions)
                         (fail))
 
-                       ((not (string-match-p regexp (gnuplot-token-id token)))
+                       ((not (string-match-p regexp (gnuplot-context--token-id token)))
                         (fail))
 
                        ;; otherwise succeed
                        (t
-                        (setf (gnuplot-token-id token) name)
+                        (setf (gnuplot-context--token-id token) name)
                         (advance)))))
 
               ;; (any): match any token
@@ -1896,7 +1874,7 @@ there."
               ;; backtracking points and continue at next instruction
               ((choice)
                (let ((location (cadr inst)))
-                 (push `(,stack ,tokens ,location ,gnuplot-captures
+                 (push `(,stack ,tokens ,location ,gnuplot-context--captures
                                 ,progress)
                        backtrack)))
 
@@ -1938,17 +1916,17 @@ there."
               ;; beginning of capture group NAME
               ((save-start)
                (let ((name (cadr inst)))
-                 (push `(,name ,tokens nil) gnuplot-captures)))
+                 (push `(,name ,tokens nil) gnuplot-context--captures)))
 
               ;; (save-end NAME): save current token pointer as end of
               ;; capture group NAME
               ((save-end)
                (let* ((name (cadr inst))
-                      (record (assoc name gnuplot-captures)))
+                      (record (assoc name gnuplot-context--captures)))
                  (if (not record)
                      (error "Gnuplot-match-tokens: no open capture group named %s" name)
                    (setf (cl-caddr record) tokens)
-                   (gnuplot-debug (gnuplot-dump-captures)))))
+                   (gnuplot-context--debug (gnuplot-dump-captures)))))
 
               ;; (check-progress): make sure not stuck in an infinite loop
               ((check-progress)
@@ -1968,12 +1946,12 @@ there."
             (when fail
               (if (not backtrack)   ; Out of backtracking stack: failed match
                   (throw 'return nil)
-                (gnuplot-trace "\t*fail*\t%s\n" (length backtrack))
-                (gnuplot-debug (gnuplot-dump-backtrack backtrack))
+                (gnuplot-context--trace "\t*fail*\t%s\n" (length backtrack))
+                (gnuplot-context--debug (gnuplot-dump-backtrack backtrack))
                 ;; If we got as far as token-at-point before failing,
                 ;; scan the stack for eldoc and info strings
                 (when (and end-of-tokens (not completing-p))
-                  (gnuplot-scan-stack stack tokens))
+                  (gnuplot-context--scan-stack stack tokens))
 
                 (cl-destructuring-bind
                     (bt-stack bt-tokens bt-pc bt-captures bt-progress)
@@ -1981,20 +1959,20 @@ there."
                   (setq stack bt-stack
                         tokens bt-tokens
                         pc bt-pc
-                        gnuplot-captures bt-captures
+                        gnuplot-context--captures bt-captures
                         progress bt-progress
                         fail nil)
-                  (gnuplot-debug (gnuplot-dump-progress progress)))))))))))
+                  (gnuplot-context--debug (gnuplot-dump-progress progress)))))))))))
 
-(defun gnuplot-scan-stack (stack tokens)
+(defun gnuplot-context--scan-stack (stack tokens)
   "Scan STACK for the most recently pushed eldoc and info strings."
-  (gnuplot-trace "\t* scanning stack *\n")
-  (gnuplot-debug (gnuplot-backtrace stack))
-  (gnuplot-debug (gnuplot-dump-captures))
+  (gnuplot-context--trace "\t* scanning stack *\n")
+  (gnuplot-context--debug (gnuplot-backtrace stack))
+  (gnuplot-context--debug (gnuplot-dump-captures))
 
   (catch 'no-scan
     (while (and stack
-                (not (and gnuplot-info-at-point gnuplot-eldoc)))
+                (not (and gnuplot-context--info-at-point gnuplot-context--eldoc)))
       (let* ((item (car stack))
              (type (car item))
              (position (cl-caddr item))) ; must progress by at least one token
@@ -2005,34 +1983,34 @@ there."
                (throw 'no-scan nil))
 
               ((info)
-               (when (not gnuplot-info-at-point)
+               (when (not gnuplot-context--info-at-point)
                  (let ((info (cadr item)))
-                   (setq gnuplot-info-at-point
+                   (setq gnuplot-context--info-at-point
                          (cond
                           ((eq info 'first-token)
-                           (gnuplot-token-id (car position)))
+                           (gnuplot-context--token-id (car position)))
                           ((functionp info) (funcall info))
                           (t info)))
-                   (when gnuplot-info-at-point
-                     (gnuplot-trace "\tset info to \"%s\"\n" gnuplot-info-at-point)
-                     (when (and (not gnuplot-eldoc) gnuplot-eldoc-hash)
+                   (when gnuplot-context--info-at-point
+                     (gnuplot-context--trace "\tset info to \"%s\"\n" gnuplot-context--info-at-point)
+                     (unless gnuplot-context--eldoc
                        (let ((eldoc
-                              (car (gethash gnuplot-info-at-point gnuplot-eldoc-hash))))
+                              (car (gethash gnuplot-context--info-at-point gnuplot-eldoc-hash))))
                          (when eldoc
-                           (setq gnuplot-eldoc eldoc)
-                           (gnuplot-trace "\tand set eldoc to \"%s\"\n" eldoc))))))))
+                           (setq gnuplot-context--eldoc eldoc)
+                           (gnuplot-context--trace "\tand set eldoc to \"%s\"\n" eldoc))))))))
 
               ((eldoc)
-               (when (not gnuplot-eldoc)
+               (when (not gnuplot-context--eldoc)
                  (let ((eldoc (cadr item)))
-                   (setq gnuplot-eldoc
+                   (setq gnuplot-context--eldoc
                          (if (functionp eldoc) (funcall eldoc) eldoc))
-                   (gnuplot-trace "\tset eldoc to \"%s\"\n" gnuplot-eldoc)))))))
+                   (gnuplot-context--trace "\tset eldoc to \"%s\"\n" gnuplot-context--eldoc)))))))
       (pop stack))))
 
-(defun gnuplot-capture-group (name)
+(defun gnuplot-context--capture-group (name)
   "Return capture group NAME from the most recent parse, as a list of tokens."
-  (let ((record (assoc name gnuplot-captures)))
+  (let ((record (assoc name gnuplot-context--captures)))
     (if (not record) nil
       (let ((begin (cadr record))
             (end (cl-caddr record))
@@ -2041,60 +2019,55 @@ there."
           (push (pop begin) accum))
         (nreverse accum)))))
 
-(defun gnuplot-capture-group->string (name)
-  (let ((tokens (gnuplot-capture-group name)))
-    (and tokens
-         (mapconcat 'gnuplot-token-id tokens " "))))
-
 
 ;;; Interface to the matching machine
-(defun gnuplot-parse-at-point (completing-p)
-  (let ((tokens (gnuplot-tokenize completing-p)))
-    (gnuplot-match-pattern gnuplot-compiled-grammar tokens completing-p)))
+(defun gnuplot-context--parse-at-point (completing-p)
+  (let ((tokens (gnuplot-context--tokenize completing-p)))
+    (gnuplot-context--match-pattern gnuplot-context--compiled-grammar tokens completing-p)))
 
 ;; Completions
-(defun gnuplot-completions ()
-  (gnuplot-parse-at-point t)
-  gnuplot-completions)
+(defun gnuplot-context--completions ()
+  (gnuplot-context--parse-at-point t)
+  gnuplot-context--completions)
 
 (defun gnuplot-context-completion-at-point ()
   "Return completions of keyword preceding point, using context."
   (list (save-excursion
-          (skip-syntax-backward "w_" (gnuplot-point-at-beginning-of-command))
+          (skip-syntax-backward "w_" (gnuplot--point-at-beginning-of-command))
           (point))
         (point)
-        (gnuplot-completions)))
+        (gnuplot-context--completions)))
 
 ;; Eldoc help
-(defun gnuplot-eldoc-function ()
+(defun gnuplot-context-eldoc-function (&rest _)
   "Return the ElDoc string for the Gnuplot construction at point."
-  (gnuplot-parse-at-point nil)
-  gnuplot-eldoc)
+  (gnuplot-context--parse-at-point nil)
+  gnuplot-context--eldoc)
 
-(defun gnuplot-help-function ()
+(defun gnuplot-context-help-at-point ()
   "Pop up the extended documentation for the construction at point."
-  (interactive)
-  (gnuplot-parse-at-point nil)
-  (if (and gnuplot-info-at-point gnuplot-eldoc-hash)
+  (interactive nil gnuplot-mode gnuplot-comint-mode)
+  (gnuplot-context--parse-at-point nil)
+  (if gnuplot-context--info-at-point
       (let ((eldoc
-             (cadr (gethash gnuplot-info-at-point gnuplot-eldoc-hash))))
+             (cadr (gethash gnuplot-context--info-at-point gnuplot-eldoc-hash))))
         (if eldoc (message eldoc)))))
 
 ;; Info lookup
-(defun gnuplot-info-at-point (&optional query)
+(defun gnuplot-context-info-at-point (&optional query)
   "Open the relevant gnuplot info page for the construction at point."
-  (interactive "P")
-  (setq gnuplot-info-at-point nil)
+  (interactive "P" gnuplot-mode gnuplot-comint-mode)
+  (setq gnuplot-context--info-at-point nil)
   (unless query
-    (gnuplot-parse-at-point nil))
-  (if (or query (not gnuplot-info-at-point))
+    (gnuplot-context--parse-at-point nil))
+  (if (or query (not gnuplot-context--info-at-point))
       (let ((info
              (info-lookup-interactive-arguments 'symbol)))
-        (setq gnuplot-info-at-point (car info))))
-  (when gnuplot-info-at-point
-    (gnuplot--find-info-node gnuplot-info-at-point)))
+        (setq gnuplot-context--info-at-point (car info))))
+  (when gnuplot-context--info-at-point
+    (gnuplot-context--find-info-node gnuplot-context--info-at-point)))
 
-(defun gnuplot--find-info-node (node)
+(defun gnuplot-context--find-info-node (node)
   (save-window-excursion
     (info (format "(gnuplot)%s" node)))
   (gnuplot--adjust-info-display))
@@ -2105,7 +2078,7 @@ there."
 ;; ElDoc strings for "using" specs, which depend on other information
 ;; from the parsed command
 
-(defvar gnuplot-using-eldoc
+(defvar gnuplot-context--using-eldoc
   '(("boxerrorbars" . "x:y:ydelta{:xdelta} | x:y:ylow:yhigh{:xdelta}")
     ("boxes" . "x:y{:x_width}")
     ("boxxyerrorbars" . "x:y:xdelta:ydelta | x:y:xlow:xhigh:ylow:yhigh")
@@ -2133,7 +2106,7 @@ there."
     ("xyerrorlines" . "x:y:xdelta:ydelta | x:y:xlow:xhigh:ylow:yhigh"))
   "Alist of ElDoc strings for Gnuplot \"using\" clauses in \"plot\" commands.")
 
-(defvar gnuplot-using-3d-eldoc
+(defvar gnuplot-context--using-3d-eldoc
   (append
    '(("fsteps" . "z | x:y:z")
      ("histeps" . "z | x:y:z")
@@ -2145,28 +2118,28 @@ there."
      ("lines" . "z | x:y:z")
      ("steps" . "z | x:y:z")
      ("vectors" . "x:y:z:xdelta:ydelta:zdelta"))
-   gnuplot-using-eldoc)
+   gnuplot-context--using-eldoc)
   "Alist of ElDoc strings for Gnuplot \"using\" clauses in \"splot\" commands.")
 
-(defun gnuplot-find-using-eldoc ()
+(defun gnuplot-context--find-using-eldoc ()
   "Return ElDoc string for a Gnuplot \"using\" clause, based on plotting style.
 
 This will fail if the \"using\" clause comes before the \"with\"
 clause."
-  (let ((with-style (gnuplot-capture-group :with-style))
-        (3d-p (gnuplot-capture-group :splot-command))
+  (let ((with-style (gnuplot-context--capture-group :with-style))
+        (3d-p (gnuplot-context--capture-group :splot-command))
         (column-description nil))
     (if with-style
-        (let ((with-style-string (gnuplot-token-id (car with-style))))
+        (let ((with-style-string (gnuplot-context--token-id (car with-style))))
           (setq column-description
                 (or (and 3d-p
-                         (cdr (assoc with-style-string gnuplot-using-3d-eldoc)))
-                    (cdr (assoc with-style-string gnuplot-using-eldoc))
+                         (cdr (assoc with-style-string gnuplot-context--using-3d-eldoc)))
+                    (cdr (assoc with-style-string gnuplot-context--using-eldoc))
                     "<columns>"))))
     (format "using %s {'format'}" column-description)))
 
 ;;; Needed for correctly parsing plot commands
-(defun gnuplot-guess-parametric-p (&optional start)
+(defun gnuplot-context--guess-parametric-p (&optional start)
   "Guess whether the command beginning at START is in parametric mode.
 
 Searches backward in current buffer for an \"(un)set parametric\"
@@ -2176,13 +2149,11 @@ command."
     (catch 'result
       (while
           (search-backward-regexp "reset\\|set\\s-+parametric" (point-min) t)
-        (gnuplot-beginning-of-command)
+        (gnuplot--beginning-of-command)
         (cond ((looking-at "reset\\|unset\\s-+parametric") (throw 'result nil))
               ((looking-at "set\\s-+parametric") (throw 'result t))))
       nil)))
 
-
-;;;###autoload
 (define-minor-mode gnuplot-context-sensitive-mode
   "Use context-sensitive completion and help in `gnuplot-mode'.
 
@@ -2198,70 +2169,35 @@ Key bindings:
 
 \\[completion-at-point] will complete the keyword at point based
 on its context in the command. To make keyword completion work on
-pressing TAB, set `tab-always-indent' to `complete', or customize
-`gnuplot-tab-completion' to make this automatic in gnuplot-mode
-buffers.
+pressing TAB, set `tab-always-indent' to `complete'.
 
-\\[gnuplot-info-at-point] will try to find the most relevant
+\\[gnuplot-context-info-at-point] will try to find the most relevant
 Gnuplot info node for the construction at point, prompting for a
 node name if nothing is found.
 
-\\[gnuplot-help-function] will pop up a brief summary of the
+\\[gnuplot-context-help-at-point] will pop up a brief summary of the
 syntax at point in the minibuffer. To have one-line syntax
 summaries appear in the echo area as you type, toggle
-`eldoc-mode' or customize `gnuplot-eldoc-mode'.
+`eldoc-mode'.
 
 To choose whether to use this mode by default in Gnuplot buffers,
 customize the variable
-`gnuplot-use-context-sensitive-completion'.
-
-Note: help strings for eldoc-mode and \\[gnuplot-help-function]
-need to be provided in an Emacs-readable form by the Gnuplot
-distribution. See gnuplot-context.el for details."
+`gnuplot-use-context-sensitive-completion'."
+  :interactive (gnuplot-mode gnuplot-comint-mode)
   :keymap
-  `((,(kbd "C-c C-/") . gnuplot-help-function)
-    (,(kbd "C-c C-d") . gnuplot-info-at-point))
+  `((,(kbd "C-c C-/") . gnuplot-context-help-at-point)
+    (,(kbd "C-c C-d") . gnuplot-context-info-at-point))
   (unless (derived-mode-p 'gnuplot-mode 'gnuplot-comint-mode)
     (message "Gnuplot context-sensitive mode works only in Gnuplot-mode buffers")
     (setq gnuplot-context-sensitive-mode nil))
   (if gnuplot-context-sensitive-mode
-      ;; Turn on
       (progn
-        (setq gnuplot-completion-at-point-function #'gnuplot-context-completion-at-point)
+        (remove-hook 'completion-at-point-functions #'gnuplot-completion-at-point-info-look t)
+        (add-hook 'completion-at-point-functions #'gnuplot-context-completion-at-point nil t)
+        (add-hook 'eldoc-documentation-functions #'gnuplot-context-eldoc-function nil 'local))
+    (add-hook 'completion-at-point-functions #'gnuplot-completion-at-point-info-look nil t)
+    (remove-hook 'completion-at-point-functions #'gnuplot-context-completion-at-point t)
+    (remove-hook 'eldoc-documentation-functions #'gnuplot-context-eldoc-function t)))
 
-        ;; Setup Eldoc
-        (setq-local eldoc-documentation-function #'gnuplot-eldoc-function)
-        (eldoc-add-command 'completion-at-point)     ; Check for eldoc after completion
-
-        ;; Try to load Eldoc strings
-        (when gnuplot-eldoc-mode
-          (unless gnuplot-eldoc-hash
-            (condition-case nil
-                (load-library "gnuplot-eldoc")
-              (error
-               (message "gnuplot-eldoc.el not found. Install it from the Gnuplot distribution.")
-               (setq gnuplot-eldoc-hash nil
-                     gnuplot-eldoc-mode nil))))
-
-          (if gnuplot-eldoc-hash
-              (eldoc-mode 1)
-            (eldoc-mode 0)))
-
-        ;; Set up tab-to-complete
-        (when gnuplot-tab-completion
-          (setq-local tab-always-indent 'complete)))
-
-    ;; Turn off
-    (setq gnuplot-completion-at-point-function #'gnuplot-completion-at-point-info-look)
-    (setq eldoc-documentation-function nil)
-    (eldoc-mode 0)))
-
-
-;;; All done!
 (provide 'gnuplot-context)
-
-;; Local Variables:
-;; indent-tabs-mode: nil
-;; End:
-
 ;;; gnuplot-context.el ends here

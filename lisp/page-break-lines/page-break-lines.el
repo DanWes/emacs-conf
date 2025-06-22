@@ -4,7 +4,8 @@
 
 ;; Author: Steve Purcell <steve@sanityinc.com>
 ;; URL: https://github.com/purcell/page-break-lines
-;; Package-Version: 0.15
+;; Package-Version: 20250218.1607
+;; Package-Revision: 982571749c8f
 ;; Package-Requires: ((emacs "25.1"))
 ;; Keywords: convenience, faces
 

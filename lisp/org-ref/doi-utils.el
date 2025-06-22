@@ -4,7 +4,6 @@
 
 ;; Author: John Kitchin <jkitchin@andrew.cmu.edu>
 ;; Keywords: convenience
-;; Version: 0.1
 ;; Package-Requires: ((org-ref))
 
 ;; This program is free software; you can redistribute it and/or modify

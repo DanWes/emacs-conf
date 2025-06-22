@@ -6,7 +6,8 @@
 ;; Keywords: lisp
 ;; Homepage: https://github.com/purcell/cl-libify
 ;; Package-Requires: ((emacs "25"))
-;; Package-Version: 0
+;; Package-Version: 20181130.230
+;; Package-Revision: e205b96f944a
 
 ;; This program is free software; you can redistribute it and/or modify
 ;; it under the terms of the GNU General Public License as published by

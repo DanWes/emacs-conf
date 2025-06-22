@@ -12,7 +12,8 @@
 ;;; License: GPLv3
 ;;
 ;; Created: October 05, 2016
-;; Package-Version: 1.9.0-SNAPSHOT
+;; Package-Version: 20250521.900
+;; Package-Revision: f07661b39bec
 ;; Keywords: startup, screen, tools, dashboard
 ;; Package-Requires: ((emacs "27.1"))
 

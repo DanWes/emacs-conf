@@ -1,8 +1,8 @@
-;;; magit-version.el --- the Magit version you are using
+;;; magit-version.el --- The Magit version you are using  -*- lexical-binding:t -*-
 
-(setq magit-version "4.3.1")
+(setq magit-version "4.3.6")
 
-(provide 'migit-version)
+(provide 'magit-version)
 
 ;; Local Variables:
 ;; version-control: never

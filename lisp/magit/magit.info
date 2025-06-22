@@ -32,7 +32,7 @@ to perform almost all of their daily version control tasks directly from
 within Emacs.  While many fine Git clients exist, only Magit and Git
 itself deserve to be called porcelains.
 
-This manual is for Magit version 4.3.1.
+This manual is for Magit version 4.3.6.
 
      Copyright (C) 2015-2025 Jonas Bernoulli
      <emacs.magit@jonas.bernoulli.dev>
@@ -1015,6 +1015,12 @@ To move within a section use the usual keys (‘C-p’, ‘C-n’, ‘C-b’, �
 etc), whose global bindings are not shadowed.  To move to another
 section use the following commands.
 
+   The section movement commands described here run the hook
+‘magit-section-movement-hook’.  Note that they explicitly run that hook
+and that aribrary other movement, defined in Emacs and other packages,
+do not run that hook.  That hook, and hook functions that can be added
+to it, or are part of its default value, are described below.
+
 ‘p’ (‘magit-section-backward’)
      When not at the beginning of a section, then move to the beginning
      of the current section.  At the beginning of a section, instead
@@ -1047,8 +1053,10 @@ remove function that haven't even been added yet, for example:
                     'magit-hunk-set-window-start))
 
  -- Variable: magit-section-movement-hook
-     This hook is run by all of the above movement commands, after
-     arriving at the destination.
+     This hook is run by all of the above section movement commands,
+     after arriving at the destination.  It is *not* run by arbitrary
+     other movement commands (such as ‘next-line’), which are provided
+     by Emacs or third-party packages.
 
  -- Function: magit-hunk-set-window-start
      This hook function ensures that the beginning of the current
@@ -1105,9 +1113,11 @@ remove function that haven't even been added yet, for example:
  -- User Option: magit-update-other-window-delay
      Delay before automatically updating the other window.
 
-     When moving around in certain buffers, then certain other buffers,
-     which are being displayed in another window, may optionally be
-     updated to display information about the section at point.
+     When moving around in certain buffers using Magit's own section
+     movement commands (but not other movement commands), then certain
+     other buffers, which are being displayed in another window, may
+     optionally be updated to display information about the section at
+     point.
 
      When holding down a key to move by more than just one section, then
      that would update that buffer for each section on the way.  To
@@ -1963,12 +1973,12 @@ some value (e.g., the name of the current branch).
 
    When Git is run for side-effects, the process output is logged in a
 per-repository log buffer, which can be consulted using the
-‘magit-process’ command when things don't go as expected.
+‘magit-process-buffer’ command, when things don't go as expected.
 
-   The output/errors for up to 'magit-process-log-max' Git commands are
+   The output/errors for up to ‘magit-process-log-max’ Git commands are
 retained.
 
-‘$’ (‘magit-process’)
+‘$’ (‘magit-process-buffer’)
      This commands displays the process buffer for the current
      repository.
 
@@ -2016,10 +2026,13 @@ for mouse users.  This error indicator persists in the mode line until
 the next magit buffer refresh.
 
    If you do not wish process errors to be indicated in the mode line,
-customize the ‘magit-process-display-mode-line-error’ user option.
+set ‘magit-process-display-mode-line-error’ to ‘nil’.
 
-   Process errors are additionally indicated at the top of the status
-buffer.
+   Process errors are displayed at the top of the status buffer and in
+the echo area.  In both places a hint is appended, which informs users
+that they can see the full output in the process buffer and how to
+display that buffer.  However, once you are aware of that, you might
+want to set ‘magit-show-process-buffer-hint’ to ‘nil’.
 
 4.7.3 Running Git Manually
 --------------------------
@@ -3396,8 +3409,11 @@ they are available here too.
      Whether to show word-granularity differences within diff hunks.
 
         • ‘nil’ Never show fine differences.
-        • ‘t’ Show fine differences for the current diff hunk only.
         • ‘all’ Show fine differences for all displayed diff hunks.
+        • ‘t’ Refine each hunk once it becomes the current section.
+          Keep the refinement when another section is selected.
+          Refreshing the buffer removes all refinement.  This variant is
+          only provided for performance reasons.
 
  -- User Option: magit-diff-refine-ignore-whitespace
      Whether to ignore whitespace changes in word-granularity
@@ -4074,12 +4090,9 @@ These commands can only be used when point is inside a diff.
 
 ‘<RET>’ (‘magit-diff-visit-file’)
      This command visits the appropriate version of the file that the
-     diff at point is about.
-
-     This commands visits the worktree version of the appropriate file.
-     The location of point inside the diff determines which file is
-     being visited.  The visited version depends on what changes the
-     diff is about.
+     diff at point is about.  The location of point inside the diff
+     determines which file is being visited.  The visited version
+     depends on what changes the diff is about.
 
        1. If the diff shows uncommitted changes (i.e., staged or
           unstaged changes), then visit the file in the working tree
@@ -5248,7 +5261,7 @@ The transient prefix command ‘magit-branch’ is used to create and
 checkout branches, and to make changes to existing branches.  It is not
 used to fetch, pull, merge, rebase, or push branches, i.e., this command
 deals with branches themselves, not with the commits reachable from
-them.  Those features are available from separate transient command.
+them.  Those features are available from separate transient commands.
 
 ‘b’ (‘magit-branch’)
      This transient prefix command binds the following suffix commands
@@ -5706,7 +5719,7 @@ following suffix commands.
      the merged branch, then the respective remote branch is also
      removed.
 
-‘m i’ (‘magit-merge-into’)
+‘m d’ (‘magit-merge-dissolve’)
      This command merges the current branch into another local branch
      and then removes the former.  The latter becomes the new current
      branch.
@@ -5944,6 +5957,11 @@ is not enabled in the transient.
      This command combines squash and fixup commits with their intended
      targets.
 
+     By default only commits that are not reachable from the upstream
+     branch are potentially squashed into.  If no upstream is configured
+     or with a prefix argument, the user is prompted for the first
+     commit to potentially squash into.
+
 ‘r m’ (‘magit-rebase-edit-commit’)
      This command starts an interactive rebase sequence that lets the
      user edit a single older commit.
@@ -6022,14 +6040,39 @@ following suffix commands.
      Stop at the commit on the current line.
 
 ‘s’ (‘git-rebase-squash’)
-     Meld commit on current line into previous commit, and edit message.
+     This command folds the commit on the current line into the previous
+     commit, giving the user a change to manually merge the two
+     messages.
+
+‘S’ (‘git-rebase-squish’)
+     This command folds the commit on the current line into the previous
+     commit, discarding the message of the previous commit but giving
+     the user a change to edit the final message, based on the message
+     of the current commit.
+
+     This action's indicator, shown in the list of commits, is ‘fixup
+     -c’ (with a lower-case c).
 
 ‘f’ (‘git-rebase-fixup’)
-     Meld commit on current line into previous commit, discarding the
-     current commit's message.
+     This command folds the commit on the current line into the previous
+     commit, using only the message of the previous commit as-is and
+     discarding the message of the current commit.
+
+‘F’ (‘git-rebase-alter’)
+     This command folds the commit on the current into the previous
+     commit, discarding the message of the previous commit and instead
+     using the message of the current commit as-is.
+
+     This is like ‘git-rebase-alter’, except that it uses the other
+     message.  This is also like ‘git-rebase-squish’, except that it
+     lets the user edit the message.
+
+     This action's indicator, shown in the list of commits, is ‘fixup
+     -C’ (with a upper-case C).
 
 ‘k’ (‘git-rebase-kill-line’)
-     Kill the current action line.
+     Comment the current action line, or if it is already commented,
+     then uncomment it.
 
 ‘c’ (‘git-rebase-pick’)
      Use commit on current line.
@@ -9406,18 +9449,18 @@ Appendix C Keystroke Index
 
 * -:                                     Logging.             (line 163)
 * - <1>:                                 Diffing.             (line 151)
-* ::                                     Running Git.         (line  94)
-* !:                                     Running Git.         (line  82)
-* ! !:                                   Running Git.         (line  86)
-* ! a:                                   Running Git.         (line 122)
-* ! b:                                   Running Git.         (line 125)
-* ! g:                                   Running Git.         (line 128)
-* ! k:                                   Running Git.         (line 119)
-* ! m:                                   Running Git.         (line 131)
-* ! p:                                   Running Git.         (line  94)
-* ! s:                                   Running Git.         (line 103)
-* ! S:                                   Running Git.         (line 107)
-* ^:                                     Sections.            (line  44)
+* ::                                     Running Git.         (line  97)
+* !:                                     Running Git.         (line  85)
+* ! !:                                   Running Git.         (line  89)
+* ! a:                                   Running Git.         (line 125)
+* ! b:                                   Running Git.         (line 128)
+* ! g:                                   Running Git.         (line 131)
+* ! k:                                   Running Git.         (line 122)
+* ! m:                                   Running Git.         (line 134)
+* ! p:                                   Running Git.         (line  97)
+* ! s:                                   Running Git.         (line 106)
+* ! S:                                   Running Git.         (line 110)
+* ^:                                     Sections.            (line  50)
 * +:                                     Logging.             (line 160)
 * + <1>:                                 Diffing.             (line 154)
 * =:                                     Logging.             (line 155)
@@ -9429,10 +9472,10 @@ Appendix C Keystroke Index
 * > s:                                   Sparse checkouts.    (line  33)
 * $:                                     Running Git.         (line  20)
 * 0:                                     Diffing.             (line 157)
-* 1:                                     Sections.            (line 163)
-* 2:                                     Sections.            (line 163)
-* 3:                                     Sections.            (line 163)
-* 4:                                     Sections.            (line 163)
+* 1:                                     Sections.            (line 173)
+* 2:                                     Sections.            (line 173)
+* 3:                                     Sections.            (line 173)
+* 4:                                     Sections.            (line 173)
 * 5:                                     Repository List.     (line 115)
 * a:                                     Applying.            (line  34)
 * A:                                     Cherry Picking.      (line   9)
@@ -9448,7 +9491,7 @@ Appendix C Keystroke Index
 * B:                                     Bisecting.           (line   9)
 * b:                                     Blaming.             (line 115)
 * b <1>:                                 Branching.           (line  63)
-* b <2>:                                 Rebasing.            (line 181)
+* b <2>:                                 Rebasing.            (line 211)
 * B B:                                   Bisecting.           (line  16)
 * B b:                                   Bisecting.           (line  32)
 * b b:                                   Branching.           (line  97)
@@ -9469,7 +9512,7 @@ Appendix C Keystroke Index
 * c:                                     Blaming.             (line 141)
 * C:                                     Cloning Repository.  (line  20)
 * c <1>:                                 Committing.          (line  21)
-* c <2>:                                 Rebasing.            (line 170)
+* c <2>:                                 Rebasing.            (line 200)
 * C >:                                   Cloning Repository.  (line  38)
 * c a:                                   Committing.          (line  59)
 * c A:                                   Committing.          (line 141)
@@ -9489,14 +9532,14 @@ Appendix C Keystroke Index
 * c w:                                   Committing.          (line  65)
 * c W:                                   Committing.          (line 167)
 * C-<return>:                            Visiting Files and Blobs.
-                                                              (line  81)
-* C-<tab>:                               Sections.            (line 138)
+                                                              (line  78)
+* C-<tab>:                               Sections.            (line 148)
 * C-c C-a:                               Committing.          (line 415)
 * C-c C-b:                               Logging.             (line 116)
 * C-c C-b <1>:                           Diffing.             (line 173)
 * C-c C-c:                               Logging.             (line 297)
 * C-c C-c <1>:                           Committing.          (line 303)
-* C-c C-c <2>:                           Rebasing.            (line 118)
+* C-c C-c <2>:                           Rebasing.            (line 123)
 * C-c C-d:                               Diffing.             (line 164)
 * C-c C-d <1>:                           Committing.          (line 339)
 * C-c C-e:                               Diffing.             (line 199)
@@ -9505,7 +9548,7 @@ Appendix C Keystroke Index
 * C-c C-i:                               Committing.          (line 412)
 * C-c C-k:                               Logging.             (line 302)
 * C-c C-k <1>:                           Committing.          (line 307)
-* C-c C-k <2>:                           Rebasing.            (line 122)
+* C-c C-k <2>:                           Rebasing.            (line 127)
 * C-c C-n:                               Logging.             (line 122)
 * C-c C-o:                               Committing.          (line 427)
 * C-c C-p:                               Committing.          (line 430)
@@ -9645,11 +9688,11 @@ Appendix C Keystroke Index
                                                               (line 160)
 * C-c M-i:                               Committing.          (line 434)
 * C-c M-s:                               Committing.          (line 318)
-* C-c TAB:                               Sections.            (line 138)
+* C-c TAB:                               Sections.            (line 148)
 * C-w:                                   Common Commands.     (line  22)
 * C-x g:                                 Status Buffer.       (line  23)
 * C-x M-g:                               Transient Commands.  (line  20)
-* C-x u:                                 Rebasing.            (line 188)
+* C-x u:                                 Rebasing.            (line 218)
 * d:                                     Diffing.             (line  22)
 * D:                                     Diffing.             (line 105)
 * d c:                                   Diffing.             (line  82)
@@ -9670,10 +9713,10 @@ Appendix C Keystroke Index
 * DEL:                                   Logging.             (line 146)
 * DEL <1>:                               Diffing.             (line 231)
 * DEL <2>:                               Blaming.             (line 103)
-* DEL <3>:                               Rebasing.            (line 136)
+* DEL <3>:                               Rebasing.            (line 141)
 * e:                                     Ediffing.            (line  10)
 * E:                                     Ediffing.            (line  21)
-* e <1>:                                 Rebasing.            (line 157)
+* e <1>:                                 Rebasing.            (line 162)
 * E c:                                   Ediffing.            (line 100)
 * E i:                                   Ediffing.            (line  94)
 * E m:                                   Ediffing.            (line  33)
@@ -9685,9 +9728,10 @@ Appendix C Keystroke Index
 * E w:                                   Ediffing.            (line  97)
 * E z:                                   Ediffing.            (line 103)
 * f:                                     Repository List.     (line 111)
-* f <1>:                                 Rebasing.            (line 163)
+* f <1>:                                 Rebasing.            (line 179)
+* F:                                     Rebasing.            (line 184)
 * f <2>:                                 Fetching.            (line  10)
-* F:                                     Pulling.             (line  10)
+* F <1>:                                 Pulling.             (line  10)
 * f a:                                   Fetching.            (line  45)
 * f C:                                   Branching.           (line  81)
 * F C:                                   Branching.           (line  81)
@@ -9702,19 +9746,19 @@ Appendix C Keystroke Index
 * F u:                                   Pulling.             (line  21)
 * g:                                     Modes and Buffers.   (line 265)
 * G:                                     Modes and Buffers.   (line 273)
-* H:                                     Sections.            (line 331)
+* H:                                     Sections.            (line 341)
 * I:                                     Creating Repository. (line   7)
 * j:                                     Logging.             (line 127)
 * j <1>:                                 Diffing.             (line 218)
 * k:                                     Running Git.         (line  27)
 * k <1>:                                 Applying.            (line  40)
-* k <2>:                                 Rebasing.            (line 167)
+* k <2>:                                 Rebasing.            (line 196)
 * k <3>:                                 Stashing.            (line 114)
 * l:                                     Logging.             (line  28)
 * L:                                     Logging.             (line  75)
 * L <1>:                                 Logging.             (line 103)
 * L <2>:                                 Logging.             (line 263)
-* l <1>:                                 Rebasing.            (line 205)
+* l <1>:                                 Rebasing.            (line 235)
 * l a:                                   Logging.             (line  59)
 * l b:                                   Logging.             (line  56)
 * L d:                                   Logging.             (line 277)
@@ -9739,8 +9783,8 @@ Appendix C Keystroke Index
 * m a <1>:                               Merging.             (line  91)
 * M a:                                   Remotes.             (line  51)
 * M C:                                   Remotes.             (line  35)
+* m d:                                   Merging.             (line  54)
 * m e:                                   Merging.             (line  30)
-* m i:                                   Merging.             (line  54)
 * M k:                                   Remotes.             (line  63)
 * m m:                                   Merging.             (line  18)
 * m m <1>:                               Merging.             (line  86)
@@ -9751,25 +9795,25 @@ Appendix C Keystroke Index
 * M r:                                   Remotes.             (line  55)
 * m s:                                   Merging.             (line  67)
 * M u:                                   Remotes.             (line  59)
-* M-<tab>:                               Sections.            (line 153)
-* M-1:                                   Sections.            (line 169)
-* M-2:                                   Sections.            (line 169)
-* M-3:                                   Sections.            (line 169)
-* M-4:                                   Sections.            (line 169)
-* M-n:                                   Sections.            (line  40)
+* M-<tab>:                               Sections.            (line 163)
+* M-1:                                   Sections.            (line 179)
+* M-2:                                   Sections.            (line 179)
+* M-3:                                   Sections.            (line 179)
+* M-4:                                   Sections.            (line 179)
+* M-n:                                   Sections.            (line  46)
 * M-n <1>:                               Committing.          (line 326)
-* M-n <2>:                               Rebasing.            (line 151)
-* M-p:                                   Sections.            (line  35)
+* M-n <2>:                               Rebasing.            (line 156)
+* M-p:                                   Sections.            (line  41)
 * M-p <1>:                               Committing.          (line 321)
-* M-p <2>:                               Rebasing.            (line 148)
+* M-p <2>:                               Rebasing.            (line 153)
 * M-w:                                   Blaming.             (line 134)
 * M-w <1>:                               Common Commands.     (line  39)
-* MM:                                    Rebasing.            (line 213)
-* Mt:                                    Rebasing.            (line 219)
-* n:                                     Sections.            (line  32)
+* MM:                                    Rebasing.            (line 243)
+* Mt:                                    Rebasing.            (line 249)
+* n:                                     Sections.            (line  38)
 * n <1>:                                 Blaming.             (line 118)
 * N:                                     Blaming.             (line 121)
-* n <2>:                                 Rebasing.            (line 145)
+* n <2>:                                 Rebasing.            (line 150)
 * n <3>:                                 Minor Mode for Buffers Visiting Blobs.
                                                               (line  16)
 * o:                                     Submodules.          (line  55)
@@ -9790,10 +9834,10 @@ Appendix C Keystroke Index
 * o r:                                   Submodules.          (line  74)
 * o s:                                   Submodules.          (line  88)
 * o u:                                   Submodules.          (line  84)
-* p:                                     Sections.            (line  27)
+* p:                                     Sections.            (line  33)
 * p <1>:                                 Blaming.             (line 124)
 * P:                                     Blaming.             (line 127)
-* p <2>:                                 Rebasing.            (line 142)
+* p <2>:                                 Rebasing.            (line 147)
 * P <1>:                                 Pushing.             (line  10)
 * p <3>:                                 Minor Mode for Buffers Visiting Blobs.
                                                               (line  13)
@@ -9812,37 +9856,38 @@ Appendix C Keystroke Index
 * q <3>:                                 Minor Mode for Buffers Visiting Blobs.
                                                               (line  19)
 * r:                                     Rebasing.            (line  10)
-* r <1>:                                 Rebasing.            (line 154)
-* r a:                                   Rebasing.            (line 111)
+* r <1>:                                 Rebasing.            (line 159)
+* r a:                                   Rebasing.            (line 116)
 * r e:                                   Rebasing.            (line  42)
-* r e <1>:                               Rebasing.            (line 107)
+* r e <1>:                               Rebasing.            (line 112)
 * r f:                                   Rebasing.            (line  79)
 * r i:                                   Rebasing.            (line  76)
-* r k:                                   Rebasing.            (line  91)
-* r m:                                   Rebasing.            (line  83)
+* r k:                                   Rebasing.            (line  96)
+* r m:                                   Rebasing.            (line  88)
 * r p:                                   Rebasing.            (line  28)
-* r r:                                   Rebasing.            (line  97)
+* r r:                                   Rebasing.            (line 102)
 * r s:                                   Rebasing.            (line  47)
-* r s <1>:                               Rebasing.            (line 103)
+* r s <1>:                               Rebasing.            (line 108)
 * r u:                                   Rebasing.            (line  35)
-* r w:                                   Rebasing.            (line  87)
+* r w:                                   Rebasing.            (line  92)
 * RET:                                   Repository List.     (line 102)
 * RET <1>:                               References Buffer.   (line 159)
 * RET <2>:                               Visiting Files and Blobs.
                                                               (line  40)
 * RET <3>:                               Blaming.             (line  91)
-* RET <4>:                               Rebasing.            (line 126)
+* RET <4>:                               Rebasing.            (line 131)
 * s:                                     Staging and Unstaging.
                                                               (line  29)
 * S:                                     Staging and Unstaging.
                                                               (line  36)
-* s <1>:                                 Rebasing.            (line 160)
-* S-<tab>:                               Sections.            (line 157)
+* s <1>:                                 Rebasing.            (line 165)
+* S <1>:                                 Rebasing.            (line 170)
+* S-<tab>:                               Sections.            (line 167)
 * SPC:                                   Logging.             (line 137)
 * SPC <1>:                               Diffing.             (line 228)
 * SPC <2>:                               Blaming.             (line  94)
-* SPC <3>:                               Rebasing.            (line 130)
-* t:                                     Rebasing.            (line 208)
+* SPC <3>:                               Rebasing.            (line 135)
+* t:                                     Rebasing.            (line 238)
 * t <1>:                                 Tagging.             (line   9)
 * T:                                     Notes.               (line   9)
 * T a:                                   Notes.               (line  47)
@@ -9855,7 +9900,7 @@ Appendix C Keystroke Index
 * T r:                                   Notes.               (line  21)
 * t t:                                   Tagging.             (line  14)
 * T T:                                   Notes.               (line  14)
-* TAB:                                   Sections.            (line 134)
+* TAB:                                   Sections.            (line 144)
 * u:                                     Repository List.     (line 108)
 * u <1>:                                 Staging and Unstaging.
                                                               (line  42)
@@ -9879,7 +9924,7 @@ Appendix C Keystroke Index
 * w s:                                   Maildir Patches.     (line  34)
 * w w:                                   Maildir Patches.     (line  14)
 * w w <1>:                               Maildir Patches.     (line  31)
-* x:                                     Rebasing.            (line 173)
+* x:                                     Rebasing.            (line 203)
 * x <1>:                                 Resetting.           (line   9)
 * X f:                                   Resetting.           (line  44)
 * X h:                                   Resetting.           (line  24)
@@ -9891,7 +9936,7 @@ Appendix C Keystroke Index
 * X w <1>:                               Wip Modes.           (line  64)
 * Y:                                     Logging.             (line 382)
 * y:                                     References Buffer.   (line   7)
-* y <1>:                                 Rebasing.            (line 185)
+* y <1>:                                 Rebasing.            (line 215)
 * y c:                                   References Buffer.   (line  25)
 * y o:                                   References Buffer.   (line  30)
 * y r:                                   References Buffer.   (line  34)
@@ -9929,7 +9974,7 @@ Appendix D Function and Command Index
 * Menu:
 
 * bug-reference-mode:                    Committing.          (line 481)
-* forward-line:                          Rebasing.            (line 145)
+* forward-line:                          Rebasing.            (line 150)
 * git-commit-ack:                        Committing.          (line 415)
 * git-commit-cc:                         Committing.          (line 427)
 * git-commit-check-style-conventions:    Committing.          (line 533)
@@ -9947,28 +9992,30 @@ Appendix D Function and Command Index
 * git-commit-test:                       Committing.          (line 424)
 * git-commit-turn-on-auto-fill:          Committing.          (line 466)
 * git-commit-turn-on-flyspell:           Committing.          (line 469)
-* git-rebase-backward-line:              Rebasing.            (line 142)
-* git-rebase-break:                      Rebasing.            (line 181)
-* git-rebase-edit:                       Rebasing.            (line 157)
-* git-rebase-exec:                       Rebasing.            (line 173)
-* git-rebase-fixup:                      Rebasing.            (line 163)
-* git-rebase-insert:                     Rebasing.            (line 185)
-* git-rebase-kill-line:                  Rebasing.            (line 167)
-* git-rebase-label:                      Rebasing.            (line 205)
-* git-rebase-merge:                      Rebasing.            (line 213)
-* git-rebase-merge-toggle-editmsg:       Rebasing.            (line 219)
-* git-rebase-move-line-down:             Rebasing.            (line 151)
-* git-rebase-move-line-up:               Rebasing.            (line 148)
-* git-rebase-pick:                       Rebasing.            (line 170)
-* git-rebase-reset:                      Rebasing.            (line 208)
-* git-rebase-reword:                     Rebasing.            (line 154)
-* git-rebase-show-commit:                Rebasing.            (line 126)
-* git-rebase-show-or-scroll-down:        Rebasing.            (line 136)
-* git-rebase-show-or-scroll-up:          Rebasing.            (line 130)
-* git-rebase-squash:                     Rebasing.            (line 160)
-* git-rebase-undo:                       Rebasing.            (line 188)
+* git-rebase-alter:                      Rebasing.            (line 184)
+* git-rebase-backward-line:              Rebasing.            (line 147)
+* git-rebase-break:                      Rebasing.            (line 211)
+* git-rebase-edit:                       Rebasing.            (line 162)
+* git-rebase-exec:                       Rebasing.            (line 203)
+* git-rebase-fixup:                      Rebasing.            (line 179)
+* git-rebase-insert:                     Rebasing.            (line 215)
+* git-rebase-kill-line:                  Rebasing.            (line 196)
+* git-rebase-label:                      Rebasing.            (line 235)
+* git-rebase-merge:                      Rebasing.            (line 243)
+* git-rebase-merge-toggle-editmsg:       Rebasing.            (line 249)
+* git-rebase-move-line-down:             Rebasing.            (line 156)
+* git-rebase-move-line-up:               Rebasing.            (line 153)
+* git-rebase-pick:                       Rebasing.            (line 200)
+* git-rebase-reset:                      Rebasing.            (line 238)
+* git-rebase-reword:                     Rebasing.            (line 159)
+* git-rebase-show-commit:                Rebasing.            (line 131)
+* git-rebase-show-or-scroll-down:        Rebasing.            (line 141)
+* git-rebase-show-or-scroll-up:          Rebasing.            (line 135)
+* git-rebase-squash:                     Rebasing.            (line 165)
+* git-rebase-squish:                     Rebasing.            (line 170)
+* git-rebase-undo:                       Rebasing.            (line 218)
 * ido-enter-magit-status:                Status Buffer.       (line  96)
-* magit-add-section-hook:                Sections.            (line 291)
+* magit-add-section-hook:                Sections.            (line 301)
 * magit-after-save-refresh-status:       Modes and Buffers.   (line 294)
 * magit-am:                              Maildir Patches.     (line   9)
 * magit-am-abort:                        Maildir Patches.     (line  38)
@@ -10094,11 +10141,11 @@ Appendix D Function and Command Index
 * magit-copy-section-value:              Common Commands.     (line  22)
 * magit-current-section:                 Section Plumbing.    (line  84)
 * magit-cycle-margin-style:              Logging.             (line 274)
-* magit-debug-git-executable:            Running Git.         (line 188)
+* magit-debug-git-executable:            Running Git.         (line 191)
 * magit-debug-git-executable <1>:        Debugging Tools.     (line  69)
 * magit-define-section-jumper:           Section Plumbing.    (line  77)
-* magit-describe-section:                Sections.            (line 331)
-* magit-describe-section-briefly:        Sections.            (line 334)
+* magit-describe-section:                Sections.            (line 341)
+* magit-describe-section-briefly:        Sections.            (line 344)
 * magit-describe-section-briefly <1>:    Section Plumbing.    (line 123)
 * magit-diff:                            Diffing.             (line  22)
 * magit-diff <1>:                        Commands for Buffers Visiting Files.
@@ -10136,15 +10183,15 @@ Appendix D Function and Command Index
 * magit-diff-visit-file:                 Visiting Files and Blobs.
                                                               (line  40)
 * magit-diff-visit-file-other-frame:     Visiting Files and Blobs.
-                                                              (line 102)
+                                                              (line  99)
 * magit-diff-visit-file-other-window:    Visiting Files and Blobs.
-                                                              (line 101)
+                                                              (line  98)
 * magit-diff-visit-file-worktree:        Visiting Files and Blobs.
-                                                              (line  81)
+                                                              (line  78)
 * magit-diff-visit-worktree-file-other-frame: Visiting Files and Blobs.
-                                                              (line 104)
+                                                              (line 101)
 * magit-diff-visit-worktree-file-other-window: Visiting Files and Blobs.
-                                                              (line 103)
+                                                              (line 100)
 * magit-diff-while-committing:           Diffing.             (line 164)
 * magit-diff-while-committing <1>:       Committing.          (line 339)
 * magit-diff-working-tree:               Diffing.             (line  62)
@@ -10226,15 +10273,15 @@ Appendix D Function and Command Index
                                                               (line 141)
 * magit-get-section:                     Section Plumbing.    (line 130)
 * magit-git:                             Calling Git.         (line 153)
-* magit-git-command:                     Running Git.         (line  94)
-* magit-git-command-topdir:              Running Git.         (line  86)
+* magit-git-command:                     Running Git.         (line  97)
+* magit-git-command-topdir:              Running Git.         (line  89)
 * magit-git-exit-code:                   Calling Git.         (line  37)
 * magit-git-failure:                     Calling Git.         (line  44)
 * magit-git-false:                       Calling Git.         (line  52)
 * magit-git-insert:                      Calling Git.         (line  56)
 * magit-git-items:                       Calling Git.         (line  68)
 * magit-git-lines:                       Calling Git.         (line  64)
-* magit-git-mergetool:                   Running Git.         (line 131)
+* magit-git-mergetool:                   Running Git.         (line 134)
 * magit-git-mergetool <1>:               Ediffing.            (line  79)
 * magit-git-str:                         Calling Git.         (line 102)
 * magit-git-string:                      Calling Git.         (line  59)
@@ -10245,7 +10292,7 @@ Appendix D Function and Command Index
 * magit-go-backward <1>:                 Diffing.             (line 173)
 * magit-go-forward:                      Logging.             (line 119)
 * magit-go-forward <1>:                  Diffing.             (line 176)
-* magit-hunk-set-window-start:           Sections.            (line  61)
+* magit-hunk-set-window-start:           Sections.            (line  69)
 * magit-ido-completing-read:             Completion Confirmation and the Selection.
                                                               (line 363)
 * magit-init:                            Creating Repository. (line   7)
@@ -10317,9 +10364,9 @@ Appendix D Function and Command Index
 * magit-log-double-commit-limit:         Logging.             (line 160)
 * magit-log-half-commit-limit:           Logging.             (line 163)
 * magit-log-head:                        Logging.             (line  38)
-* magit-log-maybe-show-more-commits:     Sections.            (line  74)
-* magit-log-maybe-update-blob-buffer:    Sections.            (line  88)
-* magit-log-maybe-update-revision-buffer: Sections.           (line  81)
+* magit-log-maybe-show-more-commits:     Sections.            (line  82)
+* magit-log-maybe-update-blob-buffer:    Sections.            (line  96)
+* magit-log-maybe-update-revision-buffer: Sections.           (line  89)
 * magit-log-merged:                      Commands for Buffers Visiting Files.
                                                               (line  52)
 * magit-log-merged <1>:                  Commands for Buffers Visiting Files.
@@ -10346,8 +10393,8 @@ Appendix D Function and Command Index
 * magit-merge <1>:                       Merging.             (line  86)
 * magit-merge-abort:                     Merging.             (line  91)
 * magit-merge-absorb:                    Merging.             (line  42)
+* magit-merge-dissolve:                  Merging.             (line  54)
 * magit-merge-editmsg:                   Merging.             (line  30)
-* magit-merge-into:                      Merging.             (line  54)
 * magit-merge-nocommit:                  Merging.             (line  36)
 * magit-merge-plain:                     Merging.             (line  18)
 * magit-merge-preview:                   Merging.             (line  75)
@@ -10369,7 +10416,7 @@ Appendix D Function and Command Index
 * magit-patch-create:                    Plain Patches.       (line  12)
 * magit-patch-save:                      Plain Patches.       (line  26)
 * magit-pop-revision-stack:              Committing.          (line 347)
-* magit-process:                         Running Git.         (line  20)
+* magit-process-buffer:                  Running Git.         (line  20)
 * magit-process-file:                    Calling Git.         (line  84)
 * magit-process-git:                     Calling Git.         (line  77)
 * magit-process-kill:                    Running Git.         (line  27)
@@ -10390,18 +10437,18 @@ Appendix D Function and Command Index
 * magit-push-tags:                       Pushing.             (line  52)
 * magit-push-to-remote:                  Pushing.             (line  91)
 * magit-rebase:                          Rebasing.            (line  10)
-* magit-rebase-abort:                    Rebasing.            (line 111)
+* magit-rebase-abort:                    Rebasing.            (line 116)
 * magit-rebase-autosquash:               Rebasing.            (line  79)
 * magit-rebase-branch:                   Rebasing.            (line  42)
-* magit-rebase-continue:                 Rebasing.            (line  97)
-* magit-rebase-edit:                     Rebasing.            (line 107)
-* magit-rebase-edit-commit:              Rebasing.            (line  83)
+* magit-rebase-continue:                 Rebasing.            (line 102)
+* magit-rebase-edit:                     Rebasing.            (line 112)
+* magit-rebase-edit-commit:              Rebasing.            (line  88)
 * magit-rebase-interactive:              Rebasing.            (line  76)
 * magit-rebase-onto-pushremote:          Rebasing.            (line  28)
 * magit-rebase-onto-upstream:            Rebasing.            (line  35)
-* magit-rebase-remove-commit:            Rebasing.            (line  91)
-* magit-rebase-reword-commit:            Rebasing.            (line  87)
-* magit-rebase-skip:                     Rebasing.            (line 103)
+* magit-rebase-remove-commit:            Rebasing.            (line  96)
+* magit-rebase-reword-commit:            Rebasing.            (line  92)
+* magit-rebase-skip:                     Rebasing.            (line 108)
 * magit-rebase-subset:                   Rebasing.            (line  47)
 * magit-reflog-current:                  Logging.             (line 336)
 * magit-reflog-head:                     Logging.             (line 342)
@@ -10458,43 +10505,43 @@ Appendix D Function and Command Index
 * magit-revert:                          Cherry Picking.      (line  98)
 * magit-revert-and-commit:               Cherry Picking.      (line 106)
 * magit-revert-no-commit:                Cherry Picking.      (line 111)
-* magit-run:                             Running Git.         (line  82)
+* magit-run:                             Running Git.         (line  85)
 * magit-run-git:                         Calling Git.         (line 141)
 * magit-run-git-async:                   Calling Git.         (line 166)
-* magit-run-git-gui:                     Running Git.         (line 128)
+* magit-run-git-gui:                     Running Git.         (line 131)
 * magit-run-git-with-editor:             Calling Git.         (line 178)
 * magit-run-git-with-input:              Calling Git.         (line 144)
-* magit-run-gitk:                        Running Git.         (line 119)
-* magit-run-gitk-all:                    Running Git.         (line 122)
-* magit-run-gitk-branches:               Running Git.         (line 125)
+* magit-run-gitk:                        Running Git.         (line 122)
+* magit-run-gitk-all:                    Running Git.         (line 125)
+* magit-run-gitk-branches:               Running Git.         (line 128)
 * magit-save-window-configuration:       Modes and Buffers.   (line 112)
-* magit-section-backward:                Sections.            (line  27)
-* magit-section-backward-siblings:       Sections.            (line  35)
+* magit-section-backward:                Sections.            (line  33)
+* magit-section-backward-siblings:       Sections.            (line  41)
 * magit-section-case:                    Section Plumbing.    (line 182)
-* magit-section-cycle:                   Sections.            (line 138)
-* magit-section-cycle-diffs:             Sections.            (line 153)
-* magit-section-cycle-global:            Sections.            (line 157)
-* magit-section-forward:                 Sections.            (line  32)
-* magit-section-forward-siblings:        Sections.            (line  40)
-* magit-section-hide:                    Sections.            (line 179)
-* magit-section-hide-children:           Sections.            (line 191)
+* magit-section-cycle:                   Sections.            (line 148)
+* magit-section-cycle-diffs:             Sections.            (line 163)
+* magit-section-cycle-global:            Sections.            (line 167)
+* magit-section-forward:                 Sections.            (line  38)
+* magit-section-forward-siblings:        Sections.            (line  46)
+* magit-section-hide:                    Sections.            (line 189)
+* magit-section-hide-children:           Sections.            (line 201)
 * magit-section-ident:                   Section Plumbing.    (line 126)
 * magit-section-match:                   Section Plumbing.    (line 134)
-* magit-section-set-window-start:        Sections.            (line  68)
-* magit-section-show:                    Sections.            (line 176)
-* magit-section-show-children:           Sections.            (line 186)
-* magit-section-show-headings:           Sections.            (line 182)
-* magit-section-show-level-1:            Sections.            (line 163)
-* magit-section-show-level-1-all:        Sections.            (line 169)
-* magit-section-show-level-2:            Sections.            (line 163)
-* magit-section-show-level-2-all:        Sections.            (line 169)
-* magit-section-show-level-3:            Sections.            (line 163)
-* magit-section-show-level-3-all:        Sections.            (line 169)
-* magit-section-show-level-4:            Sections.            (line 163)
-* magit-section-show-level-4-all:        Sections.            (line 169)
-* magit-section-toggle:                  Sections.            (line 134)
-* magit-section-toggle-children:         Sections.            (line 194)
-* magit-section-up:                      Sections.            (line  44)
+* magit-section-set-window-start:        Sections.            (line  76)
+* magit-section-show:                    Sections.            (line 186)
+* magit-section-show-children:           Sections.            (line 196)
+* magit-section-show-headings:           Sections.            (line 192)
+* magit-section-show-level-1:            Sections.            (line 173)
+* magit-section-show-level-1-all:        Sections.            (line 179)
+* magit-section-show-level-2:            Sections.            (line 173)
+* magit-section-show-level-2-all:        Sections.            (line 179)
+* magit-section-show-level-3:            Sections.            (line 173)
+* magit-section-show-level-3-all:        Sections.            (line 179)
+* magit-section-show-level-4:            Sections.            (line 173)
+* magit-section-show-level-4-all:        Sections.            (line 179)
+* magit-section-toggle:                  Sections.            (line 144)
+* magit-section-toggle-children:         Sections.            (line 204)
+* magit-section-up:                      Sections.            (line  50)
 * magit-section-value-if:                Section Plumbing.    (line 173)
 * magit-sequence-abort:                  Cherry Picking.      (line  91)
 * magit-sequence-abort <1>:              Cherry Picking.      (line 126)
@@ -10502,8 +10549,8 @@ Appendix D Function and Command Index
 * magit-sequence-continue <1>:           Cherry Picking.      (line 120)
 * magit-sequence-skip:                   Cherry Picking.      (line  88)
 * magit-sequence-skip <1>:               Cherry Picking.      (line 123)
-* magit-shell-command:                   Running Git.         (line 107)
-* magit-shell-command-topdir:            Running Git.         (line 103)
+* magit-shell-command:                   Running Git.         (line 110)
+* magit-shell-command-topdir:            Running Git.         (line 106)
 * magit-show-commit:                     Diffing.             (line  82)
 * magit-show-commit <1>:                 Blaming.             (line  91)
 * magit-show-refs:                       References Buffer.   (line   7)
@@ -10550,15 +10597,15 @@ Appendix D Function and Command Index
 * magit-stash-show:                      Diffing.             (line  86)
 * magit-stash-show <1>:                  Stashing.            (line  98)
 * magit-stash-worktree:                  Stashing.            (line  24)
-* magit-stashes-maybe-update-stash-buffer: Sections.          (line 108)
+* magit-stashes-maybe-update-stash-buffer: Sections.          (line 116)
 * magit-status:                          Status Buffer.       (line  23)
 * magit-status-here:                     Commands for Buffers Visiting Files.
                                                               (line  52)
 * magit-status-here <1>:                 Commands for Buffers Visiting Files.
                                                               (line 166)
-* magit-status-maybe-update-blob-buffer: Sections.            (line 103)
-* magit-status-maybe-update-revision-buffer: Sections.        (line  93)
-* magit-status-maybe-update-stash-buffer: Sections.           (line  98)
+* magit-status-maybe-update-blob-buffer: Sections.            (line 111)
+* magit-status-maybe-update-revision-buffer: Sections.        (line 101)
+* magit-status-maybe-update-stash-buffer: Sections.           (line 106)
 * magit-status-quick:                    Status Buffer.       (line  70)
 * magit-submodule:                       Submodules.          (line  55)
 * magit-submodule-add:                   Submodules.          (line  68)
@@ -10609,7 +10656,7 @@ Appendix D Function and Command Index
                                                               (line  52)
 * magit-unstage-file <2>:                Commands for Buffers Visiting Files.
                                                               (line  69)
-* magit-version:                         Running Git.         (line 192)
+* magit-version:                         Running Git.         (line 195)
 * magit-version <1>:                     Debugging Tools.     (line  11)
 * magit-visit-ref:                       References Buffer.   (line 159)
 * magit-wip-commit:                      Wip Modes.           (line  85)
@@ -10624,10 +10671,10 @@ Appendix D Function and Command Index
 * scroll-down:                           Diffing.             (line 231)
 * scroll-up:                             Diffing.             (line 228)
 * with-editor-cancel:                    Committing.          (line 307)
-* with-editor-cancel <1>:                Rebasing.            (line 122)
+* with-editor-cancel <1>:                Rebasing.            (line 127)
 * with-editor-debug:                     Debugging Tools.     (line  85)
 * with-editor-finish:                    Committing.          (line 303)
-* with-editor-finish <1>:                Rebasing.            (line 118)
+* with-editor-finish <1>:                Rebasing.            (line 123)
 * with-editor-usage-message:             Committing.          (line 484)
 
 
@@ -10660,9 +10707,9 @@ Appendix E Variable Index
 * git-commit-setup-hook:                 Committing.          (line 454)
 * git-commit-style-convention-checks:    Committing.          (line 538)
 * git-commit-summary-max-length:         Committing.          (line 513)
-* git-rebase-auto-advance:               Rebasing.            (line 191)
-* git-rebase-confirm-cancel:             Rebasing.            (line 197)
-* git-rebase-show-instructions:          Rebasing.            (line 194)
+* git-rebase-auto-advance:               Rebasing.            (line 221)
+* git-rebase-confirm-cancel:             Rebasing.            (line 227)
+* git-rebase-show-instructions:          Rebasing.            (line 224)
 * global-auto-revert-mode:               Modes and Buffers.   (line 343)
 * magit-auto-revert-immediately:         Modes and Buffers.   (line 352)
 * magit-auto-revert-mode:                Modes and Buffers.   (line 339)
@@ -10696,21 +10743,21 @@ Appendix E Variable Index
 * magit-completing-read-function:        Completion Confirmation and the Selection.
                                                               (line 344)
 * magit-define-global-key-bindings:      Essential Settings.  (line 239)
-* magit-diff-adjust-tab-width:           Diffing.             (line 247)
+* magit-diff-adjust-tab-width:           Diffing.             (line 250)
 * magit-diff-buffer-file-locked:         Commands for Buffers Visiting Files.
                                                               (line 104)
-* magit-diff-extra-stat-arguments:       Diffing.             (line 342)
-* magit-diff-hide-trailing-cr-characters: Diffing.            (line 307)
-* magit-diff-highlight-hunk-region-functions: Diffing.        (line 310)
-* magit-diff-highlight-indentation:      Diffing.             (line 293)
-* magit-diff-highlight-trailing:         Diffing.             (line 289)
-* magit-diff-paint-whitespace:           Diffing.             (line 268)
-* magit-diff-paint-whitespace-lines:     Diffing.             (line 282)
+* magit-diff-extra-stat-arguments:       Diffing.             (line 345)
+* magit-diff-hide-trailing-cr-characters: Diffing.            (line 310)
+* magit-diff-highlight-hunk-region-functions: Diffing.        (line 313)
+* magit-diff-highlight-indentation:      Diffing.             (line 296)
+* magit-diff-highlight-trailing:         Diffing.             (line 292)
+* magit-diff-paint-whitespace:           Diffing.             (line 271)
+* magit-diff-paint-whitespace-lines:     Diffing.             (line 285)
 * magit-diff-refine-hunk:                Diffing.             (line 236)
-* magit-diff-refine-ignore-whitespace:   Diffing.             (line 243)
-* magit-diff-unmarked-lines-keep-foreground: Diffing.         (line 335)
+* magit-diff-refine-ignore-whitespace:   Diffing.             (line 246)
+* magit-diff-unmarked-lines-keep-foreground: Diffing.         (line 338)
 * magit-diff-visit-previous-blob:        Visiting Files and Blobs.
-                                                              (line  69)
+                                                              (line  66)
 * magit-direct-use-buffer-arguments:     Transient Arguments and Buffer Variables.
                                                               (line  73)
 * magit-display-buffer-function:         Modes and Buffers.   (line  57)
@@ -10721,11 +10768,11 @@ Appendix E Variable Index
 * magit-ediff-dwim-show-on-hunks:        Ediffing.            (line 111)
 * magit-ediff-quit-hook:                 Ediffing.            (line 124)
 * magit-ediff-show-stash-with-index:     Ediffing.            (line 118)
-* magit-format-file-function:            Diffing.             (line 352)
+* magit-format-file-function:            Diffing.             (line 355)
 * magit-generate-buffer-name-function:   Modes and Buffers.   (line 131)
 * magit-git-debug:                       Calling Git.         (line  95)
-* magit-git-executable:                  Running Git.         (line 159)
-* magit-git-global-arguments:            Running Git.         (line 199)
+* magit-git-executable:                  Running Git.         (line 162)
+* magit-git-global-arguments:            Running Git.         (line 202)
 * magit-keep-region-overlay:             Completion Confirmation and the Selection.
                                                               (line 294)
 * magit-list-refs-sortby:                Completion Confirmation and the Selection.
@@ -10771,22 +10818,22 @@ Appendix E Variable Index
 * magit-refs-show-remote-prefix:         References Buffer.   (line  57)
 * magit-remote-add-set-remote.pushDefault: Remotes.           (line  86)
 * magit-remote-direct-configure:         Remotes.             (line  23)
-* magit-remote-git-executable:           Running Git.         (line 165)
+* magit-remote-git-executable:           Running Git.         (line 168)
 * magit-repolist-columns:                Repository List.     (line  12)
 * magit-repository-directories:          Status Buffer.       (line  57)
-* magit-revision-filter-files-on-follow: Diffing.             (line 412)
-* magit-revision-insert-related-refs:    Diffing.             (line 363)
-* magit-revision-show-gravatars:         Diffing.             (line 372)
-* magit-revision-use-hash-sections:      Diffing.             (line 388)
+* magit-revision-filter-files-on-follow: Diffing.             (line 415)
+* magit-revision-insert-related-refs:    Diffing.             (line 366)
+* magit-revision-show-gravatars:         Diffing.             (line 375)
+* magit-revision-use-hash-sections:      Diffing.             (line 391)
 * magit-root-section:                    Section Plumbing.    (line 197)
 * magit-save-repository-buffers:         Modes and Buffers.   (line 314)
-* magit-section-cache-visibility:        Sections.            (line 219)
-* magit-section-initial-visibility-alist: Sections.           (line 203)
-* magit-section-movement-hook:           Sections.            (line  57)
-* magit-section-set-visibility-hook:     Sections.            (line 229)
-* magit-section-show-child-count:        Sections.            (line 356)
-* magit-section-visibility-indicator:    Sections.            (line 246)
-* magit-shell-command-verbose-prompt:    Running Git.         (line 112)
+* magit-section-cache-visibility:        Sections.            (line 229)
+* magit-section-initial-visibility-alist: Sections.           (line 213)
+* magit-section-movement-hook:           Sections.            (line  63)
+* magit-section-set-visibility-hook:     Sections.            (line 239)
+* magit-section-show-child-count:        Sections.            (line 366)
+* magit-section-visibility-indicator:    Sections.            (line 256)
+* magit-shell-command-verbose-prompt:    Running Git.         (line 115)
 * magit-stashes-margin:                  Stashing.            (line 119)
 * magit-status-file-list-limit:          Status Buffer.       (line 230)
 * magit-status-headers-hook:             Status Buffer.       (line 297)
@@ -10798,7 +10845,7 @@ Appendix E Variable Index
 * magit-uniquify-buffer-names:           Modes and Buffers.   (line 190)
 * magit-unstage-committed:               Staging and Unstaging.
                                                               (line  52)
-* magit-update-other-window-delay:       Sections.            (line 113)
+* magit-update-other-window-delay:       Sections.            (line 121)
 * magit-visit-ref-behavior:              References Buffer.   (line 168)
 * magit-wip-after-apply-mode:            Wip Modes.           (line 172)
 * magit-wip-after-apply-mode-lighter:    Wip Modes.           (line 208)
@@ -10842,166 +10889,166 @@ Ref: Automatic Reverting of File-Visiting Buffers34779
 Ref: Risk of Reverting Automatically39567
 Node: Sections41834
 Ref: Section Movement42639
-Ref: Section Visibility47422
-Ref: Section Hooks53996
-Ref: Section Types and Values56281
-Ref: Section Options57580
-Node: Transient Commands57959
-Node: Transient Arguments and Buffer Variables59433
-Node: Completion Confirmation and the Selection66442
-Ref: Action Confirmation66703
-Ref: Completion and Confirmation75060
-Ref: The Selection78091
-Ref: The hunk-internal region80828
-Ref: Support for Completion Frameworks81752
-Ref: Additional Completion Options86452
-Node: Mouse Support86902
-Node: Running Git87478
-Ref: Viewing Git Output87598
-Ref: Git Process Status89479
-Ref: Running Git Manually90323
-Ref: Git Executable92896
-Ref: Global Git Arguments95783
-Node: Inspecting96498
-Node: Status Buffer97645
-Ref: Status Sections102545
-Ref: Status File List Sections105264
-Ref: Status Log Sections107837
-Ref: Status Header Sections109187
-Ref: Status Module Sections111678
-Ref: Status Options114040
-Node: Repository List115309
-Node: Logging120085
-Ref: Refreshing Logs122816
-Ref: Log Buffer124160
-Ref: Log Margin128877
-Ref: Select from Log131934
-Ref: Reflog134050
-Ref: Cherries135597
-Node: Diffing137367
-Ref: Refreshing Diffs141312
-Ref: Commands Available in Diffs144900
-Ref: Diff Options147295
-Ref: Revision Buffer153081
-Node: Ediffing156306
-Node: References Buffer162344
-Ref: References Sections172884
-Node: Bisecting173669
-Node: Visiting Files and Blobs175976
-Ref: General-Purpose Visit Commands176418
-Ref: Visiting Files and Blobs from a Diff177236
-Node: Blaming180545
-Node: Manipulating187523
-Node: Creating Repository187865
-Node: Cloning Repository188402
-Node: Staging and Unstaging194841
-Ref: Staging from File-Visiting Buffers198763
-Node: Applying199776
-Node: Committing201849
-Ref: Initiating a Commit202474
-Ref: Creating a new commit202786
-Ref: Editing the last commit202896
-Ref: Editing any reachable commit204875
-Ref: Editing any reachable commit and rebasing immediately209288
-Ref: Options used by commit commands210936
-Ref: Used by all or most commit commands211008
-Ref: Used by all squash and fixup commands213237
-Ref: Used by specific commit commands213785
-Ref: Editing Commit Messages214109
-Ref: Using the Revision Stack216663
-Ref: Commit Pseudo Headers219593
-Ref: Commit Mode and Hooks220745
-Ref: Commit Message Conventions223454
-Node: Branching225324
-Ref: The Two Remotes225445
-Ref: Branch Commands228010
-Ref: Branch Git Variables240735
-Ref: Auxiliary Branch Commands245980
-Node: Merging246997
-Node: Resolving Conflicts251147
-Node: Rebasing256517
-Ref: Editing Rebase Sequences261224
-Ref: Information About In-Progress Rebase265325
-Ref: Rebasing-Footnote-1274317
-Node: Cherry Picking274913
-Ref: Reverting279221
-Node: Resetting280581
-Node: Stashing282405
-Node: Transferring288638
-Node: Remotes288860
-Ref: Remote Commands288957
-Ref: Remote Git Variables292901
-Node: Fetching294085
-Node: Pulling296568
-Node: Pushing297594
-Node: Plain Patches301881
-Node: Maildir Patches303352
-Node: Miscellaneous304831
-Node: Tagging305177
-Node: Notes307070
-Node: Submodules309405
-Ref: Listing Submodules309566
-Ref: Submodule Transient311616
-Node: Subtree313963
-Node: Worktree315894
-Node: Sparse checkouts316970
-Node: Bundle319742
-Node: Common Commands320117
-Node: Wip Modes322743
-Ref: Wip Graph327585
-Ref: Legacy Wip Modes329819
-Node: Commands for Buffers Visiting Files332627
-Node: Minor Mode for Buffers Visiting Blobs340852
-Node: Customizing341650
-Node: Per-Repository Configuration343242
-Node: Essential Settings345496
-Ref: Safety345785
-Ref: Performance347460
-Ref: Log Performance350251
-Ref: Diff Performance351550
-Ref: Refs Buffer Performance352891
-Ref: Committing Performance353464
-Ref: Microsoft Windows Performance354444
-Ref: MacOS Performance355531
-Ref: Global Bindings356414
-Ref: Essential Settings-Footnote-1358587
-Node: Plumbing358669
-Node: Calling Git359494
-Ref: Getting a Value from Git360953
-Ref: Calling Git for Effect364565
-Node: Section Plumbing370351
-Ref: Creating Sections370503
-Ref: Section Selection374296
-Ref: Matching Sections375969
-Node: Refreshing Buffers381783
-Node: Conventions384923
-Ref: Theming Faces385087
-Node: FAQ393120
-Node: FAQ - How to ...?393556
-Ref: How to pronounce Magit?393689
-Ref: How to show git's output?394381
-Ref: How to install the gitman info manual?394998
-Ref: How to show diffs for gpg-encrypted files?395803
-Ref: How does branching and pushing work?396212
-Ref: Should I disable VC?396376
-Node: FAQ - Issues and Errors396859
-Ref: Magit is slow397004
-Ref: I changed several thousand files at once and now Magit is unusable397150
-Ref: I am having problems committing397689
-Ref: I am using MS Windows and cannot push with Magit397954
-Ref: I am using macOS and SOMETHING works in shell but not in Magit398352
-Ref: Expanding a file to show the diff causes it to disappear398939
-Ref: Point is wrong in the COMMIT_EDITMSG buffer399289
-Ref: The mode-line information isn't always up-to-date400113
-Ref: A branch and tag sharing the same name breaks SOMETHING400944
-Ref: My Git hooks work on the command-line but not inside Magit401592
-Ref: git-commit-mode isn't used when committing from the command-line402184
-Ref: Point ends up inside invisible text when jumping to a file-visiting buffer404172
-Ref: I am no longer able to save popup defaults404764
-Node: Debugging Tools405559
-Node: Keystroke Index409494
-Node: Function and Command Index447444
-Node: Variable Index498954
+Ref: Section Visibility48004
+Ref: Section Hooks54578
+Ref: Section Types and Values56863
+Ref: Section Options58162
+Node: Transient Commands58541
+Node: Transient Arguments and Buffer Variables60015
+Node: Completion Confirmation and the Selection67024
+Ref: Action Confirmation67285
+Ref: Completion and Confirmation75642
+Ref: The Selection78673
+Ref: The hunk-internal region81410
+Ref: Support for Completion Frameworks82334
+Ref: Additional Completion Options87034
+Node: Mouse Support87484
+Node: Running Git88060
+Ref: Viewing Git Output88180
+Ref: Git Process Status90080
+Ref: Running Git Manually91178
+Ref: Git Executable93751
+Ref: Global Git Arguments96638
+Node: Inspecting97353
+Node: Status Buffer98500
+Ref: Status Sections103400
+Ref: Status File List Sections106119
+Ref: Status Log Sections108692
+Ref: Status Header Sections110042
+Ref: Status Module Sections112533
+Ref: Status Options114895
+Node: Repository List116164
+Node: Logging120940
+Ref: Refreshing Logs123671
+Ref: Log Buffer125015
+Ref: Log Margin129732
+Ref: Select from Log132789
+Ref: Reflog134905
+Ref: Cherries136452
+Node: Diffing138222
+Ref: Refreshing Diffs142167
+Ref: Commands Available in Diffs145755
+Ref: Diff Options148150
+Ref: Revision Buffer154122
+Node: Ediffing157347
+Node: References Buffer163385
+Ref: References Sections173925
+Node: Bisecting174710
+Node: Visiting Files and Blobs177017
+Ref: General-Purpose Visit Commands177459
+Ref: Visiting Files and Blobs from a Diff178277
+Node: Blaming181509
+Node: Manipulating188487
+Node: Creating Repository188829
+Node: Cloning Repository189366
+Node: Staging and Unstaging195805
+Ref: Staging from File-Visiting Buffers199727
+Node: Applying200740
+Node: Committing202813
+Ref: Initiating a Commit203438
+Ref: Creating a new commit203750
+Ref: Editing the last commit203860
+Ref: Editing any reachable commit205839
+Ref: Editing any reachable commit and rebasing immediately210252
+Ref: Options used by commit commands211900
+Ref: Used by all or most commit commands211972
+Ref: Used by all squash and fixup commands214201
+Ref: Used by specific commit commands214749
+Ref: Editing Commit Messages215073
+Ref: Using the Revision Stack217627
+Ref: Commit Pseudo Headers220557
+Ref: Commit Mode and Hooks221709
+Ref: Commit Message Conventions224418
+Node: Branching226288
+Ref: The Two Remotes226409
+Ref: Branch Commands228974
+Ref: Branch Git Variables241700
+Ref: Auxiliary Branch Commands246945
+Node: Merging247962
+Node: Resolving Conflicts252116
+Node: Rebasing257486
+Ref: Editing Rebase Sequences262444
+Ref: Information About In-Progress Rebase267673
+Ref: Rebasing-Footnote-1276665
+Node: Cherry Picking277261
+Ref: Reverting281569
+Node: Resetting282929
+Node: Stashing284753
+Node: Transferring290986
+Node: Remotes291208
+Ref: Remote Commands291305
+Ref: Remote Git Variables295249
+Node: Fetching296433
+Node: Pulling298916
+Node: Pushing299942
+Node: Plain Patches304229
+Node: Maildir Patches305700
+Node: Miscellaneous307179
+Node: Tagging307525
+Node: Notes309418
+Node: Submodules311753
+Ref: Listing Submodules311914
+Ref: Submodule Transient313964
+Node: Subtree316311
+Node: Worktree318242
+Node: Sparse checkouts319318
+Node: Bundle322090
+Node: Common Commands322465
+Node: Wip Modes325091
+Ref: Wip Graph329933
+Ref: Legacy Wip Modes332167
+Node: Commands for Buffers Visiting Files334975
+Node: Minor Mode for Buffers Visiting Blobs343200
+Node: Customizing343998
+Node: Per-Repository Configuration345590
+Node: Essential Settings347844
+Ref: Safety348133
+Ref: Performance349808
+Ref: Log Performance352599
+Ref: Diff Performance353898
+Ref: Refs Buffer Performance355239
+Ref: Committing Performance355812
+Ref: Microsoft Windows Performance356792
+Ref: MacOS Performance357879
+Ref: Global Bindings358762
+Ref: Essential Settings-Footnote-1360935
+Node: Plumbing361017
+Node: Calling Git361842
+Ref: Getting a Value from Git363301
+Ref: Calling Git for Effect366913
+Node: Section Plumbing372699
+Ref: Creating Sections372851
+Ref: Section Selection376644
+Ref: Matching Sections378317
+Node: Refreshing Buffers384131
+Node: Conventions387271
+Ref: Theming Faces387435
+Node: FAQ395468
+Node: FAQ - How to ...?395904
+Ref: How to pronounce Magit?396037
+Ref: How to show git's output?396729
+Ref: How to install the gitman info manual?397346
+Ref: How to show diffs for gpg-encrypted files?398151
+Ref: How does branching and pushing work?398560
+Ref: Should I disable VC?398724
+Node: FAQ - Issues and Errors399207
+Ref: Magit is slow399352
+Ref: I changed several thousand files at once and now Magit is unusable399498
+Ref: I am having problems committing400037
+Ref: I am using MS Windows and cannot push with Magit400302
+Ref: I am using macOS and SOMETHING works in shell but not in Magit400700
+Ref: Expanding a file to show the diff causes it to disappear401287
+Ref: Point is wrong in the COMMIT_EDITMSG buffer401637
+Ref: The mode-line information isn't always up-to-date402461
+Ref: A branch and tag sharing the same name breaks SOMETHING403292
+Ref: My Git hooks work on the command-line but not inside Magit403940
+Ref: git-commit-mode isn't used when committing from the command-line404532
+Ref: Point ends up inside invisible text when jumping to a file-visiting buffer406520
+Ref: I am no longer able to save popup defaults407112
+Node: Debugging Tools407907
+Node: Keystroke Index411842
+Node: Function and Command Index449938
+Node: Variable Index501594
 
 End Tag Table
 

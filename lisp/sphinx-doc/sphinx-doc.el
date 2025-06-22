@@ -4,7 +4,8 @@
 
 ;; Author: Vineet Naik <naikvin@gmail.com>
 ;; URL: https://github.com/naiquevin/sphinx-doc.el
-;; Version: 0.3.0
+;; Package-Version: 20210213.1250
+;; Package-Revision: 1eda612a44ef
 ;; Keywords: Sphinx, Python
 ;; Package-Requires: ((s "1.9.0") (cl-lib "0.5") (dash "2.10.0"))
 

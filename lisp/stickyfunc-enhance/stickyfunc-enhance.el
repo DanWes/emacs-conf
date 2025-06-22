@@ -6,7 +6,8 @@
 ;; URL      : https://github.com/tuhdo/semantic-stickyfunc-enhance
 ;; Maintainer: Tu, Do Hoang
 ;; Created: Friday March 13
-;; Version: 0.1
+;; Package-Version: 20150429.1814
+;; Package-Revision: 13bdba51fcd8
 ;; Package-Requires: ((emacs "24.3"))
 ;; Keywords: c, languages, tools
 ;; Compatibility: GNU Emacs: 24.3+

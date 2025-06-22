@@ -1,8 +1,8 @@
 This is dash.info, produced by makeinfo version 7.1.1 from dash.texi.
 
-This manual is for Dash version 2.19.1.
+This manual is for Dash version 2.20.0.
 
-   Copyright © 2012-2024 Free Software Foundation, Inc.
+   Copyright © 2012-2025 Free Software Foundation, Inc.
 
      Permission is granted to copy, distribute and/or modify this
      document under the terms of the GNU Free Documentation License,
@@ -22,9 +22,9 @@ File: dash.info,  Node: Top,  Next: Installation,  Up: (dir)
 Dash
 ****
 
-This manual is for Dash version 2.19.1.
+This manual is for Dash version 2.20.0.
 
-   Copyright © 2012-2024 Free Software Foundation, Inc.
+   Copyright © 2012-2025 Free Software Foundation, Inc.
 
      Permission is granted to copy, distribute and/or modify this
      document under the terms of the GNU Free Documentation License,
@@ -110,7 +110,7 @@ File: dash.info,  Node: Using in a package,  Next: Fontification of special vari
 If you use Dash in your own package, be sure to list it as a dependency
 in the library's headers as follows (*note (elisp)Library Headers::).
 
-     ;; Package-Requires: ((dash "2.19.1"))
+     ;; Package-Requires: ((dash "2.20.0"))
 
 
 File: dash.info,  Node: Fontification of special variables,  Next: Info symbol lookup,  Prev: Using in a package,  Up: Installation
@@ -353,7 +353,8 @@ The results are collected in order and returned as a new list.
               ⇒ (0 1 0 2 0 3)
 
  -- Function: -copy (list)
-     Create a shallow copy of LIST.
+     Create a shallow copy of LIST.  The elements of LIST are not
+     copied; they are shared with the original.
 
           (-copy '(1 2 3))
               ⇒ (1 2 3)
@@ -639,12 +640,17 @@ Functions returning a modified copy of the input list.
               ⇒ (40 50 60)
 
  -- Function: -concat (&rest sequences)
-     Concatenate all the arguments and make the result a list.  The
-     result is a list whose elements are the elements of all the
-     arguments.  Each argument may be a list, vector or string.
+     Concatenate all SEQUENCES and make the result a list.  The result
+     is a list whose elements are the elements of all the arguments.
+     Each argument may be a list, vector or string.
 
      All arguments except the last argument are copied.  The last
-     argument is just used as the tail of the new list.
+     argument is just used as the tail of the new list.  If the last
+     argument is not a list, this results in a dotted list.
+
+     As an exception, if all the arguments except the last are ‘nil’,
+     and the last argument is not a list, the return value is that last
+     argument unaltered, not a list.
 
           (-concat '(1))
               ⇒ (1)
@@ -4550,8 +4556,8 @@ Index
                                                               (line 445)
 * -fixfn:                                Function combinators.
                                                               (line 224)
-* -flatten:                              List to list.        (line  38)
-* -flatten-n:                            List to list.        (line  60)
+* -flatten:                              List to list.        (line  43)
+* -flatten-n:                            List to list.        (line  65)
 * -flip:                                 Function combinators.
                                                               (line  95)
 * -fourth-item:                          Other list operations.
@@ -4563,7 +4569,7 @@ Index
 * -if-let:                               Binding.             (line  34)
 * -if-let*:                              Binding.             (line  45)
 * -inits:                                Reductions.          (line 222)
-* -insert-at:                            List to list.        (line 114)
+* -insert-at:                            List to list.        (line 119)
 * -interleave:                           Other list operations.
                                                               (line  56)
 * -interpose:                            Other list operations.
@@ -4636,16 +4642,16 @@ Index
 * -reductions-r:                         Reductions.          (line 154)
 * -reductions-r-from:                    Reductions.          (line 118)
 * -remove:                               Sublist selection.   (line  26)
-* -remove-at:                            List to list.        (line 151)
-* -remove-at-indices:                    List to list.        (line 170)
+* -remove-at:                            List to list.        (line 156)
+* -remove-at-indices:                    List to list.        (line 175)
 * -remove-first:                         Sublist selection.   (line  44)
 * -remove-item:                          Sublist selection.   (line  84)
 * -remove-last:                          Sublist selection.   (line  65)
 * -repeat:                               Unfolding.           (line  44)
-* -replace:                              List to list.        (line  72)
-* -replace-at:                           List to list.        (line 125)
-* -replace-first:                        List to list.        (line  86)
-* -replace-last:                         List to list.        (line 100)
+* -replace:                              List to list.        (line  77)
+* -replace-at:                           List to list.        (line 130)
+* -replace-first:                        List to list.        (line  91)
+* -replace-last:                         List to list.        (line 105)
 * -rotate:                               Other list operations.
                                                               (line   8)
 * -rotate-args:                          Function combinators.
@@ -4701,7 +4707,7 @@ Index
                                                               (line 215)
 * -unzip-lists:                          Other list operations.
                                                               (line 196)
-* -update-at:                            List to list.        (line 137)
+* -update-at:                            List to list.        (line 142)
 * -when-let:                             Binding.             (line   9)
 * -when-let*:                            Binding.             (line  21)
 * -zip:                                  Other list operations.
@@ -4746,199 +4752,199 @@ Ref: -splice10052
 Ref: -splice-list11125
 Ref: -mapcat11584
 Ref: -copy11957
-Node: Sublist selection12145
-Ref: -filter12338
-Ref: -remove12889
-Ref: -remove-first13436
-Ref: -remove-last14280
-Ref: -remove-item15008
-Ref: -non-nil15408
-Ref: -slice15690
-Ref: -take16219
-Ref: -take-last16637
-Ref: -drop17074
-Ref: -drop-last17521
-Ref: -take-while17953
-Ref: -drop-while18578
-Ref: -select-by-indices19209
-Ref: -select-columns19716
-Ref: -select-column20419
-Node: List to list20882
-Ref: -keep21074
-Ref: -concat21650
-Ref: -flatten22178
-Ref: -flatten-n22938
-Ref: -replace23322
-Ref: -replace-first23783
-Ref: -replace-last24278
-Ref: -insert-at24766
-Ref: -replace-at25091
-Ref: -update-at25478
-Ref: -remove-at26019
-Ref: -remove-at-indices26646
-Node: Reductions27336
-Ref: -reduce-from27532
-Ref: -reduce-r-from28254
-Ref: -reduce29515
-Ref: -reduce-r30264
-Ref: -reductions-from31540
-Ref: -reductions-r-from32342
-Ref: -reductions33168
-Ref: -reductions-r33875
-Ref: -count34616
-Ref: -sum34846
-Ref: -running-sum35034
-Ref: -product35355
-Ref: -running-product35563
-Ref: -inits35904
-Ref: -tails36149
-Ref: -common-prefix36394
-Ref: -common-suffix36688
-Ref: -min36982
-Ref: -min-by37208
-Ref: -max37729
-Ref: -max-by37954
-Ref: -frequencies38480
-Node: Unfolding39095
-Ref: -iterate39336
-Ref: -unfold39783
-Ref: -repeat40588
-Ref: -cycle40872
-Node: Predicates41269
-Ref: -some41446
-Ref: -every41873
-Ref: -any?42585
-Ref: -all?42934
-Ref: -none?43674
-Ref: -only-some?43994
-Ref: -contains?44539
-Ref: -is-prefix?45045
-Ref: -is-suffix?45377
-Ref: -is-infix?45709
-Ref: -cons-pair?46069
-Node: Partitioning46400
-Ref: -split-at46588
-Ref: -split-with47252
-Ref: -split-on47892
-Ref: -split-when48563
-Ref: -separate49206
-Ref: -partition49740
-Ref: -partition-all50189
-Ref: -partition-in-steps50614
-Ref: -partition-all-in-steps51160
-Ref: -partition-by51674
-Ref: -partition-by-header52052
-Ref: -partition-after-pred52653
-Ref: -partition-before-pred53104
-Ref: -partition-before-item53489
-Ref: -partition-after-item53796
-Ref: -group-by54098
-Node: Indexing54531
-Ref: -elem-index54733
-Ref: -elem-indices55220
-Ref: -find-index55679
-Ref: -find-last-index56346
-Ref: -find-indices56995
-Ref: -grade-up57755
-Ref: -grade-down58162
-Node: Set operations58576
-Ref: -union58759
-Ref: -difference59189
-Ref: -intersection59617
-Ref: -powerset60046
-Ref: -permutations60323
-Ref: -distinct60761
-Ref: -same-items?61155
-Node: Other list operations61764
-Ref: -rotate61989
-Ref: -cons*62342
-Ref: -snoc62764
-Ref: -interpose63176
-Ref: -interleave63470
-Ref: -iota63836
-Ref: -zip-with64319
-Ref: -zip-pair65125
-Ref: -zip-lists65691
-Ref: -zip-lists-fill66489
-Ref: -zip67199
-Ref: -zip-fill68226
-Ref: -unzip-lists69140
-Ref: -unzip69763
-Ref: -pad70756
-Ref: -table71241
-Ref: -table-flat72027
-Ref: -first73030
-Ref: -last73561
-Ref: -first-item73907
-Ref: -second-item74319
-Ref: -third-item74736
-Ref: -fourth-item75111
-Ref: -fifth-item75489
-Ref: -last-item75864
-Ref: -butlast76225
-Ref: -sort76470
-Ref: -list76964
-Ref: -fix77533
-Node: Tree operations78022
-Ref: -tree-seq78218
-Ref: -tree-map79079
-Ref: -tree-map-nodes79519
-Ref: -tree-reduce80383
-Ref: -tree-reduce-from81265
-Ref: -tree-mapreduce81865
-Ref: -tree-mapreduce-from82724
-Ref: -clone84009
-Node: Threading macros84347
-Ref: ->84572
-Ref: ->>85060
-Ref: -->85563
-Ref: -as->86120
-Ref: -some->86574
-Ref: -some->>86959
-Ref: -some-->87406
-Ref: -doto87973
-Node: Binding88526
-Ref: -when-let88733
-Ref: -when-let*89194
-Ref: -if-let89723
-Ref: -if-let*90089
-Ref: -let90712
-Ref: -let*96788
-Ref: -lambda97725
-Ref: -setq98531
-Node: Side effects99332
-Ref: -each99526
-Ref: -each-while100051
-Ref: -each-indexed100671
-Ref: -each-r101263
-Ref: -each-r-while101705
-Ref: -dotimes102349
-Node: Destructive operations102900
-Ref: !cons103118
-Ref: !cdr103322
-Node: Function combinators103515
-Ref: -partial103719
-Ref: -rpartial104237
-Ref: -juxt104885
-Ref: -compose105337
-Ref: -applify105944
-Ref: -on106374
-Ref: -flip107138
-Ref: -rotate-args107660
-Ref: -const108289
-Ref: -cut108631
-Ref: -not109111
-Ref: -orfn109655
-Ref: -andfn110448
-Ref: -iteratefn111235
-Ref: -fixfn111937
-Ref: -prodfn113511
-Node: Development114638
-Node: Contribute114927
-Node: Contributors115935
-Node: FDL118028
-Node: GPL143147
-Node: Index180693
+Node: Sublist selection12223
+Ref: -filter12416
+Ref: -remove12967
+Ref: -remove-first13514
+Ref: -remove-last14358
+Ref: -remove-item15086
+Ref: -non-nil15486
+Ref: -slice15768
+Ref: -take16297
+Ref: -take-last16715
+Ref: -drop17152
+Ref: -drop-last17599
+Ref: -take-while18031
+Ref: -drop-while18656
+Ref: -select-by-indices19287
+Ref: -select-columns19794
+Ref: -select-column20497
+Node: List to list20960
+Ref: -keep21152
+Ref: -concat21728
+Ref: -flatten22508
+Ref: -flatten-n23268
+Ref: -replace23652
+Ref: -replace-first24113
+Ref: -replace-last24608
+Ref: -insert-at25096
+Ref: -replace-at25421
+Ref: -update-at25808
+Ref: -remove-at26349
+Ref: -remove-at-indices26976
+Node: Reductions27666
+Ref: -reduce-from27862
+Ref: -reduce-r-from28584
+Ref: -reduce29845
+Ref: -reduce-r30594
+Ref: -reductions-from31870
+Ref: -reductions-r-from32672
+Ref: -reductions33498
+Ref: -reductions-r34205
+Ref: -count34946
+Ref: -sum35176
+Ref: -running-sum35364
+Ref: -product35685
+Ref: -running-product35893
+Ref: -inits36234
+Ref: -tails36479
+Ref: -common-prefix36724
+Ref: -common-suffix37018
+Ref: -min37312
+Ref: -min-by37538
+Ref: -max38059
+Ref: -max-by38284
+Ref: -frequencies38810
+Node: Unfolding39425
+Ref: -iterate39666
+Ref: -unfold40113
+Ref: -repeat40918
+Ref: -cycle41202
+Node: Predicates41599
+Ref: -some41776
+Ref: -every42203
+Ref: -any?42915
+Ref: -all?43264
+Ref: -none?44004
+Ref: -only-some?44324
+Ref: -contains?44869
+Ref: -is-prefix?45375
+Ref: -is-suffix?45707
+Ref: -is-infix?46039
+Ref: -cons-pair?46399
+Node: Partitioning46730
+Ref: -split-at46918
+Ref: -split-with47582
+Ref: -split-on48222
+Ref: -split-when48893
+Ref: -separate49536
+Ref: -partition50070
+Ref: -partition-all50519
+Ref: -partition-in-steps50944
+Ref: -partition-all-in-steps51490
+Ref: -partition-by52004
+Ref: -partition-by-header52382
+Ref: -partition-after-pred52983
+Ref: -partition-before-pred53434
+Ref: -partition-before-item53819
+Ref: -partition-after-item54126
+Ref: -group-by54428
+Node: Indexing54861
+Ref: -elem-index55063
+Ref: -elem-indices55550
+Ref: -find-index56009
+Ref: -find-last-index56676
+Ref: -find-indices57325
+Ref: -grade-up58085
+Ref: -grade-down58492
+Node: Set operations58906
+Ref: -union59089
+Ref: -difference59519
+Ref: -intersection59947
+Ref: -powerset60376
+Ref: -permutations60653
+Ref: -distinct61091
+Ref: -same-items?61485
+Node: Other list operations62094
+Ref: -rotate62319
+Ref: -cons*62672
+Ref: -snoc63094
+Ref: -interpose63506
+Ref: -interleave63800
+Ref: -iota64166
+Ref: -zip-with64649
+Ref: -zip-pair65455
+Ref: -zip-lists66021
+Ref: -zip-lists-fill66819
+Ref: -zip67529
+Ref: -zip-fill68556
+Ref: -unzip-lists69470
+Ref: -unzip70093
+Ref: -pad71086
+Ref: -table71571
+Ref: -table-flat72357
+Ref: -first73360
+Ref: -last73891
+Ref: -first-item74237
+Ref: -second-item74649
+Ref: -third-item75066
+Ref: -fourth-item75441
+Ref: -fifth-item75819
+Ref: -last-item76194
+Ref: -butlast76555
+Ref: -sort76800
+Ref: -list77294
+Ref: -fix77863
+Node: Tree operations78352
+Ref: -tree-seq78548
+Ref: -tree-map79409
+Ref: -tree-map-nodes79849
+Ref: -tree-reduce80713
+Ref: -tree-reduce-from81595
+Ref: -tree-mapreduce82195
+Ref: -tree-mapreduce-from83054
+Ref: -clone84339
+Node: Threading macros84677
+Ref: ->84902
+Ref: ->>85390
+Ref: -->85893
+Ref: -as->86450
+Ref: -some->86904
+Ref: -some->>87289
+Ref: -some-->87736
+Ref: -doto88303
+Node: Binding88856
+Ref: -when-let89063
+Ref: -when-let*89524
+Ref: -if-let90053
+Ref: -if-let*90419
+Ref: -let91042
+Ref: -let*97118
+Ref: -lambda98055
+Ref: -setq98861
+Node: Side effects99662
+Ref: -each99856
+Ref: -each-while100381
+Ref: -each-indexed101001
+Ref: -each-r101593
+Ref: -each-r-while102035
+Ref: -dotimes102679
+Node: Destructive operations103230
+Ref: !cons103448
+Ref: !cdr103652
+Node: Function combinators103845
+Ref: -partial104049
+Ref: -rpartial104567
+Ref: -juxt105215
+Ref: -compose105667
+Ref: -applify106274
+Ref: -on106704
+Ref: -flip107468
+Ref: -rotate-args107990
+Ref: -const108619
+Ref: -cut108961
+Ref: -not109441
+Ref: -orfn109985
+Ref: -andfn110778
+Ref: -iteratefn111565
+Ref: -fixfn112267
+Ref: -prodfn113841
+Node: Development114968
+Node: Contribute115257
+Node: Contributors116265
+Node: FDL118358
+Node: GPL143477
+Node: Index181023
 
 End Tag Table
 

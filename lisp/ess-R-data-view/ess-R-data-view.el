@@ -3,7 +3,8 @@
 ;; Author: myuhe <yuhei.maeda_at_gmail.com>
 ;; Maintainer: myuhe
 ;; URL: https://github.com/myuhe/ess-R-data-view.el
-;; Version: 0.1
+;; Package-Version: 20130509.1158
+;; Package-Revision: d6e98d3ae1e2
 ;; Created: 2013-05-09
 ;; Keywords: convenience
 ;; Package-Requires: ((ctable "20130313.1743") (popup "20130324.1305") (ess "20130225.1754"))

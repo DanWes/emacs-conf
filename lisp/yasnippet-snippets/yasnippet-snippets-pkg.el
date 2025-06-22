@@ -1,14 +1,10 @@
-(define-package "yasnippet-snippets" "20250225.950" "Collection of yasnippet snippets"
+;; -*- no-byte-compile: t; lexical-binding: nil -*-
+(define-package "yasnippet-snippets" "20250507.2002"
+  "Collection of yasnippet snippets."
   '((yasnippet "0.8.0"))
-  :commit "46945ccf63122190dc564af4ec26f828eaa29b43" :authors
-  '(("Andrea Crotti" . "andrea.crotti.0@gmail.com"))
-  :maintainers
-  '(("Andrea Crotti" . "andrea.crotti.0@gmail.com"))
-  :maintainer
-  '("Andrea Crotti" . "andrea.crotti.0@gmail.com")
-  :keywords
-  '("snippets")
-  :url "https://github.com/AndreaCrotti/yasnippet-snippets")
-;; Local Variables:
-;; no-byte-compile: t
-;; End:
+  :url "https://github.com/AndreaCrotti/yasnippet-snippets"
+  :commit "48e968d555afe8bf64829da364d5c8915980cc32"
+  :revdesc "48e968d555af"
+  :keywords '("snippets")
+  :authors '(("Andrea Crotti" . "andrea.crotti.0@gmail.com"))
+  :maintainers '(("Andrea Crotti" . "andrea.crotti.0@gmail.com")))
