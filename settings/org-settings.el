@@ -248,9 +248,9 @@ Example defines
 (use-package org
   :delight (org-mode "Org")  ;; "Org " "\u01F15E"
   :defer t
-  :after (ob-csharp)
   ;;:bind (("C-c <del>" . org-mark-ring-goto))  ;; normally at C-c & but it is redefined by yasnippet
   :init
+  ;; (require 'org-loaddefs)
   (setq org-export-backends '(ascii html icalendar latex md odt reveal tufte))
   :config
   (setq org-hidden-keywords '(author date title email subtitle))  ;; see also `org-appear'
@@ -321,8 +321,13 @@ Example defines
   (setq org-edit-src-content-indentation 0)
   (setq org-src-preserve-indentation t))
 
+;; (require 'org-contrib-autoloads)
 (use-package org-contrib
-  :after (org))
+  ;; :defer t
+  :after (org)
+  ;; :init
+  ;; (require 'org-contrib-autoloads)
+  )
 
 ;;; org-contrib libs
 
@@ -1011,6 +1016,7 @@ except:
                            (or mplstyle "my"))))))
 
 (use-package ol
+  :after org
   :config
   (setq org-link-descriptive nil)  ;; toggle with: `org-toggle-link-display`
   (setq org-link-frame-setup
