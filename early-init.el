@@ -16,7 +16,7 @@
 (setq default-input-method nil)
 
 (defvar config-dir (file-name-directory (file-truename load-file-name)))
-(setq user-emacs-directory "~/.config/emacs/")  ;; for cache etc.
+(setq user-emacs-directory config-dir)  ;; for cache etc.
 (defconst user-cache-directory
   (file-name-as-directory (concat user-emacs-directory ".cache"))
   "My Emacs storage area for persistent files.")
