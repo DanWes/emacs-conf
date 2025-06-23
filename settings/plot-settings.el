@@ -38,7 +38,9 @@
   :config
   ;; arch linux aur package path
   (setq plantuml-jar-path "/usr/share/java/plantuml/plantuml.jar")
-  (setq org-plantuml-jar-path "/usr/share/java/plantuml/plantuml.jar"))
+  (setq org-plantuml-jar-path "/usr/share/java/plantuml/plantuml.jar")
+  (with-eval-after-load 'org
+    (add-to-list 'org-babel-load-languages '(plantuml . t))))
 
 (provide 'plot-settings)
 ;;; plot-settings.el ends here
