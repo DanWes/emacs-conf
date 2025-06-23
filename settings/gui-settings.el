@@ -347,7 +347,7 @@ DISPLAY-START: `integer', e.g. 3820"
     ))
 
 (use-package dashboard
-  :defer nil
+  :defer 0.1
   :delight (dashboard-mode "Db")  ;; "\u01F153
   :after (all-the-icons)
   :commands (dashboard-mode)

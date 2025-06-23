@@ -49,7 +49,7 @@
          (olivetti-mode 0)))))
 
 (use-package my-org-article
-  :demand
+  :defer 0.1
   :after (org)
   :bind (:map org-mode-map
          ("<f5>" . my-org-article-html-export-to-html-notify-async)
@@ -131,6 +131,7 @@ gnuplot buffer. See also async init file
   )
 
 (use-package my-org-letter
+  :defer 0.1
   :after (org))
 
 (provide 'my-settings)
