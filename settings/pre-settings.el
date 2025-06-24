@@ -14,7 +14,7 @@
 
 (eval-when-compile
   (require 'use-package))                          ;; requires bind-key
-(setq use-package-verbose t)
+(setq use-package-verbose nil)
 (setq use-package-compute-statistics t)
 (use-package delight
   :defer t)                              ;; used for use-package :delight, see delight-delighted-modes, defer b/c of awesome-tray

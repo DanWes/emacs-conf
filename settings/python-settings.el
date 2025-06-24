@@ -206,7 +206,9 @@ process."
 )
 
 (use-package ox-ipynb
-  :after ox)
+  :defer t  ;; will be loaded via `org-export-backends' see above inside `org'
+  ;; :after ox
+  )
 
 ;; https://millejoh.github.io/emacs-ipython-notebook/
 ;; requires: anaphora dash deferred polymode request websocket with-editor
