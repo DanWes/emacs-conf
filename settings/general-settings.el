@@ -846,5 +846,10 @@ Version 2016-07-13"
     )
   )
 
+(use-package calendar
+  :defer t
+  :config
+  (setq calendar-week-start-day 1))
+
 (provide 'general-settings)
 ;;; general-settings.el ends here
