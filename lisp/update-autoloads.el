@@ -50,3 +50,8 @@
   (package-generate-autoloads "org-contrib" (concat config-dir "lisp/org-contrib"))
   (package-generate-autoloads "swiper" (concat config-dir "lisp/swiper"))
 )
+
+(defun my-byte-compile ()
+  "recursive byte-compiling"
+  (interactive)
+  (byte-recompile-directory (concat user-emacs-directory "lisp") 0))

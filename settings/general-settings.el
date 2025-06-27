@@ -571,10 +571,11 @@ Version 2016-07-13"
 (global-set-key (kbd "<mouse-8>") (lambda () (interactive) (previous-buffer)))
 (global-set-key (kbd "<mouse-9>") (lambda () (interactive) (next-buffer)))
 ;;; Scrolling
-;;(setq mouse-wheel-scroll-amount '(1)) ; Distance in pixel-resolution to scroll each mouse wheel event.
-(setq mouse-wheel-progressive-speed nil) ; Progressive speed is too fast for me.
-(setq mouse-wheel-tilt-scroll t) ; Turn on horizontal scrolling with mouse wheel
-(setq mouse-wheel-flip-direction t) ; Swap direction of `wheel-right' and `wheel-left'
+;; (setq mouse-wheel-scroll-amount '(1))  ; Distance in pixel-resolution to scroll each mouse wheel event.
+(setq mouse-wheel-progressive-speed nil)  ; Progressive speed is too fast for me.
+(setq mouse-wheel-tilt-scroll t)          ; Turn on horizontal scrolling with mouse wheel
+(setq mouse-wheel-flip-direction t)       ; Swap direction of `wheel-right' and `wheel-left'
+(setq scroll-conservatively 101)          ; 101 minimizes screen movement and maintains point visibility with minimal adjustment
 ;; for scroll-all-mode add mouse wheel support
 ;; https://www.emacswiki.org/emacs/ScrollAllMode
 (defun my-mwheel-scroll-all-function (func &optional arg)
