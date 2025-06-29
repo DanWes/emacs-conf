@@ -739,6 +739,7 @@ Updating an old preamble.org should remove this warning."))
     (add-to-list 'org-babel-load-languages '(ditaa . t))))
 
 (use-package ob-gnuplot
+  :defer t
   :init
   (with-eval-after-load 'org
     (add-to-list 'org-babel-load-languages '(gnuplot . t)))
