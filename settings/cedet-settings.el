@@ -52,10 +52,15 @@
   (setq srecode-map-save-file (concat user-cache-directory "cedet/srecode-map.el")))
 
 (use-package srefactor         ;; https://melpa.org/#/srefactor
-  :defer t)
+  :defer t
+  :init (require 'srefactor-autoloads))
 
 (use-package srefactor-lisp
-  :after (srefactor))
+  :commands
+  (srefactor-lisp-format-buffer
+   srefactor-lisp-format-defun
+   srefactor-lisp-one-line
+   srefactor-lisp-format-sexp))
 
 ;; https://github.com/company-mode/company-mode/issues/525#issuecomment-348635719
 ;; http://ergoemacs.org/emacs/elisp_determine_cursor_inside_string_or_comment.html

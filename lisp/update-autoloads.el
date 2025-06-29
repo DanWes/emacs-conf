@@ -41,6 +41,7 @@
 
 ;;;###autoload
 (defun update-autoloads-sub-packages (&optional file)
+  (require 'package)
   (package-generate-autoloads "all-the-icons" (concat config-dir "lisp/all-the-icons"))
   (package-generate-autoloads "dashboard" (concat config-dir "lisp/dashboard"))
   (package-generate-autoloads "ivy" (concat config-dir "lisp/ivy"))
@@ -48,6 +49,8 @@
   (package-generate-autoloads "my" (concat config-dir "lisp/my"))
   ;; (package-generate-autoloads "org" (concat config-dir "lisp/org"))  ;; already org-loaddefs.el
   (package-generate-autoloads "org-contrib" (concat config-dir "lisp/org-contrib"))
+  (package-generate-autoloads "spacemacs-theme" (concat config-dir "lisp/spacemacs-theme"))
+  (package-generate-autoloads "srefactor" (concat config-dir "lisp/srefactor"))
   (package-generate-autoloads "swiper" (concat config-dir "lisp/swiper"))
 )
 
