@@ -10,14 +10,10 @@
 ;;     Asana Math (debian texlive-fonts-extra)
 
 ;;; Code:
-(use-package spacemacs-theme
-  :after (cl-lib)  ;; spacemacs-common misses to load cl-lib
+(use-package my-theme
   :config
   (setq spacemacs-theme-comment-bg nil)
   (load-theme 'spacemacs-dark t)
-  )
-(use-package my-theme
-  :config
   (load-theme 'my t))
 
 ;; Test char and monospace:
@@ -53,8 +49,6 @@
   (set-frame-font "Lucida Console-10"))
  ((find-font (font-spec :name "courier"))
   (set-frame-font "courier-10")))
-
-(setq inhibit-compacting-font-caches t)
 
 (use-package emojify
   :if window-system
