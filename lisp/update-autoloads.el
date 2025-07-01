@@ -44,6 +44,7 @@
   (require 'package)
   (package-generate-autoloads "all-the-icons" (concat config-dir "lisp/all-the-icons"))
   (package-generate-autoloads "dashboard" (concat config-dir "lisp/dashboard"))
+  (package-generate-autoloads "diff-hl" (concat config-dir "lisp/diff-hl"))
   (package-generate-autoloads "ivy" (concat config-dir "lisp/ivy"))
   (package-generate-autoloads "ivy-rich" (concat config-dir "lisp/ivy-rich"))
   (package-generate-autoloads "my" (concat config-dir "lisp/my"))
