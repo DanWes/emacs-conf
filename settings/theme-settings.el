@@ -50,8 +50,8 @@
 ;; (set-frame-font "DejaVu Sans Mono:pixelsize=13")
 ;; (set-frame-font (font-spec :name "DejaVu Sans Mono" :size 13))
 (cond
- ((find-font (font-spec :name "Source Code Pro"))
-  (set-frame-font (font-spec :name "Source Code Pro" :size 13)))
+ ((find-font (font-spec :name "Source Code Pro medium"))
+  (set-frame-font (font-spec :name "Source Code Pro medium" :size 13)))
  ((find-font (font-spec :name "DejaVu Sans Mono"))
   (set-frame-font (font-spec :name "DejaVu Sans Mono" :size 13)))
  ((find-font (font-spec :name "Noto Sans Mono"))                      ;; parentheses moving
