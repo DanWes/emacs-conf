@@ -36,19 +36,25 @@
 ;; ✈↵＃↹⏎⇤⇥␣↑↓←→ ☐☑
 ;; :rage::hamburger:
 ;; see M-x describe-char
+
+;; (set-frame-font "DejaVu Sans Mono-10")
+;; (set-frame-font "DejaVu Sans Mono:pixelsize=13")
+;; (set-frame-font (font-spec :name "DejaVu Sans Mono" :size 13))
 (cond
  ((find-font (font-spec :name "DejaVu Sans Mono"))
-  (set-frame-font "DejaVu Sans Mono-10"))
+  (set-frame-font (font-spec :name "DejaVu Sans Mono" :size 13)))
+ ((find-font (font-spec :name "Noto Sans Mono"))                      ;; parentheses moving
+  (set-frame-font (font-spec :name "Noto Sans Mono" :size 13)))
  ((find-font (font-spec :name "Source Han Mono"))
   (set-frame-font "Source Han Mono-9"))
  ((find-font (font-spec :name "inconsolata"))
-  (set-frame-font "inconsolata-10"))
+  (set-frame-font (font-spec :name "inconsolata" :size 16)))
  ((find-font (font-spec :name "Source Code Pro"))
   (set-frame-font "Source Code Pro-10"))
  ((find-font (font-spec :name "Lucida Console"))
   (set-frame-font "Lucida Console-10"))
- ((find-font (font-spec :name "courier"))
-  (set-frame-font "courier-10")))
+ ((find-font (font-spec :name "courier"))                             ;; is breathing if underline is displayed dynamically
+  (set-frame-font (font-spec :name "courier" :size 14))))
 
 (use-package emojify
   :if window-system

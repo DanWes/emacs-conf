@@ -16,32 +16,41 @@
 
 ;;; Code:
 
+;; defining characters, e.g. vertical bar │:
+;; - 9474     as decimal
+;; - #o22402  as octal
+;; - #x2502   as unicode
+;; using characters inside string:
+;; - "\u2502"
+
 (use-package emacs
   :delight
-  (auto-fill-function "Fa")  ;; "\u21B5"
-  (compilation-shell-minor-mode "Csh")  ;; "\u24B8\uFF53"
-  (eldoc-mode "Ed")  ;; \u24BA e
-  (visual-line-mode "Vl")  ;; " Wrap" "\u21A9"
-  (whitespace-mode "Ws")   ;; "\u2423 \u005F ws"
+  (auto-fill-function "Fa")              ;; "\u21B5"
+  (compilation-shell-minor-mode "Csh")   ;; "\u24B8\uFF53"
+  (eldoc-mode "Ed")                      ;; "\u24BA" e
+  (visual-line-mode "Vl")                ;; " Wrap" "\u21A9"
+  (whitespace-mode "Ws")                 ;; "\u2423 \u005F ws"
   ;; major modes
-  (calendar-mode "Ca")  ;; "Calendar" "\u01F4C6" "\u01F152\uFF41\uFF4C"
-  (css-mode "Css")  ;; "CSS"" "\u01F152ss
-  (emacs-lisp-mode "El")  ;; "EL" "\u01F15B\uFF45"
-  (eshell-mode "Esh")  ;; "Esh" "\u01F162\uFF45
-  (fundamental-mode "Fu")  ;; "F " "\u01F155" ;; not working
-  (help-mode "H")  ;; "H " "\u01F157"
-  (Info-mode "I")  ;; "I " "\u01F158" ;; not working
-  (latex-mode "La")  ;; "LaTeX " "\u01F15B\uFF41"
-  (lisp-interaction-mode "Lii")  ;; "LI \u01F15B\u24A4" "\u01F15B\uFF49
-  (messages-mode "M")  ;; "M " "\u01F15C"  ;; not working
-  (messages-buffer-mode "M")  ;; "M " "\u01F15C"  ;; not working
-  (inferior-python-mode "Pyi")  ;; "IPy \u01F15F\u24A4" "\u01F15F\uFF49"
+  (calendar-mode "Ca")                   ;; "Calendar" "\u01F4C6" "\u01F152\uFF41\uFF4C"
+  (css-mode "Css")                       ;; "CSS"" "\u01F152ss
+  (emacs-lisp-mode "El")                 ;; "EL" "\u01F15B\uFF45"
+  (eshell-mode "Esh")                    ;; "Esh" "\u01F162\uFF45
+  (fundamental-mode "Fu")                ;; "F " "\u01F155" ;; not working
+  (help-mode "H")                        ;; "H " "\u01F157"
+  (Info-mode "I")                        ;; "I " "\u01F158" ;; not working
+  (latex-mode "La")                      ;; "LaTeX " "\u01F15B\uFF41"
+  (lisp-interaction-mode "Lii")          ;; "LI \u01F15B\u24A4" "\u01F15B\uFF49
+  (messages-mode "M")                    ;; "M " "\u01F15C"  ;; not working
+  (messages-buffer-mode "M")             ;; "M " "\u01F15C"  ;; not working
+  (inferior-python-mode "Pyi")           ;; "IPy \u01F15F\u24A4" "\u01F15F\uFF49"
   :hook
   (prog-mode . display-fill-column-indicator-mode)
   (help-mode . visual-line-mode)
   (messages-buffer-mode . visual-line-mode)
   :config
-  (set-face-attribute 'fill-column-indicator nil :foreground "DarkSlateGray"))  ;; inherit shadow
+  ;; display-fill-column-indicator
+  ;; (setq display-fill-column-indicator-character 9474)  ;; 9474 is default
+  (set-face-attribute 'fill-column-indicator nil :foreground "DarkSlateGray"))
 
 
 ;;          ┌────────────── Frame width ───────────────┐
@@ -80,6 +89,7 @@
   (window-divider-mode 1))
 
 (use-package scroll-bar
+  ;; built-in
   :defer t
   :config
   ;; `scroll-bar-mode' sets for all frames and all windows
