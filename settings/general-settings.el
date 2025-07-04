@@ -267,7 +267,6 @@ Version 2016-07-13"
 
 ;; highlight parentheses when the cursor is next to them
 (use-package paren
-  :defer 0.1
   :config
   (show-paren-mode t))
 

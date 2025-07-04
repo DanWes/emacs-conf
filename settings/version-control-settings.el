@@ -55,7 +55,6 @@
 (use-package diff-hl
   ;; show diffs in fringes (for margins see `diff-hl-margin')
   ;; https://github.com/dgutov/diff-hl
-  :init (require 'diff-hl-autoloads)
   :hook (((prog-mode vc-dir-mode org-mode) . turn-on-diff-hl-mode)
          (magit-pre-refresh . diff-hl-magit-pre-refresh)
          (magit-post-refresh . diff-hl-magit-post-refresh))

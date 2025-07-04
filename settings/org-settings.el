@@ -250,7 +250,7 @@ Example defines
   :delight (org-mode "Org")  ;; "Org " "\u01F15E"
   ;;:bind (("C-c <del>" . org-mark-ring-goto))  ;; normally at C-c & but it is redefined by yasnippet
   :init
-  ;; (require 'org-loaddefs)
+  (require 'org-loaddefs)
   (setq org-export-backends '(ascii html icalendar latex md odt reveal tufte))
   :config
   (setq org-preview-latex-process-alist
@@ -339,18 +339,14 @@ Example defines
   (add-to-list 'image-file-name-extensions "eps" t))                  ;; TODO: eps not needed?
 
 (use-package org-contrib
-  :defer t
-  ;; :init
-  ;; (require 'org-contrib-autoloads)
-  )
+  :defer t)
 
 ;; Make invisible parts of Org elements appear visible.
 (use-package org-appear
-  :commands (org-appear-mode)
-  :init (require 'org-appear-autoloads)
+  :defer
   ;; :hook (org-mode . org-appear-mode)
-  (setq org-appear-autoentities t)    ;; toogle entities: \alpha -> ɑ, needs `org-pretty-entities' active
   :config
+  (setq org-appear-autoentities t)    ;; toogle entities: \alpha -> ɑ, needs `org-pretty-entities' active
   (setq org-appear-autoemphasis t)    ;; toggle emphasis markers, t by default, needs `org-hide-emphasis-markers' active
   (setq org-appear-autolinks t)       ;; toogle links, needs `org-link-descriptive' active
   (setq org-appear-autosubmarkers t)  ;; toogle subscripts and superscripts: ^3 -> ³, needs `org-pretty-entities' active

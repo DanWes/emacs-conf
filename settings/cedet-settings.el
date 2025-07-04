@@ -52,8 +52,7 @@
   (setq srecode-map-save-file (concat user-cache-directory "cedet/srecode-map.el")))
 
 (use-package srefactor         ;; https://melpa.org/#/srefactor
-  :defer t
-  :init (require 'srefactor-autoloads))
+  :defer t)
 
 (use-package srefactor-lisp
   :commands
