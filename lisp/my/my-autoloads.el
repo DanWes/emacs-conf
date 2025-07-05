@@ -84,6 +84,11 @@ See `org-latex-export-to-pdf'
 ;;; Generated autoloads from my-view.el
 
 (register-definition-prefixes "my-view" '("my-view-"))
+
+
+;;; Generated autoloads from my-tool-bar.el
+
+(register-definition-prefixes "my-tool-bar" '("my-tool-bar-"))
 
 ;;; End of scraped data
 

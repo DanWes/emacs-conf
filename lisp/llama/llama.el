@@ -6,8 +6,8 @@
 ;; Homepage: https://github.com/tarsius/llama
 ;; Keywords: extensions
 
-;; Package-Version: 20250601.1000
-;; Package-Revision: 6a67e4253cc0
+;; Package-Version: 20250701.1529
+;; Package-Revision: 0cc2daffded1
 ;; Package-Requires: ((emacs "26.1") (compat "30.1"))
 
 ;; SPDX-License-Identifier: GPL-3.0-or-later

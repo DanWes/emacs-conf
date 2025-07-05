@@ -17,15 +17,15 @@
 ;; Homepage: https://github.com/magit/magit
 ;; Keywords: git tools vc
 
-;; Package-Version: 20250621.2237
-;; Package-Revision: a4f73fb2fb55
+;; Package-Version: 20250704.2300
+;; Package-Revision: 5b820a1d1e94
 ;; Package-Requires: (
 ;;     (emacs "27.1")
 ;;     (compat "30.1")
-;;     (llama "0.6.3")
-;;     (magit-section "4.3.6")
+;;     (llama "1.0.0")
+;;     (magit-section "4.3.8")
 ;;     (seq "2.24")
-;;     (transient "0.9.0")
+;;     (transient "0.9.3")
 ;;     (with-editor "3.4.4"))
 
 ;; SPDX-License-Identifier: GPL-3.0-or-later
