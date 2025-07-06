@@ -27,8 +27,8 @@
 (require 'which-key-settings)                      ;; https://melpa.org/#/which-key
 (require 'general-settings)                        ;; requires which-key
 (require 'my-settings)
-(require 'gui-settings)                            ;; emacs modeline indent rainbow focus dashboard
 (require 'theme-settings)                          ;; fonts emojify
+(require 'gui-settings)                            ;; emacs modeline indent rainbow focus dashboard
 (require 'popwin-settings)                         ;; https://melpa.org/#/popwin
 (require 'toolbar-settings)
 (require 'deft-settings)                           ;; https://melpa.org/#/deft
