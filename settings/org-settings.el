@@ -557,7 +557,7 @@ Suggest the URL title as a description for resource."
             (?2 :foreground "DarkOrange1")
             (?3 :foreground "yellow1")
             (?4 :foreground "green1")
-            (?I :foreground "#df5f5f" :weight 'bold))) ))
+            (?I :foreground "#df5f5f" :weight 'bold))) )) )
 
 (use-package org-fragtog
   :hook (org-mode . org-fragtog-mode))
