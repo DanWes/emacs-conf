@@ -53,9 +53,9 @@
 
 (cond
  ((find-font (font-spec :family "FiraCode Nerd Font"))
-  (set-face-font 'default (font-spec :family "FiraCode Nerd Font" :size 13)))
+  (set-face-font 'default (font-spec :family "FiraCode Nerd Font")))
  ((find-font (font-spec :family "DejaVu Sans Mono"))
-  (set-frame-font (font-spec :family "DejaVu Sans Mono" :size 15))) )
+  (set-frame-font (font-spec :family "DejaVu Sans Mono"))) )
 
 ;; (Set-fontset-font FONTSET CHARACTERS FONT-SPEC &optional FRAME ADD)
 ;; CHARACTERS see `script-representative-chars' and
