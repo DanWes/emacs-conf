@@ -11,7 +11,7 @@
 ;; Requirements: git gnuplot ledger
 
 ;;; Code:
-;; Load `early-init-el' if not already
+;; Load `early-init' if not already
 ;; - Emacs 27.1 introduced early-init.el, which is run before init.el,
 ;;   before package and UI initialization happens, and before site
 ;;   files are loaded.  In the case that early-init.el wasn't loaded

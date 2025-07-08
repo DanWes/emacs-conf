@@ -246,7 +246,7 @@ Example defines
 ;; be loaded before, otherwise both versions will be loaded and will
 ;; conflict.
 (use-package org
-  :commands org-mode
+  :defer t
   :delight (org-mode "Org")  ;; "Org " "\u01F15E"
   ;;:bind (("C-c <del>" . org-mark-ring-goto))  ;; normally at C-c & but it is redefined by yasnippet
   :init
