@@ -50,6 +50,7 @@
   (package-generate-autoloads "iscroll" (concat config-dir "lisp/iscroll"))
   (package-generate-autoloads "ivy" (concat config-dir "lisp/ivy"))
   (package-generate-autoloads "ivy-rich" (concat config-dir "lisp/ivy-rich"))
+  (package-generate-autoloads "langtool" (concat config-dir "lisp/langtool"))
   (package-generate-autoloads "my" (concat config-dir "lisp/my"))
   (package-generate-autoloads "nerd-icons" (concat config-dir "lisp/nerd-icons"))
   (package-generate-autoloads "olivetti" (concat config-dir "lisp/olivetti"))
