@@ -360,8 +360,7 @@ see `awesome-tray-mode-hook'"
   ;; automatically when opening a file
   ;; (put 'dired-find-alternate-file 'disabled nil)
   (setq dired-mouse-drag-files t)
-  (setq mouse-drag-and-drop-region-cross-program t)
-  )
+  (setq mouse-drag-and-drop-region-cross-program t) )
 
 (use-package dirvish
   :defer t
@@ -392,7 +391,9 @@ see `awesome-tray-mode-hook'"
    ("<mouse-2>" . dired-mouse-find-file-other-window)
    ("<mouse-3>" . dired-mouse-find-file))
   :config
-  (setq mouse-1-click-follows-link nil)
+  ;; (setq mouse-1-click-follows-link 450)
+  ;; (setq mouse-1-click-follows-link nil)  ;; limit to dirvish-mode
+  (setq dirvish-use-mode-line nil)
   (setq dirvish-quick-access-entries
    '(("h" "~/"                          "Home")
      ("d" "~/Downloads/"                "Downloads")
@@ -402,15 +403,16 @@ see `awesome-tray-mode-hook'"
      ;; ("t" "~/.local/share/Trash/files/" "TrashCan")
      ))
   ;; (dirvish-peek-mode)             ; Preview files in minibuffer
-  (dirvish-side-follow-mode)      ; similar to `treemacs-follow-mode'
-  (setq dirvish-mode-line-format
-        '(:left (sort symlink) :right (omit yank index)))
+  (dirvish-side-follow-mode)         ; similar to `treemacs-follow-mode'
+  ;; (setq dirvish-mode-line-format
+  ;;       '(:left (sort symlink) :right (omit yank index)))
   (setq dirvish-attributes           ; The order *MATTERS* for some attributes
         '(vc-state subtree-state nerd-icons collapse git-msg file-time file-size)
         dirvish-side-attributes
         '(vc-state nerd-icons collapse file-size))
   ;; open large directory (over 20000 files) asynchronously with `fd' command
-  (setq dirvish-large-directory-threshold 20000))
+  (setq dirvish-large-directory-threshold 20000)
+  (delete '(no-other-window . t) dirvish-side-window-parameters))
 
 (use-package doc-view
   :defer t
