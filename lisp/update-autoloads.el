@@ -45,6 +45,8 @@
   (package-generate-autoloads "all-the-icons" (concat config-dir "lisp/all-the-icons"))
   (package-generate-autoloads "dashboard" (concat config-dir "lisp/dashboard"))
   (package-generate-autoloads "diff-hl" (concat config-dir "lisp/diff-hl"))
+  (package-generate-autoloads "flycheck" (concat config-dir "lisp/flycheck"))
+  (package-generate-autoloads "flycheck-posframe" (concat config-dir "lisp/flycheck-posframe"))
   (package-generate-autoloads "focus" (concat config-dir "lisp/focus"))
   (package-generate-autoloads "indent-guide" (concat config-dir "lisp/indent-guide"))
   (package-generate-autoloads "iscroll" (concat config-dir "lisp/iscroll"))
