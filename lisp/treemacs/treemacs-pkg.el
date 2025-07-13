@@ -1,5 +1,5 @@
 ;; -*- no-byte-compile: t; lexical-binding: nil -*-
-(define-package "treemacs" "20250617.1934"
+(define-package "treemacs" "20250707.2001"
   "A tree style file explorer package."
   '((emacs      "26.1")
     (cl-lib     "0.5")
@@ -11,7 +11,7 @@
     (ht         "2.2")
     (cfrs       "1.3.2"))
   :url "https://github.com/Alexander-Miller/treemacs"
-  :commit "7109ce99853b18435a77267a15c5dd06715b54e4"
-  :revdesc "7109ce99853b"
+  :commit "246d9505edf86c25a08cfbd131c441c8d402f8c3"
+  :revdesc "246d9505edf8"
   :authors '(("Alexander Miller" . "alexanderm@web.de"))
   :maintainers '(("Alexander Miller" . "alexanderm@web.de")))

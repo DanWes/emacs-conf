@@ -17,8 +17,8 @@
 ;; Homepage: https://github.com/magit/magit
 ;; Keywords: git tools vc
 
-;; Package-Version: 20250704.2300
-;; Package-Revision: 5b820a1d1e94
+;; Package-Version: 20250711.1903
+;; Package-Revision: d8b4690900a0
 ;; Package-Requires: (
 ;;     (emacs "27.1")
 ;;     (compat "30.1")

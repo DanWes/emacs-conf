@@ -88,7 +88,8 @@ See `org-latex-export-to-pdf'
 
 ;;; Generated autoloads from my-tool-bar.el
 
-(register-definition-prefixes "my-tool-bar" '("my-tool-bar-"))
+(register-definition-prefixes "my-tool-bar" '("my-"))
+
 
 ;;; End of scraped data
 
