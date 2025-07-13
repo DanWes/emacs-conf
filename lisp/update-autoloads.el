@@ -46,6 +46,7 @@
   (package-generate-autoloads "awesome-tray" (concat config-dir "lisp/awesome-tray"))
   (package-generate-autoloads "dashboard" (concat config-dir "lisp/dashboard"))
   (package-generate-autoloads "diff-hl" (concat config-dir "lisp/diff-hl"))
+  (package-generate-autoloads "dirvish" (concat config-dir "lisp/dirvish"))
   (package-generate-autoloads "flycheck" (concat config-dir "lisp/flycheck"))
   (package-generate-autoloads "flycheck-posframe" (concat config-dir "lisp/flycheck-posframe"))
   (package-generate-autoloads "focus" (concat config-dir "lisp/focus"))
