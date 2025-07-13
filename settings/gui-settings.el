@@ -176,10 +176,10 @@ DISPLAY-START: `integer', e.g. 3820"
       (my-view-gnuplot))))
 
 (use-package awesome-tray
-  :defer nil
+  :defer t
   :after my-theme
   :hook (after-init . awesome-tray-mode)
-  :init
+  :init (require 'awesome-tray-autoloads)
   :config
   (setq awesome-tray-info-padding-right 1)
   (setq awesome-tray-buffer-name-buffer-changed t)
