@@ -390,9 +390,11 @@ see `awesome-tray-mode-hook'"
    ("<mouse-1>" . dirvish-subtree-toggle-or-open)
    ("<mouse-2>" . dired-mouse-find-file-other-window)
    ("<mouse-3>" . dired-mouse-find-file))
+  :hook
+  (dirvish-find-entry . (lambda (&rest _)
+                          (interactive)
+                          (setq-local mouse-1-click-follows-link nil)))
   :config
-  ;; (setq mouse-1-click-follows-link 450)
-  ;; (setq mouse-1-click-follows-link nil)  ;; limit to dirvish-mode
   (setq dirvish-use-mode-line nil)
   (setq dirvish-quick-access-entries
    '(("h" "~/"                          "Home")
