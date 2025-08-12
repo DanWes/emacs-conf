@@ -3,7 +3,7 @@
 # group: Letter Templates
 # key: ?letter
 # --
-# -*- ispell-local-dictionary: "greman" -*-
+# -*- ispell-local-dictionary: "german" -*-
 :FORM:
 #+LANGUAGE: de
 #+FROM_ASSOCIATION: XYZ AG
