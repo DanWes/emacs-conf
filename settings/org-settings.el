@@ -296,7 +296,7 @@ For example in org-mode the link location"
   (setq org-hidden-keywords nil)                   ;; hide keywords like `#+TITLE:` or not, see also `org-appear'
   (setq org-hide-emphasis-markers nil)             ;; hide emphasis marker *_=~/+, see also `org-appear'
   (setq org-startup-folded nil)                    ;; nil = showall = #+STARTUP: showall
-  (setq org-startup-with-inline-images t)          ;; #+STARTUP: inlineimages|noinlineimages, show inline images when loading a new Org file
+  (setq org-startup-with-inline-images nil)        ;; #+STARTUP: inlineimages|noinlineimages, show inline images when loading a new Org file
   (setq org-use-sub-superscripts '{})              ;; braces are *required* in order to trigger interpretations as sub/superscript, see also `org-export-with-sub-superscripts'. C-c C-x \ (`org-toggle-pretty-entities')
   (setq org-pretty-entities nil)                   ;; so much trouble in an article, see also `org-appear' and [C-c C-x \] (`org-toggle-pretty-entities')
   (setq org-pretty-entities-include-sub-superscripts t)  ;; if `org-pretty-entities' is active include also sub-superscripts.
