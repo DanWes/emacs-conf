@@ -1,4 +1,4 @@
-This is magit.info, produced by makeinfo version 7.1.1 from magit.texi.
+This is magit.info, produced by makeinfo version 7.2 from magit.texi.
 
      Copyright (C) 2015-2025 Jonas Bernoulli
      <emacs.magit@jonas.bernoulli.dev>
@@ -32,7 +32,7 @@ to perform almost all of their daily version control tasks directly from
 within Emacs.  While many fine Git clients exist, only Magit and Git
 itself deserve to be called porcelains.
 
-This manual is for Magit version 4.3.8.
+This manual is for Magit version 4.4.2.
 
      Copyright (C) 2015-2025 Jonas Bernoulli
      <emacs.magit@jonas.bernoulli.dev>
@@ -149,7 +149,6 @@ FAQ
 
 * FAQ - How to ...?::
 * FAQ - Issues and Errors::
-
 
 
 File: magit.info,  Node: Introduction,  Next: Installation,  Prev: Top,  Up: Top
@@ -292,11 +291,11 @@ File: magit.info,  Node: Installing from the Git Repository,  Next: Post-Install
 2.2 Installing from the Git Repository
 ======================================
 
-Magit depends on the ‘compat’, ‘llama’, ‘seq’ (the built-in version is
-enough when using Emacs >= 29.1), ‘transient’ and ‘with-editor’
-libraries which are available from Melpa and Melpa-Stable.  Install them
-using ‘M-x package-install RET <package> RET’.  Of course you may also
-install them manually from their repository.
+Magit depends on the ‘compat’, ‘cond-let’, ‘llama’, ‘seq’ (the built-in
+version is enough when using Emacs >= 29.1), ‘transient’ and
+‘with-editor’ libraries which are available from Melpa and Melpa-Stable.
+Install them using ‘M-x package-install RET <package> RET’.  Of course
+you may also install them manually from their repository.
 
    Then clone the Magit repository:
 
@@ -307,14 +306,15 @@ install them manually from their repository.
 
      $ make
 
-   If you haven't installed ‘compat’, ‘llama’, ‘seq’ (for Emacs < 29.1),
-‘transient’ and ‘with-editor’ from Melpa, or at
+   If you haven't installed ‘compat’, ‘cond-let’, ‘llama’, ‘seq’ (only
+for Emacs 28), ‘transient’ and ‘with-editor’ from Melpa, or at
 ‘/path/to/magit/../<package>’, then you have to tell ‘make’ where to
 find them.  To do so create the file ‘/path/to/magit/config.mk’ with the
 following content before running ‘make’:
 
      LOAD_PATH  = -L ~/.emacs.d/site-lisp/magit/lisp
      LOAD_PATH += -L ~/.emacs.d/site-lisp/compat
+     LOAD_PATH += -L ~/.emacs.d/site-lisp/cond-let
      LOAD_PATH += -L ~/.emacs.d/site-lisp/llama
      LOAD_PATH += -L ~/.emacs.d/site-lisp/seq
      LOAD_PATH += -L ~/.emacs.d/site-lisp/transient/lisp
@@ -333,6 +333,7 @@ following content before running ‘make’:
 you have to tell Emacs about them too, by prefixing the above with:
 
      (add-to-list 'load-path "~/.emacs.d/site-lisp/compat")
+     (add-to-list 'load-path "~/.emacs.d/site-lisp/cond-let")
      (add-to-list 'load-path "~/.emacs.d/site-lisp/llama")
      (add-to-list 'load-path "~/.emacs.d/site-lisp/seq")
      (add-to-list 'load-path "~/.emacs.d/site-lisp/transient/lisp")
@@ -569,17 +570,17 @@ buffers whose major-modes derive from ‘magit-mode’.
      ‘magit-display-buffer-noselect’ is ‘nil’.  It also runs the hooks
      mentioned below.
 
-     If optional DISPLAY-FUNCTION is non-nil, then that is used to
+     If optional DISPLAY-FUNCTION is non-‘nil’, then that is used to
      display the buffer.  Usually that is ‘nil’ and the function
      specified by ‘magit-display-buffer-function’ is used.
 
  -- Variable: magit-display-buffer-noselect
-     When this is non-nil, then ‘magit-display-buffer’ only displays the
-     buffer but forgoes also selecting the window.  This variable should
-     not be set globally, it is only intended to be let-bound, by code
-     that automatically updates "the other window".  This is used for
-     example when the revision buffer is updated when you move inside
-     the log buffer.
+     When this is non-‘nil’, then ‘magit-display-buffer’ only displays
+     the buffer but forgoes also selecting the window.  This variable
+     should not be set globally, it is only intended to be let-bound, by
+     code that automatically updates "the other window".  This is used
+     for example when the revision buffer is updated when you move
+     inside the log buffer.
 
  -- User Option: magit-display-buffer-function
      The function specified here is called by ‘magit-display-buffer’
@@ -701,18 +702,18 @@ buffers whose major-modes derive from ‘magit-mode’.
         • ‘%t’
 
           The top-level directory of the working tree of the repository,
-          or if ‘magit-uniquify-buffer-names’ is non-nil an abbreviation
-          of that.
+          or if ‘magit-uniquify-buffer-names’ is non-‘nil’ an
+          abbreviation of that.
 
         • ‘%x’
 
-          If ‘magit-uniquify-buffer-names’ is nil "*", otherwise the
+          If ‘magit-uniquify-buffer-names’ is ‘nil’ "*", otherwise the
           empty string.  Due to limitations of the ‘uniquify’ package,
           buffer names must end with the path.
 
      The value should always contain ‘%m’ or ‘%M’, ‘%v’ or ‘%V’, and
-     ‘%t’.  If ‘magit-uniquify-buffer-names’ is non-nil, then the value
-     must end with ‘%t’ or ‘%t%x’.  See issue #2841.
+     ‘%t’.  If ‘magit-uniquify-buffer-names’ is non-‘nil’, then the
+     value must end with ‘%t’ or ‘%t%x’.  See issue #2841.
 
  -- User Option: magit-uniquify-buffer-names
      This option controls whether the names of Magit buffers are
@@ -743,9 +744,9 @@ buffers whose major-modes derive from ‘magit-mode’.
      The function used to actually bury or kill the current buffer.
 
      ‘magit-mode-bury-buffer’ calls this function with one argument.  If
-     the argument is non-nil, then the function has to kill the current
-     buffer.  Otherwise it has to bury it alive.  The default value
-     currently is ‘magit-mode-quit-window’.
+     the argument is non-‘nil’, then the function has to kill the
+     current buffer.  Otherwise it has to bury it alive.  The default
+     value currently is ‘magit-mode-quit-window’.
 
  -- Function: magit-restore-window-configuration kill-buffer
      Bury or kill the current buffer using ‘quit-window’, which is
@@ -802,7 +803,7 @@ to the repository outside of Magit.
      being tracked in the current repository.
 
      The file-visiting buffers are always reverted, even if
-     ‘magit-revert-buffers’ is nil.
+     ‘magit-revert-buffers’ is ‘nil’.
 
  -- User Option: magit-refresh-buffer-hook
      This hook is run in each Magit buffer that was refreshed during the
@@ -810,13 +811,13 @@ to the repository outside of Magit.
      buffer.
 
  -- User Option: magit-refresh-status-buffer
-     When this option is non-nil, then the status buffer is
+     When this option is non-‘nil’, then the status buffer is
      automatically refreshed after running git for side-effects, in
      addition to the current Magit buffer, which is always refreshed
      automatically.
 
-     Only set this to nil after exhausting all other options to improve
-     performance.
+     Only set this to ‘nil’ after exhausting all other options to
+     improve performance.
 
  -- Function: magit-after-save-refresh-status
      This function is intended to be added to ‘after-save-hook’.  After
@@ -842,7 +843,7 @@ explicitly.
      This option controls whether file-visiting buffers are saved before
      certain events.
 
-     If this is non-nil then all modified file-visiting buffers
+     If this is non-‘nil’ then all modified file-visiting buffers
      belonging to the current repository may be saved before running
      commands, before creating new Magit buffers, and before explicitly
      refreshing such buffers.  If this is ‘dontask’ then this is done
@@ -879,14 +880,15 @@ the visiting buffer before you could continue making changes.
  -- User Option: magit-auto-revert-immediately
      This option controls whether Magit reverts buffers immediately.
 
-     If this is non-nil and either ‘global-auto-revert-mode’ or
+     If this is non-‘nil’ and either ‘global-auto-revert-mode’ or
      ‘magit-auto-revert-mode’ is enabled, then Magit immediately reverts
      buffers by explicitly calling ‘auto-revert-buffers’ after running
      Git for side-effects.
 
-     If ‘auto-revert-use-notify’ is non-nil (and file notifications are
-     actually supported), then ‘magit-auto-revert-immediately’ does not
-     have to be non-nil, because the reverts happen immediately anyway.
+     If ‘auto-revert-use-notify’ is non-‘nil’ (and file notifications
+     are actually supported), then ‘magit-auto-revert-immediately’ does
+     not have to be non-‘nil’, because the reverts happen immediately
+     anyway.
 
      If ‘magit-auto-revert-immediately’ and ‘auto-revert-use-notify’ are
      both ‘nil’, then reverts happen after ‘auto-revert-interval’
@@ -929,7 +931,7 @@ the visiting buffer before you could continue making changes.
      on the local mode ‘auto-revert-mode’ themselves, are best served by
      setting the value to ‘magit-auto-revert-repository-buffer-p’.
 
-     However the default is nil, so as not to disturb users who do use
+     However the default is ‘nil’, so as not to disturb users who do use
      the local mode directly.  If you experience delays when running
      Magit commands, then you should consider using one of the
      predicates provided by Magit - especially if you also use Tramp.
@@ -1017,7 +1019,7 @@ section use the following commands.
 
    The section movement commands described here run the hook
 ‘magit-section-movement-hook’.  Note that they explicitly run that hook
-and that aribrary other movement, defined in Emacs and other packages,
+and that arbitrary other movement, defined in Emacs and other packages,
 do not run that hook.  That hook, and hook functions that can be added
 to it, or are part of its default value, are described below.
 
@@ -1221,7 +1223,7 @@ certain sections can also be overwritten using the hook
  -- User Option: magit-section-cache-visibility
      This option controls for which sections the previous visibility
      state should be restored if a section disappears and later appears
-     again.  The value is a boolean or a list of section types.  If t,
+     again.  The value is a boolean or a list of section types.  If ‘t’,
      then the visibility of all sections is cached.  Otherwise this is
      only done for sections whose type matches one of the listed types.
 
@@ -1242,15 +1244,19 @@ certain sections can also be overwritten using the hook
 
      Usually this should only be used to set the initial visibility but
      not during refreshes.  If ‘magit-insert-section--oldroot’ is
-     non-nil, then the buffer is being refreshed and these functions
+     non-‘nil’, then the buffer is being refreshed and these functions
      should immediately return ‘nil’.
 
- -- User Option: magit-section-visibility-indicator
+ -- User Option: magit-section-visibility-indicators
      This option controls whether and how to indicate that a section can
      be expanded/collapsed.
 
-     If nil, then no visibility indicators are shown.  Otherwise the
-     value has to have one of these two forms:
+     If ‘nil’, then don't show any indicators.  Otherwise the value has
+     to be a list with two elements.  The first controls the indicators
+     used in graphical frames, the second the indicators in terminal
+     frames.  For graphical frames all of the following forms are valid,
+     while terminal frames do not have fringes and thus do not support
+     the first form.
 
         • ‘(EXPANDABLE-BITMAP . COLLAPSIBLE-BITMAP)’
 
@@ -1261,8 +1267,13 @@ certain sections can also be overwritten using the hook
           To provide extra padding around the indicator, set
           ‘left-fringe-width’ in ‘magit-mode-hook’, e.g.:
 
-               (add-hook 'magit-mode-hook (lambda ()
-                                            (setq left-fringe-width 20)))
+               (add-hook 'magit-mode-hook
+                         (lambda () (setq left-fringe-width 20)))
+
+        • ‘(EXPANDABLE-CHAR . COLLAPSIBLE-CHAR)’
+
+          In this case every section that can be expanded or collapsed
+          gets an indicator in the left margin.
 
         • ‘(STRING . BOOLEAN)’
 
@@ -1295,27 +1306,27 @@ this manual along with the appropriate "section inserter functions".
      Add the function FUNCTION to the value of section hook HOOK.
 
      Add FUNCTION at the beginning of the hook list unless optional
-     APPEND is non-nil, in which case FUNCTION is added at the end.  If
-     FUNCTION already is a member then move it to the new location.
+     APPEND is non-‘nil’, in which case FUNCTION is added at the end.
+     If FUNCTION already is a member then move it to the new location.
 
-     If optional AT is non-nil and a member of the hook list, then add
+     If optional AT is non-‘nil’ and a member of the hook list, then add
      FUNCTION next to that instead.  Add before or after AT, or replace
      AT with FUNCTION depending on APPEND.  If APPEND is the symbol
-     ‘replace’, then replace AT with FUNCTION.  For any other non-nil
-     value place FUNCTION right after AT.  If nil, then place FUNCTION
+     ‘replace’, then replace AT with FUNCTION.  For any other non-‘nil’
+     value place FUNCTION right after AT.  If ‘nil’, then place FUNCTION
      right before AT.  If FUNCTION already is a member of the list but
      AT is not, then leave FUNCTION where ever it already is.
 
-     If optional LOCAL is non-nil, then modify the hook's buffer-local
+     If optional LOCAL is non-‘nil’, then modify the hook's buffer-local
      value rather than its global value.  This makes the hook local by
      copying the default value.  That copy is then modified.
 
-     HOOK should be a symbol.  If HOOK is void, it is first set to nil.
-     HOOK's value must not be a single hook function.  FUNCTION should
-     be a function that takes no arguments and inserts one or multiple
-     sections at point, moving point forward.  FUNCTION may choose not
-     to insert its section(s), when doing so would not make sense.  It
-     should not be abused for other side-effects.
+     HOOK should be a symbol.  If HOOK is void, it is first set to
+     ‘nil’.  HOOK's value must not be a single hook function.  FUNCTION
+     should be a function that takes no arguments and inserts one or
+     multiple sections at point, moving point forward.  FUNCTION may
+     choose not to insert its section(s), when doing so would not make
+     sense.  It should not be abused for other side-effects.
 
    To remove a function from a section hook, use ‘remove-hook’.
 
@@ -1758,8 +1769,8 @@ or without confirmation.
 
    • If the command uses ‘magit-completing-read’ multiple times, then
      PROMPT can be used to only affect one of these uses.  PROMPT, if
-     non-nil, is a regular expression that is used to match against the
-     PROMPT argument passed to ‘magit-completing-read’.
+     non-‘nil’, is a regular expression that is used to match against
+     the PROMPT argument passed to ‘magit-completing-read’.
 
    • DEFAULT specifies how to use the default.  If it is ‘t’, then the
      DEFAULT argument passed to ‘magit-completing-read’ is used without
@@ -1862,10 +1873,6 @@ use an alternative completion framework.  For example, if you enable
 ‘ivy-mode’, then Magit will respect that, and if you enable ‘helm-mode’,
 then you are done too.
 
-   However if you want to use Ido, then ‘ido-mode’ won't do the trick.
-You will also have to install the ‘ido-completing-read+’ package and use
-‘magit-ido-completing-read’ as ‘magit-completing-read-function’.
-
  -- User Option: magit-completing-read-function
      The value of this variable is the low-level function used to
      perform completion by code that uses ‘magit-completing-read’ (as
@@ -1884,17 +1891,6 @@ You will also have to install the ‘ido-completing-read+’ package and use
           predicate require-match initial-input hist def
      This function performs completion using the built-in
      ‘completing-read’ and does some additional magit-specific work.
-
- -- Function: magit-ido-completing-read prompt choices &optional
-          predicate require-match initial-input hist def
-     This function performs completion using ‘ido-completing-read+’ from
-     the package by the same name (which you have to explicitly install)
-     and does some additional magit-specific work.
-
-     We have to use ‘ido-completing-read+’ instead of the
-     ‘ido-completing-read’ that comes with Ido itself, because the
-     latter, while intended as a drop-in replacement, cannot serve that
-     purpose because it violates too many of the implicit conventions.
 
  -- Function: magit-completing-read prompt choices &optional predicate
           require-match initial-input hist def fallback
@@ -1919,7 +1915,11 @@ You will also have to install the ‘ido-completing-read+’ package and use
         • If REQUIRE-MATCH is ‘nil’ and the user exits without a choice,
           then ‘nil’ is returned instead of an empty string.
 
-        • If REQUIRE-MATCH is non-nil and the users exits without a
+        • If REQUIRE-MATCH is ‘any’, then do not require a match but do
+          require non-empty input (or non-‘nil’ DEFAULT, since that is
+          substituted for empty input).
+
+        • If REQUIRE-MATCH is non-‘nil’ and the users exits without a
           choice, an user-error is raised.
 
         • FALLBACK specifies a secondary default that is only used if
@@ -2303,25 +2303,6 @@ that it should be bound globally.  We recommend using ‘C-x g’:
      existing Magit buffer that belongs to the current repository; not
      just the status buffer.
 
- -- Command: ido-enter-magit-status
-     From an Ido prompt used to open a file, instead drop into
-     ‘magit-status’.  This is similar to ‘ido-magic-delete-char’, which,
-     despite its name, usually causes a Dired buffer to be created.
-
-     To make this command available, use something like:
-
-          (add-hook 'ido-setup-hook
-                    (lambda ()
-                      (define-key ido-completion-map
-                        (kbd \"C-x g\") 'ido-enter-magit-status)))
-
-     Starting with Emacs 25.1 the Ido keymaps are defined just once
-     instead of every time Ido is invoked, so now you can modify it like
-     pretty much every other keymap:
-
-          (define-key ido-common-completion-map
-            (kbd \"C-x g\") 'ido-enter-magit-status)
-
 5.1.1 Status Sections
 ---------------------
 
@@ -2340,6 +2321,11 @@ such hooks and how to customize them.
      Some additional functions that can be added to this hook, but are
      by default added to another hooks, are listed in *note References
      Buffer::.
+
+ -- Function: magit-insert-status-headers
+     Insert header sections appropriate for ‘magit-status-mode’ buffers.
+     The sections are inserted by running the functions on the hook
+     ‘magit-status-headers-hook’.  See *note Status Header Sections::.
 
  -- Function: magit-insert-merge-log
      Insert section for the on-going merge.  Display the heads that are
@@ -2374,9 +2360,9 @@ such hooks and how to customize them.
 
  -- Function: magit-insert-stashes &optional ref heading
      Insert the ‘stashes’ section showing reflog for "refs/stash".  If
-     optional REF is non-nil show reflog for that instead.  If optional
-     HEADING is non-nil use that as section heading instead of
-     "Stashes:".
+     optional REF is non-‘nil’ show reflog for that instead.  If
+     optional HEADING is non-‘nil’ use that as section heading instead
+     of "Stashes:".
 
  -- Function: magit-insert-unpulled-from-upstream
      Insert section showing commits that haven't been pulled from the
@@ -2385,6 +2371,14 @@ such hooks and how to customize them.
  -- Function: magit-insert-unpulled-from-pushremote
      Insert section showing commits that haven't been pulled from the
      push-remote branch yet.
+
+ -- Function: magit-insert-unpushed-to-upstream-or-recent
+     Insert section showing unpushed or other recent commits.  If an
+     upstream is configured for the current branch and it is behind of
+     the current branch, then show the commits that have not yet been
+     pushed into the upstream branch.  If no upstream is configured or
+     if the upstream is not behind of the current branch, then show the
+     last ‘magit-log-section-commit-count’ commits.
 
  -- Function: magit-insert-unpushed-to-upstream
      Insert section showing commits that haven't been pushed to the
@@ -2410,8 +2404,8 @@ These functions honor the buffer's file filter, which can be set using
 
         • If ‘nil’, do not list any untracked files.
         • If ‘t’, list untracked files, but if a directory does not
-          contain any untracked files, then only list that directory,
-          not the contained untracked files.
+          contain any tracked files, then only list that directory, not
+          the contained untracked files.
         • If ‘all’, then list each individual untracked files.  This is
           can be very slow and is discouraged.
 
@@ -2456,7 +2450,7 @@ that you don't do that.
  -- Function: magit-insert-skip-worktree-files
      Insert a list of skip-worktree files.
 
- -- Function: magit-insert-assumed-unchanged-files
+ -- Function: magit-insert-assume-unchanged-files
      Insert a list of files that are assumed to be unchanged.
 
 5.1.3 Status Log Sections
@@ -2578,8 +2572,8 @@ variable.
      This option controls whether ‘magit-insert-modules’ wraps inserted
      sections in an additional section.
 
-     If this is non-nil, then only a single top-level section is
-     inserted.  If it is nil, then all sections listed in
+     If this is non-‘nil’, then only a single top-level section is
+     inserted.  If it is ‘nil’, then all sections listed in
      ‘magit-module-sections-hook’ become top-level sections.
 
  -- Function: magit-insert-modules-overview
@@ -2621,7 +2615,7 @@ variable.
 
      The value has the form ‘(INIT STYLE WIDTH AUTHOR AUTHOR-WIDTH)’.
 
-        • If INIT is non-nil, then the margin is shown initially.
+        • If INIT is non-‘nil’, then the margin is shown initially.
         • STYLE controls how to format the author or committer date.  It
           can be one of ‘age’ (to show the age of the commit),
           ‘age-abbreviated’ (to abbreviate the time unit to a
@@ -2663,8 +2657,9 @@ File: magit.info,  Node: Repository List,  Next: Logging,  Prev: Status Buffer, 
      of the column.  FORMAT is a function that is called with one
      argument, the repository identification (usually its basename), and
      with ‘default-directory’ bound to the toplevel of its working tree.
-     It has to return a string to be inserted or nil.  PROPS is an alist
-     that supports the keys ‘:right-align’, ‘:pad-right’ and ‘:sort’.
+     It has to return a string to be inserted or ‘nil’.  PROPS is an
+     alist that supports the keys ‘:right-align’, ‘:pad-right’ and
+     ‘:sort’.
 
      The ‘:sort’ function has a weird interface described in the
      docstring of ‘tabulated-list--get-sort’.  Alternatively ‘<’ and
@@ -2990,7 +2985,7 @@ regular log buffers that would be ‘magit-log-margin’.
 
      The value has the form ‘(INIT STYLE WIDTH AUTHOR AUTHOR-WIDTH)’.
 
-        • If INIT is non-nil, then the margin is shown initially.
+        • If INIT is non-‘nil’, then the margin is shown initially.
         • STYLE controls how to format the author or committer date.  It
           can be one of ‘age’ (to show the age of the commit),
           ‘age-abbreviated’ (to abbreviate the time unit to a
@@ -3071,7 +3066,7 @@ buffers:
 
      The value has the form ‘(INIT STYLE WIDTH AUTHOR AUTHOR-WIDTH)’.
 
-        • If INIT is non-nil, then the margin is shown initially.
+        • If INIT is non-‘nil’, then the margin is shown initially.
         • STYLE controls how to format the author or committer date.  It
           can be one of ‘age’ (to show the age of the commit),
           ‘age-abbreviated’ (to abbreviate the time unit to a
@@ -3111,7 +3106,7 @@ Also see *note (gitman)git-reflog::.
 
      The value has the form ‘(INIT STYLE WIDTH AUTHOR AUTHOR-WIDTH)’.
 
-        • If INIT is non-nil, then the margin is shown initially.
+        • If INIT is non-‘nil’, then the margin is shown initially.
         • STYLE controls how to format the author or committer date.  It
           can be one of ‘age’ (to show the age of the commit),
           ‘age-abbreviated’ (to abbreviate the time unit to a
@@ -3152,7 +3147,7 @@ for multiple "upstreams" at once.
 
      The value has the form ‘(INIT STYLE WIDTH AUTHOR AUTHOR-WIDTH)’.
 
-        • If INIT is non-nil, then the margin is shown initially.
+        • If INIT is non-‘nil’, then the margin is shown initially.
         • STYLE controls how to format the author or committer date.  It
           can be one of ‘age’ (to show the age of the commit),
           ‘age-abbreviated’ (to abbreviate the time unit to a
@@ -3424,7 +3419,7 @@ they are available here too.
 
      Determining the correct width can be expensive if it requires
      opening large and/or many files, so the widths are cached in the
-     variable ‘magit-diff--tab-width-cache’.  Set that to nil to
+     variable ‘magit-diff--tab-width-cache’.  Set that to ‘nil’ to
      invalidate the cache.
 
         • ‘nil’ Never adjust tab width.  Use 'tab-width's value from the
@@ -3445,7 +3440,7 @@ they are available here too.
 
      See ‘magit-diff-highlight-trailing’,
      ‘magit-diff-highlight-indentation’.  The symbol ‘t’ means in all
-     diffs, ‘status’ means only in the status buffer, and nil means
+     diffs, ‘status’ means only in the status buffer, and ‘nil’ means
      nowhere.
 
         • ‘nil’ Never highlight whitespace errors.
@@ -3463,12 +3458,12 @@ they are available here too.
 
  -- User Option: magit-diff-highlight-trailing
      Whether to highlight whitespace at the end of a line in diffs.
-     Used only when ‘magit-diff-paint-whitespace’ is non-nil.
+     Used only when ‘magit-diff-paint-whitespace’ is non-‘nil’.
 
  -- User Option: magit-diff-highlight-indentation
      This option controls whether to highlight the indentation in case
      it used the "wrong" indentation style.  Indentation is only
-     highlighted if ‘magit-diff-paint-whitespace’ is also non-nil.
+     highlighted if ‘magit-diff-paint-whitespace’ is also non-‘nil’.
 
      The value is an alist of the form ‘((REGEXP . INDENT)...)’.  The
      path to the current repository is matched against each element in
@@ -3558,12 +3553,12 @@ they are available here too.
      author's image.  The top half of the image is inserted right after
      the matched text, the bottom half on the next line in the same
      column.  The cdr specifies where to insert the committer's image,
-     accordingly.  Either the car or the cdr may be nil."
+     accordingly.  Either the car or the cdr may be ‘nil’."
 
  -- User Option: magit-revision-use-hash-sections
      Whether to turn hashes inside the commit message into sections.
 
-     If non-nil, then hashes inside the commit message are turned into
+     If non-‘nil’, then hashes inside the commit message are turned into
      ‘commit’ sections.  There is a trade off to be made between
      performance and reliability:
 
@@ -3575,8 +3570,8 @@ they are available here too.
           long and which contain at least one number as well as at least
           one letter.
 
-     If nil, then no hashes are turned into sections, but you can still
-     visit the commit at point using "RET".
+     If ‘nil’, then no hashes are turned into sections, but you can
+     still visit the commit at point using "RET".
 
    The diffs shown in the revision buffer may be automatically
 restricted to a subset of the changed files.  If the revision buffer is
@@ -3588,15 +3583,15 @@ file restriction as that log buffer (also see the command
      Whether showing a commit from a log buffer honors the log's file
      filter when the log arguments include ‘--follow’.
 
-     When this option is nil, displaying a commit from a log ignores the
-     log's file filter if the log arguments include ‘--follow’.  Doing
-     so avoids showing an empty diff in revision buffers for commits
-     before a rename event.  In such cases, the ‘--patch’ argument of
-     the log transient can be used to show the file-restricted diffs
-     inline.
+     When this option is ‘nil’, displaying a commit from a log ignores
+     the log's file filter if the log arguments include ‘--follow’.
+     Doing so avoids showing an empty diff in revision buffers for
+     commits before a rename event.  In such cases, the ‘--patch’
+     argument of the log transient can be used to show the
+     file-restricted diffs inline.
 
-     Set this option to non-nil to keep the log's file restriction even
-     if ‘--follow’ is present in the log arguments.
+     Set this option to non-‘nil’ to keep the log's file restriction
+     even if ‘--follow’ is present in the log arguments.
 
    If the revision buffer is not displayed from a log buffer, the file
 restriction is determined as usual (see *note Transient Arguments and
@@ -3715,7 +3710,7 @@ information on how to use Ediff itself, see *note (ediff)Top::.
 
  -- User Option: magit-ediff-dwim-show-on-hunks
      This option controls what command ‘magit-ediff-dwim’ calls when
-     point is on uncommitted hunks.  When nil, always run
+     point is on uncommitted hunks.  When ‘nil’, always run
      ‘magit-ediff-stage’.  Otherwise, use ‘magit-ediff-show-staged’ and
      ‘magit-ediff-show-unstaged’ to show staged and unstaged changes,
      respectively.
@@ -3784,12 +3779,12 @@ the other references are compared.
      Whether to pad all commit counts on all sides in Magit-Refs mode
      buffers.
 
-     If this is nil, then some commit counts are displayed right next to
-     one of the branches that appear next to the count, without any
+     If this is ‘nil’, then some commit counts are displayed right next
+     to one of the branches that appear next to the count, without any
      space in between.  This might look bad if the branch name faces
      look too similar to ‘magit-dimmed’.
 
-     If this is non-nil, then spaces are placed on both sides of all
+     If this is non-‘nil’, then spaces are placed on both sides of all
      commit counts.
 
  -- User Option: magit-refs-show-remote-prefix
@@ -3830,7 +3825,7 @@ the other references are compared.
 
      The value has the form ‘(INIT STYLE WIDTH AUTHOR AUTHOR-WIDTH)’.
 
-        • If INIT is non-nil, then the margin is shown initially.
+        • If INIT is non-‘nil’, then the margin is shown initially.
         • STYLE controls how to format the author or committer date.  It
           can be one of ‘age’ (to show the age of the commit),
           ‘age-abbreviated’ (to abbreviate the time unit to a
@@ -3883,9 +3878,9 @@ you should also change the others to keep things aligned.  The following
      refs are displayed (subject to ‘magit-refs-sections-hook’).
 
      All keys are tried in order until one matches.  Then its value is
-     used and subsequent elements are ignored.  If the value is non-nil,
-     then the reference is displayed, otherwise it is not.  If no
-     element matches, then the reference is displayed.
+     used and subsequent elements are ignored.  If the value is
+     non-‘nil’, then the reference is displayed, otherwise it is not.
+     If no element matches, then the reference is displayed.
 
      A key can either be a regular expression that the refname has to
      match, or a function that takes the refname as only argument and
@@ -4086,51 +4081,37 @@ are bound to these commands by default, but that is likely to change.
 5.8.2 Visiting Files and Blobs from a Diff
 ------------------------------------------
 
-These commands can only be used when point is inside a diff.
+These commands can only be used when point is inside a diff.  Elsewhere
+use ‘magit-find-file’.
 
 ‘<RET>’ (‘magit-diff-visit-file’)
-     This command visits the appropriate version of the file that the
-     diff at point is about.  The location of point inside the diff
-     determines which file is being visited.  The visited version
-     depends on what changes the diff is about.
+     This command visits the appropriate version of the file at point.
 
-       1. If the diff shows uncommitted changes (i.e., staged or
-          unstaged changes), then visit the file in the working tree
-          (i.e., the same "real" file that ‘find-file’ would visit.  In
-          all other cases visit a "blob" (i.e., the version of a file as
-          stored in some commit).
+     Display the buffer in the selected window.  With a prefix argument,
+     OTHER-WINDOW, instead display the buffer in another window.
 
-       2. If point is on a removed line, then visit the blob for the
-          first parent of the commit that removed that line, i.e., the
-          last commit where that line still exists.
+     In the visited file or blob, go to the location corresponding to
+     the location in the diff.
 
-       3. If point is on an added or context line, then visit the blob
-          that adds that line, or if the diff shows from more than a
-          single commit, then visit the blob from the last of these
-          commits.
+     If point is on an added or context line, visit the blob
+     corresponding to our side (i.e., the new/right side).  If point is
+     on a removed line, visit the blob corresponding to their side
+     (i.e., the old/left side).
 
-     In the file-visiting buffer this command goes to the line that
-     corresponds to the line that point is on in the diff.
+     This applies to diffs of staged and unstaged changes as well.  For
+     staged changes the two sides are blobs from the index and the
+     'HEAD' commit.  For unstaged changes the two sides are the actual
+     file in the worktree and the blob from the index.
 
-     The buffer is displayed in the selected window.  With a prefix
-     argument the buffer is displayed in another window instead.
+     To visit the file in the worktree, regardless of what the current
+     diff is about, use ‘magit-diff-visit-worktree-file’, described
+     next.
 
- -- User Option: magit-diff-visit-previous-blob
-     This option controls whether ‘magit-diff-visit-file’ may visit the
-     previous blob.  When this is ‘t’ (the default) and point is on a
-     removed line in a diff for a committed change, then
-     ‘magit-diff-visit-file’ visits the blob from the last revision
-     which still had that line.
-
-     Currently this is only supported for committed changes, for staged
-     and unstaged changes ‘magit-diff-visit-file’ always visits the file
-     in the working tree.
-
-‘C-<return>’ (‘magit-diff-visit-file-worktree’)
+‘C-<return>’ (‘magit-diff-visit-worktree-file’)
      This command visits the worktree version of the appropriate file.
      The location of point inside the diff determines which file is
      being visited.  Unlike ‘magit-diff-visit-file’ it always visits the
-     "real" file in the working tree, i.e the "current version" of the
+     "real" file in the working tree, i.e., the "current version" of the
      file.
 
      In the file-visiting buffer this command goes to the line that
@@ -4151,6 +4132,59 @@ argument.
  -- Command: magit-diff-visit-file-other-frame
  -- Command: magit-diff-visit-worktree-file-other-window
  -- Command: magit-diff-visit-worktree-file-other-frame
+     These commands behave like the respective commands described above,
+     except that they display the blob or file in another window or
+     frame.
+
+ -- User Option: magit-diff-visit-prefer-worktree
+     This option controls whether ‘magit-diff-visit-file’ always visits
+     the respective file in the worktree, when invoked anywhere from
+     within a hunk of staged or unstaged changes.
+
+     By default ‘magit-diff-visit-file’ does not do that.  Instead it
+     behaves for staged and unstaged changes as it does for committed
+     changes, by visiting a blob from the old/left or new/right side,
+     depending on whether point is on a removed line or not.
+
+     For staged changes the old side is the blob from HEAD and the right
+     side is the blog from the index.  For unstaged changes the left
+     side is the blob from the index (if there are any changes in the
+     index for that file, else the blob from HEAD), and the right side
+     is the file in the worktree.
+
+     Being able to jump to HEAD or the index from a removed line is very
+     useful, because it allows you to, e.g., use blame to investigate
+     why some line, which you have already removed, was added in the
+     first place.
+
+     But if you want to make further changes to already staged changes,
+     you of course instead need to go to the respective file in the
+     worktree.  The command ‘magit-diff-visit-worktree-file’ was created
+     for that purpose, and it is strongly recommend that you make use of
+     that command, even if you initially find it inconvenient having to
+     remember to use ‘C-<return>’ instead of ‘RET’ in this case.
+
+     While discouraged, you can alternatively set this option to ‘t’,
+     which causes ‘magit-diff-visit-file’ itself to go to the file in
+     the worktree, even when invoked from within a hunk of staged
+     changes.  If you do that, you lose the ability to instantly go to
+     lines you have already removed.
+
+ -- User Option: magit-diff-visit-previous-blob
+     This option controls whether ‘magit-diff-visit-file’ visits the
+     previous blob when invoked with point on a removed line.
+
+     When this is ‘t’ (the default) and point is on a removed line, then
+     ‘magit-diff-visit-file’ visits the blob from the old/left commit,
+     which still has that line, instead of going to the new/right blob,
+     which removes that line.
+
+     Setting this to ‘nil’, causes ‘magit-diff-visit-file’ to always go
+     to the new/right blob, even when point is on a removed line.  This
+     is very strongly discouraged.  Instead place the cursor anywhere
+     else within the hunk but on a removed line, if you want to visit
+     the new side.  That way you don't lose the ability to visit the old
+     side.
 
 
 File: magit.info,  Node: Blaming,  Prev: Visiting Files and Blobs,  Up: Inspecting
@@ -4570,7 +4604,7 @@ apply variants are described in the next section.
        2. Visit the ‘HEAD’ commit and navigate to the change that should
           not have been included in that commit.
        3. Type ‘u’ (‘magit-unstage’) to reverse it in the index.  This
-          assumes that ‘magit-unstage-committed’ is non-nil.
+          assumes that ‘magit-unstage-committed’ is non-‘nil’.
        4. Type ‘c e’ to extend ‘HEAD’ with the staged changes, including
           those that were already staged before.
        5. Optionally stage the remaining changes using ‘s’ or ‘S’ and
@@ -4928,8 +4962,8 @@ Options used by commit commands
 
       -- User Option: magit-commit-squash-confirm
           Whether the commit targeted by squash and fixup has to be
-          confirmed.  When non-nil then the commit at point (if any) is
-          used as default choice.  Otherwise it has to be confirmed.
+          confirmed.  When non-‘nil’ then the commit at point (if any)
+          is used as default choice.  Otherwise it has to be confirmed.
           This option only affects ‘magit-commit-squash’ and
           ‘magit-commit-fixup’.  The "instant" variants always require
           confirmation because making an error while using those is
@@ -5037,21 +5071,21 @@ Using the Revision Stack
 
      The entries on the stack have the format ‘(HASH TOPLEVEL)’ and this
      option has the format ‘(POINT-FORMAT EOB-FORMAT INDEX-REGEXP)’, all
-     of which may be nil or a string (though either one of EOB-FORMAT or
-     POINT-FORMAT should be a string, and if INDEX-REGEXP is non-nil,
-     then the two formats should be too).
+     of which may be ‘nil’ or a string (though either one of EOB-FORMAT
+     or POINT-FORMAT should be a string, and if INDEX-REGEXP is
+     non-‘nil’, then the two formats should be too).
 
      First INDEX-REGEXP is used to find the previously inserted entry,
      by searching backward from point.  The first submatch must match
      the index number.  That number is incremented by one, and becomes
      the index number of the entry to be inserted.  If you don't want to
-     number the inserted revisions, then use nil for INDEX-REGEXP.
+     number the inserted revisions, then use ‘nil’ for INDEX-REGEXP.
 
-     If INDEX-REGEXP is non-nil then both POINT-FORMAT and EOB-FORMAT
+     If INDEX-REGEXP is non-‘nil’ then both POINT-FORMAT and EOB-FORMAT
      should contain \"%N\", which is replaced with the number that was
      determined in the previous step.
 
-     Both formats, if non-nil and after removing %N, are then expanded
+     Both formats, if non-‘nil’ and after removing %N, are then expanded
      using ‘git show --format=FORMAT ...’ inside TOPLEVEL.
 
      The expansion of POINT-FORMAT is inserted at point, and the
@@ -5179,14 +5213,14 @@ who has to waste some time telling you to fix your commits.
      List of functions called to query before performing commit.
 
      The commit message buffer is current while the functions are
-     called.  If any of them returns nil, then the commit is not
+     called.  If any of them returns ‘nil’, then the commit is not
      performed and the buffer is not killed.  The user should then fix
      the issue and try again.
 
-     The functions are called with one argument.  If it is non-nil then
-     that indicates that the user used a prefix argument to force
+     The functions are called with one argument.  If it is non-‘nil’
+     then that indicates that the user used a prefix argument to force
      finishing the session despite issues.  Functions should usually
-     honor this wish and return non-nil.
+     honor this wish and return non-‘nil’.
 
      By default the only member is ‘git-commit-check-style-conventions’.
 
@@ -5357,9 +5391,9 @@ them.  Those features are available from separate transient commands.
      upstream of the starting-point may be used as the upstream of the
      new branch, instead of the starting-point itself.
 
-     If optional FROM is non-nil, then the source branch is reset to
+     If optional FROM is non-‘nil’, then the source branch is reset to
      ‘FROM~’, instead of to the last commit it shares with its upstream.
-     Interactively, FROM is only ever non-nil, if the region selects
+     Interactively, FROM is only ever non-‘nil’, if the region selects
      some commits, and among those commits, FROM is the commit that is
      the fewest commits ahead of the source branch.
 
@@ -6614,7 +6648,7 @@ Also see *note (gitman)git-stash::.
 
      The value has the form ‘(INIT STYLE WIDTH AUTHOR AUTHOR-WIDTH)’.
 
-        • If INIT is non-nil, then the margin is shown initially.
+        • If INIT is non-‘nil’, then the margin is shown initially.
         • STYLE controls how to format the author or committer date.  It
           can be one of ‘age’ (to show the age of the commit),
           ‘age-abbreviated’ (to abbreviate the time unit to a
@@ -7209,8 +7243,9 @@ Sections::.
      of the column.  FORMAT is a function that is called with one
      argument, the repository identification (usually its basename), and
      with ‘default-directory’ bound to the toplevel of its working tree.
-     It has to return a string to be inserted or nil.  PROPS is an alist
-     that supports the keys ‘:right-align’, ‘:pad-right’ and ‘:sort’.
+     It has to return a string to be inserted or ‘nil’.  PROPS is an
+     alist that supports the keys ‘:right-align’, ‘:pad-right’ and
+     ‘:sort’.
 
      The ‘:sort’ function has a weird interface described in the
      docstring of ‘tabulated-list--get-sort’.  Alternatively ‘<’ and
@@ -7244,7 +7279,7 @@ modules.
 ‘o a’ (‘magit-submodule-add’)
      This commands adds the repository at URL as a module.  Optional
      PATH is the path to the module relative to the root of the
-     super-project.  If it is nil then the path is determined based on
+     super-project.  If it is ‘nil’ then the path is determined based on
      URL.
 
 ‘o r’ (‘magit-submodule-register’)
@@ -7534,11 +7569,6 @@ different wip refs for subsequent changes.
      Setting this variable directly does not take effect; either use the
      Custom interface to do so or call the respective mode function.
 
-     For historic reasons this mode is implemented on top of four other
-     ‘magit-wip-*’ modes, which can also be used individually, if you
-     want finer control over when the wip refs are updated; but that is
-     discouraged.  See *note Legacy Wip Modes::.
-
    To view the log for a branch and its wip refs use the commands
 ‘magit-wip-log’ and ‘magit-wip-log-current’.  You should use ‘--graph’
 when using these commands.
@@ -7604,14 +7634,18 @@ files are being committed.
      This option controls whether the current branch is merged into the
      wip refs after a new commit was created on the branch.
 
-     If non-nil and the current branch has new commits, then it is
+     If non-‘nil’ and the current branch has new commits, then it is
      merged into the wip ref before creating a new wip commit.  This
      makes it easier to inspect wip history and the wip commits are
      never garbage collected.
 
-     If nil and the current branch has new commits, then the wip ref is
-     reset to the tip of the branch before creating a new wip commit.
+     If ‘nil’ and the current branch has new commits, then the wip ref
+     is reset to the tip of the branch before creating a new wip commit.
      With this setting wip commits are eventually garbage collected.
+
+     If ‘immediately’, then use ‘git-commit-post-finish-hook’ to create
+     the merge commit.  This is discouraged because it can lead to a
+     race condition, e.g., during rebases.
 
    When ‘magit-wip-merge-branch’ is ‘t’, then the history looks like
 this:
@@ -7652,66 +7686,6 @@ is being staged.  Likewise just checking out a branch or creating a
 commit does not change the fork-point of the working tree wip ref.  The
 fork-points are not adjusted until there actually is a change that
 should be committed to the respective wip ref.
-
-8.9.2 Legacy Wip Modes
-----------------------
-
-It is recommended that you use the mode ‘magit-wip-mode’ (which see) and
-ignore the existence of the following modes, which are preserved for
-historic reasons.
-
-   Setting the following variables directly does not take effect; either
-use the Custom interface to do so or call the respective mode functions.
-
- -- User Option: magit-wip-after-save-mode
-     When this mode is enabled, then saving a buffer that visits a file
-     tracked in a Git repository causes its current state to be
-     committed to the working tree wip ref for the current branch.
-
- -- User Option: magit-wip-after-apply-mode
-     When this mode is enabled, then applying (i.e., staging, unstaging,
-     discarding, reversing, and regularly applying) a change to a file
-     tracked in a Git repository causes its current state to be
-     committed to the index and/or working tree wip refs for the current
-     branch.
-
-   If you only ever edit files using Emacs and only ever interact with
-Git using Magit, then the above two modes should be enough to protect
-each and every change from accidental loss.  In practice nobody does
-that.  Two additional modes exists that do commit to the wip refs before
-making changes that could cause the loss of earlier changes.
-
- -- User Option: magit-wip-before-change-mode
-     When this mode is enabled, then certain commands commit the
-     existing changes to the files they are about to make changes to.
-
- -- User Option: magit-wip-initial-backup-mode
-     When this mode is enabled, then the current version of a file is
-     committed to the worktree wip ref before the buffer visiting that
-     file is saved for the first time since the buffer was created.
-
-     This backs up the same version of the file that ‘backup-buffer’
-     would save.  While ‘backup-buffer’ uses a backup file, this mode
-     uses the same worktree wip ref as used by the other Magit Wip
-     modes.  Like ‘backup-buffer’, it only does this once; unless you
-     kill the buffer and visit the file again only one backup will be
-     created per Emacs session.
-
-     This mode ignores the variables that affect ‘backup-buffer’ and can
-     be used along-side that function, which is recommended because it
-     only backs up files that are tracked in a Git repository.
-
- -- User Option: magit-wip-after-save-local-mode-lighter
-     Mode-line lighter for ‘magit-wip-after-save-local-mode’.
-
- -- User Option: magit-wip-after-apply-mode-lighter
-     Mode-line lighter for ‘magit-wip-after-apply-mode’.
-
- -- User Option: magit-wip-before-change-mode-lighter
-     Mode-line lighter for ‘magit-wip-before-change-mode’.
-
- -- User Option: magit-wip-initial-backup-mode-lighter
-     Mode-line lighter for ‘magit-wip-initial-backup-mode’.
 
 
 File: magit.info,  Node: Commands for Buffers Visiting Files,  Next: Minor Mode for Buffers Visiting Blobs,  Prev: Wip Modes,  Up: Miscellaneous
@@ -7884,6 +7858,9 @@ all, add this to your init file and restart Emacs.
      the position in that buffer, which corresponds to the position in
      the current file-visiting buffer (if any).
 
+     Before doing so, save all file-visiting buffers belonging to the
+     current repository without prompting.
+
 ‘C-c M-g G’ (‘magit-display-repository-buffer’)
      This command reads and displays a Magit buffer belonging to the
      current repository, without refreshing it.
@@ -7916,13 +7893,19 @@ minor mode.  Currently this mode only establishes a few key bindings,
 but this might be extended.
 
 ‘p’ (‘magit-blob-previous’)
-     Visit the previous blob which modified the current file.
+     This command visits the previous blob that modified the current
+     file.
 
 ‘n’ (‘magit-blob-next’)
-     Visit the next blob which modified the current file.
+     This command visit the next blob that modified the current file.
 
-‘q’ (‘magit-kill-this-buffer’)
-     Kill the current buffer.
+‘q’ (‘magit-bury-or-kill-buffer’)
+     This command buries the current buffer, if that is being displayed
+     in multiple windows and/or when a prefix argument is used.  If
+     neither is the case, it instead kills the current buffer.
+
+   You might want to bind ‘u’ to another command.  Suitable commands
+include ‘bury-buffer’, ‘magit-bury-buffer’ and ‘magit-kill-this-buffer’.
 
 
 File: magit.info,  Node: Customizing,  Next: Plumbing,  Prev: Miscellaneous,  Up: Top
@@ -8411,7 +8394,7 @@ side-effects, but that should be avoided.
      Executes git with ARGS and returns its null-separated output as a
      list.  Empty items anywhere in the output are omitted.
 
-     If the value of option ‘magit-git-debug’ is non-nil and git exits
+     If the value of option ‘magit-git-debug’ is non-‘nil’ and git exits
      with a non-zero exit status, then warn about that in the echo area
      and add a section containing git's standard error in the current
      repository's process buffer.
@@ -8518,7 +8501,7 @@ asynchronous functions return the process object.
      current when this function was called (if it is a Magit buffer and
      still alive), as well as the respective Magit status buffer.
      Unmodified buffers visiting files that are tracked in the current
-     repository are reverted if ‘magit-revert-buffers’ is non-nil.
+     repository are reverted if ‘magit-revert-buffers’ is non-‘nil’.
 
  -- Function: magit-run-git-with-editor &rest args
      Export GIT_EDITOR and start Git.  Also prepare for refresh and
@@ -8534,7 +8517,7 @@ asynchronous functions return the process object.
  -- Function: magit-start-git input &rest args
      Start Git, prepare for refresh, and return the process object.
 
-     If INPUT is non-nil, it has to be a buffer or the name of an
+     If INPUT is non-‘nil’, it has to be a buffer or the name of an
      existing buffer.  The buffer content becomes the processes standard
      input.
 
@@ -8547,13 +8530,13 @@ asynchronous functions return the process object.
      current when this function was called (if it is a Magit buffer and
      still alive), as well as the respective Magit status buffer.
      Unmodified buffers visiting files that are tracked in the current
-     repository are reverted if ‘magit-revert-buffers’ is non-nil.
+     repository are reverted if ‘magit-revert-buffers’ is non-‘nil’.
 
  -- Function: magit-start-process &rest args
      Start PROGRAM, prepare for refresh, and return the process object.
 
-     If optional argument INPUT is non-nil, it has to be a buffer or the
-     name of an existing buffer.  The buffer content becomes the
+     If optional argument INPUT is non-‘nil’, it has to be a buffer or
+     the name of an existing buffer.  The buffer content becomes the
      processes standard input.
 
      The process is started using ‘start-file-process’ and then setup to
@@ -8568,15 +8551,16 @@ asynchronous functions return the process object.
      it is a Magit buffer and still alive), as well as the respective
      Magit status buffer.  Unmodified buffers visiting files that are
      tracked in the current repository are reverted if
-     ‘magit-revert-buffers’ is non-nil.
+     ‘magit-revert-buffers’ is non-‘nil’.
 
  -- Variable: magit-this-process
      The child process which is about to start.  This can be used to
      change the filter and sentinel.
 
  -- Variable: magit-process-raise-error
-     When this is non-nil, then ‘magit-process-sentinel’ raises an error
-     if git exits with a non-zero exit status.  For debugging purposes.
+     When this is non-‘nil’, then ‘magit-process-sentinel’ raises an
+     error if git exits with a non-zero exit status.  For debugging
+     purposes.
 
 
 File: magit.info,  Node: Section Plumbing,  Next: Refreshing Buffers,  Prev: Calling Git,  Up: Plumbing
@@ -8600,12 +8584,13 @@ File: magit.info,  Node: Section Plumbing,  Next: Refreshing Buffers,  Prev: Cal
      Optional VALUE is the value of the section, usually a string that
      is required when acting on the section.
 
-     When optional HIDE is non-nil collapse the section body by default,
-     i.e., when first creating the section, but not when refreshing the
-     buffer.  Otherwise, expand it by default.  This can be overwritten
-     using ‘magit-section-set-visibility-hook’.  When a section is
-     recreated during a refresh, then the visibility of predecessor is
-     inherited and HIDE is ignored (but the hook is still honored).
+     When optional HIDE is non-‘nil’ collapse the section body by
+     default, i.e., when first creating the section, but not when
+     refreshing the buffer.  Otherwise, expand it by default.  This can
+     be overwritten using ‘magit-section-set-visibility-hook’.  When a
+     section is recreated during a refresh, then the visibility of
+     predecessor is inherited and HIDE is ignored (but the hook is still
+     honored).
 
      BODY is any number of forms that actually insert the section's
      heading and body.  Optional NAME, if specified, has to be a symbol,
@@ -8643,7 +8628,7 @@ File: magit.info,  Node: Section Plumbing,  Next: Refreshing Buffers,  Prev: Cal
      The ‘content’ property of the section struct is the end of the
      heading (which lasts from ‘start’ to ‘content’) and the beginning
      of the body (which lasts from ‘content’ to ‘end’).  If the value of
-     ‘content’ is nil, then the section has no heading and its body
+     ‘content’ is ‘nil’, then the section has no heading and its body
      cannot be collapsed.  If a section does have a heading then its
      height must be exactly one line, including a trailing newline
      character.  This isn't enforced; you are responsible for getting it
@@ -8672,10 +8657,10 @@ File: magit.info,  Node: Section Plumbing,  Next: Refreshing Buffers,  Prev: Cal
      selection, then return a list of all selected sections.  This is
      the case when the region begins in the heading of a section and
      ends in the heading of the same section or in that of a sibling
-     section.  If optional MULTIPLE is non-nil, then the region cannot
+     section.  If optional MULTIPLE is non-‘nil’, then the region cannot
      begin and end in the same section.
 
-     When the selection is not valid, then return nil.  In this case,
+     When the selection is not valid, then return ‘nil’.  In this case,
      most commands that can act on the selected sections will instead
      act on the section at point.
 
@@ -8686,9 +8671,9 @@ File: magit.info,  Node: Section Plumbing,  Next: Refreshing Buffers,  Prev: Cal
      region looks like it usually does, then that's not a valid
      selection as far as this function is concerned.
 
-     If optional CONDITION is non-nil, then the selection not only has
+     If optional CONDITION is non-‘nil’, then the selection not only has
      to be valid; all selected sections additionally have to match
-     CONDITION, or nil is returned.  See ‘magit-section-match’ for the
+     CONDITION, or ‘nil’ is returned.  See ‘magit-section-match’ for the
      forms CONDITION can take.
 
  -- Function: magit-region-values &optional condition multiple
@@ -8754,9 +8739,10 @@ File: magit.info,  Node: Section Plumbing,  Next: Refreshing Buffers,  Prev: Cal
  -- Function: magit-section-value-if condition &optional section
      If the section at point matches CONDITION, then return its value.
 
-     If optional SECTION is non-nil then test whether that matches
-     instead.  If there is no section at point and SECTION is nil, then
-     return nil.  If the section does not match, then return nil.
+     If optional SECTION is non-‘nil’ then test whether that matches
+     instead.  If there is no section at point and SECTION is ‘nil’,
+     then return ‘nil’.  If the section does not match, then return
+     ‘nil’.
 
      See ‘magit-section-match’ for the forms CONDITION can take.
 
@@ -8768,10 +8754,10 @@ File: magit.info,  Node: Section Plumbing,  Next: Refreshing Buffers,  Prev: Cal
      first match are evaluated sequentially and the value of the last
      form is returned.  Inside BODY the symbol ‘it’ is bound to the
      section at point.  If no clause succeeds or if there is no section
-     at point return nil.
+     at point return ‘nil’.
 
      See ‘magit-section-match’ for the forms CONDITION can take.
-     Additionally a CONDITION of t is allowed in the final clause and
+     Additionally a CONDITION of ‘t’ is allowed in the final clause and
      matches if no other CONDITION match, even if there is no section at
      point.
 
@@ -8791,14 +8777,14 @@ File: magit.info,  Node: Section Plumbing,  Next: Refreshing Buffers,  Prev: Cal
      ‘type’ slot of the corresponding ‘magit-section’ struct) but takes
      additional information into account.  When the SECTION isn't
      related to diffs and the buffer containing it also isn't a
-     diff-only buffer, then return nil.
+     diff-only buffer, then return ‘nil’.
 
      Currently the type can also be one of ‘tracked’ and ‘untracked’,
      but these values are not handled explicitly in every place they
-     should be.  A possible fix could be to just return nil here.
+     should be.  A possible fix could be to just return ‘nil’ here.
 
      The section has to be a ‘diff’ or ‘hunk’ section, or a section
-     whose children are of type ‘diff’.  If optional SECTION is nil,
+     whose children are of type ‘diff’.  If optional SECTION is ‘nil’,
      return the diff type for the current section.  In buffers whose
      major mode is ‘magit-diff-mode’ SECTION is ignored and the type is
      determined using other means.  In ‘magit-revision-mode’ buffers the
@@ -8812,17 +8798,18 @@ File: magit.info,  Node: Section Plumbing,  Next: Refreshing Buffers,  Prev: Cal
      ‘list’.  Do not confuse this with the diff "type", as returned by
      ‘magit-diff-type’.
 
-     If optional SECTION is non-nil, then return the scope of that,
+     If optional SECTION is non-‘nil’, then return the scope of that,
      ignoring the sections selected by the region.  Otherwise return the
      scope of the current section, or if the region is active and
      selects a valid group of diff related sections, the type of these
      sections, i.e., ‘hunks’ or ‘files’.  If SECTION (or if the current
-     section that is nil) is a ‘hunk’ section and the region starts and
-     ends inside the body of a that section, then the type is ‘region’.
+     section that is ‘nil’) is a ‘hunk’ section and the region starts
+     and ends inside the body of a that section, then the type is
+     ‘region’.
 
-     If optional STRICT is non-nil then return nil if the diff type of
-     the section at point is ‘untracked’ or the section at point is not
-     actually a ‘diff’ but a ‘diffstat’ section.
+     If optional STRICT is non-‘nil’ then return ‘nil’ if the diff type
+     of the section at point is ‘untracked’ or the section at point is
+     not actually a ‘diff’ but a ‘diffstat’ section.
 
 
 File: magit.info,  Node: Refreshing Buffers,  Next: Conventions,  Prev: Section Plumbing,  Up: Plumbing
@@ -9344,7 +9331,7 @@ as the defaults for future popups.
    When switching to Transient menus, this functionality is now
 available via ‘C-x C-s’ instead; the ‘C-x’ prefix has other options as
 well when using Transient, which will be displayed when it is typed.
-See <https://magit.vc/manual/transient/Saving-Values.html#Saving-Values>
+See <https://docs.magit.vc/transient/Saving-Values.html#Saving-Values>
 for more details.
 
 
@@ -9479,7 +9466,7 @@ Appendix C Keystroke Index
 * 2:                                     Sections.            (line 173)
 * 3:                                     Sections.            (line 173)
 * 4:                                     Sections.            (line 173)
-* 5:                                     Repository List.     (line 115)
+* 5:                                     Repository List.     (line 116)
 * a:                                     Applying.            (line  34)
 * A:                                     Cherry Picking.      (line   9)
 * A A:                                   Cherry Picking.      (line  17)
@@ -9535,7 +9522,7 @@ Appendix C Keystroke Index
 * c w:                                   Committing.          (line  65)
 * c W:                                   Committing.          (line 167)
 * C-<return>:                            Visiting Files and Blobs.
-                                                              (line  78)
+                                                              (line  64)
 * C-<tab>:                               Sections.            (line 148)
 * C-c C-a:                               Committing.          (line 415)
 * C-c C-b:                               Logging.             (line 116)
@@ -9650,19 +9637,19 @@ Appendix C Keystroke Index
 * C-c M-g B q:                           Blaming.             (line  87)
 * C-c M-g B r:                           Blaming.             (line  60)
 * C-c M-g c:                             Commands for Buffers Visiting Files.
-                                                              (line 176)
+                                                              (line 179)
 * C-c M-g D:                             Commands for Buffers Visiting Files.
                                                               (line  91)
 * C-c M-g d:                             Commands for Buffers Visiting Files.
                                                               (line 101)
 * C-c M-g e:                             Blaming.             (line  76)
 * C-c M-g e <1>:                         Commands for Buffers Visiting Files.
-                                                              (line 182)
+                                                              (line 185)
 * C-c M-g f:                             Blaming.             (line  68)
 * C-c M-g g:                             Commands for Buffers Visiting Files.
                                                               (line 166)
 * C-c M-g G:                             Commands for Buffers Visiting Files.
-                                                              (line 172)
+                                                              (line 175)
 * C-c M-g L:                             Commands for Buffers Visiting Files.
                                                               (line 109)
 * C-c M-g l:                             Commands for Buffers Visiting Files.
@@ -9730,7 +9717,7 @@ Appendix C Keystroke Index
 * E u:                                   Ediffing.            (line  91)
 * E w:                                   Ediffing.            (line  97)
 * E z:                                   Ediffing.            (line 103)
-* f:                                     Repository List.     (line 111)
+* f:                                     Repository List.     (line 112)
 * f <1>:                                 Rebasing.            (line 179)
 * F:                                     Rebasing.            (line 184)
 * f <2>:                                 Fetching.            (line  10)
@@ -9749,7 +9736,7 @@ Appendix C Keystroke Index
 * F u:                                   Pulling.             (line  21)
 * g:                                     Modes and Buffers.   (line 265)
 * G:                                     Modes and Buffers.   (line 273)
-* H:                                     Sections.            (line 341)
+* H:                                     Sections.            (line 350)
 * I:                                     Creating Repository. (line   7)
 * j:                                     Logging.             (line 127)
 * j <1>:                                 Diffing.             (line 218)
@@ -9779,7 +9766,7 @@ Appendix C Keystroke Index
 * L s:                                   Logging.             (line  84)
 * l u:                                   Logging.             (line  41)
 * L w:                                   Logging.             (line  90)
-* m:                                     Repository List.     (line 105)
+* m:                                     Repository List.     (line 106)
 * m <1>:                                 Merging.             (line  10)
 * M:                                     Remotes.             (line  17)
 * m a:                                   Merging.             (line  42)
@@ -9818,25 +9805,25 @@ Appendix C Keystroke Index
 * N:                                     Blaming.             (line 121)
 * n <2>:                                 Rebasing.            (line 150)
 * n <3>:                                 Minor Mode for Buffers Visiting Blobs.
-                                                              (line  16)
-* o:                                     Submodules.          (line  55)
+                                                              (line  17)
+* o:                                     Submodules.          (line  56)
 * O:                                     Subtree.             (line   9)
-* o a:                                   Submodules.          (line  68)
-* o d:                                   Submodules.          (line  93)
+* o a:                                   Submodules.          (line  69)
+* o d:                                   Submodules.          (line  94)
 * O e:                                   Subtree.             (line  37)
 * O e p:                                 Subtree.             (line  48)
 * O e s:                                 Subtree.             (line  52)
-* o f:                                   Submodules.          (line  99)
+* o f:                                   Submodules.          (line 100)
 * O i:                                   Subtree.             (line  13)
 * O i a:                                 Subtree.             (line  24)
 * O i c:                                 Subtree.             (line  28)
 * O i f:                                 Subtree.             (line  34)
 * O i m:                                 Subtree.             (line  31)
-* o l:                                   Submodules.          (line  96)
-* o p:                                   Submodules.          (line  80)
-* o r:                                   Submodules.          (line  74)
-* o s:                                   Submodules.          (line  88)
-* o u:                                   Submodules.          (line  84)
+* o l:                                   Submodules.          (line  97)
+* o p:                                   Submodules.          (line  81)
+* o r:                                   Submodules.          (line  75)
+* o s:                                   Submodules.          (line  89)
+* o u:                                   Submodules.          (line  85)
 * p:                                     Sections.            (line  33)
 * p <1>:                                 Blaming.             (line 124)
 * P:                                     Blaming.             (line 127)
@@ -9857,7 +9844,7 @@ Appendix C Keystroke Index
 * q <1>:                                 Logging.             (line 110)
 * q <2>:                                 Blaming.             (line 130)
 * q <3>:                                 Minor Mode for Buffers Visiting Blobs.
-                                                              (line  19)
+                                                              (line  20)
 * r:                                     Rebasing.            (line  10)
 * r <1>:                                 Rebasing.            (line 159)
 * r a:                                   Rebasing.            (line 116)
@@ -9873,10 +9860,10 @@ Appendix C Keystroke Index
 * r s <1>:                               Rebasing.            (line 108)
 * r u:                                   Rebasing.            (line  35)
 * r w:                                   Rebasing.            (line  92)
-* RET:                                   Repository List.     (line 102)
+* RET:                                   Repository List.     (line 103)
 * RET <1>:                               References Buffer.   (line 159)
 * RET <2>:                               Visiting Files and Blobs.
-                                                              (line  40)
+                                                              (line  41)
 * RET <3>:                               Blaming.             (line  91)
 * RET <4>:                               Rebasing.            (line 131)
 * s:                                     Staging and Unstaging.
@@ -9904,7 +9891,7 @@ Appendix C Keystroke Index
 * t t:                                   Tagging.             (line  14)
 * T T:                                   Notes.               (line  14)
 * TAB:                                   Sections.            (line 144)
-* u:                                     Repository List.     (line 108)
+* u:                                     Repository List.     (line 109)
 * u <1>:                                 Staging and Unstaging.
                                                               (line  42)
 * U:                                     Staging and Unstaging.
@@ -9936,7 +9923,7 @@ Appendix C Keystroke Index
 * X m:                                   Resetting.           (line  15)
 * X s:                                   Resetting.           (line  19)
 * X w:                                   Resetting.           (line  39)
-* X w <1>:                               Wip Modes.           (line  64)
+* X w <1>:                               Wip Modes.           (line  59)
 * Y:                                     Logging.             (line 382)
 * y:                                     References Buffer.   (line   7)
 * y <1>:                                 Rebasing.            (line 215)
@@ -10017,8 +10004,7 @@ Appendix D Function and Command Index
 * git-rebase-squash:                     Rebasing.            (line 165)
 * git-rebase-squish:                     Rebasing.            (line 170)
 * git-rebase-undo:                       Rebasing.            (line 218)
-* ido-enter-magit-status:                Status Buffer.       (line  96)
-* magit-add-section-hook:                Sections.            (line 301)
+* magit-add-section-hook:                Sections.            (line 310)
 * magit-after-save-refresh-status:       Modes and Buffers.   (line 294)
 * magit-am:                              Maildir Patches.     (line   9)
 * magit-am-abort:                        Maildir Patches.     (line  38)
@@ -10074,7 +10060,7 @@ Appendix D Function and Command Index
 * magit-blob-next <1>:                   Commands for Buffers Visiting Files.
                                                               (line 153)
 * magit-blob-next <2>:                   Minor Mode for Buffers Visiting Blobs.
-                                                              (line  16)
+                                                              (line  17)
 * magit-blob-previous:                   Commands for Buffers Visiting Files.
                                                               (line  52)
 * magit-blob-previous <1>:               Commands for Buffers Visiting Files.
@@ -10100,11 +10086,13 @@ Appendix D Function and Command Index
 * magit-branch-spinout:                  Branching.           (line 168)
 * magit-branch-unshelve:                 Branching.           (line 457)
 * magit-builtin-completing-read:         Completion Confirmation and the Selection.
-                                                              (line 358)
+                                                              (line 354)
 * magit-bundle:                          Bundle.              (line   8)
+* magit-bury-or-kill-buffer:             Minor Mode for Buffers Visiting Blobs.
+                                                              (line  20)
 * magit-call-git:                        Calling Git.         (line 138)
 * magit-call-process:                    Calling Git.         (line 141)
-* magit-cancel-section:                  Section Plumbing.    (line  72)
+* magit-cancel-section:                  Section Plumbing.    (line  73)
 * magit-checkout:                        Branching.           (line  97)
 * magit-cherry:                          Logging.             (line 382)
 * magit-cherry-apply:                    Cherry Picking.      (line  23)
@@ -10126,7 +10114,7 @@ Appendix D Function and Command Index
 * magit-commit <1>:                      Commands for Buffers Visiting Files.
                                                               (line  52)
 * magit-commit <2>:                      Commands for Buffers Visiting Files.
-                                                              (line 176)
+                                                              (line 179)
 * magit-commit-alter:                    Committing.          (line 141)
 * magit-commit-amend:                    Committing.          (line  59)
 * magit-commit-augment:                  Committing.          (line 153)
@@ -10139,17 +10127,17 @@ Appendix D Function and Command Index
 * magit-commit-reword:                   Committing.          (line  65)
 * magit-commit-squash:                   Committing.          (line 130)
 * magit-completing-read:                 Completion Confirmation and the Selection.
-                                                              (line 374)
+                                                              (line 359)
 * magit-copy-buffer-revision:            Common Commands.     (line  39)
 * magit-copy-section-value:              Common Commands.     (line  22)
-* magit-current-section:                 Section Plumbing.    (line  84)
+* magit-current-section:                 Section Plumbing.    (line  85)
 * magit-cycle-margin-style:              Logging.             (line 274)
 * magit-debug-git-executable:            Running Git.         (line 191)
 * magit-debug-git-executable <1>:        Debugging Tools.     (line  69)
-* magit-define-section-jumper:           Section Plumbing.    (line  77)
-* magit-describe-section:                Sections.            (line 341)
-* magit-describe-section-briefly:        Sections.            (line 344)
-* magit-describe-section-briefly <1>:    Section Plumbing.    (line 123)
+* magit-define-section-jumper:           Section Plumbing.    (line  78)
+* magit-describe-section:                Sections.            (line 350)
+* magit-describe-section-briefly:        Sections.            (line 353)
+* magit-describe-section-briefly <1>:    Section Plumbing.    (line 124)
 * magit-diff:                            Diffing.             (line  22)
 * magit-diff <1>:                        Commands for Buffers Visiting Files.
                                                               (line  52)
@@ -10170,7 +10158,7 @@ Appendix D Function and Command Index
 * magit-diff-refresh:                    Diffing.             (line 105)
 * magit-diff-refresh <1>:                Diffing.             (line 110)
 * magit-diff-save-default-arguments:     Diffing.             (line 120)
-* magit-diff-scope:                      Section Plumbing.    (line 226)
+* magit-diff-scope:                      Section Plumbing.    (line 228)
 * magit-diff-set-default-arguments:      Diffing.             (line 114)
 * magit-diff-show-or-scroll-down:        Logging.             (line 146)
 * magit-diff-show-or-scroll-down <1>:    Blaming.             (line 103)
@@ -10181,20 +10169,20 @@ Appendix D Function and Command Index
 * magit-diff-toggle-file-filter:         Diffing.             (line 138)
 * magit-diff-toggle-refine-hunk:         Diffing.             (line 127)
 * magit-diff-trace-definition:           Diffing.             (line 190)
-* magit-diff-type:                       Section Plumbing.    (line 204)
+* magit-diff-type:                       Section Plumbing.    (line 206)
 * magit-diff-unstaged:                   Diffing.             (line  72)
 * magit-diff-visit-file:                 Visiting Files and Blobs.
-                                                              (line  40)
+                                                              (line  41)
 * magit-diff-visit-file-other-frame:     Visiting Files and Blobs.
-                                                              (line  99)
+                                                              (line  85)
 * magit-diff-visit-file-other-window:    Visiting Files and Blobs.
-                                                              (line  98)
-* magit-diff-visit-file-worktree:        Visiting Files and Blobs.
-                                                              (line  78)
+                                                              (line  84)
+* magit-diff-visit-worktree-file:        Visiting Files and Blobs.
+                                                              (line  64)
 * magit-diff-visit-worktree-file-other-frame: Visiting Files and Blobs.
-                                                              (line 101)
+                                                              (line  87)
 * magit-diff-visit-worktree-file-other-window: Visiting Files and Blobs.
-                                                              (line 100)
+                                                              (line  86)
 * magit-diff-while-committing:           Diffing.             (line 164)
 * magit-diff-while-committing <1>:       Committing.          (line 339)
 * magit-diff-working-tree:               Diffing.             (line  62)
@@ -10215,7 +10203,7 @@ Appendix D Function and Command Index
 * magit-display-repository-buffer <1>:   Commands for Buffers Visiting Files.
                                                               (line  52)
 * magit-display-repository-buffer <2>:   Commands for Buffers Visiting Files.
-                                                              (line 172)
+                                                              (line 175)
 * magit-ediff:                           Ediffing.            (line  21)
 * magit-ediff-compare:                   Ediffing.            (line  25)
 * magit-ediff-dwim:                      Ediffing.            (line  10)
@@ -10230,7 +10218,7 @@ Appendix D Function and Command Index
 * magit-edit-line-commit:                Commands for Buffers Visiting Files.
                                                               (line  52)
 * magit-edit-line-commit <1>:            Commands for Buffers Visiting Files.
-                                                              (line 182)
+                                                              (line 185)
 * magit-emacs-Q-command:                 Debugging Tools.     (line  16)
 * magit-fetch:                           Fetching.            (line  10)
 * magit-fetch-all:                       Fetching.            (line  45)
@@ -10238,7 +10226,7 @@ Appendix D Function and Command Index
 * magit-fetch-from-pushremote:           Fetching.            (line  15)
 * magit-fetch-from-upstream:             Fetching.            (line  22)
 * magit-fetch-modules:                   Fetching.            (line  48)
-* magit-fetch-modules <1>:               Submodules.          (line  99)
+* magit-fetch-modules <1>:               Submodules.          (line 100)
 * magit-fetch-other:                     Fetching.            (line  34)
 * magit-fetch-refspec:                   Fetching.            (line  41)
 * magit-file-checkout:                   Resetting.           (line  44)
@@ -10274,7 +10262,7 @@ Appendix D Function and Command Index
                                                               (line  24)
 * magit-generate-buffer-name-default-function: Modes and Buffers.
                                                               (line 141)
-* magit-get-section:                     Section Plumbing.    (line 130)
+* magit-get-section:                     Section Plumbing.    (line 131)
 * magit-git:                             Calling Git.         (line 156)
 * magit-git-command:                     Running Git.         (line  97)
 * magit-git-command-topdir:              Running Git.         (line  89)
@@ -10296,60 +10284,58 @@ Appendix D Function and Command Index
 * magit-go-forward:                      Logging.             (line 119)
 * magit-go-forward <1>:                  Diffing.             (line 176)
 * magit-hunk-set-window-start:           Sections.            (line  69)
-* magit-ido-completing-read:             Completion Confirmation and the Selection.
-                                                              (line 363)
 * magit-init:                            Creating Repository. (line   7)
-* magit-insert-am-sequence:              Status Buffer.       (line 142)
-* magit-insert-assumed-unchanged-files:  Status Buffer.       (line 249)
-* magit-insert-bisect-log:               Status Buffer.       (line 156)
-* magit-insert-bisect-output:            Status Buffer.       (line 150)
-* magit-insert-bisect-rest:              Status Buffer.       (line 153)
-* magit-insert-diff-filter-header:       Status Buffer.       (line 315)
-* magit-insert-error-header:             Status Buffer.       (line 306)
-* magit-insert-head-branch-header:       Status Buffer.       (line 318)
-* magit-insert-heading:                  Section Plumbing.    (line  44)
-* magit-insert-ignored-files:            Status Buffer.       (line 243)
+* magit-insert-am-sequence:              Status Buffer.       (line 128)
+* magit-insert-assume-unchanged-files:   Status Buffer.       (line 243)
+* magit-insert-bisect-log:               Status Buffer.       (line 142)
+* magit-insert-bisect-output:            Status Buffer.       (line 136)
+* magit-insert-bisect-rest:              Status Buffer.       (line 139)
+* magit-insert-diff-filter-header:       Status Buffer.       (line 309)
+* magit-insert-error-header:             Status Buffer.       (line 300)
+* magit-insert-head-branch-header:       Status Buffer.       (line 312)
+* magit-insert-heading:                  Section Plumbing.    (line  45)
+* magit-insert-ignored-files:            Status Buffer.       (line 237)
 * magit-insert-local-branches:           References Buffer.   (line 244)
-* magit-insert-merge-log:                Status Buffer.       (line 134)
-* magit-insert-modules:                  Status Buffer.       (line 357)
-* magit-insert-modules-overview:         Status Buffer.       (line 375)
+* magit-insert-merge-log:                Status Buffer.       (line 120)
+* magit-insert-modules:                  Status Buffer.       (line 351)
+* magit-insert-modules-overview:         Status Buffer.       (line 369)
 * magit-insert-modules-unpulled-from-pushremote: Status Buffer.
-                                                              (line 390)
-* magit-insert-modules-unpulled-from-upstream: Status Buffer. (line 385)
-* magit-insert-modules-unpushed-to-pushremote: Status Buffer. (line 400)
-* magit-insert-modules-unpushed-to-upstream: Status Buffer.   (line 395)
-* magit-insert-push-branch-header:       Status Buffer.       (line 325)
-* magit-insert-rebase-sequence:          Status Buffer.       (line 138)
-* magit-insert-recent-commits:           Status Buffer.       (line 261)
+                                                              (line 384)
+* magit-insert-modules-unpulled-from-upstream: Status Buffer. (line 379)
+* magit-insert-modules-unpushed-to-pushremote: Status Buffer. (line 394)
+* magit-insert-modules-unpushed-to-upstream: Status Buffer.   (line 389)
+* magit-insert-push-branch-header:       Status Buffer.       (line 319)
+* magit-insert-rebase-sequence:          Status Buffer.       (line 124)
+* magit-insert-recent-commits:           Status Buffer.       (line 255)
 * magit-insert-remote-branches:          References Buffer.   (line 247)
-* magit-insert-remote-header:            Status Buffer.       (line 338)
-* magit-insert-repo-header:              Status Buffer.       (line 335)
+* magit-insert-remote-header:            Status Buffer.       (line 332)
+* magit-insert-repo-header:              Status Buffer.       (line 329)
 * magit-insert-section:                  Section Plumbing.    (line   9)
-* magit-insert-sequencer-sequence:       Status Buffer.       (line 146)
-* magit-insert-skip-worktree-files:      Status Buffer.       (line 246)
-* magit-insert-staged-changes:           Status Buffer.       (line 162)
-* magit-insert-stashes:                  Status Buffer.       (line 165)
-* magit-insert-status-headers:           Status Buffer.       (line 292)
+* magit-insert-sequencer-sequence:       Status Buffer.       (line 132)
+* magit-insert-skip-worktree-files:      Status Buffer.       (line 240)
+* magit-insert-staged-changes:           Status Buffer.       (line 148)
+* magit-insert-stashes:                  Status Buffer.       (line 151)
+* magit-insert-status-headers:           Status Buffer.       (line 115)
+* magit-insert-status-headers <1>:       Status Buffer.       (line 286)
 * magit-insert-tags:                     References Buffer.   (line 250)
-* magit-insert-tags-header:              Status Buffer.       (line 329)
-* magit-insert-tracked-files:            Status Buffer.       (line 240)
-* magit-insert-unpulled-cherries:        Status Buffer.       (line 270)
-* magit-insert-unpulled-from-pushremote: Status Buffer.       (line 175)
-* magit-insert-unpulled-from-upstream:   Status Buffer.       (line 171)
-* magit-insert-unpulled-or-recent-commits: Status Buffer.     (line 255)
-* magit-insert-unpushed-cherries:        Status Buffer.       (line 276)
-* magit-insert-unpushed-to-pushremote:   Status Buffer.       (line 183)
-* magit-insert-unpushed-to-upstream:     Status Buffer.       (line 179)
-* magit-insert-unstaged-changes:         Status Buffer.       (line 159)
-* magit-insert-untracked-files:          Status Buffer.       (line 193)
-* magit-insert-upstream-branch-header:   Status Buffer.       (line 321)
-* magit-insert-user-header:              Status Buffer.       (line 345)
+* magit-insert-tags-header:              Status Buffer.       (line 323)
+* magit-insert-tracked-files:            Status Buffer.       (line 234)
+* magit-insert-unpulled-cherries:        Status Buffer.       (line 264)
+* magit-insert-unpulled-from-pushremote: Status Buffer.       (line 161)
+* magit-insert-unpulled-from-upstream:   Status Buffer.       (line 157)
+* magit-insert-unpulled-or-recent-commits: Status Buffer.     (line 249)
+* magit-insert-unpushed-cherries:        Status Buffer.       (line 270)
+* magit-insert-unpushed-to-pushremote:   Status Buffer.       (line 177)
+* magit-insert-unpushed-to-upstream:     Status Buffer.       (line 173)
+* magit-insert-unpushed-to-upstream-or-recent: Status Buffer. (line 165)
+* magit-insert-unstaged-changes:         Status Buffer.       (line 145)
+* magit-insert-untracked-files:          Status Buffer.       (line 187)
+* magit-insert-upstream-branch-header:   Status Buffer.       (line 315)
+* magit-insert-user-header:              Status Buffer.       (line 339)
 * magit-jump-to-diffstat-or-diff:        Diffing.             (line 218)
-* magit-kill-this-buffer:                Minor Mode for Buffers Visiting Blobs.
-                                                              (line  19)
 * magit-list-repositories:               Repository List.     (line   6)
 * magit-list-submodules:                 Submodules.          (line  18)
-* magit-list-submodules <1>:             Submodules.          (line  96)
+* magit-list-submodules <1>:             Submodules.          (line  97)
 * magit-log:                             Logging.             (line  28)
 * magit-log <1>:                         Commands for Buffers Visiting Files.
                                                               (line  52)
@@ -10459,8 +10445,8 @@ Appendix D Function and Command Index
 * magit-refresh:                         Modes and Buffers.   (line 265)
 * magit-refresh-all:                     Modes and Buffers.   (line 273)
 * magit-refs-set-show-commit-count:      References Buffer.   (line  34)
-* magit-region-sections:                 Section Plumbing.    (line  87)
-* magit-region-values:                   Section Plumbing.    (line 113)
+* magit-region-sections:                 Section Plumbing.    (line  88)
+* magit-region-values:                   Section Plumbing.    (line 114)
 * magit-remote:                          Remotes.             (line  17)
 * magit-remote-add:                      Remotes.             (line  51)
 * magit-remote-configure:                Remotes.             (line  35)
@@ -10469,28 +10455,28 @@ Appendix D Function and Command Index
 * magit-remote-remove:                   Remotes.             (line  63)
 * magit-remote-rename:                   Remotes.             (line  55)
 * magit-remote-set-url:                  Remotes.             (line  59)
-* magit-repolist-column-branch:          Repository List.     (line  51)
-* magit-repolist-column-branches:        Repository List.     (line  58)
-* magit-repolist-column-flag:            Repository List.     (line  64)
-* magit-repolist-column-flags:           Repository List.     (line  76)
-* magit-repolist-column-ident:           Repository List.     (line  40)
-* magit-repolist-column-path:            Repository List.     (line  44)
-* magit-repolist-column-stashes:         Repository List.     (line  61)
+* magit-repolist-column-branch:          Repository List.     (line  52)
+* magit-repolist-column-branches:        Repository List.     (line  59)
+* magit-repolist-column-flag:            Repository List.     (line  65)
+* magit-repolist-column-flags:           Repository List.     (line  77)
+* magit-repolist-column-ident:           Repository List.     (line  41)
+* magit-repolist-column-path:            Repository List.     (line  45)
+* magit-repolist-column-stashes:         Repository List.     (line  62)
 * magit-repolist-column-unpulled-from-pushremote: Repository List.
-                                                              (line  87)
+                                                              (line  88)
 * magit-repolist-column-unpulled-from-upstream: Repository List.
-                                                              (line  83)
+                                                              (line  84)
 * magit-repolist-column-unpushed-to-pushremote: Repository List.
-                                                              (line  95)
+                                                              (line  96)
 * magit-repolist-column-unpushed-to-upstream: Repository List.
-                                                              (line  91)
-* magit-repolist-column-upstream:        Repository List.     (line  54)
-* magit-repolist-column-version:         Repository List.     (line  47)
-* magit-repolist-fetch:                  Repository List.     (line 111)
-* magit-repolist-find-file-other-frame:  Repository List.     (line 115)
-* magit-repolist-mark:                   Repository List.     (line 105)
-* magit-repolist-status:                 Repository List.     (line 102)
-* magit-repolist-unmark:                 Repository List.     (line 108)
+                                                              (line  92)
+* magit-repolist-column-upstream:        Repository List.     (line  55)
+* magit-repolist-column-version:         Repository List.     (line  48)
+* magit-repolist-fetch:                  Repository List.     (line 112)
+* magit-repolist-find-file-other-frame:  Repository List.     (line 116)
+* magit-repolist-mark:                   Repository List.     (line 106)
+* magit-repolist-status:                 Repository List.     (line 103)
+* magit-repolist-unmark:                 Repository List.     (line 109)
 * magit-reset-hard:                      Resetting.           (line  24)
 * magit-reset-index:                     Staging and Unstaging.
                                                               (line  78)
@@ -10500,7 +10486,7 @@ Appendix D Function and Command Index
 * magit-reset-quickly:                   Resetting.           (line   9)
 * magit-reset-soft:                      Resetting.           (line  19)
 * magit-reset-worktree:                  Resetting.           (line  39)
-* magit-reset-worktree <1>:              Wip Modes.           (line  64)
+* magit-reset-worktree <1>:              Wip Modes.           (line  59)
 * magit-restore-window-configuration:    Modes and Buffers.   (line 223)
 * magit-reverse:                         Applying.            (line  47)
 * magit-reverse-in-index:                Staging and Unstaging.
@@ -10520,7 +10506,7 @@ Appendix D Function and Command Index
 * magit-save-window-configuration:       Modes and Buffers.   (line 112)
 * magit-section-backward:                Sections.            (line  33)
 * magit-section-backward-siblings:       Sections.            (line  41)
-* magit-section-case:                    Section Plumbing.    (line 182)
+* magit-section-case:                    Section Plumbing.    (line 184)
 * magit-section-cycle:                   Sections.            (line 148)
 * magit-section-cycle-diffs:             Sections.            (line 163)
 * magit-section-cycle-global:            Sections.            (line 167)
@@ -10528,8 +10514,8 @@ Appendix D Function and Command Index
 * magit-section-forward-siblings:        Sections.            (line  46)
 * magit-section-hide:                    Sections.            (line 189)
 * magit-section-hide-children:           Sections.            (line 201)
-* magit-section-ident:                   Section Plumbing.    (line 126)
-* magit-section-match:                   Section Plumbing.    (line 134)
+* magit-section-ident:                   Section Plumbing.    (line 127)
+* magit-section-match:                   Section Plumbing.    (line 135)
 * magit-section-set-window-start:        Sections.            (line  76)
 * magit-section-show:                    Sections.            (line 186)
 * magit-section-show-children:           Sections.            (line 196)
@@ -10545,7 +10531,7 @@ Appendix D Function and Command Index
 * magit-section-toggle:                  Sections.            (line 144)
 * magit-section-toggle-children:         Sections.            (line 204)
 * magit-section-up:                      Sections.            (line  50)
-* magit-section-value-if:                Section Plumbing.    (line 173)
+* magit-section-value-if:                Section Plumbing.    (line 174)
 * magit-sequence-abort:                  Cherry Picking.      (line  91)
 * magit-sequence-abort <1>:              Cherry Picking.      (line 126)
 * magit-sequence-continue:               Cherry Picking.      (line  85)
@@ -10610,13 +10596,13 @@ Appendix D Function and Command Index
 * magit-status-maybe-update-revision-buffer: Sections.        (line 101)
 * magit-status-maybe-update-stash-buffer: Sections.           (line 106)
 * magit-status-quick:                    Status Buffer.       (line  70)
-* magit-submodule:                       Submodules.          (line  55)
-* magit-submodule-add:                   Submodules.          (line  68)
-* magit-submodule-populate:              Submodules.          (line  80)
-* magit-submodule-register:              Submodules.          (line  74)
-* magit-submodule-synchronize:           Submodules.          (line  88)
-* magit-submodule-unpopulate:            Submodules.          (line  93)
-* magit-submodule-update:                Submodules.          (line  84)
+* magit-submodule:                       Submodules.          (line  56)
+* magit-submodule-add:                   Submodules.          (line  69)
+* magit-submodule-populate:              Submodules.          (line  81)
+* magit-submodule-register:              Submodules.          (line  75)
+* magit-submodule-synchronize:           Submodules.          (line  89)
+* magit-submodule-unpopulate:            Submodules.          (line  94)
+* magit-submodule-update:                Submodules.          (line  85)
 * magit-subtree:                         Subtree.             (line   9)
 * magit-subtree-add:                     Subtree.             (line  24)
 * magit-subtree-add-commit:              Subtree.             (line  28)
@@ -10662,9 +10648,9 @@ Appendix D Function and Command Index
 * magit-version:                         Running Git.         (line 195)
 * magit-version <1>:                     Debugging Tools.     (line  11)
 * magit-visit-ref:                       References Buffer.   (line 159)
-* magit-wip-commit:                      Wip Modes.           (line  85)
-* magit-wip-log:                         Wip Modes.           (line  47)
-* magit-wip-log-current:                 Wip Modes.           (line  55)
+* magit-wip-commit:                      Wip Modes.           (line  80)
+* magit-wip-log:                         Wip Modes.           (line  42)
+* magit-wip-log-current:                 Wip Modes.           (line  50)
 * magit-worktree:                        Worktree.            (line   9)
 * magit-worktree-branch:                 Worktree.            (line  16)
 * magit-worktree-checkout:               Worktree.            (line  13)
@@ -10689,12 +10675,12 @@ Appendix E Variable Index
  [index ]
 * Menu:
 
-* auto-revert-buffer-list-filter:        Modes and Buffers.   (line 395)
-* auto-revert-interval:                  Modes and Buffers.   (line 391)
-* auto-revert-mode:                      Modes and Buffers.   (line 379)
-* auto-revert-stop-on-user-input:        Modes and Buffers.   (line 387)
-* auto-revert-use-notify:                Modes and Buffers.   (line 368)
-* auto-revert-verbose:                   Modes and Buffers.   (line 416)
+* auto-revert-buffer-list-filter:        Modes and Buffers.   (line 396)
+* auto-revert-interval:                  Modes and Buffers.   (line 392)
+* auto-revert-mode:                      Modes and Buffers.   (line 380)
+* auto-revert-stop-on-user-input:        Modes and Buffers.   (line 388)
+* auto-revert-use-notify:                Modes and Buffers.   (line 369)
+* auto-revert-verbose:                   Modes and Buffers.   (line 417)
 * branch.autoSetupMerge:                 Branching.           (line 394)
 * branch.autoSetupRebase:                Branching.           (line 408)
 * branch.NAME.description:               Branching.           (line 365)
@@ -10716,7 +10702,7 @@ Appendix E Variable Index
 * global-auto-revert-mode:               Modes and Buffers.   (line 343)
 * magit-auto-revert-immediately:         Modes and Buffers.   (line 352)
 * magit-auto-revert-mode:                Modes and Buffers.   (line 339)
-* magit-auto-revert-tracked-only:        Modes and Buffers.   (line 373)
+* magit-auto-revert-tracked-only:        Modes and Buffers.   (line 374)
 * magit-bisect-show-graph:               Bisecting.           (line  57)
 * magit-blame-disable-modes:             Blaming.             (line 165)
 * magit-blame-echo-style:                Blaming.             (line 151)
@@ -10744,7 +10730,7 @@ Appendix E Variable Index
 * magit-commit-show-diff:                Committing.          (line 221)
 * magit-commit-squash-confirm:           Committing.          (line 269)
 * magit-completing-read-function:        Completion Confirmation and the Selection.
-                                                              (line 344)
+                                                              (line 340)
 * magit-define-global-key-bindings:      Essential Settings.  (line 239)
 * magit-diff-adjust-tab-width:           Diffing.             (line 250)
 * magit-diff-buffer-file-locked:         Commands for Buffers Visiting Files.
@@ -10759,8 +10745,10 @@ Appendix E Variable Index
 * magit-diff-refine-hunk:                Diffing.             (line 236)
 * magit-diff-refine-ignore-whitespace:   Diffing.             (line 246)
 * magit-diff-unmarked-lines-keep-foreground: Diffing.         (line 338)
+* magit-diff-visit-prefer-worktree:      Visiting Files and Blobs.
+                                                              (line  92)
 * magit-diff-visit-previous-blob:        Visiting Files and Blobs.
-                                                              (line  66)
+                                                              (line 126)
 * magit-direct-use-buffer-arguments:     Transient Arguments and Buffer Variables.
                                                               (line  73)
 * magit-display-buffer-function:         Modes and Buffers.   (line  57)
@@ -10779,20 +10767,20 @@ Appendix E Variable Index
 * magit-keep-region-overlay:             Completion Confirmation and the Selection.
                                                               (line 294)
 * magit-list-refs-sortby:                Completion Confirmation and the Selection.
-                                                              (line 415)
+                                                              (line 404)
 * magit-log-auto-more:                   Logging.             (line 165)
 * magit-log-buffer-file-locked:          Commands for Buffers Visiting Files.
                                                               (line 124)
 * magit-log-margin:                      Logging.             (line 223)
 * magit-log-margin-show-committer-date:  Logging.             (line 255)
-* magit-log-section-commit-count:        Status Buffer.       (line 265)
+* magit-log-section-commit-count:        Status Buffer.       (line 259)
 * magit-log-select-margin:               Logging.             (line 304)
 * magit-log-show-color-graph-limit:      Logging.             (line 174)
 * magit-log-show-refname-after-summary:  Logging.             (line 170)
 * magit-log-show-signatures-limit:       Logging.             (line 180)
 * magit-log-trace-definition-function:   Diffing.             (line 192)
-* magit-module-sections-hook:            Status Buffer.       (line 364)
-* magit-module-sections-nested:          Status Buffer.       (line 367)
+* magit-module-sections-hook:            Status Buffer.       (line 358)
+* magit-module-sections-nested:          Status Buffer.       (line 361)
 * magit-no-confirm:                      Completion Confirmation and the Selection.
                                                               (line  21)
 * magit-pop-revision-stack-format:       Committing.          (line 374)
@@ -10828,21 +10816,21 @@ Appendix E Variable Index
 * magit-revision-insert-related-refs:    Diffing.             (line 366)
 * magit-revision-show-gravatars:         Diffing.             (line 375)
 * magit-revision-use-hash-sections:      Diffing.             (line 391)
-* magit-root-section:                    Section Plumbing.    (line 197)
+* magit-root-section:                    Section Plumbing.    (line 199)
 * magit-save-repository-buffers:         Modes and Buffers.   (line 314)
 * magit-section-cache-visibility:        Sections.            (line 229)
 * magit-section-initial-visibility-alist: Sections.           (line 213)
 * magit-section-movement-hook:           Sections.            (line  63)
 * magit-section-set-visibility-hook:     Sections.            (line 239)
-* magit-section-show-child-count:        Sections.            (line 366)
-* magit-section-visibility-indicator:    Sections.            (line 256)
+* magit-section-show-child-count:        Sections.            (line 375)
+* magit-section-visibility-indicators:   Sections.            (line 256)
 * magit-shell-command-verbose-prompt:    Running Git.         (line 115)
 * magit-stashes-margin:                  Stashing.            (line 119)
-* magit-status-file-list-limit:          Status Buffer.       (line 230)
-* magit-status-headers-hook:             Status Buffer.       (line 297)
-* magit-status-margin:                   Status Buffer.       (line 408)
-* magit-status-sections-hook:            Status Buffer.       (line 122)
-* magit-status-show-untracked-files:     Status Buffer.       (line 197)
+* magit-status-file-list-limit:          Status Buffer.       (line 224)
+* magit-status-headers-hook:             Status Buffer.       (line 291)
+* magit-status-margin:                   Status Buffer.       (line 402)
+* magit-status-sections-hook:            Status Buffer.       (line 103)
+* magit-status-show-untracked-files:     Status Buffer.       (line 191)
 * magit-submodule-list-columns:          Submodules.          (line  25)
 * magit-this-process:                    Calling Git.         (line 231)
 * magit-uniquify-buffer-names:           Modes and Buffers.   (line 190)
@@ -10850,18 +10838,10 @@ Appendix E Variable Index
                                                               (line  52)
 * magit-update-other-window-delay:       Sections.            (line 121)
 * magit-visit-ref-behavior:              References Buffer.   (line 168)
-* magit-wip-after-apply-mode:            Wip Modes.           (line 172)
-* magit-wip-after-apply-mode-lighter:    Wip Modes.           (line 208)
-* magit-wip-after-save-local-mode-lighter: Wip Modes.         (line 205)
-* magit-wip-after-save-mode:             Wip Modes.           (line 167)
-* magit-wip-before-change-mode:          Wip Modes.           (line 185)
-* magit-wip-before-change-mode-lighter:  Wip Modes.           (line 211)
-* magit-wip-initial-backup-mode:         Wip Modes.           (line 189)
-* magit-wip-initial-backup-mode-lighter: Wip Modes.           (line 214)
-* magit-wip-merge-branch:                Wip Modes.           (line 104)
+* magit-wip-merge-branch:                Wip Modes.           (line  99)
 * magit-wip-mode:                        Wip Modes.           (line  30)
-* magit-wip-mode-lighter:                Wip Modes.           (line  98)
-* magit-wip-namespace:                   Wip Modes.           (line  91)
+* magit-wip-mode-lighter:                Wip Modes.           (line  93)
+* magit-wip-namespace:                   Wip Modes.           (line  86)
 * notes.displayRef:                      Notes.               (line  57)
 * pull.rebase:                           Branching.           (line 373)
 * remote.NAME.fetch:                     Remotes.             (line 108)
@@ -10871,191 +10851,190 @@ Appendix E Variable Index
 * remote.NAME.url:                       Remotes.             (line 104)
 * remote.pushDefault:                    Branching.           (line 385)
 
-
 
 Tag Table:
-Node: Top776
-Node: Introduction3572
-Node: Installation8272
-Node: Installing from Melpa8600
-Node: Installing from the Git Repository9671
-Node: Post-Installation Tasks12721
-Node: Getting Started14002
-Node: Interface Concepts19809
-Node: Modes and Buffers20188
-Ref: Switching Buffers21686
-Ref: Naming Buffers26326
-Ref: Quitting Windows29281
-Ref: Automatic Refreshing of Magit Buffers31078
-Ref: Automatic Saving of File-Visiting Buffers33790
-Ref: Automatic Reverting of File-Visiting Buffers34779
-Ref: Risk of Reverting Automatically39567
-Node: Sections41834
-Ref: Section Movement42639
-Ref: Section Visibility48004
-Ref: Section Hooks54578
-Ref: Section Types and Values56863
-Ref: Section Options58162
-Node: Transient Commands58541
-Node: Transient Arguments and Buffer Variables60015
-Node: Completion Confirmation and the Selection67024
-Ref: Action Confirmation67285
-Ref: Completion and Confirmation75642
-Ref: The Selection78673
-Ref: The hunk-internal region81410
-Ref: Support for Completion Frameworks82334
-Ref: Additional Completion Options87034
-Node: Mouse Support87484
-Node: Running Git88060
-Ref: Viewing Git Output88180
-Ref: Git Process Status90080
-Ref: Running Git Manually91178
-Ref: Git Executable93751
-Ref: Global Git Arguments96638
-Node: Inspecting97353
-Node: Status Buffer98500
-Ref: Status Sections103400
-Ref: Status File List Sections106119
-Ref: Status Log Sections108692
-Ref: Status Header Sections110042
-Ref: Status Module Sections112533
-Ref: Status Options114895
-Node: Repository List116164
-Node: Logging120940
-Ref: Refreshing Logs123671
-Ref: Log Buffer125015
-Ref: Log Margin129732
-Ref: Select from Log132789
-Ref: Reflog134905
-Ref: Cherries136452
-Node: Diffing138222
-Ref: Refreshing Diffs142167
-Ref: Commands Available in Diffs145755
-Ref: Diff Options148150
-Ref: Revision Buffer154122
-Node: Ediffing157347
-Node: References Buffer163385
-Ref: References Sections173925
-Node: Bisecting174710
-Node: Visiting Files and Blobs177017
-Ref: General-Purpose Visit Commands177459
-Ref: Visiting Files and Blobs from a Diff178277
-Node: Blaming181509
-Node: Manipulating188487
-Node: Creating Repository188829
-Node: Cloning Repository189366
-Node: Staging and Unstaging195805
-Ref: Staging from File-Visiting Buffers199727
-Node: Applying200740
-Node: Committing202813
-Ref: Initiating a Commit203438
-Ref: Creating a new commit203750
-Ref: Editing the last commit203860
-Ref: Editing any reachable commit205839
-Ref: Editing any reachable commit and rebasing immediately210252
-Ref: Options used by commit commands211900
-Ref: Used by all or most commit commands211972
-Ref: Used by all squash and fixup commands214201
-Ref: Used by specific commit commands214749
-Ref: Editing Commit Messages215073
-Ref: Using the Revision Stack217627
-Ref: Commit Pseudo Headers220557
-Ref: Commit Mode and Hooks221709
-Ref: Commit Message Conventions224418
-Node: Branching226288
-Ref: The Two Remotes226409
-Ref: Branch Commands228974
-Ref: Branch Git Variables241700
-Ref: Auxiliary Branch Commands246945
-Node: Merging247962
-Node: Resolving Conflicts252116
-Node: Rebasing257486
-Ref: Editing Rebase Sequences262444
-Ref: Information About In-Progress Rebase267673
-Ref: Rebasing-Footnote-1276665
-Node: Cherry Picking277261
-Ref: Reverting281569
-Node: Resetting282929
-Node: Stashing284753
-Node: Transferring290986
-Node: Remotes291208
-Ref: Remote Commands291305
-Ref: Remote Git Variables295249
-Node: Fetching296433
-Node: Pulling298916
-Node: Pushing299942
-Node: Plain Patches304229
-Node: Maildir Patches305700
-Node: Miscellaneous307179
-Node: Tagging307525
-Node: Notes309418
-Node: Submodules311753
-Ref: Listing Submodules311914
-Ref: Submodule Transient313964
-Node: Subtree316311
-Node: Worktree318242
-Node: Sparse checkouts319318
-Node: Bundle322090
-Node: Common Commands322465
-Node: Wip Modes325091
-Ref: Wip Graph329933
-Ref: Legacy Wip Modes332167
-Node: Commands for Buffers Visiting Files334975
-Node: Minor Mode for Buffers Visiting Blobs343200
-Node: Customizing343998
-Node: Per-Repository Configuration345590
-Node: Essential Settings347844
-Ref: Safety348133
-Ref: Performance349808
-Ref: Log Performance352599
-Ref: Diff Performance353898
-Ref: Refs Buffer Performance355239
-Ref: Committing Performance355812
-Ref: Microsoft Windows Performance356792
-Ref: MacOS Performance357879
-Ref: Global Bindings358762
-Ref: Essential Settings-Footnote-1360935
-Node: Plumbing361017
-Node: Calling Git361842
-Ref: Getting a Value from Git363301
-Ref: Calling Git for Effect366913
-Node: Section Plumbing372811
-Ref: Creating Sections372963
-Ref: Section Selection376756
-Ref: Matching Sections378429
-Node: Refreshing Buffers384243
-Node: Conventions387383
-Ref: Theming Faces387547
-Node: FAQ395580
-Node: FAQ - How to ...?396016
-Ref: How to pronounce Magit?396149
-Ref: How to show git's output?396841
-Ref: How to install the gitman info manual?397458
-Ref: How to show diffs for gpg-encrypted files?398263
-Ref: How does branching and pushing work?398672
-Ref: Should I disable VC?398836
-Node: FAQ - Issues and Errors399319
-Ref: Magit is slow399464
-Ref: I changed several thousand files at once and now Magit is unusable399610
-Ref: I am having problems committing400149
-Ref: I am using MS Windows and cannot push with Magit400414
-Ref: I am using macOS and SOMETHING works in shell but not in Magit400812
-Ref: Expanding a file to show the diff causes it to disappear401399
-Ref: Point is wrong in the COMMIT_EDITMSG buffer401749
-Ref: The mode-line information isn't always up-to-date402573
-Ref: A branch and tag sharing the same name breaks SOMETHING403404
-Ref: My Git hooks work on the command-line but not inside Magit404052
-Ref: git-commit-mode isn't used when committing from the command-line404644
-Ref: Point ends up inside invisible text when jumping to a file-visiting buffer406632
-Ref: I am no longer able to save popup defaults407224
-Node: Debugging Tools408019
-Node: Keystroke Index411954
-Node: Function and Command Index450050
-Node: Variable Index501706
+Node: Top774
+Node: Introduction3569
+Node: Installation8269
+Node: Installing from Melpa8597
+Node: Installing from the Git Repository9668
+Node: Post-Installation Tasks12863
+Node: Getting Started14144
+Node: Interface Concepts19951
+Node: Modes and Buffers20330
+Ref: Switching Buffers21828
+Ref: Naming Buffers26480
+Ref: Quitting Windows29453
+Ref: Automatic Refreshing of Magit Buffers31256
+Ref: Automatic Saving of File-Visiting Buffers33986
+Ref: Automatic Reverting of File-Visiting Buffers34981
+Ref: Risk of Reverting Automatically39798
+Node: Sections42065
+Ref: Section Movement42870
+Ref: Section Visibility48236
+Ref: Section Hooks55246
+Ref: Section Types and Values57567
+Ref: Section Options58866
+Node: Transient Commands59245
+Node: Transient Arguments and Buffer Variables60719
+Node: Completion Confirmation and the Selection67728
+Ref: Action Confirmation67989
+Ref: Completion and Confirmation76346
+Ref: The Selection79383
+Ref: The hunk-internal region82120
+Ref: Support for Completion Frameworks83044
+Ref: Additional Completion Options87117
+Node: Mouse Support87567
+Node: Running Git88143
+Ref: Viewing Git Output88263
+Ref: Git Process Status90163
+Ref: Running Git Manually91261
+Ref: Git Executable93834
+Ref: Global Git Arguments96721
+Node: Inspecting97436
+Node: Status Buffer98583
+Ref: Status Sections102707
+Ref: Status File List Sections106169
+Ref: Status Log Sections108739
+Ref: Status Header Sections110089
+Ref: Status Module Sections112580
+Ref: Status Options114954
+Node: Repository List116229
+Node: Logging121016
+Ref: Refreshing Logs123747
+Ref: Log Buffer125091
+Ref: Log Margin129808
+Ref: Select from Log132871
+Ref: Reflog134993
+Ref: Cherries136546
+Node: Diffing138322
+Ref: Refreshing Diffs142267
+Ref: Commands Available in Diffs145855
+Ref: Diff Options148250
+Ref: Revision Buffer154246
+Node: Ediffing157500
+Node: References Buffer163544
+Ref: References Sections174107
+Node: Bisecting174892
+Node: Visiting Files and Blobs177199
+Ref: General-Purpose Visit Commands177641
+Ref: Visiting Files and Blobs from a Diff178459
+Node: Blaming183707
+Node: Manipulating190685
+Node: Creating Repository191027
+Node: Cloning Repository191564
+Node: Staging and Unstaging198003
+Ref: Staging from File-Visiting Buffers201931
+Node: Applying202944
+Node: Committing205017
+Ref: Initiating a Commit205642
+Ref: Creating a new commit205954
+Ref: Editing the last commit206064
+Ref: Editing any reachable commit208043
+Ref: Editing any reachable commit and rebasing immediately212456
+Ref: Options used by commit commands214104
+Ref: Used by all or most commit commands214176
+Ref: Used by all squash and fixup commands216405
+Ref: Used by specific commit commands216959
+Ref: Editing Commit Messages217283
+Ref: Using the Revision Stack219837
+Ref: Commit Pseudo Headers222797
+Ref: Commit Mode and Hooks223949
+Ref: Commit Message Conventions226658
+Node: Branching228546
+Ref: The Two Remotes228667
+Ref: Branch Commands231232
+Ref: Branch Git Variables243970
+Ref: Auxiliary Branch Commands249215
+Node: Merging250232
+Node: Resolving Conflicts254386
+Node: Rebasing259756
+Ref: Editing Rebase Sequences264714
+Ref: Information About In-Progress Rebase269943
+Ref: Rebasing-Footnote-1278935
+Node: Cherry Picking279531
+Ref: Reverting283839
+Node: Resetting285199
+Node: Stashing287023
+Node: Transferring293262
+Node: Remotes293484
+Ref: Remote Commands293581
+Ref: Remote Git Variables297525
+Node: Fetching298709
+Node: Pulling301192
+Node: Pushing302218
+Node: Plain Patches306505
+Node: Maildir Patches307976
+Node: Miscellaneous309455
+Node: Tagging309801
+Node: Notes311694
+Node: Submodules314029
+Ref: Listing Submodules314190
+Ref: Submodule Transient316251
+Node: Subtree318604
+Node: Worktree320535
+Node: Sparse checkouts321611
+Node: Bundle324383
+Node: Common Commands324758
+Node: Wip Modes327384
+Ref: Wip Graph331958
+Node: Commands for Buffers Visiting Files334397
+Node: Minor Mode for Buffers Visiting Blobs342736
+Node: Customizing343899
+Node: Per-Repository Configuration345491
+Node: Essential Settings347745
+Ref: Safety348034
+Ref: Performance349709
+Ref: Log Performance352500
+Ref: Diff Performance353799
+Ref: Refs Buffer Performance355140
+Ref: Committing Performance355713
+Ref: Microsoft Windows Performance356693
+Ref: MacOS Performance357780
+Ref: Global Bindings358663
+Ref: Essential Settings-Footnote-1360836
+Node: Plumbing360918
+Node: Calling Git361743
+Ref: Getting a Value from Git363202
+Ref: Calling Git for Effect366820
+Node: Section Plumbing372759
+Ref: Creating Sections372911
+Ref: Section Selection376721
+Ref: Matching Sections378418
+Node: Refreshing Buffers384320
+Node: Conventions387460
+Ref: Theming Faces387624
+Node: FAQ395657
+Node: FAQ - How to ...?396093
+Ref: How to pronounce Magit?396226
+Ref: How to show git's output?396918
+Ref: How to install the gitman info manual?397535
+Ref: How to show diffs for gpg-encrypted files?398340
+Ref: How does branching and pushing work?398749
+Ref: Should I disable VC?398913
+Node: FAQ - Issues and Errors399396
+Ref: Magit is slow399541
+Ref: I changed several thousand files at once and now Magit is unusable399687
+Ref: I am having problems committing400226
+Ref: I am using MS Windows and cannot push with Magit400491
+Ref: I am using macOS and SOMETHING works in shell but not in Magit400889
+Ref: Expanding a file to show the diff causes it to disappear401476
+Ref: Point is wrong in the COMMIT_EDITMSG buffer401826
+Ref: The mode-line information isn't always up-to-date402650
+Ref: A branch and tag sharing the same name breaks SOMETHING403481
+Ref: My Git hooks work on the command-line but not inside Magit404129
+Ref: git-commit-mode isn't used when committing from the command-line404721
+Ref: Point ends up inside invisible text when jumping to a file-visiting buffer406709
+Ref: I am no longer able to save popup defaults407301
+Node: Debugging Tools408094
+Node: Keystroke Index412029
+Node: Function and Command Index450125
+Node: Variable Index501697
 
 End Tag Table
 
 
 Local Variables:
 coding: utf-8
+Info-documentlanguage: en
 End:

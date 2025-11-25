@@ -6,8 +6,8 @@
 ;; Maintainer: Jonas Bernoulli <emacs.emacsql@jonas.bernoulli.dev>
 ;; Homepage: https://github.com/magit/emacsql
 
-;; Package-Version: 20250601.1009
-;; Package-Revision: ced062890061
+;; Package-Version: 20251116.1655
+;; Package-Revision: e1908de2cf2c
 ;; Package-Requires: ((emacs "26.1"))
 
 ;; SPDX-License-Identifier: Unlicense
@@ -18,6 +18,11 @@
 
 ;; PostgreSQL and MySQL are also supported, but use of these connectors
 ;; is not recommended.
+
+;; Any readable lisp value can be stored as a value in EmacSQL,
+;; including numbers, strings, symbols, lists, vectors, and closures.
+;; EmacSQL has no concept of TEXT values; it's all just lisp objects.
+;; The lisp object `nil' corresponds 1:1 with NULL in the database.
 
 ;; See README.md for much more complete documentation.
 
@@ -33,7 +38,7 @@
   "The EmacSQL SQL database front-end."
   :group 'comm)
 
-(defconst emacsql-version "4.3.1")
+(defconst emacsql-version "4.3.3")
 
 (defvar emacsql-global-timeout 30
   "Maximum number of seconds to wait before bailing out on a SQL command.

@@ -1,5 +1,5 @@
 ;; -*- no-byte-compile: t; lexical-binding: nil -*-
-(define-package "citeproc" "20250525.1011"
+(define-package "citeproc" "20251103.716"
   "A CSL 1.0.2 Citation Processor."
   '((emacs             "26")
     (dash              "2.13.0")
@@ -11,8 +11,8 @@
     (parsebib          "2.4")
     (compat            "28.1"))
   :url "https://github.com/andras-simonyi/citeproc-el"
-  :commit "e3bf1f80bcd64edf4afef564c0d94d38aa567d61"
-  :revdesc "e3bf1f80bcd6"
+  :commit "a3d62ab8e40a75fcfc6e4c0c107e3137b4db6db8"
+  :revdesc "a3d62ab8e40a"
   :keywords '("bib")
   :authors '(("András Simonyi" . "andras.simonyi@gmail.com"))
   :maintainers '(("András Simonyi" . "andras.simonyi@gmail.com")))

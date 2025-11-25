@@ -4,10 +4,10 @@
 
 ;; Author: John Kitchin <jkitchin@andrew.cmu.edu>
 ;; URL: https://github.com/jkitchin/org-ref
-;; Package-Version: 20250301.1918
-;; Package-Revision: edbb80863ef6
+;; Package-Version: 20251123.1710
+;; Package-Revision: 5275e58bca7e
 ;; Keywords: org-mode, cite, ref, label
-;; Package-Requires: ((org "9.4") (dash "0") (s "0") (f "0") (htmlize "0") (hydra "0") (avy "0") (parsebib "0") (bibtex-completion "0") (citeproc "0") (ox-pandoc "0") (request "0"))
+;; Package-Requires: ((org "9.4") (htmlize "0") (transient "0") (avy "0") (parsebib "0") (bibtex-completion "0") (citeproc "0") (ox-pandoc "0") (request "0"))
 ;; This file is not currently part of GNU Emacs.
 
 ;; This program is free software; you can redistribute it and/or
@@ -45,7 +45,7 @@
       org-ref-insert-cite-function 'org-ref-insert-cite-link
       org-ref-insert-label-function 'org-ref-insert-label-link
       org-ref-insert-ref-function 'org-ref-insert-ref-link
-      org-ref-cite-onclick-function (lambda (_) (org-ref-citation-hydra/body)))
+      org-ref-cite-onclick-function (lambda (_) (org-ref-citation-menu)))
 
 
 ;;* The end

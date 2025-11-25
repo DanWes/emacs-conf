@@ -9,13 +9,13 @@
 ;; Homepage: https://github.com/tarsius/ol-notmuch
 ;; Keywords: hypermedia mail
 
-;; Package-Version: 20250531.2228
-;; Package-Revision: 06288ed5ec08
+;; Package-Version: 20251101.2058
+;; Package-Revision: 7655f5ea25ea
 ;; Package-Requires: (
-;;     (emacs "29.1")
+;;     (emacs  "29.1")
 ;;     (compat "30.1")
-;;     (notmuch "0.38.2")
-;;     (org "9.7"))
+;;     (notmuch "0.38")
+;;     (org     "9.7"))
 
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 

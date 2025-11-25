@@ -1,4 +1,4 @@
-This is ivy.info, produced by makeinfo version 7.1.1 from ivy.texi.
+This is ivy.info, produced by makeinfo version 7.2 from ivy.texi.
 
 Ivy manual, version 0.15.1
 
@@ -117,7 +117,6 @@ API
 * Example - counsel-describe-function::
 * Example - counsel-locate::
 * Example - ivy-read-with-extra-properties::
-
 
 
 File: ivy.info,  Node: Introduction,  Next: Installation,  Prev: Top,  Up: Top
@@ -1911,60 +1910,60 @@ File: ivy.info,  Node: Keystroke Index,  Prev: Variable Index,  Up: Top
 * w:                                     Hydra in the minibuffer.
                                                                (line 55)
 
-
 
 Tag Table:
-Node: Top1192
-Node: Introduction3101
-Node: Installation5616
-Node: Installing from Emacs Package Manager5988
-Node: Installing from the Git repository7235
-Node: Getting started8062
-Node: Basic customization8369
-Node: Key bindings8969
-Node: Global key bindings9161
-Node: Minibuffer key bindings11582
-Node: Key bindings for navigation12814
-Node: Key bindings for single selection action then exit minibuffer14021
-Node: Key bindings for multiple selections and actions keep minibuffer open16704
-Node: Key bindings that alter the minibuffer input19326
-Node: Other key bindings21275
-Node: Hydra in the minibuffer21653
-Node: Saving the current completion session to a buffer24071
-Node: Completion Styles25483
-Node: ivy--regex-plus27246
-Node: ivy--regex-ignore-order28733
-Node: ivy--regex-fuzzy29099
-Node: Customization29590
-Node: Faces29776
-Node: Defcustoms32214
-Node: Actions33554
-Node: What are actions?33880
-Node: How can different actions be called?34698
-Node: How to modify the actions list?35265
-Node: Example - add two actions to each command35925
-Node: How to undo adding the two actions36885
-Node: How to add actions to a specific command37339
-Node: Example - define a new command with several actions37755
-Node: Test the above function with ivy-occur38692
-Node: Packages39536
-Node: Commands40504
-Node: File Name Completion40689
-Node: Using TRAMP42698
-Node: Buffer Name Completion44195
-Node: Counsel commands44823
-Node: API45470
-Node: Required arguments for ivy-read46048
-Node: Optional arguments for ivy-read46567
-Node: Example - counsel-describe-function50015
-Node: Example - counsel-locate52960
-Node: Example - ivy-read-with-extra-properties56805
-Node: Variable Index58091
-Node: Keystroke Index65215
+Node: Top1190
+Node: Introduction3098
+Node: Installation5613
+Node: Installing from Emacs Package Manager5985
+Node: Installing from the Git repository7232
+Node: Getting started8059
+Node: Basic customization8366
+Node: Key bindings8966
+Node: Global key bindings9158
+Node: Minibuffer key bindings11579
+Node: Key bindings for navigation12811
+Node: Key bindings for single selection action then exit minibuffer14018
+Node: Key bindings for multiple selections and actions keep minibuffer open16701
+Node: Key bindings that alter the minibuffer input19323
+Node: Other key bindings21272
+Node: Hydra in the minibuffer21650
+Node: Saving the current completion session to a buffer24068
+Node: Completion Styles25480
+Node: ivy--regex-plus27243
+Node: ivy--regex-ignore-order28730
+Node: ivy--regex-fuzzy29096
+Node: Customization29587
+Node: Faces29773
+Node: Defcustoms32211
+Node: Actions33551
+Node: What are actions?33877
+Node: How can different actions be called?34695
+Node: How to modify the actions list?35262
+Node: Example - add two actions to each command35922
+Node: How to undo adding the two actions36882
+Node: How to add actions to a specific command37336
+Node: Example - define a new command with several actions37752
+Node: Test the above function with ivy-occur38689
+Node: Packages39533
+Node: Commands40501
+Node: File Name Completion40686
+Node: Using TRAMP42695
+Node: Buffer Name Completion44192
+Node: Counsel commands44820
+Node: API45467
+Node: Required arguments for ivy-read46045
+Node: Optional arguments for ivy-read46564
+Node: Example - counsel-describe-function50012
+Node: Example - counsel-locate52957
+Node: Example - ivy-read-with-extra-properties56802
+Node: Variable Index58088
+Node: Keystroke Index65212
 
 End Tag Table
 
 
 Local Variables:
 coding: utf-8
+Info-documentlanguage: en
 End:

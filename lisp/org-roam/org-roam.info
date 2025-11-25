@@ -1,4 +1,4 @@
-This is org-roam.info, produced by makeinfo version 7.1.1 from
+This is org-roam.info, produced by makeinfo version 7.2 from
 org-roam.texi.
 
      Copyright (C) 2020-2025 Jethro Kuan <jethrokuan95@gmail.com>
@@ -186,7 +186,6 @@ Appendix
 
 * Note-taking Workflows::
 * Ecosystem::
-
 
 
 File: org-roam.info,  Node: Introduction,  Next: Target Audience,  Prev: Top,  Up: Top
@@ -1496,7 +1495,6 @@ This protocol finds or creates a new note with a given ‘ROAM_REFS’:
 
  [image src="images/roam-ref.gif" ]
 
-
    To use this, create the following bookmarklet
 (https://en.wikipedia.org/wiki/Bookmarklet) in your browser:
 
@@ -1792,7 +1790,6 @@ enable it, and bind the appropriate interactive functions:
      (define-key winner-mode-map (kbd "<M-left>") #'winner-undo)
      (define-key winner-mode-map (kbd "<M-right>") #'winner-redo)
 
-
 
 File: org-roam.info,  Node: Versioning Notes,  Next: Full-text search with Deft,  Prev: Browsing History with winner-mode,  Up: The Org-mode Ecosystem
 
@@ -1865,7 +1862,6 @@ screenshot and yank images from the web into your notes:
 
  [image src="images/org-download.gif" ]
 
-
 Figure: org-download
 
      (use-package org-download
@@ -1885,7 +1881,6 @@ mathpix.el (https://github.com/jethrokuan/mathpix.el) uses Mathpix's
 (https://mathpix.com/) API to convert clips into latex equations:
 
  [image src="images/mathpix.gif" ]
-
 
 Figure: mathpix
 
@@ -2406,97 +2401,98 @@ Emacs 30.1 (Org mode 9.7.29)
 
 
 Tag Table:
-Node: Top756
-Node: Introduction4250
-Ref: Introduction-Footnote-16385
-Node: Target Audience6494
-Node: A Brief Introduction to the Zettelkasten Method8368
-Node: Installation11504
-Node: Installing from MELPA11833
-Node: Installing from Source12842
-Node: Getting Started15742
-Node: The Org-roam Node16034
-Node: Links between Nodes16847
-Node: Setting up Org-roam17250
-Node: Creating and Linking Nodes18855
-Node: Customizing Node Completions20569
-Node: Customizing Node Caching22754
-Node: How to cache22990
-Node: What to cache23287
-Node: When to cache25419
-Node: The Org-roam Buffer26191
-Node: Navigating the Org-roam Buffer27648
-Node: Configuring what is displayed in the buffer28361
-Node: Configuring the Org-roam buffer display30170
-Node: Styling the Org-roam buffer31668
-Node: Node Properties31880
-Node: Standard Org properties32099
-Node: Titles and Aliases32444
-Node: Tags33439
-Node: Refs34099
-Node: Citations35301
-Node: Using the Cached Information35867
-Node: Completion37014
-Node: Completing within Link Brackets37809
-Node: Completing anywhere38259
-Node: Encryption39039
-Node: The Templating System39795
-Node: Template Walkthrough40510
-Node: Org-roam Template Expansion42330
-Node: Extensions44196
-Node: org-roam-protocol44432
-Node: Installation (1)44894
-Node: Linux45729
-Node: Mac OS47251
-Ref: Testing org-protocol49988
-Node: Windows50997
-Node: The roam-node protocol51740
-Node: The roam-ref protocol52127
-Node: org-roam-graph53306
-Node: Graph Options55207
-Node: org-roam-dailies56229
-Node: Configuration56516
-Node: Usage57331
-Node: org-roam-export59150
-Node: Performance Optimization59668
-Node: Garbage Collection59874
-Node: The Org-mode Ecosystem60668
-Node: Browsing History with winner-mode61165
-Node: Versioning Notes62037
-Node: Full-text search with Deft62828
-Node: Org-journal63579
-Node: Org-download64391
-Node: mathpixel64909
-Node: Org-noter / Interleave65487
-Node: Bibliography65879
-Node: Spaced Repetition66636
-Node: FAQ67292
-Node: How do I have more than one Org-roam directory?67760
-Node: How do I create a note whose title already matches one of the candidates?69331
-Node: How can I stop Org-roam from creating IDs everywhere?70232
-Node: How do I migrate from Roam Research?70924
-Node: How to migrate from Org-roam v1?71421
-Node: How do I publish my notes with an Internet-friendly graph?72811
-Node: Configure org-mode for publishing74166
-Node: Overriding the default link creation function75644
-Node: Copying the generated file to the export directory76316
-Node: Developer's Guide to Org-roam77287
-Node: Org-roam's Design Principle77559
-Node: Building Extensions and Advanced Customization of Org-roam79541
-Node: Accessing the Database80795
-Node: Accessing and Modifying Nodes81524
-Node: Extending the Capture System83392
-Node: Appendix84928
-Node: Note-taking Workflows85115
-Node: Ecosystem86360
-Node: Keystroke Index86477
-Node: Command Index86628
-Node: Function Index86781
-Node: Variable Index86935
+Node: Top754
+Node: Introduction4247
+Ref: Introduction-Footnote-16382
+Node: Target Audience6491
+Node: A Brief Introduction to the Zettelkasten Method8365
+Node: Installation11501
+Node: Installing from MELPA11830
+Node: Installing from Source12839
+Node: Getting Started15739
+Node: The Org-roam Node16031
+Node: Links between Nodes16844
+Node: Setting up Org-roam17247
+Node: Creating and Linking Nodes18852
+Node: Customizing Node Completions20566
+Node: Customizing Node Caching22751
+Node: How to cache22987
+Node: What to cache23284
+Node: When to cache25416
+Node: The Org-roam Buffer26188
+Node: Navigating the Org-roam Buffer27645
+Node: Configuring what is displayed in the buffer28358
+Node: Configuring the Org-roam buffer display30167
+Node: Styling the Org-roam buffer31665
+Node: Node Properties31877
+Node: Standard Org properties32096
+Node: Titles and Aliases32441
+Node: Tags33436
+Node: Refs34096
+Node: Citations35298
+Node: Using the Cached Information35864
+Node: Completion37011
+Node: Completing within Link Brackets37806
+Node: Completing anywhere38256
+Node: Encryption39036
+Node: The Templating System39792
+Node: Template Walkthrough40507
+Node: Org-roam Template Expansion42327
+Node: Extensions44193
+Node: org-roam-protocol44429
+Node: Installation (1)44891
+Node: Linux45726
+Node: Mac OS47248
+Ref: Testing org-protocol49985
+Node: Windows50994
+Node: The roam-node protocol51737
+Node: The roam-ref protocol52124
+Node: org-roam-graph53302
+Node: Graph Options55203
+Node: org-roam-dailies56225
+Node: Configuration56512
+Node: Usage57327
+Node: org-roam-export59146
+Node: Performance Optimization59664
+Node: Garbage Collection59870
+Node: The Org-mode Ecosystem60664
+Node: Browsing History with winner-mode61161
+Node: Versioning Notes62032
+Node: Full-text search with Deft62823
+Node: Org-journal63574
+Node: Org-download64386
+Node: mathpixel64903
+Node: Org-noter / Interleave65480
+Node: Bibliography65872
+Node: Spaced Repetition66629
+Node: FAQ67285
+Node: How do I have more than one Org-roam directory?67753
+Node: How do I create a note whose title already matches one of the candidates?69324
+Node: How can I stop Org-roam from creating IDs everywhere?70225
+Node: How do I migrate from Roam Research?70917
+Node: How to migrate from Org-roam v1?71414
+Node: How do I publish my notes with an Internet-friendly graph?72804
+Node: Configure org-mode for publishing74159
+Node: Overriding the default link creation function75637
+Node: Copying the generated file to the export directory76309
+Node: Developer's Guide to Org-roam77280
+Node: Org-roam's Design Principle77552
+Node: Building Extensions and Advanced Customization of Org-roam79534
+Node: Accessing the Database80788
+Node: Accessing and Modifying Nodes81517
+Node: Extending the Capture System83385
+Node: Appendix84921
+Node: Note-taking Workflows85108
+Node: Ecosystem86353
+Node: Keystroke Index86470
+Node: Command Index86621
+Node: Function Index86774
+Node: Variable Index86928
 
 End Tag Table
 
 
 Local Variables:
 coding: utf-8
+Info-documentlanguage: en
 End:

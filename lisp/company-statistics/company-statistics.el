@@ -4,8 +4,8 @@
 
 ;; Author: Ingo Lohmar <i.lohmar@gmail.com>
 ;; URL: https://github.com/company-mode/company-statistics
-;; Package-Version: 20170210.1933
-;; Package-Revision: e62157d43b2c
+;; Package-Version: 20250805.1524
+;; Package-Revision: 120e982f47e0
 ;; Keywords: abbrev, convenience, matching
 ;; Package-Requires: ((emacs "24.3") (company "0.8.5"))
 
@@ -347,7 +347,9 @@ preserved automatically between Emacs sessions in the default
 configuration.  You can customize this behavior with
 `company-statistics-auto-save', `company-statistics-auto-restore' and
 `company-statistics-file'."
-  nil nil nil
+  :init-value nil
+  :lighter nil
+  :keymap nil
   :global t
   (if company-statistics-mode
       (progn

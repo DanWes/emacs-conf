@@ -1,4 +1,4 @@
-This is transient.info, produced by makeinfo version 7.1.1 from
+This is transient.info, produced by makeinfo version 7.2 from
 transient.texi.
 
      Copyright (C) 2018-2025 Free Software Foundation, Inc.
@@ -32,7 +32,7 @@ used to implement similar menus in other packages.
 resource to get over that hurdle is Psionic K's interactive tutorial,
 available at <https://github.com/positron-solutions/transient-showcase>.
 
-This manual is for Transient version 0.9.3.
+This manual is for Transient version 0.11.0.
 
      Copyright (C) 2018-2025 Free Software Foundation, Inc.
 
@@ -97,7 +97,6 @@ Classes and Methods
 * Prefix Slots::
 * Suffix Slots::
 * Predicate Slots::
-
 
 
 File: transient.info,  Node: Introduction,  Next: Usage,  Prev: Top,  Up: Top
@@ -806,6 +805,9 @@ Auxiliary Options
      not match the respective command-line argument should be
      highlighted.  For other infix commands this option has no effect.
 
+     This is mostly indended for autors of transient menus and disabled
+     by default.
+
      When this option is non-‘nil’, the key binding for an infix
      argument is highlighted when only a long argument (e.g.,
      ‘--verbose’) is specified but no shorthand (e.g., ‘-v’).  In the
@@ -963,12 +965,12 @@ after the infix argument that is bound to ‘-3’ in ‘magit-patch-apply’.
    These functions operate on the information stored in the
 ‘transient--layout’ property of the PREFIX symbol.  Elements in that
 tree are not objects but have the form ‘(CLASS PLIST) for suffixes’ and
-[CLASS PLIST CHILDREN] for groups.  At the root of the tree is an
-element [N nil CHILDREN], where N is the version of the layout format,
-currently and hopefully for a long time 2.  While that element looks
-like a group vector, that element does not count when identifying a
-group using a coordinate vector, i.e., [0] is its first child, not the
-root element itself.
+‘[CLASS PLIST CHILDREN]’ for groups.  At the root of the tree is an
+element ‘[N Nil CHILDREN]’, where ‘N’ is the version of the layout
+format, currently and hopefully for a long time 2.  While that element
+looks like a group vector, that element does not count when identifying
+a group using a coordinate vector, i.e., ‘[0]’ is its first child, not
+the root element itself.
 
  -- Function: transient-insert-suffix prefix loc suffix &optional
           keep-other
@@ -1577,13 +1579,26 @@ same purpose as ‘prefix-arg’ serves for prefix arguments.
      current command was not invoked from PREFIX, then it returns the
      set, saved or default value for PREFIX.
 
- -- Function: transient-get-value
-     This function returns the value of the current prefix.
+     PREFIX may also be a list of prefixes.  If no prefix is active, the
+     fallback value of the first of these prefixes is used.
 
-     This is mostly intended for internal use, but may also be of use in
-     ‘transient-set-value’ and ‘transient-save-value’ methods.  Unlike
-     ‘transient-args’, this does not include the values of suffixes
-     whose ‘unsavable’ slot is non-‘nil’.
+     The generic function ‘transient-prefix-value’ is used to determine
+     the returned value.
+
+     This function is intended to be used by suffix commands, whether
+     they are invoked from a menu or not.  It is not intended to be used
+     when setting up a menu and its suffixes, in which case
+     ‘transient-get-value’ should be used.
+
+ -- Function: transient-get-value
+     This function returns the value of the erant prefix.
+
+     This function is intended to be used when setting up a menu and its
+     suffixes.  It is not intended to be used when a suffix command is
+     invoked, whether from a menu or not, in which case ‘transient-args’
+     should be used.  In other words, use this, e.g., in a suffixes
+     ‘:if*’ or ‘:inapt-if*’ predicate and ‘:description’ function, but
+     never in its ‘interactive’ form or function body.
 
  -- Function: transient-arg-value arg args
      This function returns the value of ARG as it appears in ARGS.
@@ -1612,18 +1627,18 @@ its value can be accessed using ‘transient-args’.
      This function returns the scope of the active or current transient
      prefix command.
 
-     If optional PREFIXES and CLASSES are both nil, return the scope of
-     the prefix currently being setup, making this variation useful,
+     If optional PREFIXES and CLASSES are both ‘nil’, return the scope
+     of the prefix currently being setup, making this variation useful,
      e.g., in ‘:if*’ predicates.  If no prefix is being setup, but the
      current command was invoked from some prefix, then return the scope
      of that.
 
-     If PREFIXES is non-nil, it must be a prefix command or a list of
-     such commands.  If CLASSES is non-nil, it must be a prefix class or
-     a list of such classes.  When this function is called from the body
-     or the ‘interactive’ form of a suffix command, PREFIXES and/or
-     CLASSES should be non-nil.  If either is non-nil, try the following
-     in order:
+     If PREFIXES is non-‘nil’, it must be a prefix command or a list of
+     such commands.  If CLASSES is non-‘nil’, it must be a prefix class
+     or a list of such classes.  When this function is called from the
+     body or the ‘interactive’ form of a suffix command, PREFIXES and/or
+     CLASSES should be non-‘nil’.  If either is non-‘nil’, try the
+     following in order:
 
         • If the current suffix command was invoked from a prefix, which
           appears in PREFIXES, return the scope of that prefix.
@@ -1643,7 +1658,7 @@ its value can be accessed using ‘transient-args’.
           respective class definition or using its
           'transient-init-scope' method.
 
-     If no prefix matches, return nil.
+     If no prefix matches, return ‘nil’.
 
 
 File: transient.info,  Node: Current Suffix Command,  Next: Current Prefix Command,  Prev: Using Prefix Scope,  Up: Defining New Commands
@@ -2244,6 +2259,21 @@ functions use ‘describe-function’.
 
  -- Function: transient-prefix-value obj
      This generic function returns the value of the prefix object OBJ.
+
+     OBJ is a prototype object and is only used to select the
+     appropriate method of this generic function.  This function does
+     not return the value of that object.  Instead it extracts the name
+     of the respective command from the object and uses that to collect
+     the current values from the suffixes of the prefix from which the
+     current command was invoked.  If the current command was not
+     invoked from the identified prefix, then this method returns the
+     set, save or default value, as described for ‘transient-args’.
+
+     This function is only intended to be used by ‘transient-args’.  It
+     is not defined as an internal function because third-party packages
+     may define their own methods.  That does not mean that it would be
+     a good idea to call it for any other purpose.
+
      The respective generic function for infix and suffix objects is
      named ‘transient-infix-value’.
 
@@ -2438,6 +2468,40 @@ Value and Scope
      value, then this slot has to be set to the same value for all of
      them.  You probably don't want that.
 
+   • ‘remember-value’ When a suffix command is invoked, which can
+     consume the prefix's value (which depends on the suffix slot
+     ‘transient’ and the prefix slots ‘transient-suffix’ and
+     ‘transient-non-suffix’), then the value is automatically pushed to
+     the prefix's value history.
+
+     This slot allows additionally setting or even saving the value, so
+     that it becomes the initial value when the menu is invoked again.
+
+     Beside ‘nil’, the value can be one of these symbols:
+
+        • ‘export’ Set the value when it is exported.  That is the time
+          when the value would ordinarily just be pushed to the history
+          stack.
+
+        • ‘exit’ Set the value when the menu is exited, except when that
+          is done using a command whose sole purpose is to quit the
+          menu.
+
+        • ‘quit’ Set the value when the menu is quit, using a command
+          whose sole purpose is to do so.
+
+     The value can also be a list of one or more of these symbols and
+     optionally also the symbol ‘save’.
+
+        • ‘save’ Instead of merely setting the value, save it, so that
+          it will be used in future Emacs sessions.  At least one other
+          symbol has to be used together with this.
+
+     The value can also be a (quoted) variable, whose value is a list of
+     symbols as described above.  Ideally an option should be used,
+     since not all users will find the automatic saving of the value
+     desirable.
+
    • ‘incompatible’ A list of lists.  Each sub-list specifies a set of
      mutually exclusive arguments.  Enabling one of these arguments
      causes the others to be disabled.  An argument may appear in
@@ -2614,7 +2678,7 @@ Slots of ‘transient-suffix’
 
    The following two slots are experimental.  They can also be set for a
 group, in which case they apply to all suffixes in that group, except
-for suffixes that set the same slot to a non-nil value.
+for suffixes that set the same slot to a non-‘nil’ value.
 
    • ‘advice’ A function used to advise the command.  The advise is
      called using ‘(apply advice command args)’, i.e., it behaves like
@@ -2622,9 +2686,9 @@ for suffixes that set the same slot to a non-nil value.
 
    • ‘advice*’ A function used to advise the command.  Unlike ‘advice’,
      this advises not only the command body but also its ‘interactive’
-     spec.  If both slots are non-nil, ‘advice’ is used for the body and
-     ‘advice*’ is used for the ‘interactive’ form.  When advising the
-     ‘interactive’ spec, called using ‘(funcall advice
+     spec.  If both slots are non-‘nil’, ‘advice’ is used for the body
+     and ‘advice*’ is used for the ‘interactive’ form.  When advising
+     the ‘interactive’ spec, called using ‘(funcall advice
      #'advice-eval-interactive-spec spec)’.
 
 Slots of ‘transient-infix’
@@ -2903,7 +2967,7 @@ Appendix C Command and Function Index
 * transient-append-suffix:               Modifying Existing Transients.
                                                               (line  63)
 * transient-arg-value:                   Using Infix Arguments.
-                                                              (line  39)
+                                                              (line  52)
 * transient-args:                        Using Infix Arguments.
                                                               (line  22)
 * transient-copy-menu-text:              Other Commands.      (line  25)
@@ -2924,7 +2988,7 @@ Appendix C Command and Function Index
 * transient-get-suffix:                  Modifying Existing Transients.
                                                               (line  88)
 * transient-get-value:                   Using Infix Arguments.
-                                                              (line  31)
+                                                              (line  42)
 * transient-help:                        Getting Help for Suffix Commands.
                                                               (line  11)
 * transient-history-next:                Using History.       (line  22)
@@ -2932,7 +2996,7 @@ Appendix C Command and Function Index
 * transient-infix-read:                  Suffix Methods.      (line  34)
 * transient-infix-set:                   Suffix Methods.      (line  54)
 * transient-infix-value:                 Suffix Methods.      (line  57)
-* transient-init-scope:                  Prefix Methods.      (line  37)
+* transient-init-scope:                  Prefix Methods.      (line  52)
 * transient-init-scope <1>:              Suffix Methods.      (line  70)
 * transient-init-value:                  Prefix Methods.      (line   9)
 * transient-init-value <1>:              Suffix Methods.      (line  12)
@@ -2974,7 +3038,7 @@ Appendix C Command and Function Index
 * transient-suffix-put:                  Modifying Existing Transients.
                                                               (line  92)
 * transient-suffixes:                    Using Infix Arguments.
-                                                              (line  46)
+                                                              (line  59)
 * transient-suspend:                     Aborting and Resuming Transients.
                                                               (line  41)
 * transient-toggle-common:               Common Suffix Commands.
@@ -2993,7 +3057,7 @@ Appendix D Variable Index
  [index ]
 * Menu:
 
-* transient-align-variable-pitch:        Configuration.       (line 235)
+* transient-align-variable-pitch:        Configuration.       (line 238)
 * transient-common-command-prefix:       Common Suffix Commands.
                                                               (line  23)
 * transient-current-command:             Current Prefix Command.
@@ -3004,30 +3068,30 @@ Appendix D Variable Index
                                                               (line  45)
 * transient-default-level:               Enabling and Disabling Suffixes.
                                                               (line  33)
-* transient-detect-key-conflicts:        Configuration.       (line 260)
+* transient-detect-key-conflicts:        Configuration.       (line 263)
 * transient-display-buffer-action:       Configuration.       (line 103)
 * transient-enable-popup-navigation:     Configuration.       (line  81)
-* transient-error-on-insert-failure:     Configuration.       (line 273)
-* transient-exit-hook:                   Configuration.       (line 292)
-* transient-force-fixed-pitch:           Configuration.       (line 248)
+* transient-error-on-insert-failure:     Configuration.       (line 276)
+* transient-exit-hook:                   Configuration.       (line 295)
+* transient-force-fixed-pitch:           Configuration.       (line 251)
 * transient-force-single-column:         Configuration.       (line 151)
-* transient-highlight-higher-levels:     Configuration.       (line 279)
+* transient-highlight-higher-levels:     Configuration.       (line 282)
 * transient-highlight-mismatched-keys:   Configuration.       (line 196)
 * transient-history-file:                Using History.       (line  41)
 * transient-history-limit:               Using History.       (line  45)
 * transient-levels-file:                 Enabling and Disabling Suffixes.
                                                               (line  38)
 * transient-mode-line-format:            Configuration.       (line 160)
-* transient-post-exit-hook:              Configuration.       (line 296)
+* transient-post-exit-hook:              Configuration.       (line 299)
 * transient-read-with-initial-input:     Configuration.       (line  74)
 * transient-save-history:                Using History.       (line  37)
 * transient-semantic-coloring:           Configuration.       (line 187)
-* transient-setup-buffer-hook:           Configuration.       (line 300)
+* transient-setup-buffer-hook:           Configuration.       (line 303)
 * transient-show-common-commands:        Common Suffix Commands.
                                                               (line  11)
 * transient-show-during-minibuffer-read: Configuration.       (line  37)
 * transient-show-popup:                  Configuration.       (line  16)
-* transient-substitute-key-function:     Configuration.       (line 214)
+* transient-substitute-key-function:     Configuration.       (line 217)
 * transient-values-file:                 Saving Values.       (line  36)
 
 
@@ -3792,85 +3856,85 @@ applications with the library.  If this is what you want to do, use the
 GNU Lesser General Public License instead of this License.  But first,
 please read <https://www.gnu.org/licenses/why-not-lgpl.html>.
 
-
 
 Tag Table:
-Node: Top763
-Node: Introduction2905
-Ref: Some things that Transient can do3431
-Ref: Complexity in CLI programs3784
-Ref: Using Transient for composing interactive commands4385
-Node: Usage6615
-Node: Invoking Transients6983
-Node: Aborting and Resuming Transients8173
-Node: Common Suffix Commands10785
-Node: Saving Values13726
-Ref: Saving Values-Footnote-115294
-Node: Using History15487
-Node: Getting Help for Suffix Commands17359
-Node: Enabling and Disabling Suffixes18735
-Node: Other Commands24089
-Node: Configuration25767
-Ref: Essential Options26047
-Ref: Accessibility Options32583
-Ref: Auxiliary Options32906
-Ref: Developer Options37466
-Ref: Hook Variables38991
-Node: Modifying Existing Transients39519
-Node: Defining New Commands45362
-Node: Technical Introduction45802
-Node: Defining Transients51493
-Node: Binding Suffix and Infix Commands54836
-Ref: Group Specifications55627
-Ref: Suffix Specifications62434
-Node: Defining Suffix and Infix Commands67332
-Node: Using Infix Arguments70368
-Node: Using Prefix Scope72753
-Node: Current Suffix Command74753
-Node: Current Prefix Command77110
-Node: Transient State79662
-Ref: Pre-commands for Infixes83965
-Ref: Pre-commands for Suffixes84481
-Ref: Pre-commands for Non-Suffixes86930
-Ref: Special Pre-Commands88066
-Node: Classes and Methods88574
-Node: Group Classes90661
-Node: Group Methods92574
-Node: Prefix Classes93833
-Node: Suffix Classes94674
-Node: Prefix Methods99468
-Node: Suffix Methods101859
-Ref: Suffix Value Methods102119
-Ref: Suffix Format Methods105358
-Node: Prefix Slots108240
-Ref: Value and Scope108390
-Ref: Behavior109859
-Ref: Appearance111200
-Ref: Documentation111884
-Ref: Internal112504
-Node: Suffix Slots113855
-Ref: Slots of transient-child114223
-Ref: Slots of transient-suffix114681
-Ref: Slots of transient-infix117532
-Ref: Slots of transient-variable120820
-Ref: Slots of transient-switches120922
-Node: Predicate Slots121285
-Node: FAQ123622
-Ref: Can I control how the menu buffer is displayed?123751
-Ref: How can I copy text from the menu buffer?124075
-Ref: How can I autoload prefix and suffix commands?124834
-Ref: How does Transient compare to prefix keys and universal arguments?125308
-Ref: How does Transient compare to Magit-Popup and Hydra?125551
-Ref: Why does q not quit popups anymore?125745
-Node: Keystroke Index126846
-Node: Command and Function Index128711
-Node: Variable Index136178
-Node: Concept Index138957
-Node: GNU General Public License141781
+Node: Top761
+Node: Introduction2903
+Ref: Some things that Transient can do3429
+Ref: Complexity in CLI programs3782
+Ref: Using Transient for composing interactive commands4383
+Node: Usage6613
+Node: Invoking Transients6981
+Node: Aborting and Resuming Transients8171
+Node: Common Suffix Commands10783
+Node: Saving Values13724
+Ref: Saving Values-Footnote-115292
+Node: Using History15485
+Node: Getting Help for Suffix Commands17357
+Node: Enabling and Disabling Suffixes18733
+Node: Other Commands24087
+Node: Configuration25765
+Ref: Essential Options26045
+Ref: Accessibility Options32581
+Ref: Auxiliary Options32904
+Ref: Developer Options37554
+Ref: Hook Variables39079
+Node: Modifying Existing Transients39607
+Node: Defining New Commands45474
+Node: Technical Introduction45914
+Node: Defining Transients51605
+Node: Binding Suffix and Infix Commands54948
+Ref: Group Specifications55739
+Ref: Suffix Specifications62546
+Node: Defining Suffix and Infix Commands67444
+Node: Using Infix Arguments70480
+Node: Using Prefix Scope73507
+Node: Current Suffix Command75543
+Node: Current Prefix Command77900
+Node: Transient State80452
+Ref: Pre-commands for Infixes84755
+Ref: Pre-commands for Suffixes85271
+Ref: Pre-commands for Non-Suffixes87720
+Ref: Special Pre-Commands88856
+Node: Classes and Methods89364
+Node: Group Classes91451
+Node: Group Methods93364
+Node: Prefix Classes94623
+Node: Suffix Classes95464
+Node: Prefix Methods100258
+Node: Suffix Methods103479
+Ref: Suffix Value Methods103739
+Ref: Suffix Format Methods106978
+Node: Prefix Slots109860
+Ref: Value and Scope110010
+Ref: Behavior112998
+Ref: Appearance114339
+Ref: Documentation115023
+Ref: Internal115643
+Node: Suffix Slots116994
+Ref: Slots of transient-child117362
+Ref: Slots of transient-suffix117820
+Ref: Slots of transient-infix120683
+Ref: Slots of transient-variable123971
+Ref: Slots of transient-switches124073
+Node: Predicate Slots124436
+Node: FAQ126773
+Ref: Can I control how the menu buffer is displayed?126902
+Ref: How can I copy text from the menu buffer?127226
+Ref: How can I autoload prefix and suffix commands?127985
+Ref: How does Transient compare to prefix keys and universal arguments?128459
+Ref: How does Transient compare to Magit-Popup and Hydra?128702
+Ref: Why does q not quit popups anymore?128896
+Node: Keystroke Index129997
+Node: Command and Function Index131862
+Node: Variable Index139329
+Node: Concept Index142108
+Node: GNU General Public License144932
 
 End Tag Table
 
 
 Local Variables:
 coding: utf-8
+Info-documentlanguage: en
 End:

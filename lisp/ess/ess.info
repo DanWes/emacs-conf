@@ -1,4 +1,4 @@
-This is ess.info, produced by makeinfo version 7.1.1 from ess.texi.
+This is ess.info, produced by makeinfo version 7.2 from ess.texi.
 
 INFO-DIR-SECTION Emacs
 START-INFO-DIR-ENTRY
@@ -257,7 +257,7 @@ Changes and New Features in 25.01.0:
      suggest the related polymodes including poly-noweb, poly-markdown
      and poly-R (installed in that order).  The package polymode itself,
      as well as the polymodes packages, are all on MELPA rather than
-     ELPA. Therefore, you need to add MELPA to the list of installation
+     ELPA.  Therefore, you need to add MELPA to the list of installation
      archives as follows.  ‘(add-to-list 'package-archives
      '("melpa-stable" . "https://stable.melpa.org/packages/"))’ for ‘M-x
      package-install’
@@ -2896,7 +2896,6 @@ are available:
  M-U   . Up frame                  . `ess-debug-command-up'
  M-Q   . Quit debugging            . `ess-debug-command-quit'
 
-
    These are all the tracebug commands defined in ‘ess-dev-map’ (‘C-c
 C-t ?’ to show this table):
 
@@ -2932,7 +2931,6 @@ C-t ?’ to show this table):
 * Misc:
 
 ?   . Show this help		. `ess-tracebug-show-help'
-
 
    To configure how electric watch window splits the display see
 ‘ess-watch-width-threshold’ and ‘ess-watch-height-threshold’ variables.
@@ -3828,7 +3826,6 @@ Comments as to what should be happening are prefixed by "##".
          ## myfile.Rout. With this suffix, the file will be opened in
          ## ess-transcript.
 
-
 
 File: ess.info,  Node: ESS for SAS,  Next: ESS for BUGS,  Prev: ESS for R,  Up: Top
 
@@ -4541,11 +4538,11 @@ File: ess.info,  Node: Reporting Bugs,  Next: Mailing Lists,  Prev: Bugs,  Up: M
 16.2 Reporting Bugs
 ===================
 
-Please send bug reports, suggestions etc.  to <ESS-bugs@r-project.org>,
-or post them on our github issue tracker
-(https://github.com/emacs-ess/ESS/issues)
+Please post bug reports, suggestions etc.  on our github issue tracker
+(https://github.com/emacs-ess/ESS/issues); if not possible, e-mail them
+to <ESS-help@r-project.org>.
 
-   The easiest way to do this is within Emacs by typing
+   The easiest way to set this up, is within Emacs by typing
 
    ‘M-x ess-submit-bug-report’
 
@@ -4567,7 +4564,7 @@ File: ess.info,  Node: Mailing Lists,  Next: Help with Emacs,  Prev: Reporting B
 ==================
 
 There is a mailing list for discussions and announcements relating to
-ESS. Join the list by sending an e-mail with "subscribe ess-help" (or
+ESS.  Join the list by sending an e-mail with "subscribe ess-help" (or
 "help") in the body to <ess-help-request@r-project.org>; contributions
 to the list may be mailed to <ess-help@r-project.org>.  Rest assured,
 this is a fairly low-volume mailing list.
@@ -5052,113 +5049,112 @@ Concept Index
 * X Windows:                             X11.                 (line   6)
 * xref:                                  Xref.                (line   6)
 
-
 
 Tag Table:
-Node: Top270
-Node: Introduction2908
-Node: Features5694
-Node: Current Features6520
-Node: New features10067
-Node: Credits37886
-Node: Manual41545
-Node: Installation44255
-Node: Installing from a third-party repository45192
-Node: Installing from source46139
-Node: Activating and Loading ESS47763
-Node: Check Installation48845
-Node: Interactive ESS49069
-Node: Starting up49914
-Node: Multiple ESS processes50674
-Node: ESS processes on Remote Computers51787
-Node: Customizing startup56014
-Node: Controlling buffer display58996
-Node: Entering commands61633
-Node: Command-line editing62795
-Node: Transcript64060
-Node: Last command65857
-Node: Process buffer motion67315
-Node: Transcript resubmit68858
-Node: Saving transcripts70855
-Node: Command History72689
-Node: Saving History76190
-Node: History expansion76971
-Node: Hot keys80362
-Node: Statistical Process running in ESS?84532
-Node: Emacsclient85879
-Node: Other86699
-Node: Evaluating code87742
-Node: Transcript Mode91674
-Node: Resubmit92847
-Node: Clean93922
-Node: Editing objects94922
-Node: Edit buffer96040
-Node: Loading98130
-Node: Error Checking99185
-Node: Indenting100258
-Node: Styles103410
-Node: Other edit buffer commands105912
-Node: Source Files107624
-Node: Source Directories112340
-Node: Help115549
-Node: Completion120251
-Node: Object names120466
-Node: Function arguments123180
-Node: Minibuffer completion124159
-Node: Company124657
-Node: Icicles125056
-Node: Developing with ESS126432
-Node: ESS tracebug126878
-Node: Getting started with tracebug129937
-Node: Editing documentation132223
-Node: R documentation files132775
-Node: roxygen2136590
-Node: Namespaced Evaluation141113
-Node: Extras143127
-Node: ESS ElDoc144151
-Node: ESS Flymake145731
-Node: Handy commands146861
-Node: Highlighting148138
-Node: Parens149189
-Node: Graphics149665
-Node: printer150336
-Node: X11151108
-Node: winjava151447
-Node: Imenu151859
-Node: Toolbar152714
-Node: Xref153122
-Node: Rdired153450
-Node: Package listing154529
-Node: Org155977
-Node: Sweave and AUCTeX156931
-Node: ESS for R159563
-Node: ESS(R)--Editing files159863
-Node: iESS(R)--Inferior ESS processes160368
-Node: Philosophies for using ESS(R)163087
-Node: Example ESS usage164014
-Node: ESS for SAS165419
-Node: ESS(SAS)--Design philosophy166146
-Node: ESS(SAS)--Editing files167083
-Node: ESS(SAS)--TAB key169027
-Node: ESS(SAS)--Batch SAS processes170441
-Node: ESS(SAS)--Function keys for batch processing175661
-Node: iESS(SAS)--Interactive SAS processes185568
-Node: iESS(SAS)--Common problems189510
-Node: ESS(SAS)--Graphics191124
-Node: ESS(SAS)--Windows191923
-Node: ESS for BUGS192507
-Node: ESS for JAGS194319
-Node: Mailing lists/bug reports197815
-Node: Bugs198079
-Node: Reporting Bugs199755
-Node: Mailing Lists200652
-Node: Help with Emacs201389
-Node: Customization201925
-Node: Indices202703
-Node: Key index202878
-Node: Function and program index208010
-Node: Variable index217430
-Node: Concept index220991
+Node: Top268
+Node: Introduction2906
+Node: Features5692
+Node: Current Features6518
+Node: New features10065
+Node: Credits37885
+Node: Manual41544
+Node: Installation44254
+Node: Installing from a third-party repository45191
+Node: Installing from source46138
+Node: Activating and Loading ESS47762
+Node: Check Installation48844
+Node: Interactive ESS49068
+Node: Starting up49913
+Node: Multiple ESS processes50673
+Node: ESS processes on Remote Computers51786
+Node: Customizing startup56013
+Node: Controlling buffer display58995
+Node: Entering commands61632
+Node: Command-line editing62794
+Node: Transcript64059
+Node: Last command65856
+Node: Process buffer motion67314
+Node: Transcript resubmit68857
+Node: Saving transcripts70854
+Node: Command History72688
+Node: Saving History76189
+Node: History expansion76970
+Node: Hot keys80361
+Node: Statistical Process running in ESS?84531
+Node: Emacsclient85878
+Node: Other86698
+Node: Evaluating code87741
+Node: Transcript Mode91673
+Node: Resubmit92846
+Node: Clean93921
+Node: Editing objects94921
+Node: Edit buffer96039
+Node: Loading98129
+Node: Error Checking99184
+Node: Indenting100257
+Node: Styles103409
+Node: Other edit buffer commands105911
+Node: Source Files107623
+Node: Source Directories112339
+Node: Help115548
+Node: Completion120250
+Node: Object names120465
+Node: Function arguments123179
+Node: Minibuffer completion124158
+Node: Company124656
+Node: Icicles125055
+Node: Developing with ESS126431
+Node: ESS tracebug126877
+Node: Getting started with tracebug129934
+Node: Editing documentation132220
+Node: R documentation files132772
+Node: roxygen2136587
+Node: Namespaced Evaluation141110
+Node: Extras143124
+Node: ESS ElDoc144148
+Node: ESS Flymake145728
+Node: Handy commands146858
+Node: Highlighting148135
+Node: Parens149186
+Node: Graphics149662
+Node: printer150333
+Node: X11151105
+Node: winjava151444
+Node: Imenu151856
+Node: Toolbar152711
+Node: Xref153119
+Node: Rdired153447
+Node: Package listing154526
+Node: Org155974
+Node: Sweave and AUCTeX156928
+Node: ESS for R159560
+Node: ESS(R)--Editing files159860
+Node: iESS(R)--Inferior ESS processes160365
+Node: Philosophies for using ESS(R)163084
+Node: Example ESS usage164011
+Node: ESS for SAS165415
+Node: ESS(SAS)--Design philosophy166142
+Node: ESS(SAS)--Editing files167079
+Node: ESS(SAS)--TAB key169023
+Node: ESS(SAS)--Batch SAS processes170437
+Node: ESS(SAS)--Function keys for batch processing175657
+Node: iESS(SAS)--Interactive SAS processes185564
+Node: iESS(SAS)--Common problems189506
+Node: ESS(SAS)--Graphics191120
+Node: ESS(SAS)--Windows191919
+Node: ESS for BUGS192503
+Node: ESS for JAGS194315
+Node: Mailing lists/bug reports197811
+Node: Bugs198075
+Node: Reporting Bugs199751
+Node: Mailing Lists200670
+Node: Help with Emacs201408
+Node: Customization201944
+Node: Indices202722
+Node: Key index202897
+Node: Function and program index208029
+Node: Variable index217449
+Node: Concept index221010
 
 End Tag Table
 

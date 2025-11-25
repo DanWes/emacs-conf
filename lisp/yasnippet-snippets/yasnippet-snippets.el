@@ -4,8 +4,8 @@
 
 ;; Author: Andrea Crotti <andrea.crotti.0@gmail.com>
 ;; Keywords: snippets
-;; Package-Version: 20250507.2002
-;; Package-Revision: 48e968d555af
+;; Package-Version: 20251010.1018
+;; Package-Revision: 182a43cb937d
 ;; Package-Requires: ((yasnippet "0.8.0"))
 ;; Keywords: convenience, snippets
 ;; Homepage: https://github.com/AndreaCrotti/yasnippet-snippets

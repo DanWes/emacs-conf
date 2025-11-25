@@ -115,7 +115,7 @@ Also see https://github.com/magit/magit/issues/4132."
 
 ;;; Popup
 
-;;;###autoload (autoload 'magit-commit "magit-commit" nil t)
+;;;###autoload(autoload 'magit-commit "magit-commit" nil t)
 (transient-define-prefix magit-commit ()
   "Create a new commit or replace an existing commit."
   :info-manual "(magit)Initiating a Commit"
@@ -539,7 +539,7 @@ is updated:
           (magit-commit-absorb-modules 'run commit))
         nil nil nil nil commit))))
 
-;;;###autoload (autoload 'magit-commit-absorb "magit-commit" nil t)
+;;;###autoload(autoload 'magit-commit-absorb "magit-commit" nil t)
 (transient-define-prefix magit-commit-absorb (phase commit args)
   "Spread staged changes across recent commits.
 With a prefix argument use a transient command to select infix
@@ -572,7 +572,7 @@ See `magit-commit-autofixup' for an alternative implementation."
     (when commit
       (setq commit (magit-rebase-interactive-assert commit t)))
     (if (and commit (eq phase 'run))
-        (progn (magit-run-git-async "absorb" args "-b" commit) t)
+        (prog1 t (magit-run-git-async "absorb" args "-b" commit))
       (magit-log-select
         (lambda (commit)
           (with-no-warnings ; about non-interactive use
@@ -581,7 +581,7 @@ See `magit-commit-autofixup' for an alternative implementation."
 
 (transient-augment-suffix magit-commit-absorb :transient 'transient--do-exit)
 
-;;;###autoload (autoload 'magit-commit-autofixup "magit-commit" nil t)
+;;;###autoload(autoload 'magit-commit-autofixup "magit-commit" nil t)
 (transient-define-prefix magit-commit-autofixup (phase commit args)
   "Spread staged or unstaged changes across recent commits.
 
@@ -614,7 +614,7 @@ an alternative implementation."
     (when commit
       (setq commit (magit-rebase-interactive-assert commit t)))
     (if (and commit (eq phase 'run))
-        (progn (magit-run-git-async "autofixup" args commit) t)
+        (prog1 t (magit-run-git-async "autofixup" args commit))
       (magit-log-select
         (lambda (commit)
           (with-no-warnings ; about non-interactive use
@@ -646,6 +646,7 @@ an alternative implementation."
         #'magit-commit-instant-fixup
         #'magit-commit-instant-squash))
 
+;;;###autoload
 (defun magit-run-post-commit-hook ()
   (when (and (not this-command)
              (memq last-command magit-post-commit-hook-commands))
@@ -707,8 +708,8 @@ an alternative implementation."
     (cond
      ((not
        (and (eq this-command 'magit-diff-while-committing)
-            (and-let* ((buf (magit-get-mode-buffer
-                             'magit-diff-mode nil 'selected)))
+            (and-let ((buf (magit-get-mode-buffer
+                            'magit-diff-mode nil 'selected)))
               (and (equal rev (buffer-local-value 'magit-buffer-range buf))
                    (equal arg (buffer-local-value 'magit-buffer-typearg buf)))))))
      ((eq command 'magit-commit-amend)
@@ -784,7 +785,7 @@ actually insert the entry."
       (narrow-to-region (point-min) (point))
       (cond ((re-search-backward (format "* %s\\(?: (\\([^)]+\\))\\)?: " file)
                                  nil t)
-             (when (equal (match-string 1) defun)
+             (when (equal (match-str 1) defun)
                (setq defun nil))
              (re-search-forward ": "))
             (t
@@ -813,4 +814,15 @@ actually insert the entry."
 
 ;;; _
 (provide 'magit-commit)
+;; Local Variables:
+;; read-symbol-shorthands: (
+;;   ("and$"         . "cond-let--and$")
+;;   ("and>"         . "cond-let--and>")
+;;   ("and-let"      . "cond-let--and-let")
+;;   ("if-let"       . "cond-let--if-let")
+;;   ("when-let"     . "cond-let--when-let")
+;;   ("while-let"    . "cond-let--while-let")
+;;   ("match-string" . "match-string")
+;;   ("match-str"    . "match-string-no-properties"))
+;; End:
 ;;; magit-commit.el ends here

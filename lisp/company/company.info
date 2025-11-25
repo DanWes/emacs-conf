@@ -1,4 +1,4 @@
-This is company.info, produced by makeinfo version 7.1.1 from
+This is company.info, produced by makeinfo version 7.2 from
 company.texi.
 
 This user manual is for Company version 1.0.3-snapshot
@@ -81,7 +81,6 @@ Backends
 * Grouped Backends::
 * Package Backends::
 * Candidates Post-Processing::
-
 
 
 File: company.info,  Node: Overview,  Next: Getting Started,  Prev: Top,  Up: Top
@@ -1772,52 +1771,52 @@ Concept Index
 * troubleshoot:                          Troubleshooting.     (line   6)
 * usage:                                 Usage Basics.        (line   6)
 
-
 
 Tag Table:
-Node: Top575
-Node: Overview2002
-Node: Terminology2410
-Node: Structure3713
-Node: Getting Started5203
-Node: Installation5481
-Node: Initial Setup5864
-Node: Usage Basics6712
-Node: Commands7686
-Ref: Commands-Footnote-110082
-Node: Customization10249
-Node: Customization Interface10721
-Node: Configuration File11254
-Ref: company-selection-wrap-around13566
-Node: Frontends16055
-Node: Tooltip Frontends17024
-Ref: Tooltip Frontends-Footnote-127720
-Node: Preview Frontends27957
-Ref: Preview Frontends-Footnote-129215
-Node: Echo Frontends29342
-Node: Candidates Search30871
-Node: Filter Candidates32203
-Node: Quick Access a Candidate32983
-Node: Backends34601
-Node: Backends Usage Basics35631
-Ref: Backends Usage Basics-Footnote-137063
-Node: Grouped Backends37147
-Node: Package Backends38658
-Node: Code Completion39585
-Node: Text Completion45102
-Node: File Name Completion49526
-Node: Template Expansion51072
-Node: Candidates Post-Processing51791
-Node: Troubleshooting54368
-Node: Index56039
-Node: Key Index56202
-Node: Variable Index57701
-Node: Function Index62554
-Node: Concept Index67254
+Node: Top573
+Node: Overview1999
+Node: Terminology2407
+Node: Structure3710
+Node: Getting Started5200
+Node: Installation5478
+Node: Initial Setup5861
+Node: Usage Basics6709
+Node: Commands7683
+Ref: Commands-Footnote-110079
+Node: Customization10246
+Node: Customization Interface10718
+Node: Configuration File11251
+Ref: company-selection-wrap-around13563
+Node: Frontends16052
+Node: Tooltip Frontends17021
+Ref: Tooltip Frontends-Footnote-127717
+Node: Preview Frontends27954
+Ref: Preview Frontends-Footnote-129212
+Node: Echo Frontends29339
+Node: Candidates Search30868
+Node: Filter Candidates32200
+Node: Quick Access a Candidate32980
+Node: Backends34598
+Node: Backends Usage Basics35628
+Ref: Backends Usage Basics-Footnote-137060
+Node: Grouped Backends37144
+Node: Package Backends38655
+Node: Code Completion39582
+Node: Text Completion45099
+Node: File Name Completion49523
+Node: Template Expansion51069
+Node: Candidates Post-Processing51788
+Node: Troubleshooting54365
+Node: Index56036
+Node: Key Index56199
+Node: Variable Index57698
+Node: Function Index62551
+Node: Concept Index67251
 
 End Tag Table
 
 
 Local Variables:
 coding: utf-8
+Info-documentlanguage: en
 End:

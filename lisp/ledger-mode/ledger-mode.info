@@ -1,4 +1,4 @@
-This is ledger-mode.info, produced by makeinfo version 7.1.1 from
+This is ledger-mode.info, produced by makeinfo version 7.2 from
 ledger-mode.texi.
 
 Copyright © 2013, Craig Earls.  All rights reserved.
@@ -1199,12 +1199,11 @@ Some users like to have org-like outlines for their ledger files.  A
 suggested customization is to include something like the following in
 your Emacs configuration:
 
-     (eval-after-load 'ledger-mode
-       (progn
-         ;; org-cycle allows completion to work whereas outline-toggle-children does not
-         (define-key ledger-mode-map (kbd "TAB") #'org-cycle)
-         (add-hook 'ledger-mode-hook #'outline-minor-mode)
-         (font-lock-add-keywords 'ledger-mode outline-font-lock-keywords)))
+     (with-eval-after-load 'ledger-mode
+       ;; org-cycle allows completion to work whereas outline-toggle-children does not
+       (define-key ledger-mode-map (kbd "TAB") #'org-cycle)
+       (add-hook 'ledger-mode-hook #'outline-minor-mode)
+       (font-lock-add-keywords 'ledger-mode outline-font-lock-keywords))
 
 
 File: ledger-mode.info,  Node: Concept Index,  Next: Command & Variable Index,  Prev: Hacking Ledger-mode,  Up: Top
@@ -1484,67 +1483,66 @@ Keystroke Index
 * TAB:                                   Adding Transactions.  (line  6)
 * y:                                     Editing Amounts.      (line  6)
 
-
 
 Tag Table:
-Node: Top1740
-Node: Introduction to Ledger-mode2551
-Node: Quick Installation2780
-Node: Menus3712
-Node: Quick Demo4027
-Node: Quick Add4457
-Node: Reconciliation5555
-Node: Reports7239
-Node: Narrowing8269
-Node: The Ledger Buffer8853
-Node: Navigating Transactions9259
-Node: Adding Transactions9819
-Node: Setting a Transactions Effective Date11316
-Node: Quick Balance Display12216
-Node: Copying Transactions12748
-Node: Editing Amounts13350
-Node: Marking Transactions14421
-Node: Formatting Transactions16114
-Node: Deleting Transactions16712
-Node: Sorting Transactions17152
-Node: Narrowing Transactions18700
-Node: The Reconcile Buffer20544
-Node: Basics of Reconciliation21009
-Node: Starting a Reconciliation21956
-Node: Mark Transactions Pending23805
-Node: Edit Transactions During Reconciliation24474
-Node: Finalize Reconciliation25117
-Node: Adding and Deleting Transactions during Reconciliation25774
-Node: Changing Reconciliation Account26358
-Node: Changing Reconciliation Target26908
-Node: The Report Buffer27226
-Node: Running Basic Reports27484
-Node: Adding and Editing Reports28917
-Node: Expansion Formats30302
-Node: Make Report Transactions Active31943
-Node: Reversing Report Order32648
-Node: Scheduling Transactions33341
-Node: Specifying Upcoming Transactions34195
-Node: Transactions that occur on specific dates34767
-Node: Transactions that occur on specific days35808
-Node: Customizing Ledger-mode36937
-Node: Ledger-mode Customization37201
-Node: Customization Variables37886
-Node: Ledger Customization Group38366
-Node: Ledger Reconcile Customization Group39006
-Node: Ledger Report Customization Group41933
-Node: Ledger Faces Customization Group42652
-Node: Ledger Post Customization Group44399
-Node: Ledger Exec Customization Group45226
-Node: Ledger Test Customization Group45723
-Node: Ledger Texi Customization Group46125
-Node: Generating Ledger Regression Tests46617
-Node: Embedding Example results in Ledger Documentation46880
-Node: Hacking Ledger-mode47169
-Node: Use org-like outlines47394
-Node: Concept Index48059
-Node: Command & Variable Index53575
-Node: Keystroke Index61685
+Node: Top1738
+Node: Introduction to Ledger-mode2549
+Node: Quick Installation2778
+Node: Menus3710
+Node: Quick Demo4025
+Node: Quick Add4455
+Node: Reconciliation5553
+Node: Reports7237
+Node: Narrowing8267
+Node: The Ledger Buffer8851
+Node: Navigating Transactions9257
+Node: Adding Transactions9817
+Node: Setting a Transactions Effective Date11314
+Node: Quick Balance Display12214
+Node: Copying Transactions12746
+Node: Editing Amounts13348
+Node: Marking Transactions14419
+Node: Formatting Transactions16112
+Node: Deleting Transactions16710
+Node: Sorting Transactions17150
+Node: Narrowing Transactions18698
+Node: The Reconcile Buffer20542
+Node: Basics of Reconciliation21007
+Node: Starting a Reconciliation21954
+Node: Mark Transactions Pending23803
+Node: Edit Transactions During Reconciliation24472
+Node: Finalize Reconciliation25115
+Node: Adding and Deleting Transactions during Reconciliation25772
+Node: Changing Reconciliation Account26356
+Node: Changing Reconciliation Target26906
+Node: The Report Buffer27224
+Node: Running Basic Reports27482
+Node: Adding and Editing Reports28915
+Node: Expansion Formats30300
+Node: Make Report Transactions Active31941
+Node: Reversing Report Order32646
+Node: Scheduling Transactions33339
+Node: Specifying Upcoming Transactions34193
+Node: Transactions that occur on specific dates34765
+Node: Transactions that occur on specific days35806
+Node: Customizing Ledger-mode36935
+Node: Ledger-mode Customization37199
+Node: Customization Variables37884
+Node: Ledger Customization Group38364
+Node: Ledger Reconcile Customization Group39004
+Node: Ledger Report Customization Group41931
+Node: Ledger Faces Customization Group42650
+Node: Ledger Post Customization Group44397
+Node: Ledger Exec Customization Group45224
+Node: Ledger Test Customization Group45721
+Node: Ledger Texi Customization Group46123
+Node: Generating Ledger Regression Tests46615
+Node: Embedding Example results in Ledger Documentation46878
+Node: Hacking Ledger-mode47167
+Node: Use org-like outlines47392
+Node: Concept Index48039
+Node: Command & Variable Index53555
+Node: Keystroke Index61665
 
 End Tag Table
 
