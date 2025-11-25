@@ -42,6 +42,7 @@ Turn on the awesome-tray." t)
 (autoload 'awesome-tray-disable "awesome-tray" "\
 Turn off the awesome-tray." t)
 (register-definition-prefixes "awesome-tray" '("awesome-tray-"))
+
 
 ;;; End of scraped data
 
