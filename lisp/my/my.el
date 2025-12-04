@@ -313,7 +313,7 @@ print it in the message buffer."
   ;; https://emacs.stackexchange.com/questions/7375/can-i-format-cells-in-an-org-mode-table-differently-depending-on-a-formula
   (require 'ov)
 
-  (setq my-org-hide-elements (and org-hide-emphasis-markers org-link-descriptive))
+  (setq my-org-hide-elements (or org-hide-emphasis-markers org-link-descriptive))
   (defun my-org-hide-elements ()
     "Hide org elements."
     (interactive)
