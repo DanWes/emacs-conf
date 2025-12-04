@@ -313,14 +313,14 @@ print it in the message buffer."
   ;; https://emacs.stackexchange.com/questions/7375/can-i-format-cells-in-an-org-mode-table-differently-depending-on-a-formula
   (require 'ov)
 
-  (setq my-org-hide-elements nil)
+  (setq my-org-hide-elements (and org-hide-emphasis-markers org-link-descriptive))
   (defun my-org-hide-elements ()
     "Hide org elements."
     (interactive)
     (setq org-hide-emphasis-markers t)
     (setq org-link-descriptive t)
     (org-restart-font-lock)
-    (org-toggle-inline-images)
+    (org-display-inline-images)
     (org-latex-preview '(16))
     (setq my-org-hide-elements t)
     )
@@ -330,7 +330,7 @@ print it in the message buffer."
     (setq org-hide-emphasis-markers nil)
     (setq org-link-descriptive nil)
     (org-restart-font-lock)
-    (org-toggle-inline-images)
+    (org-remove-inline-images)
     (org-latex-preview '(64))
     (setq my-org-hide-elements nil)
     )
