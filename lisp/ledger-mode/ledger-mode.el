@@ -4,8 +4,8 @@
 
 ;; This file is not part of GNU Emacs.
 
-;; Package-Version: 20250821.1439
-;; Package-Revision: e9bb645e8f05
+;; Package-Version: 20251219.2350
+;; Package-Revision: 40e6a167530e
 ;; Package-Requires: ((emacs "26.1"))
 
 ;; This is free software; you can redistribute it and/or modify it under

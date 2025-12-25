@@ -4,8 +4,8 @@
 
 ;; Author: John Kitchin <jkitchin@andrew.cmu.edu>
 ;; URL: https://github.com/jkitchin/org-ref
-;; Package-Version: 20251123.1710
-;; Package-Revision: 5275e58bca7e
+;; Package-Version: 20251206.1422
+;; Package-Revision: dc2481d43090
 ;; Keywords: org-mode, cite, ref, label
 ;; Package-Requires: ((org "9.4") (htmlize "0") (transient "0") (avy "0") (parsebib "0") (bibtex-completion "0") (citeproc "0") (ox-pandoc "0") (request "0"))
 ;; This file is not currently part of GNU Emacs.

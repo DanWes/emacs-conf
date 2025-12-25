@@ -7401,6 +7401,11 @@ Also see *note (gitman)git-worktree::.
      If the worktree at point is the one whose status is already being
      displayed in the current buffer, then show it in Dired instead.
 
+   If you want the status buffer to list worktrees, add the function
+‘magit-insert-worktrees’ to ‘magit-status-sections-hook’ as described in
+*note Status Sections::.  If there is only one worktree, this function
+inserts nothing.
+
 
 File: magit.info,  Node: Sparse checkouts,  Next: Bundle,  Prev: Worktree,  Up: Miscellaneous
 
@@ -10973,63 +10978,63 @@ Ref: Listing Submodules314190
 Ref: Submodule Transient316251
 Node: Subtree318604
 Node: Worktree320535
-Node: Sparse checkouts321611
-Node: Bundle324383
-Node: Common Commands324758
-Node: Wip Modes327384
-Ref: Wip Graph331958
-Node: Commands for Buffers Visiting Files334397
-Node: Minor Mode for Buffers Visiting Blobs342736
-Node: Customizing343899
-Node: Per-Repository Configuration345491
-Node: Essential Settings347745
-Ref: Safety348034
-Ref: Performance349709
-Ref: Log Performance352500
-Ref: Diff Performance353799
-Ref: Refs Buffer Performance355140
-Ref: Committing Performance355713
-Ref: Microsoft Windows Performance356693
-Ref: MacOS Performance357780
-Ref: Global Bindings358663
-Ref: Essential Settings-Footnote-1360836
-Node: Plumbing360918
-Node: Calling Git361743
-Ref: Getting a Value from Git363202
-Ref: Calling Git for Effect366820
-Node: Section Plumbing372759
-Ref: Creating Sections372911
-Ref: Section Selection376721
-Ref: Matching Sections378418
-Node: Refreshing Buffers384320
-Node: Conventions387460
-Ref: Theming Faces387624
-Node: FAQ395657
-Node: FAQ - How to ...?396093
-Ref: How to pronounce Magit?396226
-Ref: How to show git's output?396918
-Ref: How to install the gitman info manual?397535
-Ref: How to show diffs for gpg-encrypted files?398340
-Ref: How does branching and pushing work?398749
-Ref: Should I disable VC?398913
-Node: FAQ - Issues and Errors399396
-Ref: Magit is slow399541
-Ref: I changed several thousand files at once and now Magit is unusable399687
-Ref: I am having problems committing400226
-Ref: I am using MS Windows and cannot push with Magit400491
-Ref: I am using macOS and SOMETHING works in shell but not in Magit400889
-Ref: Expanding a file to show the diff causes it to disappear401476
-Ref: Point is wrong in the COMMIT_EDITMSG buffer401826
-Ref: The mode-line information isn't always up-to-date402650
-Ref: A branch and tag sharing the same name breaks SOMETHING403481
-Ref: My Git hooks work on the command-line but not inside Magit404129
-Ref: git-commit-mode isn't used when committing from the command-line404721
-Ref: Point ends up inside invisible text when jumping to a file-visiting buffer406709
-Ref: I am no longer able to save popup defaults407301
-Node: Debugging Tools408094
-Node: Keystroke Index412029
-Node: Function and Command Index450125
-Node: Variable Index501697
+Node: Sparse checkouts321850
+Node: Bundle324622
+Node: Common Commands324997
+Node: Wip Modes327623
+Ref: Wip Graph332197
+Node: Commands for Buffers Visiting Files334636
+Node: Minor Mode for Buffers Visiting Blobs342975
+Node: Customizing344138
+Node: Per-Repository Configuration345730
+Node: Essential Settings347984
+Ref: Safety348273
+Ref: Performance349948
+Ref: Log Performance352739
+Ref: Diff Performance354038
+Ref: Refs Buffer Performance355379
+Ref: Committing Performance355952
+Ref: Microsoft Windows Performance356932
+Ref: MacOS Performance358019
+Ref: Global Bindings358902
+Ref: Essential Settings-Footnote-1361075
+Node: Plumbing361157
+Node: Calling Git361982
+Ref: Getting a Value from Git363441
+Ref: Calling Git for Effect367059
+Node: Section Plumbing372998
+Ref: Creating Sections373150
+Ref: Section Selection376960
+Ref: Matching Sections378657
+Node: Refreshing Buffers384559
+Node: Conventions387699
+Ref: Theming Faces387863
+Node: FAQ395896
+Node: FAQ - How to ...?396332
+Ref: How to pronounce Magit?396465
+Ref: How to show git's output?397157
+Ref: How to install the gitman info manual?397774
+Ref: How to show diffs for gpg-encrypted files?398579
+Ref: How does branching and pushing work?398988
+Ref: Should I disable VC?399152
+Node: FAQ - Issues and Errors399635
+Ref: Magit is slow399780
+Ref: I changed several thousand files at once and now Magit is unusable399926
+Ref: I am having problems committing400465
+Ref: I am using MS Windows and cannot push with Magit400730
+Ref: I am using macOS and SOMETHING works in shell but not in Magit401128
+Ref: Expanding a file to show the diff causes it to disappear401715
+Ref: Point is wrong in the COMMIT_EDITMSG buffer402065
+Ref: The mode-line information isn't always up-to-date402889
+Ref: A branch and tag sharing the same name breaks SOMETHING403720
+Ref: My Git hooks work on the command-line but not inside Magit404368
+Ref: git-commit-mode isn't used when committing from the command-line404960
+Ref: Point ends up inside invisible text when jumping to a file-visiting buffer406948
+Ref: I am no longer able to save popup defaults407540
+Node: Debugging Tools408333
+Node: Keystroke Index412268
+Node: Function and Command Index450364
+Node: Variable Index501936
 
 End Tag Table
 

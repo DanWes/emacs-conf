@@ -1,3 +1,3 @@
 @c automatically generated, do not edit
-@set VERSION 9.7.38 (9.7.38-a8fd61)
-@set DATE 2025-11-24
+@set VERSION 9.7.39 (9.7.39-b7bc0e)
+@set DATE 2025-12-25

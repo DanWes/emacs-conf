@@ -1,4 +1,4 @@
-This is org.info, produced by makeinfo version 7.1.1 from org.texi.
+This is org.info, produced by makeinfo version 7.2 from org.texi.
 
 This manual is for Org version 9.7.
 
@@ -506,7 +506,6 @@ Tables in Arbitrary Syntax
 * Radio tables::                 Sending and receiving radio tables.
 * A LaTeX example::           Step by step, almost a tutorial.
 * Translator functions::         Copy and modify.
-
 
 
 File: org.info,  Node: Introduction,  Next: Document Structure,  Prev: Top,  Up: Top
@@ -16441,7 +16440,6 @@ block for execution, like a reset instruction.  For example, you may use
      (add-to-list 'org-babel-default-header-args:gnuplot
                   '((:prologue . "reset")))
 
-
    Likewise, the value of the ‘epilogue’ header argument is for
 appending to the end of the code block for execution.
 
@@ -21192,7 +21190,7 @@ D Main Index
 * enum, Texinfo attribute:               Plain lists in Texinfo export.
                                                               (line   6)
 * epilogue, header argument:             Environment of a Code Block.
-                                                              (line 372)
+                                                              (line 371)
 * escape character:                      Escape Character.    (line   6)
 * escape syntax, for links:              Link Format.         (line  17)
 * eval, header argument:                 Evaluating Code Blocks.
@@ -24437,605 +24435,605 @@ org-customize’ and then click yourself through the tree.
 * user-full-name:                        Export Settings.     (line  25)
 * user-mail-address:                     Export Settings.     (line  35)
 
-
 
 Tag Table:
-Node: Top870
-Node: Introduction22985
-Node: Summary23447
-Node: Installation26596
-Ref: Using Emacs packaging system27517
-Ref: Using Org's git repository28021
-Ref: Installing Org's contributed packages28969
-Node: Activation29595
-Ref: Activation-Footnote-131267
-Node: Feedback31395
-Ref: How to create a useful backtrace34600
-Ref: How to profile Org performance35714
-Ref: Feedback-Footnote-137939
-Node: Conventions38065
-Ref: TODO keywords tags properties etc38236
-Ref: Key bindings and commands39129
-Node: Document Structure39759
-Node: Headlines40931
-Ref: Headlines-Footnote-142230
-Node: Visibility Cycling42509
-Node: Global and local cycling42899
-Ref: Global and local cycling-Footnote-145610
-Ref: Global and local cycling-Footnote-245672
-Node: Initial visibility45976
-Ref: Initial visibility-Footnote-147166
-Node: Catching invisible edits47359
-Node: Motion48101
-Node: Structure Editing49565
-Node: Sparse Trees56145
-Ref: Sparse Trees-Footnote-158742
-Ref: Sparse Trees-Footnote-258857
-Node: Plain Lists58933
-Ref: Plain Lists-Footnote-166509
-Ref: Plain Lists-Footnote-266873
-Ref: Plain Lists-Footnote-366973
-Ref: Plain Lists-Footnote-467230
-Ref: Plain Lists-Footnote-567405
-Ref: Plain Lists-Footnote-667509
-Ref: Plain Lists-Footnote-767615
-Node: Drawers67685
-Ref: Drawers-Footnote-169380
-Node: Blocks69492
-Node: Tables70085
-Node: Built-in Table Editor70768
-Ref: Creation and conversion72502
-Ref: Re-aligning and field motion73440
-Ref: Column and row editing74375
-Ref: Regions76805
-Ref: Calculations78200
-Ref: Miscellaneous (1)79013
-Ref: Built-in Table Editor-Footnote-181490
-Node: Column Width and Alignment81598
-Node: Column Groups84933
-Node: Orgtbl Mode86500
-Node: The Spreadsheet87315
-Node: References88787
-Ref: Field references89246
-Ref: Range references91677
-Ref: Field coordinates in formulas92936
-Ref: Named references93921
-Ref: Remote references94888
-Ref: References-Footnote-195810
-Ref: References-Footnote-296038
-Ref: References-Footnote-396141
-Node: Formula syntax for Calc96466
-Ref: Formula syntax for Calc-Footnote-1102328
-Node: Formula syntax for Lisp102651
-Node: Durations and time values105180
-Node: Field and range formulas106567
-Node: Column formulas109035
-Node: Lookup functions111147
-Node: Editing and debugging formulas113116
-Ref: Using multiple TBLFM lines117632
-Ref: Debugging formulas118475
-Node: Updating the table118893
-Node: Advanced features120265
-Ref: Advanced features-Footnote-1124716
-Node: Org Plot124824
-Ref: Graphical plots using Gnuplot125025
-Ref: Plot options127546
-Ref: ASCII bar plots130461
-Node: Hyperlinks131710
-Node: Link Format132574
-Ref: Link Format-Footnote-1134737
-Ref: Link Format-Footnote-2134969
-Node: Internal Links135100
-Ref: Internal Links-Footnote-1137658
-Ref: Internal Links-Footnote-2137898
-Node: Radio Targets138039
-Node: External Links138756
-Ref: External Links-Footnote-1144362
-Node: Handling Links144786
-Ref: Handling Links-Footnote-1153297
-Ref: Handling Links-Footnote-2153487
-Ref: Handling Links-Footnote-3153621
-Ref: Handling Links-Footnote-4153917
-Ref: Handling Links-Footnote-5154179
-Ref: Handling Links-Footnote-6154301
-Node: Using Links Outside Org154376
-Node: Link Abbreviations154851
-Node: Search Options157811
-Ref: Search Options-Footnote-1159956
-Node: Custom Searches160037
-Node: TODO Items161071
-Ref: TODO Items-Footnote-1162196
-Node: TODO Basics162310
-Node: TODO Extensions164939
-Node: Workflow states165992
-Ref: Workflow states-Footnote-1167391
-Node: TODO types167507
-Ref: TODO types-Footnote-1169316
-Node: Multiple sets in one file169388
-Node: Fast access to TODO states171332
-Ref: Fast access to TODO states-Footnote-1172212
-Node: Per-file keywords172319
-Ref: Per-file keywords-Footnote-1173787
-Node: Faces for TODO keywords173991
-Node: TODO dependencies175064
-Node: Progress Logging177553
-Node: Closing items178690
-Ref: Closing items-Footnote-1179690
-Ref: Closing items-Footnote-2179764
-Node: Tracking TODO state changes179842
-Ref: Tracking TODO state changes-Footnote-1182976
-Ref: Tracking TODO state changes-Footnote-2183038
-Ref: Tracking TODO state changes-Footnote-3183195
-Node: Tracking your habits183473
-Node: Priorities187983
-Ref: Priorities-Footnote-1190491
-Node: Breaking Down Tasks190564
-Ref: Breaking Down Tasks-Footnote-1192611
-Node: Checkboxes192718
-Ref: Checkboxes-Footnote-1198432
-Ref: Checkboxes-Footnote-2198560
-Ref: Checkboxes-Footnote-3198740
-Node: Tags198854
-Node: Tag Inheritance199947
-Ref: Tag Inheritance-Footnote-1201468
-Node: Setting Tags201572
-Ref: Setting Tags-Footnote-1208340
-Ref: Setting Tags-Footnote-2208518
-Node: Tag Hierarchy208596
-Node: Tag Searches212191
-Node: Properties and Columns213416
-Node: Property Syntax214804
-Node: Special Properties219401
-Ref: Special Properties-Footnote-1221150
-Node: Property Searches221446
-Node: Property Inheritance222832
-Node: Column View224704
-Node: Defining columns225948
-Node: Scope of column definitions226333
-Node: Column attributes227392
-Ref: Column attributes-Footnote-1231795
-Ref: Column attributes-Footnote-2231926
-Ref: Column attributes-Footnote-3232124
-Node: Using column view232263
-Ref: Turning column view on or off232429
-Ref: Editing values233470
-Ref: Modifying column view on-the-fly234873
-Node: Capturing column view235568
-Ref: Capturing column view-Footnote-1239542
-Node: Dates and Times239678
-Node: Timestamps240847
-Ref: Timestamps-Footnote-1243811
-Ref: Timestamps-Footnote-2244107
-Node: Creating Timestamps244895
-Node: The date/time prompt247906
-Ref: The date/time prompt-Footnote-1252859
-Ref: The date/time prompt-Footnote-2253030
-Ref: The date/time prompt-Footnote-3253141
-Ref: The date/time prompt-Footnote-4253392
-Node: Custom time format253490
-Node: Deadlines and Scheduling255257
-Ref: Deadlines and Scheduling-Footnote-1258825
-Node: Inserting deadline/schedule258988
-Ref: Inserting deadline/schedule-Footnote-1260980
-Ref: Inserting deadline/schedule-Footnote-2261141
-Ref: Inserting deadline/schedule-Footnote-3261267
-Node: Repeated tasks261393
-Ref: Repeated tasks-Footnote-1266109
-Ref: Repeated tasks-Footnote-2266192
-Ref: Repeated tasks-Footnote-3266475
-Node: Clocking Work Time266697
-Ref: Clocking Work Time-Footnote-1267900
-Ref: Clocking Work Time-Footnote-2268053
-Node: Clocking commands268195
-Ref: Clocking commands-Footnote-1273424
-Ref: Clocking commands-Footnote-2273535
-Ref: Clocking commands-Footnote-3273617
-Ref: Clocking commands-Footnote-4273680
-Node: The clock table273763
-Ref: The clock table-Footnote-1281871
-Ref: The clock table-Footnote-2281980
-Ref: The clock table-Footnote-3282078
-Node: Resolving idle time282203
-Ref: Resolving idle time (1)282399
-Ref: Continuous clocking285582
-Ref: Clocking out automatically after some idle time286088
-Ref: Resolving idle time-Footnote-1286718
-Node: Effort Estimates287165
-Ref: Effort Estimates-Footnote-1290120
-Node: Timers290231
-Node: Refiling and Archiving292444
-Node: Refile and Copy293007
-Ref: Refile and Copy-Footnote-1295835
-Node: Archiving295949
-Node: Moving subtrees296662
-Node: Internal archiving298788
-Node: Capture and Attachments301515
-Node: Capture302320
-Node: Setting up capture302840
-Node: Using capture303203
-Node: Capture templates305597
-Node: Template elements307638
-Ref: Template elements-Footnote-1315901
-Ref: Template elements-Footnote-2316234
-Ref: Template elements-Footnote-3316579
-Node: Template expansion316674
-Ref: Template expansion-Footnote-1320975
-Ref: Template expansion-Footnote-2321066
-Ref: Template expansion-Footnote-3321256
-Node: Templates in contexts321355
-Node: Attachments322194
-Node: Attachment defaults and dispatcher323224
-Ref: Attachment defaults and dispatcher-Footnote-1326562
-Node: Attachment options326713
-Node: Attachment links330730
-Node: Automatic version-control with Git331369
-Node: Attach from Dired331884
-Node: RSS Feeds333248
-Node: Agenda Views334699
-Node: Agenda Files337106
-Ref: Agenda Files-Footnote-1340015
-Ref: Agenda Files-Footnote-2340159
-Node: Agenda Dispatcher340357
-Ref: Agenda Dispatcher-Footnote-1343231
-Node: Built-in Agenda Views343329
-Node: Weekly/daily agenda343926
-Ref: Calendar/Diary integration345381
-Ref: Anniversaries from BBDB347455
-Ref: Appointment reminders349244
-Ref: Weekly/daily agenda-Footnote-1349794
-Ref: Weekly/daily agenda-Footnote-2350038
-Node: Global TODO list350258
-Node: Matching tags and properties353109
-Ref: Matching tags and properties-Footnote-1361592
-Node: Search view361697
-Node: Stuck projects363344
-Node: Presentation and Sorting365471
-Node: Categories366448
-Node: Time-of-day specifications367194
-Ref: Time-of-day specifications-Footnote-1369183
-Node: Sorting of agenda items369306
-Node: Filtering/limiting agenda items370894
-Ref: Filtering in the agenda371599
-Ref: Computed tag filtering375733
-Ref: Setting limits for the agenda377225
-Ref: Filtering/limiting agenda items-Footnote-1378774
-Node: Agenda Commands379325
-Ref: Motion (1)380054
-Ref: View/Go to Org file380257
-Ref: Change display381763
-Ref: Remote editing389534
-Ref: Bulk remote editing selected entries394887
-Ref: Calendar commands397975
-Ref: Quit and exit399855
-Ref: Agenda Commands-Footnote-1400217
-Ref: Agenda Commands-Footnote-2400293
-Ref: Agenda Commands-Footnote-3400397
-Node: Custom Agenda Views400484
-Node: Storing searches401136
-Ref: Storing searches-Footnote-1404087
-Ref: Storing searches-Footnote-2404204
-Node: Block agenda404450
-Node: Setting options405779
-Node: Exporting Agenda Views409386
-Ref: Exporting Agenda Views-Footnote-1413924
-Ref: Exporting Agenda Views-Footnote-2414141
-Ref: Exporting Agenda Views-Footnote-3414291
-Ref: Exporting Agenda Views-Footnote-4414478
-Node: Agenda Column View414560
-Node: Markup for Rich Contents417901
-Node: Paragraphs419198
-Node: Emphasis and Monospace420333
-Ref: Emphasis and Monospace-Footnote-1421914
-Node: Subscripts and Superscripts422000
-Ref: Subscripts and Superscripts-Footnote-1423738
-Node: Special Symbols423855
-Ref: Special Symbols-Footnote-1425765
-Ref: Special Symbols-Footnote-2425930
-Node: Embedded LaTeX426027
-Ref: Embedded LaTeX-Footnote-1426875
-Node: LaTeX fragments427065
-Ref: LaTeX fragments-Footnote-1429518
-Node: Previewing LaTeX fragments429711
-Ref: Previewing LaTeX fragments-Footnote-1431193
-Node: CDLaTeX mode431442
-Ref: CDLaTeX mode-Footnote-1434191
-Node: Literal Examples434338
-Ref: Literal Examples-Footnote-1439441
-Ref: Literal Examples-Footnote-2439897
-Ref: Literal Examples-Footnote-3440075
-Ref: Literal Examples-Footnote-4440229
-Ref: Literal Examples-Footnote-5440457
-Ref: Literal Examples-Footnote-6440642
-Node: Images440740
-Ref: Images-Footnote-1444805
-Ref: Images-Footnote-2444928
-Ref: Images-Footnote-3445089
-Node: Captions445175
-Node: Horizontal Rules445873
-Node: Creating Footnotes446129
-Ref: Creating Footnotes-Footnote-1449256
-Ref: Creating Footnotes-Footnote-2449362
-Node: Exporting449469
-Node: The Export Dispatcher452237
-Node: Export Settings455693
-Ref: Export Settings-Footnote-1464443
-Ref: Export Settings-Footnote-2464555
-Ref: Export Settings-Footnote-3464656
-Node: Table of Contents464852
-Ref: Table of Contents-Footnote-1467511
-Node: Include Files467677
-Ref: Include Files-Footnote-1470762
-Node: Macro Replacement470940
-Ref: Macro Replacement-Footnote-1474816
-Node: Comment Lines475033
-Ref: Comment Lines-Footnote-1475896
-Node: ASCII/Latin-1/UTF-8 export476000
-Ref: ASCII export commands476854
-Ref: ASCII specific export settings477387
-Ref: Header and sectioning structure477830
-Ref: Quoting ASCII text478104
-Ref: ASCII specific attributes478474
-Ref: ASCII special blocks478750
-Node: Beamer Export479096
-Node: Beamer export commands479846
-Node: Beamer specific export settings480551
-Node: Frames and Blocks in Beamer482453
-Ref: Frames and Blocks in Beamer-Footnote-1485800
-Node: Beamer specific syntax485959
-Node: Editing support487932
-Node: A Beamer example488403
-Node: HTML Export489657
-Node: HTML export commands490845
-Node: HTML specific export settings491387
-Node: HTML doctypes493596
-Node: HTML preamble and postamble495766
-Node: Bare HTML496819
-Node: Quoting HTML tags497407
-Node: Headlines in HTML export498087
-Node: Links in HTML export498682
-Node: Tables in HTML export500139
-Node: Images in HTML export501592
-Node: Math formatting in HTML export503080
-Ref: Math formatting in HTML export-Footnote-1504470
-Ref: Math formatting in HTML export-Footnote-2504662
-Node: Text areas in HTML export504945
-Node: CSS support506086
-Ref: CSS support-Footnote-1509715
-Node: JavaScript support509895
-Node: LaTeX Export513074
-Ref: LaTeX Export-Footnote-1515298
-Node: LaTeX/PDF export commands515446
-Ref: LaTeX/PDF export commands-Footnote-1516947
-Node: LaTeX specific export settings517145
-Node: LaTeX header and sectioning520764
-Node: Quoting LaTeX code524577
-Node: Tables in LaTeX export525460
-Node: Images in LaTeX export530706
-Node: Plain lists in LaTeX export533354
-Node: Source blocks in LaTeX export534373
-Ref: Source blocks in LaTeX export-Footnote-1536499
-Node: Example blocks in LaTeX export536657
-Node: Special blocks in LaTeX export537382
-Node: Horizontal rules in LaTeX export538641
-Node: Verse blocks in LaTeX export539077
-Node: Quote blocks in LaTeX export541800
-Node: Markdown Export542918
-Ref: Markdown export commands543647
-Ref: Header and sectioning structure (1)544084
-Node: OpenDocument Text Export544628
-Ref: OpenDocument Text Export-Footnote-1545733
-Node: Pre-requisites for ODT export545883
-Node: ODT export commands546260
-Node: ODT specific export settings547440
-Node: Extending ODT export548485
-Ref: Automatically exporting to other formats549293
-Ref: Converting between document formats549718
-Node: Applying custom styles550259
-Ref: Applying custom styles the easy way550790
-Ref: Using third-party styles and templates551744
-Node: Links in ODT export552040
-Node: Tables in ODT export552702
-Node: Images in ODT export554708
-Ref: Embedding images554912
-Ref: Embedding clickable images555228
-Ref: Sizing and scaling of embedded images555562
-Ref: Anchoring of images557240
-Node: Math formatting in ODT export557561
-Node: LaTeX math snippets557990
-Ref: LaTeX math snippets-Footnote-1560239
-Ref: LaTeX math snippets-Footnote-2560298
-Node: MathML and OpenDocument formula files560344
-Node: Labels and captions in ODT export560852
-Node: Literal examples in ODT export562120
-Node: Advanced topics in ODT export562959
-Ref: Configuring a document converter563268
-Ref: Working with OpenDocument style files564206
-Ref: x-orgodtstyles-xml564672
-Ref: x-orgodtcontenttemplate-xml565014
-Ref: x-overriding-factory-styles565658
-Ref: Creating one-off styles566901
-Ref: Customizing tables in ODT export568902
-Ref: Validating OpenDocument XML573762
-Ref: Advanced topics in ODT export-Footnote-1574556
-Ref: Advanced topics in ODT export-Footnote-2574661
-Ref: Advanced topics in ODT export-Footnote-3574754
-Node: Org Export575102
-Ref: Org export commands575456
-Node: Texinfo Export575762
-Node: Texinfo export commands576802
-Node: Texinfo specific export settings577427
-Node: Texinfo file header579135
-Node: Texinfo title and copyright page580115
-Node: Info directory file581478
-Node: Headings and sectioning structure582192
-Node: Indices584213
-Node: Quoting Texinfo code585239
-Node: Plain lists in Texinfo export585737
-Node: Tables in Texinfo export590465
-Node: Images in Texinfo export590960
-Node: Quotations in Texinfo export591597
-Node: Key bindings in Texinfo export592549
-Node: Special blocks in Texinfo export593350
-Node: A Texinfo example594183
-Node: iCalendar Export596274
-Ref: iCalendar Export-Footnote-1601491
-Node: Other Built-in Backends601674
-Node: Advanced Export Configuration602300
-Ref: Export hooks602499
-Ref: Filters603719
-Ref: Defining filters for individual files606219
-Ref: Summary of the export process607024
-Ref: Extending an existing backend612373
-Ref: Advanced Export Configuration-Footnote-1614714
-Ref: Advanced Export Configuration-Footnote-2615070
-Ref: Advanced Export Configuration-Footnote-3615219
-Node: Export Region615305
-Node: Publishing616363
-Node: Configuration617237
-Node: Project alist618019
-Node: Sources and destinations619157
-Node: Selecting files620475
-Node: Publishing action621428
-Ref: Publishing action-Footnote-1623261
-Node: Publishing options623424
-Ref: Generic properties624176
-Ref: ASCII specific properties626864
-Ref: Beamer specific properties628464
-Ref: HTML specific properties629096
-Ref: LaTeX specific properties634332
-Ref: Markdown specific properties637840
-Ref: ODT specific properties638137
-Ref: Texinfo specific properties639134
-Node: Publishing links640562
-Node: Site map642012
-Node: Generating an index644838
-Node: Uploading Files645630
-Node: Sample Configuration647411
-Node: Simple example647909
-Node: Complex example648625
-Node: Triggering Publication650713
-Node: Citation handling651739
-Node: Citations654781
-Node: Citation export processors657143
-Node: Bibliography printing660613
-Node: Bibliography options in the biblatex and csl export processors661761
-Node: Working with Source Code663878
-Node: Features Overview666183
-Node: Structure of Code Blocks668928
-Node: Using Header Arguments671790
-Ref: System-wide header arguments672515
-Ref: Header arguments in Org mode properties674186
-Ref: Code block specific header arguments676010
-Ref: Header arguments in function calls677509
-Node: Environment of a Code Block678183
-Ref: Passing arguments678397
-Ref: Using sessions686936
-Ref: Choosing a working directory688335
-Ref: Inserting headers and footers690637
-Node: Evaluating Code Blocks691147
-Ref: How to evaluate source code691600
-Ref: Limit code block evaluation694546
-Ref: Cache results of evaluation695532
-Ref: Evaluating Code Blocks-Footnote-1698043
-Ref: Evaluating Code Blocks-Footnote-2698177
-Node: Results of Evaluation698335
-Ref: Collection699142
-Ref: Type700601
-Ref: Format704621
-Ref: Handling707213
-Ref: Post-processing708604
-Ref: Results of Evaluation-Footnote-1710354
-Node: Exporting Code Blocks710512
-Node: Extracting Source Code714183
-Ref: Header arguments715164
-Ref: Functions719391
-Ref: Tangle hooks719642
-Ref: Jumping between code and Org720418
-Node: Languages720927
-Node: Editing Source Code721928
-Node: Noweb Reference Syntax724866
-Ref: Noweb Reference Syntax-Footnote-1731593
-Ref: Noweb Reference Syntax-Footnote-2731684
-Ref: Noweb Reference Syntax-Footnote-3732297
-Node: Library of Babel732417
-Node: Key bindings and Useful Functions733131
-Node: Batch Execution735556
-Node: Miscellaneous736337
-Node: Completion737798
-Node: Structure Templates739721
-Ref: Structure Templates-Footnote-1741471
-Node: Speed Keys741563
-Node: Clean View742730
-Node: Org Indent Mode743930
-Ref: Org Indent Mode-Footnote-1745136
-Node: Hard indentation745360
-Ref: Hard indentation-Footnote-1746841
-Ref: Hard indentation-Footnote-2746947
-Node: Execute commands in the active region747091
-Node: Dynamic Headline Numbering748103
-Node: The Very Busy C-c C-c Key749269
-Node: In-buffer Settings751257
-Ref: In-buffer Settings-Footnote-1761195
-Node: Regular Expressions761393
-Node: Org Syntax762015
-Node: Documentation Access763632
-Node: Escape Character764049
-Node: Code Evaluation Security764910
-Node: Interaction767775
-Node: Cooperation768196
-Node: Conflicts771262
-Node: TTY Keys775851
-Node: Protocols777488
-Node: The store-link protocol778949
-Node: The capture protocol780108
-Node: The open-source protocol781761
-Node: Org Crypt785009
-Node: Org Mobile786882
-Node: Setting up the staging area788267
-Ref: Setting up the staging area-Footnote-1789507
-Ref: Setting up the staging area-Footnote-2789714
-Node: Pushing to the mobile application789886
-Ref: Pushing to the mobile application-Footnote-1790897
-Ref: Pushing to the mobile application-Footnote-2790988
-Ref: Pushing to the mobile application-Footnote-3791355
-Node: Pulling from the mobile application791431
-Ref: Pulling from the mobile application-Footnote-1793744
-Node: Drag and Drop & yank-media793797
-Ref: Drag and Drop & yank-media-Footnote-1795422
-Node: Hacking795568
-Node: Hooks796516
-Node: Add-on Packages796800
-Node: Adding Hyperlink Types797269
-Node: Adding Export Backends801079
-Node: Tables in Arbitrary Syntax802322
-Node: Radio tables803586
-Node: A LaTeX example805717
-Ref: A LaTeX example-Footnote-1809567
-Ref: A LaTeX example-Footnote-2809610
-Ref: A LaTeX example-Footnote-3809771
-Node: Translator functions810223
-Node: Dynamic Blocks812405
-Node: Special Agenda Views814649
-Ref: Special Agenda Views-Footnote-1818360
-Ref: Special Agenda Views-Footnote-2818566
-Node: Speeding Up Your Agendas818698
-Node: Extracting Agenda Information819921
-Node: Using the Property API823726
-Node: Using the Mapping API827075
-Node: History and Acknowledgments831106
-Ref: From Carsten831304
-Ref: From Bastien834741
-Ref: List of Contributions836869
-Node: GNU Free Documentation License845513
-Ref: ADDENDUM How to use this License for your documents869274
-Node: Main Index870663
-Node: Key Index971217
-Node: Command and Function Index1028440
-Node: Variable Index1077237
+Node: Top868
+Node: Introduction22982
+Node: Summary23444
+Node: Installation26593
+Ref: Using Emacs packaging system27514
+Ref: Using Org's git repository28018
+Ref: Installing Org's contributed packages28966
+Node: Activation29592
+Ref: Activation-Footnote-131264
+Node: Feedback31392
+Ref: How to create a useful backtrace34597
+Ref: How to profile Org performance35711
+Ref: Feedback-Footnote-137936
+Node: Conventions38062
+Ref: TODO keywords tags properties etc38233
+Ref: Key bindings and commands39126
+Node: Document Structure39756
+Node: Headlines40928
+Ref: Headlines-Footnote-142227
+Node: Visibility Cycling42506
+Node: Global and local cycling42896
+Ref: Global and local cycling-Footnote-145607
+Ref: Global and local cycling-Footnote-245669
+Node: Initial visibility45973
+Ref: Initial visibility-Footnote-147163
+Node: Catching invisible edits47356
+Node: Motion48098
+Node: Structure Editing49562
+Node: Sparse Trees56142
+Ref: Sparse Trees-Footnote-158739
+Ref: Sparse Trees-Footnote-258854
+Node: Plain Lists58930
+Ref: Plain Lists-Footnote-166506
+Ref: Plain Lists-Footnote-266870
+Ref: Plain Lists-Footnote-366970
+Ref: Plain Lists-Footnote-467227
+Ref: Plain Lists-Footnote-567402
+Ref: Plain Lists-Footnote-667506
+Ref: Plain Lists-Footnote-767612
+Node: Drawers67682
+Ref: Drawers-Footnote-169377
+Node: Blocks69489
+Node: Tables70082
+Node: Built-in Table Editor70765
+Ref: Creation and conversion72499
+Ref: Re-aligning and field motion73437
+Ref: Column and row editing74372
+Ref: Regions76802
+Ref: Calculations78197
+Ref: Miscellaneous (1)79010
+Ref: Built-in Table Editor-Footnote-181487
+Node: Column Width and Alignment81595
+Node: Column Groups84930
+Node: Orgtbl Mode86497
+Node: The Spreadsheet87312
+Node: References88784
+Ref: Field references89243
+Ref: Range references91674
+Ref: Field coordinates in formulas92933
+Ref: Named references93918
+Ref: Remote references94885
+Ref: References-Footnote-195807
+Ref: References-Footnote-296035
+Ref: References-Footnote-396138
+Node: Formula syntax for Calc96463
+Ref: Formula syntax for Calc-Footnote-1102325
+Node: Formula syntax for Lisp102648
+Node: Durations and time values105177
+Node: Field and range formulas106564
+Node: Column formulas109032
+Node: Lookup functions111144
+Node: Editing and debugging formulas113113
+Ref: Using multiple TBLFM lines117629
+Ref: Debugging formulas118472
+Node: Updating the table118890
+Node: Advanced features120262
+Ref: Advanced features-Footnote-1124713
+Node: Org Plot124821
+Ref: Graphical plots using Gnuplot125022
+Ref: Plot options127543
+Ref: ASCII bar plots130458
+Node: Hyperlinks131707
+Node: Link Format132571
+Ref: Link Format-Footnote-1134734
+Ref: Link Format-Footnote-2134966
+Node: Internal Links135097
+Ref: Internal Links-Footnote-1137655
+Ref: Internal Links-Footnote-2137895
+Node: Radio Targets138036
+Node: External Links138753
+Ref: External Links-Footnote-1144359
+Node: Handling Links144783
+Ref: Handling Links-Footnote-1153294
+Ref: Handling Links-Footnote-2153484
+Ref: Handling Links-Footnote-3153618
+Ref: Handling Links-Footnote-4153914
+Ref: Handling Links-Footnote-5154176
+Ref: Handling Links-Footnote-6154298
+Node: Using Links Outside Org154373
+Node: Link Abbreviations154848
+Node: Search Options157808
+Ref: Search Options-Footnote-1159953
+Node: Custom Searches160034
+Node: TODO Items161068
+Ref: TODO Items-Footnote-1162193
+Node: TODO Basics162307
+Node: TODO Extensions164936
+Node: Workflow states165989
+Ref: Workflow states-Footnote-1167388
+Node: TODO types167504
+Ref: TODO types-Footnote-1169313
+Node: Multiple sets in one file169385
+Node: Fast access to TODO states171329
+Ref: Fast access to TODO states-Footnote-1172209
+Node: Per-file keywords172316
+Ref: Per-file keywords-Footnote-1173784
+Node: Faces for TODO keywords173988
+Node: TODO dependencies175061
+Node: Progress Logging177550
+Node: Closing items178687
+Ref: Closing items-Footnote-1179687
+Ref: Closing items-Footnote-2179761
+Node: Tracking TODO state changes179839
+Ref: Tracking TODO state changes-Footnote-1182973
+Ref: Tracking TODO state changes-Footnote-2183035
+Ref: Tracking TODO state changes-Footnote-3183192
+Node: Tracking your habits183470
+Node: Priorities187980
+Ref: Priorities-Footnote-1190488
+Node: Breaking Down Tasks190561
+Ref: Breaking Down Tasks-Footnote-1192608
+Node: Checkboxes192715
+Ref: Checkboxes-Footnote-1198429
+Ref: Checkboxes-Footnote-2198557
+Ref: Checkboxes-Footnote-3198737
+Node: Tags198851
+Node: Tag Inheritance199944
+Ref: Tag Inheritance-Footnote-1201465
+Node: Setting Tags201569
+Ref: Setting Tags-Footnote-1208337
+Ref: Setting Tags-Footnote-2208515
+Node: Tag Hierarchy208593
+Node: Tag Searches212188
+Node: Properties and Columns213413
+Node: Property Syntax214801
+Node: Special Properties219398
+Ref: Special Properties-Footnote-1221147
+Node: Property Searches221443
+Node: Property Inheritance222829
+Node: Column View224701
+Node: Defining columns225945
+Node: Scope of column definitions226330
+Node: Column attributes227389
+Ref: Column attributes-Footnote-1231792
+Ref: Column attributes-Footnote-2231923
+Ref: Column attributes-Footnote-3232121
+Node: Using column view232260
+Ref: Turning column view on or off232426
+Ref: Editing values233467
+Ref: Modifying column view on-the-fly234870
+Node: Capturing column view235565
+Ref: Capturing column view-Footnote-1239539
+Node: Dates and Times239675
+Node: Timestamps240844
+Ref: Timestamps-Footnote-1243808
+Ref: Timestamps-Footnote-2244104
+Node: Creating Timestamps244892
+Node: The date/time prompt247903
+Ref: The date/time prompt-Footnote-1252856
+Ref: The date/time prompt-Footnote-2253027
+Ref: The date/time prompt-Footnote-3253138
+Ref: The date/time prompt-Footnote-4253389
+Node: Custom time format253487
+Node: Deadlines and Scheduling255254
+Ref: Deadlines and Scheduling-Footnote-1258822
+Node: Inserting deadline/schedule258985
+Ref: Inserting deadline/schedule-Footnote-1260977
+Ref: Inserting deadline/schedule-Footnote-2261138
+Ref: Inserting deadline/schedule-Footnote-3261264
+Node: Repeated tasks261390
+Ref: Repeated tasks-Footnote-1266106
+Ref: Repeated tasks-Footnote-2266189
+Ref: Repeated tasks-Footnote-3266472
+Node: Clocking Work Time266694
+Ref: Clocking Work Time-Footnote-1267897
+Ref: Clocking Work Time-Footnote-2268050
+Node: Clocking commands268192
+Ref: Clocking commands-Footnote-1273421
+Ref: Clocking commands-Footnote-2273532
+Ref: Clocking commands-Footnote-3273614
+Ref: Clocking commands-Footnote-4273677
+Node: The clock table273760
+Ref: The clock table-Footnote-1281868
+Ref: The clock table-Footnote-2281977
+Ref: The clock table-Footnote-3282075
+Node: Resolving idle time282200
+Ref: Resolving idle time (1)282396
+Ref: Continuous clocking285579
+Ref: Clocking out automatically after some idle time286085
+Ref: Resolving idle time-Footnote-1286715
+Node: Effort Estimates287162
+Ref: Effort Estimates-Footnote-1290117
+Node: Timers290228
+Node: Refiling and Archiving292441
+Node: Refile and Copy293004
+Ref: Refile and Copy-Footnote-1295832
+Node: Archiving295946
+Node: Moving subtrees296659
+Node: Internal archiving298785
+Node: Capture and Attachments301512
+Node: Capture302317
+Node: Setting up capture302837
+Node: Using capture303200
+Node: Capture templates305594
+Node: Template elements307635
+Ref: Template elements-Footnote-1315898
+Ref: Template elements-Footnote-2316231
+Ref: Template elements-Footnote-3316576
+Node: Template expansion316671
+Ref: Template expansion-Footnote-1320972
+Ref: Template expansion-Footnote-2321063
+Ref: Template expansion-Footnote-3321253
+Node: Templates in contexts321352
+Node: Attachments322191
+Node: Attachment defaults and dispatcher323221
+Ref: Attachment defaults and dispatcher-Footnote-1326559
+Node: Attachment options326710
+Node: Attachment links330727
+Node: Automatic version-control with Git331366
+Node: Attach from Dired331881
+Node: RSS Feeds333245
+Node: Agenda Views334696
+Node: Agenda Files337103
+Ref: Agenda Files-Footnote-1340012
+Ref: Agenda Files-Footnote-2340156
+Node: Agenda Dispatcher340354
+Ref: Agenda Dispatcher-Footnote-1343228
+Node: Built-in Agenda Views343326
+Node: Weekly/daily agenda343923
+Ref: Calendar/Diary integration345378
+Ref: Anniversaries from BBDB347452
+Ref: Appointment reminders349241
+Ref: Weekly/daily agenda-Footnote-1349791
+Ref: Weekly/daily agenda-Footnote-2350035
+Node: Global TODO list350255
+Node: Matching tags and properties353106
+Ref: Matching tags and properties-Footnote-1361589
+Node: Search view361694
+Node: Stuck projects363341
+Node: Presentation and Sorting365468
+Node: Categories366445
+Node: Time-of-day specifications367191
+Ref: Time-of-day specifications-Footnote-1369180
+Node: Sorting of agenda items369303
+Node: Filtering/limiting agenda items370891
+Ref: Filtering in the agenda371596
+Ref: Computed tag filtering375730
+Ref: Setting limits for the agenda377222
+Ref: Filtering/limiting agenda items-Footnote-1378771
+Node: Agenda Commands379322
+Ref: Motion (1)380051
+Ref: View/Go to Org file380254
+Ref: Change display381760
+Ref: Remote editing389531
+Ref: Bulk remote editing selected entries394884
+Ref: Calendar commands397972
+Ref: Quit and exit399852
+Ref: Agenda Commands-Footnote-1400214
+Ref: Agenda Commands-Footnote-2400290
+Ref: Agenda Commands-Footnote-3400394
+Node: Custom Agenda Views400481
+Node: Storing searches401133
+Ref: Storing searches-Footnote-1404084
+Ref: Storing searches-Footnote-2404201
+Node: Block agenda404447
+Node: Setting options405776
+Node: Exporting Agenda Views409383
+Ref: Exporting Agenda Views-Footnote-1413921
+Ref: Exporting Agenda Views-Footnote-2414138
+Ref: Exporting Agenda Views-Footnote-3414288
+Ref: Exporting Agenda Views-Footnote-4414475
+Node: Agenda Column View414557
+Node: Markup for Rich Contents417898
+Node: Paragraphs419195
+Node: Emphasis and Monospace420330
+Ref: Emphasis and Monospace-Footnote-1421911
+Node: Subscripts and Superscripts421997
+Ref: Subscripts and Superscripts-Footnote-1423735
+Node: Special Symbols423852
+Ref: Special Symbols-Footnote-1425762
+Ref: Special Symbols-Footnote-2425927
+Node: Embedded LaTeX426024
+Ref: Embedded LaTeX-Footnote-1426872
+Node: LaTeX fragments427062
+Ref: LaTeX fragments-Footnote-1429515
+Node: Previewing LaTeX fragments429708
+Ref: Previewing LaTeX fragments-Footnote-1431190
+Node: CDLaTeX mode431439
+Ref: CDLaTeX mode-Footnote-1434188
+Node: Literal Examples434335
+Ref: Literal Examples-Footnote-1439438
+Ref: Literal Examples-Footnote-2439894
+Ref: Literal Examples-Footnote-3440072
+Ref: Literal Examples-Footnote-4440226
+Ref: Literal Examples-Footnote-5440454
+Ref: Literal Examples-Footnote-6440639
+Node: Images440737
+Ref: Images-Footnote-1444802
+Ref: Images-Footnote-2444925
+Ref: Images-Footnote-3445086
+Node: Captions445172
+Node: Horizontal Rules445870
+Node: Creating Footnotes446126
+Ref: Creating Footnotes-Footnote-1449253
+Ref: Creating Footnotes-Footnote-2449359
+Node: Exporting449466
+Node: The Export Dispatcher452234
+Node: Export Settings455690
+Ref: Export Settings-Footnote-1464440
+Ref: Export Settings-Footnote-2464552
+Ref: Export Settings-Footnote-3464653
+Node: Table of Contents464849
+Ref: Table of Contents-Footnote-1467508
+Node: Include Files467674
+Ref: Include Files-Footnote-1470759
+Node: Macro Replacement470937
+Ref: Macro Replacement-Footnote-1474813
+Node: Comment Lines475030
+Ref: Comment Lines-Footnote-1475893
+Node: ASCII/Latin-1/UTF-8 export475997
+Ref: ASCII export commands476851
+Ref: ASCII specific export settings477384
+Ref: Header and sectioning structure477827
+Ref: Quoting ASCII text478101
+Ref: ASCII specific attributes478471
+Ref: ASCII special blocks478747
+Node: Beamer Export479093
+Node: Beamer export commands479843
+Node: Beamer specific export settings480548
+Node: Frames and Blocks in Beamer482450
+Ref: Frames and Blocks in Beamer-Footnote-1485797
+Node: Beamer specific syntax485956
+Node: Editing support487929
+Node: A Beamer example488400
+Node: HTML Export489654
+Node: HTML export commands490842
+Node: HTML specific export settings491384
+Node: HTML doctypes493593
+Node: HTML preamble and postamble495763
+Node: Bare HTML496816
+Node: Quoting HTML tags497404
+Node: Headlines in HTML export498084
+Node: Links in HTML export498679
+Node: Tables in HTML export500136
+Node: Images in HTML export501589
+Node: Math formatting in HTML export503077
+Ref: Math formatting in HTML export-Footnote-1504467
+Ref: Math formatting in HTML export-Footnote-2504659
+Node: Text areas in HTML export504942
+Node: CSS support506083
+Ref: CSS support-Footnote-1509712
+Node: JavaScript support509892
+Node: LaTeX Export513071
+Ref: LaTeX Export-Footnote-1515295
+Node: LaTeX/PDF export commands515443
+Ref: LaTeX/PDF export commands-Footnote-1516944
+Node: LaTeX specific export settings517142
+Node: LaTeX header and sectioning520761
+Node: Quoting LaTeX code524574
+Node: Tables in LaTeX export525457
+Node: Images in LaTeX export530703
+Node: Plain lists in LaTeX export533351
+Node: Source blocks in LaTeX export534370
+Ref: Source blocks in LaTeX export-Footnote-1536496
+Node: Example blocks in LaTeX export536654
+Node: Special blocks in LaTeX export537379
+Node: Horizontal rules in LaTeX export538638
+Node: Verse blocks in LaTeX export539074
+Node: Quote blocks in LaTeX export541797
+Node: Markdown Export542915
+Ref: Markdown export commands543644
+Ref: Header and sectioning structure (1)544081
+Node: OpenDocument Text Export544625
+Ref: OpenDocument Text Export-Footnote-1545730
+Node: Pre-requisites for ODT export545880
+Node: ODT export commands546257
+Node: ODT specific export settings547437
+Node: Extending ODT export548482
+Ref: Automatically exporting to other formats549290
+Ref: Converting between document formats549715
+Node: Applying custom styles550256
+Ref: Applying custom styles the easy way550787
+Ref: Using third-party styles and templates551741
+Node: Links in ODT export552037
+Node: Tables in ODT export552699
+Node: Images in ODT export554705
+Ref: Embedding images554909
+Ref: Embedding clickable images555225
+Ref: Sizing and scaling of embedded images555559
+Ref: Anchoring of images557237
+Node: Math formatting in ODT export557558
+Node: LaTeX math snippets557987
+Ref: LaTeX math snippets-Footnote-1560236
+Ref: LaTeX math snippets-Footnote-2560295
+Node: MathML and OpenDocument formula files560341
+Node: Labels and captions in ODT export560849
+Node: Literal examples in ODT export562117
+Node: Advanced topics in ODT export562956
+Ref: Configuring a document converter563265
+Ref: Working with OpenDocument style files564203
+Ref: x-orgodtstyles-xml564669
+Ref: x-orgodtcontenttemplate-xml565011
+Ref: x-overriding-factory-styles565655
+Ref: Creating one-off styles566898
+Ref: Customizing tables in ODT export568899
+Ref: Validating OpenDocument XML573759
+Ref: Advanced topics in ODT export-Footnote-1574553
+Ref: Advanced topics in ODT export-Footnote-2574658
+Ref: Advanced topics in ODT export-Footnote-3574751
+Node: Org Export575099
+Ref: Org export commands575453
+Node: Texinfo Export575759
+Node: Texinfo export commands576799
+Node: Texinfo specific export settings577424
+Node: Texinfo file header579132
+Node: Texinfo title and copyright page580112
+Node: Info directory file581475
+Node: Headings and sectioning structure582189
+Node: Indices584210
+Node: Quoting Texinfo code585236
+Node: Plain lists in Texinfo export585734
+Node: Tables in Texinfo export590462
+Node: Images in Texinfo export590957
+Node: Quotations in Texinfo export591594
+Node: Key bindings in Texinfo export592546
+Node: Special blocks in Texinfo export593347
+Node: A Texinfo example594180
+Node: iCalendar Export596271
+Ref: iCalendar Export-Footnote-1601488
+Node: Other Built-in Backends601671
+Node: Advanced Export Configuration602297
+Ref: Export hooks602496
+Ref: Filters603716
+Ref: Defining filters for individual files606216
+Ref: Summary of the export process607021
+Ref: Extending an existing backend612370
+Ref: Advanced Export Configuration-Footnote-1614711
+Ref: Advanced Export Configuration-Footnote-2615067
+Ref: Advanced Export Configuration-Footnote-3615216
+Node: Export Region615302
+Node: Publishing616360
+Node: Configuration617234
+Node: Project alist618016
+Node: Sources and destinations619154
+Node: Selecting files620472
+Node: Publishing action621425
+Ref: Publishing action-Footnote-1623258
+Node: Publishing options623421
+Ref: Generic properties624173
+Ref: ASCII specific properties626861
+Ref: Beamer specific properties628461
+Ref: HTML specific properties629093
+Ref: LaTeX specific properties634329
+Ref: Markdown specific properties637837
+Ref: ODT specific properties638134
+Ref: Texinfo specific properties639131
+Node: Publishing links640559
+Node: Site map642009
+Node: Generating an index644835
+Node: Uploading Files645627
+Node: Sample Configuration647408
+Node: Simple example647906
+Node: Complex example648622
+Node: Triggering Publication650710
+Node: Citation handling651736
+Node: Citations654778
+Node: Citation export processors657140
+Node: Bibliography printing660610
+Node: Bibliography options in the biblatex and csl export processors661758
+Node: Working with Source Code663875
+Node: Features Overview666180
+Node: Structure of Code Blocks668925
+Node: Using Header Arguments671787
+Ref: System-wide header arguments672512
+Ref: Header arguments in Org mode properties674183
+Ref: Code block specific header arguments676007
+Ref: Header arguments in function calls677506
+Node: Environment of a Code Block678180
+Ref: Passing arguments678394
+Ref: Using sessions686933
+Ref: Choosing a working directory688332
+Ref: Inserting headers and footers690634
+Node: Evaluating Code Blocks691143
+Ref: How to evaluate source code691596
+Ref: Limit code block evaluation694542
+Ref: Cache results of evaluation695528
+Ref: Evaluating Code Blocks-Footnote-1698039
+Ref: Evaluating Code Blocks-Footnote-2698173
+Node: Results of Evaluation698331
+Ref: Collection699138
+Ref: Type700597
+Ref: Format704617
+Ref: Handling707209
+Ref: Post-processing708600
+Ref: Results of Evaluation-Footnote-1710350
+Node: Exporting Code Blocks710508
+Node: Extracting Source Code714179
+Ref: Header arguments715160
+Ref: Functions719387
+Ref: Tangle hooks719638
+Ref: Jumping between code and Org720414
+Node: Languages720923
+Node: Editing Source Code721924
+Node: Noweb Reference Syntax724862
+Ref: Noweb Reference Syntax-Footnote-1731589
+Ref: Noweb Reference Syntax-Footnote-2731680
+Ref: Noweb Reference Syntax-Footnote-3732293
+Node: Library of Babel732413
+Node: Key bindings and Useful Functions733127
+Node: Batch Execution735552
+Node: Miscellaneous736333
+Node: Completion737794
+Node: Structure Templates739717
+Ref: Structure Templates-Footnote-1741467
+Node: Speed Keys741559
+Node: Clean View742726
+Node: Org Indent Mode743926
+Ref: Org Indent Mode-Footnote-1745132
+Node: Hard indentation745356
+Ref: Hard indentation-Footnote-1746837
+Ref: Hard indentation-Footnote-2746943
+Node: Execute commands in the active region747087
+Node: Dynamic Headline Numbering748099
+Node: The Very Busy C-c C-c Key749265
+Node: In-buffer Settings751253
+Ref: In-buffer Settings-Footnote-1761191
+Node: Regular Expressions761389
+Node: Org Syntax762011
+Node: Documentation Access763628
+Node: Escape Character764045
+Node: Code Evaluation Security764906
+Node: Interaction767771
+Node: Cooperation768192
+Node: Conflicts771258
+Node: TTY Keys775847
+Node: Protocols777484
+Node: The store-link protocol778945
+Node: The capture protocol780104
+Node: The open-source protocol781757
+Node: Org Crypt785005
+Node: Org Mobile786878
+Node: Setting up the staging area788263
+Ref: Setting up the staging area-Footnote-1789503
+Ref: Setting up the staging area-Footnote-2789710
+Node: Pushing to the mobile application789882
+Ref: Pushing to the mobile application-Footnote-1790893
+Ref: Pushing to the mobile application-Footnote-2790984
+Ref: Pushing to the mobile application-Footnote-3791351
+Node: Pulling from the mobile application791427
+Ref: Pulling from the mobile application-Footnote-1793740
+Node: Drag and Drop & yank-media793793
+Ref: Drag and Drop & yank-media-Footnote-1795418
+Node: Hacking795564
+Node: Hooks796512
+Node: Add-on Packages796796
+Node: Adding Hyperlink Types797265
+Node: Adding Export Backends801075
+Node: Tables in Arbitrary Syntax802318
+Node: Radio tables803582
+Node: A LaTeX example805713
+Ref: A LaTeX example-Footnote-1809563
+Ref: A LaTeX example-Footnote-2809606
+Ref: A LaTeX example-Footnote-3809767
+Node: Translator functions810219
+Node: Dynamic Blocks812401
+Node: Special Agenda Views814645
+Ref: Special Agenda Views-Footnote-1818356
+Ref: Special Agenda Views-Footnote-2818562
+Node: Speeding Up Your Agendas818694
+Node: Extracting Agenda Information819917
+Node: Using the Property API823722
+Node: Using the Mapping API827071
+Node: History and Acknowledgments831102
+Ref: From Carsten831300
+Ref: From Bastien834737
+Ref: List of Contributions836865
+Node: GNU Free Documentation License845509
+Ref: ADDENDUM How to use this License for your documents869270
+Node: Main Index870659
+Node: Key Index971213
+Node: Command and Function Index1028436
+Node: Variable Index1077233
 
 End Tag Table
 
 
 Local Variables:
 coding: utf-8
+Info-documentlanguage: en
 End:

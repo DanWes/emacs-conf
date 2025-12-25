@@ -1,4 +1,4 @@
-This is orgguide.info, produced by makeinfo version 7.1.1 from
+This is orgguide.info, produced by makeinfo version 7.2 from
 orgguide.texi.
 
 Copyright © 2004-2025 Free Software Foundation, Inc.
@@ -122,7 +122,6 @@ Exporting
 * HTML Export::                  Exporting to HTML.
 * LaTeX Export::              Exporting to LaTeX and processing to PDF.
 * iCalendar Export::             Exporting to iCalendar.
-
 
 
 File: orgguide.info,  Node: Introduction,  Next: Document Structure,  Prev: Top,  Up: Top
@@ -2554,112 +2553,112 @@ file, use
 
      #+STARTUP: hidestars odd
 
-
 
 Tag Table:
-Node: Top909
-Node: Introduction5638
-Ref: Installation6324
-Ref: Activation7036
-Ref: Feedback7479
-Node: Document Structure7736
-Node: Headlines8807
-Ref: Headlines-Footnote-19689
-Node: Visibility Cycling9812
-Node: Motion11206
-Node: Structure Editing11800
-Ref: Structure Editing-Footnote-113232
-Node: Sparse Trees13336
-Ref: Sparse Trees-Footnote-114446
-Node: Plain Lists14561
-Node: Tables17350
-Ref: Creation and conversion19043
-Ref: Re-aligning and field motion19643
-Ref: Column and row editing20403
-Node: Hyperlinks21754
-Ref: Internal links22512
-Ref: External Links22965
-Ref: Handling Links24795
-Node: TODO Items26285
-Node: TODO Basics27262
-Node: Multi-state Workflow28794
-Node: Progress Logging30584
-Ref: Closing items31348
-Ref: Tracking TODO state changes31903
-Ref: Progress Logging-Footnote-132902
-Ref: Progress Logging-Footnote-232975
-Node: Priorities33053
-Node: Breaking Down Tasks33970
-Node: Checkboxes34773
-Node: Tags35910
-Ref: Tag inheritance36535
-Ref: Setting tags37273
-Ref: Tag groups39051
-Ref: Tag searches39843
-Ref: Tags-Footnote-140923
-Node: Properties41027
-Node: Dates and Times42839
-Node: Timestamps43876
-Node: Creating Timestamps46630
-Node: Deadlines and Scheduling48473
-Ref: Deadlines and Scheduling-Footnote-150537
-Ref: Deadlines and Scheduling-Footnote-250698
-Node: Clocking Work Time50861
-Node: Capture Refile Archive52296
-Node: Capture53104
-Ref: Setting up capture53406
-Ref: Using capture53677
-Ref: Capture templates54373
-Ref: Capture-Footnote-155806
-Ref: Capture-Footnote-255917
-Node: Refile and Copy56008
-Node: Archiving57318
-Node: Agenda Views58694
-Node: Agenda Files60149
-Node: Agenda Dispatcher60897
-Node: Built-in Agenda Views61817
-Node: Global TODO List62930
-Node: Matching Tags and Properties63691
-Node: Search View65721
-Node: Agenda Commands66831
-Ref: Motion (1)67430
-Ref: View/Go to Org file67633
-Ref: Change display68071
-Ref: Remote editing69441
-Ref: Quit and exit71029
-Node: Custom Agenda Views71283
-Node: Markup72759
-Node: Paragraphs73585
-Node: Emphasis and Monospace74707
-Node: Embedded LaTeX75125
-Node: Literal examples75994
-Node: Images77084
-Node: Creating Footnotes77685
-Node: Exporting78659
-Node: The Export Dispatcher79535
-Node: Export Settings80091
-Node: Table of Contents80916
-Node: Include Files81649
-Node: Comment Lines82335
-Node: ASCII/UTF-8 Export83060
-Node: HTML Export83793
-Node: LaTeX Export84831
-Node: iCalendar Export86574
-Node: Publishing87351
-Node: Working with Source Code89082
-Ref: Using header arguments90349
-Ref: Evaluating code blocks91524
-Ref: Results of evaluation92413
-Ref: Exporting code blocks93633
-Ref: Extracting source code94097
-Node: Miscellaneous94632
-Ref: Completion94755
-Ref: Structure Templates95092
-Ref: Clean view95456
+Node: Top907
+Node: Introduction5635
+Ref: Installation6321
+Ref: Activation7033
+Ref: Feedback7476
+Node: Document Structure7733
+Node: Headlines8804
+Ref: Headlines-Footnote-19686
+Node: Visibility Cycling9809
+Node: Motion11203
+Node: Structure Editing11797
+Ref: Structure Editing-Footnote-113229
+Node: Sparse Trees13333
+Ref: Sparse Trees-Footnote-114443
+Node: Plain Lists14558
+Node: Tables17347
+Ref: Creation and conversion19040
+Ref: Re-aligning and field motion19640
+Ref: Column and row editing20400
+Node: Hyperlinks21751
+Ref: Internal links22509
+Ref: External Links22962
+Ref: Handling Links24792
+Node: TODO Items26282
+Node: TODO Basics27259
+Node: Multi-state Workflow28791
+Node: Progress Logging30581
+Ref: Closing items31345
+Ref: Tracking TODO state changes31900
+Ref: Progress Logging-Footnote-132899
+Ref: Progress Logging-Footnote-232972
+Node: Priorities33050
+Node: Breaking Down Tasks33967
+Node: Checkboxes34770
+Node: Tags35907
+Ref: Tag inheritance36532
+Ref: Setting tags37270
+Ref: Tag groups39048
+Ref: Tag searches39840
+Ref: Tags-Footnote-140920
+Node: Properties41024
+Node: Dates and Times42836
+Node: Timestamps43873
+Node: Creating Timestamps46627
+Node: Deadlines and Scheduling48470
+Ref: Deadlines and Scheduling-Footnote-150534
+Ref: Deadlines and Scheduling-Footnote-250695
+Node: Clocking Work Time50858
+Node: Capture Refile Archive52293
+Node: Capture53101
+Ref: Setting up capture53403
+Ref: Using capture53674
+Ref: Capture templates54370
+Ref: Capture-Footnote-155803
+Ref: Capture-Footnote-255914
+Node: Refile and Copy56005
+Node: Archiving57315
+Node: Agenda Views58691
+Node: Agenda Files60146
+Node: Agenda Dispatcher60894
+Node: Built-in Agenda Views61814
+Node: Global TODO List62927
+Node: Matching Tags and Properties63688
+Node: Search View65718
+Node: Agenda Commands66828
+Ref: Motion (1)67427
+Ref: View/Go to Org file67630
+Ref: Change display68068
+Ref: Remote editing69438
+Ref: Quit and exit71026
+Node: Custom Agenda Views71280
+Node: Markup72756
+Node: Paragraphs73582
+Node: Emphasis and Monospace74704
+Node: Embedded LaTeX75122
+Node: Literal examples75991
+Node: Images77081
+Node: Creating Footnotes77682
+Node: Exporting78656
+Node: The Export Dispatcher79532
+Node: Export Settings80088
+Node: Table of Contents80913
+Node: Include Files81646
+Node: Comment Lines82332
+Node: ASCII/UTF-8 Export83057
+Node: HTML Export83790
+Node: LaTeX Export84828
+Node: iCalendar Export86571
+Node: Publishing87348
+Node: Working with Source Code89079
+Ref: Using header arguments90346
+Ref: Evaluating code blocks91521
+Ref: Results of evaluation92410
+Ref: Exporting code blocks93630
+Ref: Extracting source code94094
+Node: Miscellaneous94629
+Ref: Completion94752
+Ref: Structure Templates95089
+Ref: Clean view95453
 
 End Tag Table
 
 
 Local Variables:
 coding: utf-8
+Info-documentlanguage: en
 End:

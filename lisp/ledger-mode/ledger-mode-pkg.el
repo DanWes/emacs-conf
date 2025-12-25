@@ -1,7 +1,7 @@
 ;; -*- no-byte-compile: t; lexical-binding: nil -*-
-(define-package "ledger-mode" "20250821.1439"
+(define-package "ledger-mode" "20251219.2350"
   "Helper code for use with the \"ledger\" command-line tool."
   '((emacs "26.1"))
   :url "https://github.com/ledger/ledger-mode"
-  :commit "e9bb645e8f05cf7ad0819b0450db7e84c9ed3f41"
-  :revdesc "e9bb645e8f05")
+  :commit "40e6a167530e21968e3ce7b8cb74e7595cb6009a"
+  :revdesc "40e6a167530e")

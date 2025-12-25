@@ -1,5 +1,5 @@
 ;; -*- no-byte-compile: t; lexical-binding: nil -*-
-(define-package "magit" "20251125.101"
+(define-package "magit" "20251217.1836"
   "A Git porcelain inside Emacs."
   '((emacs         "28.1")
     (compat        "30.1")
@@ -10,8 +10,8 @@
     (transient     "0.10")
     (with-editor   "3.4"))
   :url "https://github.com/magit/magit"
-  :commit "ced3d5afc33d06305f04dd1557bf2fe849914511"
-  :revdesc "ced3d5afc33d"
+  :commit "655bc502a3bdd7f07928524515a736e4b8101eaf"
+  :revdesc "655bc502a3bd"
   :keywords '("git" "tools" "vc")
   :authors '(("Marius Vollmer" . "marius.vollmer@gmail.com")
              ("Jonas Bernoulli" . "emacs.magit@jonas.bernoulli.dev"))

@@ -3267,6 +3267,7 @@ ESS has a few extra features, which didn't fit anywhere else.
 * Parens::                      Parenthesis matching
 * Graphics::                    Using graphics with ESS
 * Imenu::                       Support for Imenu in ESS
+* Outline::                     Use outline-minor-mode in R scripts
 * Toolbar::                     Support for toolbar in ESS
 * Xref::                        Xref
 * Rdired::                      Directory editor for R objects
@@ -3482,7 +3483,7 @@ interaction and graphics within S-PLUS. (Thanks to Tim Hesterberg for
 this information.)
 
 
-File: ess.info,  Node: Imenu,  Next: Toolbar,  Prev: Graphics,  Up: Extras
+File: ess.info,  Node: Imenu,  Next: Outline,  Prev: Graphics,  Up: Extras
 
 11.7 Imenu
 ==========
@@ -3501,9 +3502,42 @@ uses, check the value of ‘imenu-generic-expression’.  This value is set
 by various ESS variables such as ‘ess-imenu-S-generic-expression’.
 
 
-File: ess.info,  Node: Toolbar,  Next: Xref,  Prev: Imenu,  Up: Extras
+File: ess.info,  Node: Outline,  Next: Toolbar,  Prev: Imenu,  Up: Extras
 
-11.8 Toolbar
+11.8 Outline navigation
+=======================
+
+R editing buffers integrate with ‘outline-minor-mode’.  When you toggle
+the minor mode (for example via ‘M-x outline-minor-mode’ or by adding it
+to ‘ess-r-mode-hook’), ESS assigns ‘ess-r-outline-level’ to
+‘outline-level’ and installs ‘ess-r-outline-regexp’ so that comment
+headings drive folding.  Lines that begin with one or more ‘#’, followed
+by text and a trailing marker of ‘----’, ‘====’, or ‘####’, are treated
+as outline headings.  This matches the section markers convention
+adopted by RStudio.
+
+     # Setup ----
+     ## Data ----
+     ### Models ====
+     #### Helpers ####
+
+   The number of leading ‘#’ characters sets the outline depth.  Use
+standard Outline commands (such as ‘C-c  C-t’) to cycle visibility once
+the minor mode is active.  To enable Outlining automatically, add it to
+the R mode hook:
+
+     (add-hook 'ess-r-mode-hook #'outline-minor-mode)
+
+ -- User Option: ess-r-outline-regexp
+     Regular expression used by ESS to recognise outline headings in R
+     buffers.  The default matches the RStudio-style sections shown
+     above, but you can customise it if you prefer a different comment
+     convention.
+
+
+File: ess.info,  Node: Toolbar,  Next: Xref,  Prev: Outline,  Up: Extras
+
+11.9 Toolbar
 ============
 
 The R and S editing modes have support for a toolbar.  This toolbar
@@ -3515,8 +3549,8 @@ ways to change the toolbar.
 
 File: ess.info,  Node: Xref,  Next: Rdired,  Prev: Toolbar,  Up: Extras
 
-11.9 Xref
-=========
+11.10 Xref
+==========
 
 Xref is an Emacs interface that supports finding "identifiers," usually
 function definitions in ESS's view.  ESS ships with support for Xref in
@@ -3526,7 +3560,7 @@ Emacs versions 25.1 and higher.  For how to use this feature, see *Note
 
 File: ess.info,  Node: Rdired,  Next: Package listing,  Prev: Xref,  Up: Extras
 
-11.10 Rdired
+11.11 Rdired
 ============
 
 Ess-rdired provides a dired-like buffer for viewing, editing and
@@ -3558,7 +3592,7 @@ the object, 'v' will view it, and 'd' will mark the object for deletion
 
 File: ess.info,  Node: Package listing,  Next: Org,  Prev: Rdired,  Up: Extras
 
-11.11 Package listing
+11.12 Package listing
 =====================
 
 ESS[R] provides several commands to list and manage packages and objects
@@ -3598,7 +3632,7 @@ bindings in this mode (type ‘?’ in this buffer for a description).
 
 File: ess.info,  Node: Org,  Next: Sweave and AUCTeX,  Prev: Package listing,  Up: Extras
 
-11.12 Interaction with Org mode
+11.13 Interaction with Org mode
 ===============================
 
 Org-mode (<https://orgmode.org>) now supports reproducible research and
@@ -3617,7 +3651,7 @@ R process.  (This section contributed by Dan Davison and Eric Schulte.)
 
 File: ess.info,  Node: Sweave and AUCTeX,  Prev: Org,  Up: Extras
 
-11.13 Support for Sweave in ESS and AUCTeX
+11.14 Support for Sweave in ESS and AUCTeX
 ==========================================
 
 Libraries for literate data analysis are obsolete and not loaded by
@@ -4778,6 +4812,7 @@ Function and program index
 * ess-quit:                              Hot keys.            (line  70)
 * ess-quit <1>:                          Help.                (line 170)
 * ess-R-complete-object-name:            roxygen2.            (line  80)
+* ess-r-outline-level:                   Outline.             (line   6)
 * ess-r-package-list-available-packages: Package listing.     (line  12)
 * ess-r-package-list-local-packages:     Package listing.     (line   9)
 * ess-r-package-update-packages:         Package listing.     (line  16)
@@ -4827,6 +4862,7 @@ Function and program index
 * mark-paragraph:                        roxygen2.            (line  85)
 * newline-and-indent:                    roxygen2.            (line 102)
 * objects():                             Hot keys.            (line  24)
+* outline-minor-mode:                    Outline.             (line   6)
 * printer():                             printer.             (line  11)
 * q():                                   Hot keys.            (line  71)
 * R:                                     Starting up.         (line  11)
@@ -4877,6 +4913,8 @@ Variable index
 * ess-r-flymake-linters:                 ESS Flymake.          (line 16)
 * ess-r-flymake-lintr-cache:             ESS Flymake.          (line 23)
 * ess-R-font-lock-keywords:              Highlighting.         (line 19)
+* ess-r-outline-regexp:                  Outline.              (line  6)
+* ess-r-outline-regexp <1>:              Outline.              (line 27)
 * ess-search-list:                       Source Directories.   (line 62)
 * ess-source-directory:                  Source Directories.   (line 22)
 * ess-style:                             Styles.               (line 21)
@@ -4915,6 +4953,7 @@ Concept Index
 * changing ESS processes:                Multiple ESS processes.
                                                               (line   6)
 * cleaning up:                           Hot keys.            (line  71)
+* code folding:                          Outline.             (line   6)
 * comint:                                Credits.             (line   6)
 * command history:                       Command History.     (line   6)
 * command line arguments:                iESS(R)--Inferior ESS processes.
@@ -4997,6 +5036,7 @@ Concept Index
                                                               (line   6)
 * new objects, creating:                 Edit buffer.         (line  14)
 * objects:                               Hot keys.            (line  24)
+* outline-minor-mode:                    Outline.             (line   6)
 * pages in the process buffer:           Transcript.          (line  24)
 * paging commands in help buffers:       Help.                (line  28)
 * paragraphs in the process buffer:      Transcript.          (line  13)
@@ -5111,50 +5151,51 @@ Node: R documentation files132772
 Node: roxygen2136587
 Node: Namespaced Evaluation141110
 Node: Extras143124
-Node: ESS ElDoc144148
-Node: ESS Flymake145728
-Node: Handy commands146858
-Node: Highlighting148135
-Node: Parens149186
-Node: Graphics149662
-Node: printer150333
-Node: X11151105
-Node: winjava151444
-Node: Imenu151856
-Node: Toolbar152711
-Node: Xref153119
-Node: Rdired153447
-Node: Package listing154526
-Node: Org155974
-Node: Sweave and AUCTeX156928
-Node: ESS for R159560
-Node: ESS(R)--Editing files159860
-Node: iESS(R)--Inferior ESS processes160365
-Node: Philosophies for using ESS(R)163084
-Node: Example ESS usage164011
-Node: ESS for SAS165415
-Node: ESS(SAS)--Design philosophy166142
-Node: ESS(SAS)--Editing files167079
-Node: ESS(SAS)--TAB key169023
-Node: ESS(SAS)--Batch SAS processes170437
-Node: ESS(SAS)--Function keys for batch processing175657
-Node: iESS(SAS)--Interactive SAS processes185564
-Node: iESS(SAS)--Common problems189506
-Node: ESS(SAS)--Graphics191120
-Node: ESS(SAS)--Windows191919
-Node: ESS for BUGS192503
-Node: ESS for JAGS194315
-Node: Mailing lists/bug reports197811
-Node: Bugs198075
-Node: Reporting Bugs199751
-Node: Mailing Lists200670
-Node: Help with Emacs201408
-Node: Customization201944
-Node: Indices202722
-Node: Key index202897
-Node: Function and program index208029
-Node: Variable index217449
-Node: Concept index221010
+Node: ESS ElDoc144216
+Node: ESS Flymake145796
+Node: Handy commands146926
+Node: Highlighting148203
+Node: Parens149254
+Node: Graphics149730
+Node: printer150401
+Node: X11151173
+Node: winjava151512
+Node: Imenu151924
+Node: Outline152779
+Node: Toolbar154091
+Node: Xref154501
+Node: Rdired154831
+Node: Package listing155910
+Node: Org157358
+Node: Sweave and AUCTeX158312
+Node: ESS for R160944
+Node: ESS(R)--Editing files161244
+Node: iESS(R)--Inferior ESS processes161749
+Node: Philosophies for using ESS(R)164468
+Node: Example ESS usage165395
+Node: ESS for SAS166799
+Node: ESS(SAS)--Design philosophy167526
+Node: ESS(SAS)--Editing files168463
+Node: ESS(SAS)--TAB key170407
+Node: ESS(SAS)--Batch SAS processes171821
+Node: ESS(SAS)--Function keys for batch processing177041
+Node: iESS(SAS)--Interactive SAS processes186948
+Node: iESS(SAS)--Common problems190890
+Node: ESS(SAS)--Graphics192504
+Node: ESS(SAS)--Windows193303
+Node: ESS for BUGS193887
+Node: ESS for JAGS195699
+Node: Mailing lists/bug reports199195
+Node: Bugs199459
+Node: Reporting Bugs201135
+Node: Mailing Lists202054
+Node: Help with Emacs202792
+Node: Customization203328
+Node: Indices204106
+Node: Key index204281
+Node: Function and program index209413
+Node: Variable index218979
+Node: Concept index222686
 
 End Tag Table
 
