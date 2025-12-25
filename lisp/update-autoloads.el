@@ -43,6 +43,7 @@
 (defun update-autoloads-sub-packages (&optional file)
   (require 'package)
   (package-generate-autoloads "all-the-icons" (concat config-dir "lisp/all-the-icons"))
+  (package-generate-autoloads "apdl-mode" (concat config-dir "lisp/apdl-mode"))
   (package-generate-autoloads "awesome-tray" (concat config-dir "lisp/awesome-tray"))
   (package-generate-autoloads "dashboard" (concat config-dir "lisp/dashboard"))
   (package-generate-autoloads "diff-hl" (concat config-dir "lisp/diff-hl"))
