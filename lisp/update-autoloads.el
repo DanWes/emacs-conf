@@ -61,6 +61,7 @@
   ;; (package-generate-autoloads "org" (concat config-dir "lisp/org"))  ;; already org-loaddefs.el
   (package-generate-autoloads "org-appear" (concat config-dir "lisp/org-appear"))
   (package-generate-autoloads "org-contrib" (concat config-dir "lisp/org-contrib"))
+  (package-generate-autoloads "ox-pandoc" (concat config-dir "lisp/ox-pandoc"))
   (package-generate-autoloads "rainbow-mode" (concat config-dir "lisp/rainbow-mode"))
   (package-generate-autoloads "spacemacs-theme" (concat config-dir "lisp/spacemacs-theme"))
   (package-generate-autoloads "srefactor" (concat config-dir "lisp/srefactor"))
