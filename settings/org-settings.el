@@ -1055,9 +1055,10 @@ usage: #+HEADER: :results (tpl-results)
 
 (use-package ob-python
   ;; :after (org-src python)
-  :commands (mpl-var mpl-prologue)
-  ;; :commands (org-babel-execute:python
-  ;;            org-babel-variable-assignments:python)
+  :commands (mpl-var
+             mpl-prologue
+             org-babel-execute:python
+             org-babel-variable-assignments:python)
   :init
   (with-eval-after-load 'org
     (add-to-list 'org-babel-load-languages '(python . t)))
