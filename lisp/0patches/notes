@@ -16,3 +16,7 @@ ox-rst_ox-rst.el_add-code-block-caption.patch
   patch -d . -p1 -i lisp/0patches/ox-rst_ox-rst.el_add-code-block-caption.patch
 - reverse patch
   patch -R -d . -p1 -i lisp/0patches/ox-rst_ox-rst.el_add-code-block-caption.patch
+
+ox-rst_ox-rst.el_add-single-row-table.patch
+- create the patch using git
+  git diff lisp/ox-rst/ox-rst.el >lisp/0patches/ox-rst_ox-rst.el_add-single-row-table.patch
